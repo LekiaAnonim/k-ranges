@@ -1,0 +1,109 @@
+rate,key,kind,source,direction,scale,value_low,value_high,T_low_K,T_high_K,location,quote,note
+1,H + O2 <=> O + OH,ln k,B05,forward,dlog10k,0.1,0.2,800,3500,p.780; data sheet p.895,"Delta log k=+-0.1 at 800 K, rising to +-0.2 at 3500 K.",
+1,H + O2 <=> O + OH,ln k,B92,forward,dlog10k,0.1,0.2,300,2500,Table 1 (data sheet p.486),+-0.1 at 300 K rising to +-0.2 at 2500 K.,
+1,H + O2 <=> O + OH,ln k,TH86,forward,factor,1.3,2,300,2500,data sheet 4.3 p.1109,1.3 for T>1250 K incr. to 2 at 300 K,
+1,H + O2 <=> O + OH,ln k,N15,forward,f,0.208,0.321,800,2700,Table 2 R1; section 7.3,f=0.21 at 1300 K ... (f= 0.29 at 800 K) ... (f= 0.33 at 2700 K),range from Table 2; the text gives 0.33 at 2700 K
+1,H + O2 <=> O + OH,ln k,FF1,forward,factor,1.15,1.15,,,row 1,H+O2=O+OH 1.04E+14 0 15310 1.15 HDB11,
+2,H2 + O <=> H + OH,ln k,B05,forward,dlog10k,0.2,0.2,298,3300,p.777; data sheet p.803,Delta log k=+-0.2 over the range 298-3300 K.,
+2,H2 + O <=> H + OH,ln k,B92,forward,dlog10k,0.2,0.5,300,2500,Table 1 (p.430),+-0.5 at 300 K falling to +-0.2 for T > 500 K,
+2,H2 + O <=> H + OH,ln k,TH86,forward,factor,1.6,2,400,1600,data sheet 5.2 p.1111,1.6 for T=400-1000 K incr. to 2 at 1600 K,
+2,H2 + O <=> H + OH,ln k,N15,forward,f,0.152,0.210,300,2500,Table 2 R3,changes between f=0.15 and 0.20,
+2,H2 + O <=> H + OH,ln k,FF1,forward,factor,1.6,1.6,,,rows 2-3,O+H2=H+OH ... 1.6 BBC05,both terms
+3,H2 + OH <=> H + H2O,ln k,B05,forward,dlog10k,0.1,0.3,250,2500,p.782; data sheet p.1029,"+-0.1 at 250 K, rising to +-0.3 at 2500 K.",
+3,H2 + OH <=> H + H2O,ln k,B05,reverse,dlog10k,0.2,0.2,800,2500,p.780; data sheet p.922,Delta log k=+-0.2 over the range 800-2500 K.,H + H2O direction
+3,H2 + OH <=> H + H2O,ln k,B92,forward,dlog10k,0.1,0.3,300,2500,Table 1 (p.552),+-0.1 at 300 K rising to +-0.3 at 2500 K,
+3,H2 + OH <=> H + H2O,ln k,TH86,forward,factor,1.4,3,240,2400,data sheet 6.2 p.1113,"Cohen, Westberg (1983) 240-2400 ... 1.4 to 3",
+3,H2 + OH <=> H + H2O,ln k,N15,forward,f,0.103,0.308,300,2500,Table 2 R4,f=0.10 at 300 K increasing almost linearly to 0.31 at 2500 K,
+3,H2 + OH <=> H + H2O,ln k,FF1,forward,factor,1.2,1.2,,,row 4,OH+H2=H+H2O ... 1.2,
+4,OH + OH <=> H2O + O,ln k,B05,forward,dlog10k,0.15,0.15,250,2400,p.783; data sheet p.1032,OH+OH->H2O+O ... 250-2400 +-0.15,
+4,OH + OH <=> H2O + O,ln k,B92,forward,dlog10k,0.2,0.2,250,2500,Table 1 (p.555),OH + OH -> H2O + O ... 250-2500 +- 0.2,
+4,OH + OH <=> H2O + O,ln k,TH86,forward,factor,2,2,300,2000,data sheet 6.6 p.1115,"Cohen, Westberg (1983) 300-2000 ... 2",
+4,OH + OH <=> H2O + O,ln k,N15,forward,f,0.177,0.347,300,2500,Table 2 R11,increases from 0.20 at 900 K to 0.32 at 2000 K,
+4,OH + OH <=> H2O + O,ln k,FF1,forward,factor,1.4,1.4,,,row 5,2OH=O+H2O ... 1.4 BBC05,
+5,H2 <=> H + H,ln k0(Ar),B05,forward,dlog10k,0.3,0.3,2500,8000,Table 4.3 p.800; data sheet p.909,Delta log k0=+-0.3 over the range 2500-8000 K for M=Ar.,
+5,H2 <=> H + H,ln k0(Ar),B05,reverse,dlog10k,0.5,0.5,200,2500,p.797; data sheet p.905,Delta log k0=+-0.5 for M=Ar over the range 200-2500 K.,H + H + Ar direction
+5,H2 <=> H + H,ln k0(Ar),B92,forward,dlog10k,0.3,0.3,2500,8000,Table 2,H2 + Ar -> 2H + Ar ... 2500-8000 +- 0.3,
+5,H2 <=> H + H,ln k0(Ar),B92,reverse,dlog10k,0.5,0.5,300,2500,Table 3,(B92 Table 3 recombination with Ar),
+5,H2 <=> H + H,ln k0(Ar),TH86,forward,factor,2,2,600,5000,p.1108,600-5000 9.7x10-6 T-1.1 exp(-52530/T) ... 2 (M=Ar),
+5,H2 <=> H + H,ln k0(Ar),TH86,reverse,factor,2,2,77,5000,p.1110,77-5000 1.9x10-30 T-1 ... 2 (M=Ar),
+5,H2 <=> H + H,ln k0(Ar),N15,reverse,f,0.376,0.759,300,2500,Table 2/3 R12,f=0.35 (600 K) to f=0.70 (2100 K),N2 basis; Ar efficiency 0.87 (range 0.5-2.0)
+5,H2 <=> H + H,ln k0(Ar),FF1,forward,factor,2,2,,,row 7,"H2+AR=2H+AR ... 2 TH86, CW83",
+6,O + O <=> O2,ln k0(Ar),TH86,forward,factor,1.3,1.3,200,4000,index 5.5 p.1091,O + O + M -> O2 + M 5.2x10-35 exp(900/T) ... 200-4000 K (M=Ar) 1.3,
+6,O + O <=> O2,ln k0(Ar),TH86,reverse,factor,2,2,3000,18000,p.1108,3.0x10-6 T-1 exp(-59380/T) (M=Ar) 2,O2 + Ar -> 2O + Ar direction
+6,O + O <=> O2,ln k0(Ar),FF1,forward,factor,3,3,,,row 10,2O+AR=O2+AR 1.89E+13 0 -1788 3 TH86,FF1 cites TH86 but TH86 gives 1.3
+7,H + O <=> OH,ln k0(Ar),TH86,forward,factor,10,10,,,data sheet 5.4 p.1111,We suggest using k(O + H + M) = 1.3x10-29T-1 ... The uncertainty is a factor of 10.,no bath gas and no T range given
+7,H + O <=> OH,ln k0(Ar),N15,forward,f,0.5,0.5,300,2500,Table 2/3 R18,we assumed constant f=0.5,N2 basis; Ar efficiency 0.75 (range 0.5-1.0)
+7,H + O <=> OH,ln k0(Ar),FF1,forward,factor,5,5,,,row 12,O+H+M=OH+M ... 5 TH86,FF1 cites TH86 but TH86 gives 10; AR/.75/
+8,H2O <=> H + OH,ln k0(Ar),B05,forward,dlog10k,0.5,0.5,2000,6000,Table 4.3 p.800; data sheet p.918,Delta log k0=+-0.5 for M=N2 over the range 2000-6000 K.,N2 only
+8,H2O <=> H + OH,ln k0(Ar),B05,reverse,dlog10k,0.3,0.3,300,3000,p.797; data sheet p.913,Delta log k0=+-0.3 for M=Ar over the range 300-3000 K.,H + OH + Ar direction; N2 and H2O +-0.5
+8,H2O <=> H + OH,ln k0(Ar),B92,forward,dlog10k,0.5,0.5,2000,6000,Table 2,(B92 Table 2 H2O + N2),N2 only
+8,H2O <=> H + OH,ln k0(Ar),B92,reverse,dlog10k,0.3,0.3,300,3000,Table 3,H + OH + Ar -> H2O + Ar ... 300-3000 +- 0.3,
+8,H2O <=> H + OH,ln k0(Ar),TH86,forward,factor,1.5,1.5,2000,6000,p.1124,"5.8x10-9 exp(-52900/T) (M=N2) 1.5 ... N2 (1.0), Ar(0.4), H2O(6.2)",N2 basis
+8,H2O <=> H + OH,ln k0(Ar),N15,reverse,f,0.299,0.706,300,2500,Table 2/3 R10,f=0.3 at 400 K increasing to f=0.63 at 2000 K,N2 basis; Ar efficiency 0.38 (range 0.2-1.0)
+8,H2O <=> H + OH,ln k0(Ar),FF1,forward,factor,3.2,3.2,,,row 13,H2O+M=H+OH+M ... 3.2 SM06,
+9,H + O2 <=> HO2,ln k0(Ar),B05,forward,dlog10k,0.1,0.2,298,2000,Table 4.2 p.797; data sheet p.900,"Delta log k0=+-0.1 at 298 K, rising to +-0.2 at 2000 K for M=Ar and for M=N2.",
+9,H + O2 <=> HO2,ln k0(Ar),B92,forward,dlog10k,0.5,0.5,300,2000,Table 3 (p.488),H + O2 + Ar -> HO2 + Ar ko 1.7 X 10-30 T-0.8 300-2000 +- 0.5,
+9,H + O2 <=> HO2,ln k0(Ar),TH86,reverse,factor,3,3,300,2000,data sheet 7.1 p.1117,ko = 6.3x10-7T-.76exp(-24350/T) ... 300-2000 K (M=Ar) The uncertainty is a factor of 3.,HO2 + Ar -> H + O2 + Ar direction
+9,H + O2 <=> HO2,ln k0(Ar),N15,forward,f,0.180,0.397,300,2000,Table 2/3 R2,f=0.19 (600 K) and f=0.39 values (2000 K),N2 basis; Ar efficiency 0.5 (range 0.2-1.0)
+9,H + O2 <=> HO2,ln k0(Ar),FF1,forward,factor,2,2,,,row 15 LOW,"LOW 6.37E+20 -1.72 525 2 BCJ12, MSS02",N2 basis; AR/.67/
+10,H + O2 <=> HO2,ln k_inf,B05,forward,dlog10k,0.5,0.5,298,1500,p.797; data sheet p.900,Delta log k_inf=+-0.5 over the range 298-1500 K.,
+10,H + O2 <=> HO2,ln k_inf,FF1,forward,factor,2,2,,,row 15,H+O2(+M)=HO2(+M) 4.65E+12 0.44 0 2 Tr00,
+11,H + HO2 <=> H2 + O2,ln k,B05,forward,dlog10k,0.3,0.3,250,1000,p.780; data sheet p.919,Delta log k1=+-0.3 over the range 250-1000 K.,
+11,H + HO2 <=> H2 + O2,ln k,B92,forward,dlog10k,0.3,0.3,300,1000,Table 1 (p.499),H + HO2 -> H2 + O2 7.1 X 10-11 exp(-710/T) 300-1000 +- 0.3,
+11,H + HO2 <=> H2 + O2,ln k,TH86,forward,factor,2,2,298,773,data sheet 7.4 p.1118,... over the temperature range 298-773 K ... The uncertainty is a factor of 2.,
+11,H + HO2 <=> H2 + O2,ln k,TH86,reverse,factor,5,5,300,800,p.1109,with an uncertainty of a factor of 5 for the temperature range 300-800 K,H2 + O2 -> H + HO2 direction
+11,H + HO2 <=> H2 + O2,ln k,N15,forward,f,0.277,0.529,500,2000,Table 2 R7,varies between 0.28 and 0.54,
+11,H + HO2 <=> H2 + O2,ln k,FF1,forward,factor,2,2,,,row 16,HO2+H=H2+O2 ... 2 MSH00,
+12,H + HO2 <=> OH + OH,ln k,B05,forward,dlog10k,0.15,0.15,250,1000,p.780; data sheet p.919,Delta log k2=+-0.15 over the range 250-1000 K.,
+12,H + HO2 <=> OH + OH,ln k,B92,forward,dlog10k,0.3,0.3,300,1000,Table 1 (p.499),-> 2OH 2.8 x 10-10 exp(-440/T) 300-1000 +- 0.3,
+12,H + HO2 <=> OH + OH,ln k,TH86,forward,factor,2,2,298,773,p.1118,(same data sheet as rate 11),
+12,H + HO2 <=> OH + OH,ln k,N15,forward,f,0.275,0.465,500,2000,Table 2 R6,varies from 0.28 to 0.47,
+12,H + HO2 <=> OH + OH,ln k,FF1,forward,factor,2,2,,,row 17,HO2+H=2OH ... 2 MKY99,
+13,HO2 + O <=> O2 + OH,ln k,B05,forward,dlog10k,0.1,0.5,220,1000,p.777; data sheet p.809,"+-0.1 at 220 K, rising to +-0.5 at 1000 K.",
+13,HO2 + O <=> O2 + OH,ln k,B92,forward,dlog10k,0.3,0.5,300,1000,Table 1 (p.434),+- 0.3 at 300 K rising to +- 0.5 at 1000 K.,
+13,HO2 + O <=> O2 + OH,ln k,TH86,forward,factor,1.25,1.25,200,400,data sheet 7.5 p.1119,CODATA (1984) 200-400 2.9x10-11 exp(+200/T) 1.25,
+13,HO2 + O <=> O2 + OH,ln k,FF1,forward,factor,3,3,,,row 19,HO2+O=OH+O2 ... 3 BBC05,
+14,HO2 + OH <=> H2O + O2,ln k,B05,forward,dlog10k,0.2,0.2,250,400,p.783; data sheet p.1038,Delta log k=+-0.2 over the range 250-400 K and +-0.5 over the range 1300-2000 K.,
+14,HO2 + OH <=> H2O + O2,ln k,B05,forward,dlog10k,0.5,0.5,1300,2000,p.783; data sheet p.1038,Delta log k=+-0.2 over the range 250-400 K and +-0.5 over the range 1300-2000 K.,
+14,HO2 + OH <=> H2O + O2,ln k,B92,forward,dlog10k,0.2,0.5,300,2000,Table 1 (p.558),+- 0.2 at 300 K rising to +- 0.5 at 2000 K.,
+14,HO2 + OH <=> H2O + O2,ln k,TH86,forward,factor,2,2,,,p.1119,2.4x10-8T-1 ... is suggested. The uncertainty is a factor of 2.,no T range given
+14,HO2 + OH <=> H2O + O2,ln k,N15,forward,f,0.387,0.468,500,2500,Table 2 R8,giving an uncertainty parameter near f=0.45,
+14,HO2 + OH <=> H2O + O2,ln k,FF1,forward,factor,1.35,1.6,,,rows 20-21,... 1.6 HLS13 / 4.50E+14 0 10930 1.35 HLS13,low-T term 1.6; high-T term 1.35
+15,HO2 + HO2 <=> H2O2 + O2,ln k,B05,forward,dlog10k,0.15,0.4,550,1250,p.785; data sheet p.1109,"+-0.15 over the range 550-800 K, rising to +-0.4 at 1250 K",
+15,HO2 + HO2 <=> H2O2 + O2,ln k,B92,forward,dlog10k,0.15,0.3,550,1250,Table 1 (p.604),+- 0.15 at 550 K rising to +- 0.3 at 1250 K.,
+15,HO2 + HO2 <=> H2O2 + O2,ln k,TH86,forward,factor,3,3,500,,p.1120,3x10-12 ... at all temperatures with an uncertainty of a factor of 3 for temperatures in excess of 500 K.,
+15,HO2 + HO2 <=> H2O2 + O2,ln k,N15,forward,f,0.4,0.4,800,2500,Table 2 R13,fprior= 0.4 was accepted,high-T term only
+15,HO2 + HO2 <=> H2O2 + O2,ln k,FF1,forward,factor,1.5,2,,,rows 22-23,... 1.5 KLT02 / 1.03E+14 0 11040 2 KLT02,low-T term 1.5; high-T term 2
+16,H2O2 <=> OH + OH,ln k0(Ar),B05,forward,dlog10k,0.2,0.2,1000,1500,Table 4.3 p.800; data sheet p.1037,Delta log k0=+-0.2 for M=Ar over the range 1000-1500 K.,
+16,H2O2 <=> OH + OH,ln k0(Ar),B92,forward,dlog10k,0.2,0.2,1000,1500,Table 2 (p.615),ko(Ar) = 3 X 10-8 exp(-21600/T) 1000-1500 +- 0.2,
+16,H2O2 <=> OH + OH,ln k0(Ar),TH86,forward,factor,2,2,500,,pp.1120-1121,"k(N2, 1 atm) = 10^9.33(1/T)^4.86exp(-26795/T) ... The estimated uncertainty is a factor of 2.",N2 at 1 atm near the low-pressure limit
+16,H2O2 <=> OH + OH,ln k0(Ar),N15,reverse,f,0.346,0.736,500,2000,Table 2 R9LPL,"0.35 at 800 K, increasing to 0.50 at 1000 K and 0.70 at 1900 K",OH + OH + M low-pressure limit; N2 basis; Ar efficiency 0.67 in text but 1.49 in Table 3 (paper inconsistent)
+17,H2O2 <=> OH + OH,ln k_inf,B05,forward,dlog10k,0.5,0.5,700,1500,p.800; data sheet p.1037,Delta log k_inf=+-0.5 over the range 700-1500 K.,summary table says 1000-1500 K
+17,H2O2 <=> OH + OH,ln k_inf,B92,forward,dlog10k,0.5,0.5,1000,1500,Table 2,koo = 3 X 10^14 exp(-24400/T) 1000-1500 +- 0.5,
+17,H2O2 <=> OH + OH,ln k_inf,N15,reverse,f,0.408,0.703,500,2000,Table 2 R9HPL,"0.4 at 1000 K, increasing to 0.5 at 1500 K and 0.7 at 2000 K",OH + OH -> H2O2 high-pressure limit
+17,H2O2 <=> OH + OH,ln k_inf,FF1,forward,factor,2.5,2.5,,,row 24,H2O2(+M)=2OH(+M) 2.00E+12 0.9 48750 2.5 Tr11,on the k_inf line; no factor on the LOW line
+18,H + H2O2 <=> H2O + OH,ln k,B05,forward,dlog10k,0.3,0.3,300,1000,p.780; data sheet p.924,->OH+H2O 1.7e-11 exp(-1800/T) 300-1000 +-0.3,
+18,H + H2O2 <=> H2O + OH,ln k,B92,forward,dlog10k,0.3,0.3,300,1000,Table 1 (p.506),-> OH + H2O 1.7 X 10-11 exp(-1800/T) 300-1000 +- 0.3,
+18,H + H2O2 <=> H2O + OH,ln k,TH86,forward,factor,1.25,5,298,,data sheet 8.4 p.1122,"25% at room temperature, a factor of 2 at 773 K, and a factor of 5 at temperatures above 1000 K.",factor 5 above 1000 K
+18,H + H2O2 <=> H2O + OH,ln k,N15,forward,f,0.4,0.4,300,2500,Table 2 R14,assumed a temperature-independent f=0.4,
+18,H + H2O2 <=> H2O + OH,ln k,FF1,forward,factor,2,2,,,row 25,H2O2+H=OH+H2O ... 2 TH86,
+19,H + H2O2 <=> H2 + HO2,ln k,B05,forward,dlog10k,0.5,0.5,280,1000,p.780; data sheet p.924,H+H2O2->H2+HO2 2.8e-12 exp(-1890/T) 280-1000 +-0.5,data sheet says 300-1000 K
+19,H + H2O2 <=> H2 + HO2,ln k,B92,forward,dlog10k,0.3,0.3,300,1000,Table 1 (p.506),H + H2O2 -> H2 + HO2 2.8 X 10-12 exp(-1890/T) 300-1000 +- 0.3,
+19,H + H2O2 <=> H2 + HO2,ln k,TH86,forward,factor,1.25,5,298,,p.1122,(same statement as rate 18),factor 5 above 1000 K
+19,H + H2O2 <=> H2 + HO2,ln k,N15,forward,f,0.6,0.6,300,2500,Table 2 R5,assuming a temperature-independent uncertainty of f= 0.6,
+19,H + H2O2 <=> H2 + HO2,ln k,FF1,forward,factor,2,2,,,row 26,H2O2+H=HO2+H2 ... 2 TH86,
+20,H2O2 + O <=> HO2 + OH,ln k,B05,forward,dlog10k,0.3,0.3,283,500,p.777; data sheet p.812,1.4e-12 exp(-2000/T) 283-500 +-0.3,sum of the channels
+20,H2O2 + O <=> HO2 + OH,ln k,B92,forward,dlog10k,0.3,0.3,300,500,Table 1 (p.437),1.1 X 10-12 exp(-2000/T) 300-500 +- 0.3,
+20,H2O2 + O <=> HO2 + OH,ln k,TH86,forward,factor,3,3,500,,p.1123,For higher temperature (>500 K) ... 1.6x10-17T2exp(-2000/T) ... with an uncertainty of a factor of 3.,
+20,H2O2 + O <=> HO2 + OH,ln k,FF1,forward,factor,3,3,,,row 27,H2O2+O=OH+HO2 ... 3 TH86,
+21,H2O2 + OH <=> H2O + HO2,ln k,B05,forward,dlog10k,0.2,0.2,240,800,p.783; data sheet p.1040,+-0.2 over the range 240-800 K and +-0.5 over the range 800-1700 K.,
+21,H2O2 + OH <=> H2O + HO2,ln k,B05,forward,dlog10k,0.5,0.5,800,1700,p.783; data sheet p.1040,+-0.2 over the range 240-800 K and +-0.5 over the range 800-1700 K.,
+21,H2O2 + OH <=> H2O + HO2,ln k,B92,forward,dlog10k,0.2,0.2,300,1000,Table 1 (p.562),1.3 x 10-11 exp(-670/T) 300-1000 +- 0.2,
+21,H2O2 + OH <=> H2O + HO2,ln k,TH86,forward,factor,1.25,1.25,240,460,p.1123,(TH86 low-temperature statement),
+21,H2O2 + OH <=> H2O + HO2,ln k,TH86,forward,factor,3,3,1000,,p.1123,at temperatures in excess of 1000 K the uncertainty is probably a factor of 3.,
+21,H2O2 + OH <=> H2O + HO2,ln k,N15,forward,f,0.3,0.3,800,2500,Table 2 R19,We assigned a more cautious fprior=0.3 constant in temperature range 800-2500 K.,
+21,H2O2 + OH <=> H2O + HO2,ln k,FF1,forward,factor,1.3,2,,,rows 28-29,... 7.59E+13 0 7270 1.3 HCD10,low-T term 2; high-T term 1.3
+22,H + HO2 <=> H2O + O,ln k,B05,forward,dlog10k,0.5,0.5,298,298,p.780; data sheet p.919,Delta log k3=+-0.5 at 298 K.,
+22,H + HO2 <=> H2O + O,ln k,B92,forward,dlog10k,0.3,0.3,300,1000,Table 1 (p.499),-> H2O + O 5.0 X 10-11 exp(-866/T) 300-1000 +- 0.3,
+22,H + HO2 <=> H2O + O,ln k,TH86,forward,factor,3,3,298,298,p.1118,CODATA (1984) 298 ... kc=3.0x10-12 ... 3,
+22,H + HO2 <=> H2O + O,ln k,FF1,forward,factor,3,3,,,row 18,HO2+H=O+H2O 1.45E+12 0 0 3 BBC05,

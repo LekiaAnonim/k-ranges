@@ -1,0 +1,104 @@
+{
+ "Burke H2": {
+  "axis": {
+   "samples": 408,
+   "largest_at_point": 15,
+   "sampler": "Sobol",
+   "kept_fraction": 1.0,
+   "held_back_largest": 7.08038419489605,
+   "held_back_median": 0.11206404770953046,
+   "above_limit": 351,
+   "measurements": 650,
+   "start_point_largest": 2.0634565285738784,
+   "worst_sources": {
+    "Naumann_2011": 110,
+    "Wang_2003": 73,
+    "Herzler_2009": 37
+   }
+  },
+  "ridge": {
+   "samples": 408,
+   "largest_at_point": 15,
+   "sampler": "rejection",
+   "kept_fraction": 0.0013106496710526315,
+   "held_back_largest": 2.607369373293153,
+   "held_back_median": 0.0406523663966322,
+   "above_limit": 109,
+   "measurements": 650,
+   "start_point_largest": 0.6796848594112641,
+   "worst_sources": {
+    "Naumann_2011": 39,
+    "Wang_2003": 21,
+    "Herzler_2009": 18
+   }
+  }
+ },
+ "Glarborg 2018": {
+  "axis": {
+   "samples": 360,
+   "largest_at_point": 14,
+   "sampler": "Sobol",
+   "kept_fraction": 1.0,
+   "held_back_largest": 6.437730003559456,
+   "held_back_median": 0.08857595834265225,
+   "above_limit": 299,
+   "measurements": 650,
+   "start_point_largest": 1.9314375872453853,
+   "worst_sources": {
+    "Naumann_2011": 91,
+    "Wang_2003": 66,
+    "Herzler_2009": 35
+   }
+  },
+  "ridge": {
+   "samples": 360,
+   "largest_at_point": 14,
+   "sampler": "rejection",
+   "kept_fraction": 0.0054931640625,
+   "held_back_largest": 1.8467577846206928,
+   "held_back_median": 0.0322477989798331,
+   "above_limit": 81,
+   "measurements": 650,
+   "start_point_largest": 0.3665405515255996,
+   "worst_sources": {
+    "Naumann_2011": 31,
+    "Wang_2003": 16,
+    "Herzler_2009": 9
+   }
+  }
+ },
+ "GRI-Mech 3.0": {
+  "axis": {
+   "samples": 198,
+   "largest_at_point": 10,
+   "sampler": "Sobol",
+   "kept_fraction": 1.0,
+   "held_back_largest": 3.719399659818871,
+   "held_back_median": 0.06389525849348435,
+   "above_limit": 204,
+   "measurements": 650,
+   "start_point_largest": 0.9080225798344844,
+   "worst_sources": {
+    "Naumann_2011": 67,
+    "Wang_2003": 45,
+    "Herzler_2009": 31
+   }
+  },
+  "ridge": {
+   "samples": 198,
+   "largest_at_point": 10,
+   "sampler": "rejection",
+   "kept_fraction": 0.0120849609375,
+   "held_back_largest": 1.1436003523504417,
+   "held_back_median": 0.020840876820846052,
+   "above_limit": 65,
+   "measurements": 650,
+   "start_point_largest": 0.1252642458391482,
+   "worst_sources": {
+    "Naumann_2011": 29,
+    "Wang_2003": 14,
+    "Herzler_2009": 5
+   }
+  }
+ }
+}

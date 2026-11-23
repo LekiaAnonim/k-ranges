@@ -1,0 +1,17 @@
+key,quantity,source,value,uncertainty_as_given,T_low_K,T_high_K,location,note
+H + O2 <=> HO2,F_cent (Ar),B05,0.51,Delta F_c = +-0.1 (absolute),298,1500,data sheet p.900; summary p.797,summary table misprints the third F_c as (Ar)
+H + O2 <=> HO2,F_cent (N2),B05,0.57,Delta F_c = +-0.1 (absolute),298,1500,data sheet p.900,
+H + O2 <=> HO2,F_cent (H2O),B05,0.81,Delta F_c = +-0.1 (absolute),298,1500,data sheet p.900,
+H + O2 <=> HO2,k0 (H2O),B05,,Delta log10 k0 = +-0.1 at 298 K rising to +-0.3 at 2000 K,298,2000,data sheet p.900,Ar and N2: +-0.1 to +-0.2
+H + O2 <=> HO2,k0(H2O)/k0(N2),B05,1.36 T^0.4,none given,,,data sheet p.900,
+H + O2 <=> HO2,k0(O2)/k0(N2),B05,0.72 at room temperature,none given,,,data sheet p.900,
+H + O2 <=> HO2,efficiency vs N2 (H2O; Ar; He; H2; O2),N15,"H2O 10; Ar 0.5; He 0.6; H2 -; O2 -","ranges H2O 4-16; Ar 0.2-1.0; He 0.2-1.0; H2 0.05-2.55; O2 0.2-2.0",300,2000,Table 3 R2,only the extreme limits; no distribution given
+H + O2 <=> HO2,efficiency vs Ar (N2; H2),TH86,"Ar 1; N2 2.8; H2 3.0",factor of 3,,,data sheet 7.1 p.1117,for HO2 + M
+H2O2 <=> OH + OH,F_cent (Ar),B05,0.5,Delta log10 F_c = +-0.1 (logarithmic: factor 1.26),700,1500,data sheet p.1037,log uncertainty unlike H + O2 + M
+H2O2 <=> OH + OH,efficiency Ar vs N2,TH86,about 1/1.6,step-size model; no number,,,pp.1120-1121,OH + OH + M
+H + O <=> OH,efficiency vs N2,N15,"H2O 12; H2 2.5; Ar 0.75; O2 -","ranges H2O 4-20; H2 2-3; Ar 0.5-1.0; O2 0.5-1.5",300,2500,Table 3 R18,
+H2O <=> H + OH,k0 (Ar; N2; H2O) of H + OH + M,B05,,"Delta log10 k0: Ar +-0.3; N2 +-0.5; H2O +-0.5",300,3000,data sheet p.913,
+H2O <=> H + OH,efficiency vs N2,N15,"H2O 6.45; Ar 0.38; H2 -; O2 -","ranges H2O 3-15; Ar 0.2-1.0; H2 0.5-3.0; O2 0.2-1.0",300,2500,Table 3 R10,
+H2O <=> H + OH,efficiency (N2; Ar; H2O),TH86,"N2 1.0; Ar 0.4; H2O 6.2",none given,2000,6000,p.1124,
+H2 <=> H + H,efficiency vs N2,N15,"H2O 12; H2 2.5; Ar 0.87; O2 -","ranges H2O 8-16; H2 0.8-4.2; Ar 0.5-2.0; O2 0.5-1.5",300,2500,Table 3 R12,
+H2 <=> H + H,efficiency H2O vs Ar,TH86,about 15,none given,,,p.1108,

@@ -1,0 +1,37 @@
+# Copied 2026-11-19 from ratecamp/src/ratecamp/data/excited_oh.yaml (data only). simulate.py adds it to each core:
+# it uses the species and reactions, keeps the reactions whose species are all in the core, and shifts the
+# enthalpy of OH* by (ATcT OH - Somers OH), thus the excitation energy above OH stays as in Somers 2013.
+# OH* excited-state module (the setting excited_state_module), attached to every core that lacks OH*. The
+# simulator checks test that it changes no ignition delay (excited_state_module_changes_no_delay).
+# Source: the OH* sub-mechanism of PCI2013/225-Somers (RMG-models), an AramcoMech-lineage model; OH* thermo
+# from its thermo.txt. Formation H + O + M <=> OH* + M, quenching by colliders, radiative decay OH* -> OH.
+# Every value carries its units, so the module does not depend on the units of the core it joins.
+# Species names are standard; `identities` gives the identity of each, and chemistry/excited_state_module.py
+# maps them to the names of a core by identity.
+identities: {H: H1, O: O1, OH: H1O1, H2: H2, H2O: H2O1, O2: O2, N2: N2, AR: Ar1, CO: C1O1, CO2: C1O2,
+             CH4: C1H4, OH*: H1O1*}
+species:
+- name: OH*
+  composition: {O: 1, H: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1000.0, 5000.0]
+    data:
+    - [3.637266, 1.85091e-04, -1.6761646e-06, 2.387202e-09, -8.431442e-13, 5.00213e+04, 1.3588605]
+    - [2.88273, 1.0139743e-03, -2.276877e-07, 2.174683e-11, -5.126305e-16, 5.0265e+04, 5.595712]
+reactions:
+- equation: H + O + M <=> OH* + M
+  type: three-body
+  rate-constant: {A: 1.5e+13 cm^6/mol^2/s, b: 0.0, Ea: 5975.0 cal/mol}
+  efficiencies: {H2: 1.0, H2O: 6.5, O2: 0.4, N2: 0.4, AR: 0.35}
+- {equation: OH* + H2O <=> OH + H2O, rate-constant: {A: 5.93e+12 cm^3/mol/s, b: 0.5, Ea: -860.0 cal/mol}}
+- {equation: OH* + H2 <=> OH + H2, rate-constant: {A: 2.95e+12 cm^3/mol/s, b: 0.5, Ea: -444.0 cal/mol}}
+- {equation: OH* + N2 <=> OH + N2, rate-constant: {A: 1.08e+11 cm^3/mol/s, b: 0.5, Ea: -1242.0 cal/mol}}
+- {equation: OH* + OH <=> OH + OH, rate-constant: {A: 6.01e+12 cm^3/mol/s, b: 0.5, Ea: -764.0 cal/mol}}
+- {equation: OH* + H <=> OH + H, rate-constant: {A: 1.31e+12 cm^3/mol/s, b: 0.5, Ea: -167.0 cal/mol}}
+- {equation: OH* + AR <=> OH + AR, rate-constant: {A: 1.69e+12 cm^3/mol/s, b: 0.0, Ea: 4135.0 cal/mol}}
+- {equation: OH* <=> OH, rate-constant: {A: 1.45e+06 1/s, b: 0.0, Ea: 0.0 cal/mol}}
+- {equation: OH* + O2 <=> OH + O2, rate-constant: {A: 2.1e+12 cm^3/mol/s, b: 0.5, Ea: -478.0 cal/mol}}
+- {equation: OH* + CO2 <=> OH + CO2, rate-constant: {A: 2.75e+12 cm^3/mol/s, b: 0.5, Ea: -968.0 cal/mol}}
+- {equation: OH* + CO <=> OH + CO, rate-constant: {A: 3.23e+12 cm^3/mol/s, b: 0.5, Ea: -787.0 cal/mol}}
+- {equation: OH* + CH4 <=> OH + CH4, rate-constant: {A: 3.36e+12 cm^3/mol/s, b: 0.5, Ea: -635.0 cal/mol}}

@@ -1,0 +1,6 @@
+source,citation,quantity_as_given,url,local_copy
+B05,"Baulch D.L. et al., J. Phys. Chem. Ref. Data 34, 757 (2005), Evaluated kinetic data for combustion modeling: Supplement II","Delta log10 k = +-X (k times 10^+-X)",https://srd.nist.gov/jpcrdreprint/1.1748524.pdf,references/baulch2005.pdf
+B92,"Baulch D.L. et al., J. Phys. Chem. Ref. Data 21, 411 (1992)","Delta log10 k = +-X",https://srd.nist.gov/jpcrdreprint/1.555908.pdf,references/baulch1992.pdf
+TH86,"Tsang W., Hampson R.F., J. Phys. Chem. Ref. Data 15, 1087 (1986)","uncertainty factor F (k/F to k*F)",https://srd.nist.gov/jpcrdreprint/1.555759.pdf,references/tsang_hampson1986.pdf
+N15,"Nagy T., Valko E., Sedyo I., Zsely I.Gy., Pilling M.J., Turanyi T., Combust. Flame 162, 2059 (2015), accepted manuscript","f = log10(k0/kmin) = log10(kmax/k0); pressure-dependent rates for N2 bath gas, Ar through Table 3 efficiencies",http://real.mtak.hu/24082/1/UncLimits_revised_2015.pdf,references/nagy2015.pdf
+FF1,"FFCM-1 trial model rate table (Wang group, Stanford)","uncertainty factor per rate expression; no T range and no sigma level stated",https://web.stanford.edu/group/haiwanglab/FFCM1/pages/trialrates.html,references/ffcm1_trialrates.html

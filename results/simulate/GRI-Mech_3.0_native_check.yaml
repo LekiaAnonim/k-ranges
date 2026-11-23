@@ -1,0 +1,216 @@
+generator: YamlWriter
+cantera-version: 3.2.0
+git-commit: unknown
+date: Tue Nov 17 19:31:00 2026
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements: [H, O, N, Ar]
+  species: [H2, H, O, O2, OH, H2O, HO2, H2O2, N2, AR, OH*]
+  kinetics: bulk
+  skip-undeclared-third-bodies: true
+  state:
+    T: 298.15
+    density: 0.08240207375952945
+    Y: {H2: 1.0}
+species:
+- name: H2
+  composition: {H: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [2.34433112, 0.00798052075, -1.9478151e-05, 2.01572094e-08, -7.37611761e-12, -917.9351745974296, 0.683010238]
+    - [3.3372792, -4.94024731e-05, 4.99456778e-07, -1.79566394e-10, 2.00255376e-14, -950.1589235974296, -3.20502331]
+  transport: {model: gas, geometry: linear, diameter: 2.92, well-depth: 38.0, polarizability: 0.79, rotational-relaxation: 280.0}
+- name: H
+  composition: {H: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [2.5, 7.05332819e-13, -1.99591964e-15, 2.30081632e-18, -9.27732332e-22, 25473.757854586365, -0.446682853]
+    - [2.50000001, -2.30842973e-11, 1.61561948e-14, -4.73515235e-18, 4.98197357e-22, 25473.757854586365, -0.446682914]
+  transport: {model: gas, geometry: atom, diameter: 2.05, well-depth: 145.0}
+- name: O
+  composition: {O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [3.1682671, -0.00327931884, 6.64306396e-06, -6.12806624e-09, 2.11265971e-12, 29128.917138957953, 2.05193346]
+    - [2.56942078, -8.59741137e-05, 4.19484589e-08, -1.00177799e-11, 1.22833691e-15, 29224.237038957952, 4.78433864]
+  transport: {model: gas, geometry: atom, diameter: 2.75, well-depth: 80.0}
+- name: O2
+  composition: {O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [3.78245636, -0.00299673416, 9.84730201e-06, -9.68129509e-09, 3.24372837e-12, -1063.943561965651, 3.65767573]
+    - [3.28253784, 0.00148308754, -7.57966669e-07, 2.09470555e-10, -2.16717794e-14, -1088.4577219656512, 5.45323129]
+  transport: {model: gas, geometry: linear, diameter: 3.458, well-depth: 107.4, polarizability: 1.6, rotational-relaxation: 3.8}
+- name: OH
+  composition: {H: 1.0, O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [3.99201543, -0.00240131752, 4.61793841e-06, -3.88113333e-09, 1.3641147e-12, 3395.9585474955193, -0.103925458]
+    - [3.09288767, 0.000548429716, 1.26505228e-07, -8.79461556e-11, 1.17412376e-14, 3639.534987495519, 4.4766961]
+  transport: {model: gas, geometry: linear, diameter: 2.75, well-depth: 80.0}
+- name: H2O
+  composition: {H: 2.0, O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [4.19864056, -0.0020364341, 6.52040211e-06, -5.48797062e-09, 1.77197817e-12, -30290.524854422292, -0.849032208]
+    - [3.03399249, 0.00217691804, -1.64072518e-07, -9.7041987e-11, 1.68200992e-14, -30001.095254422293, 4.9667701]
+  transport: {model: gas, geometry: nonlinear, diameter: 2.605, well-depth: 572.4, dipole: 1.844, rotational-relaxation: 4.0}
+- name: HO2
+  composition: {H: 1.0, O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [4.30179801, -0.00474912051, 2.11582891e-05, -2.42763894e-08, 9.29225124e-12, 241.65626144020632, 3.71666245]
+    - [4.0172109, 0.00223982013, -6.3365815e-07, 1.1424637e-10, -1.07908535e-14, 58.70493444020632, 3.78510215]
+  transport: {model: gas, geometry: nonlinear, diameter: 3.458, well-depth: 107.4, rotational-relaxation: 1.0}
+- name: H2O2
+  composition: {H: 2.0, O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 3500.0]
+    data:
+    - [4.27611269, -0.000542822417, 1.67335701e-05, -2.15770813e-08, 8.62454363e-12, -17643.260655107937, 3.43505074]
+    - [4.16500285, 0.00490831694, -1.90139225e-06, 3.71185986e-10, -2.87908305e-14, -17802.46625510794, 2.91615662]
+  transport: {model: gas, geometry: nonlinear, diameter: 3.458, well-depth: 107.4, rotational-relaxation: 3.8}
+- name: N2
+  composition: {N: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1000.0, 5000.0]
+    data:
+    - [3.298677, 0.0014082404, -3.963222e-06, 5.641515e-09, -2.444854e-12, -1020.8999, 3.950372]
+    - [2.92664, 0.0014879768, -5.68476e-07, 1.0097038e-10, -6.753351e-15, -922.7977, 5.980528]
+  transport: {model: gas, geometry: linear, diameter: 3.621, well-depth: 97.53, polarizability: 1.76, rotational-relaxation: 4.0}
+- name: AR
+  composition: {Ar: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1000.0, 5000.0]
+    data:
+    - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 4.366]
+    - [2.5, 0.0, 0.0, 0.0, 0.0, -745.375, 4.366]
+  transport: {model: gas, geometry: atom, diameter: 3.33, well-depth: 136.5}
+- name: OH*
+  composition: {O: 1, H: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1000.0, 5000.0]
+    data:
+    - [3.637266, 0.000185091, -1.6761646e-06, 2.387202e-09, -8.431442e-13, 50048.361279884615, 1.3588605]
+    - [2.88273, 0.0010139743, -2.276877e-07, 2.174683e-11, -5.126305e-16, 50292.06127988461, 5.595712]
+reactions:
+- equation: 2 O + M <=> O2 + M
+  type: three-body
+  rate-constant: {A: 120000000000.0, b: -1.0, Ea: 0.0}
+  efficiencies: {AR: 0.83, C2H6: 3.0, CH4: 2.0, CO: 1.75, CO2: 3.6, H2: 2.8170718346949926, H2O: 12.557329052098028, N2: 2.213333601791484,
+    O2: 1.5829566267066835}
+- equation: H + O + M <=> OH + M
+  type: three-body
+  rate-constant: {A: 500000000000.0, b: -1.0, Ea: 0.0}
+  efficiencies: {AR: 0.7, C2H6: 3.0, CH4: 2.0, CO: 1.5, CO2: 2.0, H2: 2.977229326308169, H2O: 7.707518019645259, N2: 0.4877000046550206,
+    O2: 0.49800261867373036}
+- equation: H2 + O <=> H + OH
+  rate-constant: {A: 38.7, b: 2.7, Ea: 26191840.0}
+- equation: HO2 + O <=> O2 + OH
+  rate-constant: {A: 20000000000.0, b: 0.0, Ea: 0.0}
+- equation: H2O2 + O <=> HO2 + OH
+  rate-constant: {A: 9630.0, b: 2.0, Ea: 16736000.0}
+- equation: H + O2 + M <=> HO2 + M
+  type: three-body
+  rate-constant: {A: 2800000000000.0, b: -0.86, Ea: 0.0}
+  efficiencies: {AR: 0.0, C2H6: 1.5, CO: 0.75, CO2: 1.5, H2O: 0.0, N2: 0.0, O2: 0.0, H2: 1.0118072586380582}
+- equation: H + O2 + O2 <=> HO2 + O2
+  rate-constant: {A: 20800000000000.0, b: -1.24, Ea: 0.0}
+- equation: H + O2 + H2O <=> HO2 + H2O
+  rate-constant: {A: 11260000000000.0, b: -0.76, Ea: 0.0}
+- equation: H + O2 + N2 <=> HO2 + N2
+  rate-constant: {A: 26000000000000.0, b: -1.24, Ea: 0.0}
+- equation: H + O2 + AR <=> HO2 + AR
+  rate-constant: {A: 700000000000.0, b: -0.8, Ea: 0.0}
+- equation: H + O2 <=> O + OH
+  rate-constant: {A: 26500000000000.0, b: -0.6707, Ea: 71299544.0}
+- equation: 2 H + M <=> H2 + M
+  type: three-body
+  rate-constant: {A: 1000000000000.0, b: -1.0, Ea: 0.0}
+  efficiencies: {AR: 0.63, C2H6: 3.0, CH4: 2.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 1.009259462880732, O2: 0.39203731790436447}
+- equation: 2 H + H2 <=> H2 + H2
+  rate-constant: {A: 90000000000.0, b: -0.6, Ea: 0.0}
+- equation: 2 H + H2O <=> H2 + H2O
+  rate-constant: {A: 60000000000000.0, b: -1.25, Ea: 0.0}
+- equation: H + OH + M <=> H2O + M
+  type: three-body
+  rate-constant: {A: 2.2e+16, b: -2.0, Ea: 0.0}
+  efficiencies: {AR: 0.38, C2H6: 3.0, CH4: 2.0, H2: 1.873690734497034, H2O: 4.531336642029365, N2: 0.4405680100284286, O2: 1.568706007378146}
+- equation: H + HO2 <=> H2O + O
+  rate-constant: {A: 3970000000.0, b: 0.0, Ea: 2807464.0}
+- equation: H + HO2 <=> H2 + O2
+  rate-constant: {A: 44800000000.0, b: 0.0, Ea: 4468512.0}
+- equation: H + HO2 <=> 2 OH
+  rate-constant: {A: 84000000000.0, b: 0.0, Ea: 2656840.0}
+- equation: H + H2O2 <=> H2 + HO2
+  rate-constant: {A: 12100.0, b: 2.0, Ea: 21756800.0}
+- equation: H + H2O2 <=> H2O + OH
+  rate-constant: {A: 10000000000.0, b: 0.0, Ea: 15062400.0}
+- equation: H2 + OH <=> H + H2O
+  rate-constant: {A: 216000.0, b: 1.51, Ea: 14351120.0}
+- equation: 2 OH (+M) <=> H2O2 (+M)
+  type: falloff
+  low-P-rate-constant: {A: 2300000000000.0, b: -0.9, Ea: -7112800.0}
+  high-P-rate-constant: {A: 74000000000.0, b: -0.37, Ea: 0.0}
+  Troe: {A: 0.7346, T3: 94.0, T1: 1756.0, T2: 5182.0}
+  efficiencies: {AR: 0.7, C2H6: 3.0, CH4: 2.0, CO: 1.5, CO2: 2.0, H2: 3.184534760418421, H2O: 6.52044511475549, N2: 0.6328864048271009,
+    O2: 1.983652988084942}
+- equation: 2 OH <=> H2O + O
+  rate-constant: {A: 35.7, b: 2.4, Ea: -8828240.0}
+- equation: HO2 + OH <=> H2O + O2
+  rate-constant: {A: 14500000000.0, b: 0.0, Ea: -2092000.0}
+  duplicate: true
+- equation: H2O2 + OH <=> H2O + HO2
+  rate-constant: {A: 2000000000.0, b: 0.0, Ea: 1786568.0}
+  duplicate: true
+- equation: H2O2 + OH <=> H2O + HO2
+  rate-constant: {A: 1700000000000000.0, b: 0.0, Ea: 123051440.0}
+  duplicate: true
+- equation: 2 HO2 <=> H2O2 + O2
+  rate-constant: {A: 130000000.0, b: 0.0, Ea: -6819920.0}
+  duplicate: true
+- equation: 2 HO2 <=> H2O2 + O2
+  rate-constant: {A: 420000000000.0, b: 0.0, Ea: 50208000.0}
+  duplicate: true
+- equation: HO2 + OH <=> H2O + O2
+  rate-constant: {A: 5000000000000.0, b: 0.0, Ea: 72508720.0}
+  duplicate: true
+- equation: H + O + M <=> OH* + M
+  type: three-body
+  rate-constant: {A: 1.5e+13 cm^6/mol^2/s, b: 0.0, Ea: 5975.0 cal/mol}
+  efficiencies: {H2: 1.0, H2O: 6.5, O2: 0.4, N2: 0.4, AR: 0.35}
+- equation: OH* + H2O <=> OH + H2O
+  rate-constant: {A: 5.93e+12 cm^3/mol/s, b: 0.5, Ea: -860.0 cal/mol}
+- equation: OH* + H2 <=> OH + H2
+  rate-constant: {A: 2.95e+12 cm^3/mol/s, b: 0.5, Ea: -444.0 cal/mol}
+- equation: OH* + N2 <=> OH + N2
+  rate-constant: {A: 1.08e+11 cm^3/mol/s, b: 0.5, Ea: -1242.0 cal/mol}
+- equation: OH* + OH <=> OH + OH
+  rate-constant: {A: 6.01e+12 cm^3/mol/s, b: 0.5, Ea: -764.0 cal/mol}
+- equation: OH* + H <=> OH + H
+  rate-constant: {A: 1.31e+12 cm^3/mol/s, b: 0.5, Ea: -167.0 cal/mol}
+- equation: OH* + AR <=> OH + AR
+  rate-constant: {A: 1.69e+12 cm^3/mol/s, b: 0.0, Ea: 4135.0 cal/mol}
+- equation: OH* <=> OH
+  rate-constant: {A: 1.45e+06 1/s, b: 0.0, Ea: 0.0 cal/mol}
+- equation: OH* + O2 <=> OH + O2
+  rate-constant: {A: 2.1e+12 cm^3/mol/s, b: 0.5, Ea: -478.0 cal/mol}

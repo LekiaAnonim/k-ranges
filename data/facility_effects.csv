@@ -1,0 +1,17 @@
+source,shock,pressure_rise,pressure_rise_value,evidence,location,quote,url,note
+Asaba_1965,unknown,unknown,,not accessed,,,,paper not accessed
+Bhaskaran_1973,unknown,unknown,,not accessed,,,,paper not accessed
+Chaumeix_2007,unknown,unknown,,not accessed,,,,paper not accessed
+Cheng_1984,reflected,not reported,,companion preprint (LBL-13245),p.5,"Initial conditions behind the reflected shock were determined on the basis of the measured incident shock velocity",https://escholarship.org/content/qt0nm2k5pj/qt0nm2k5pj.pdf,journal paper not accessed; preprints say nothing on dP/dt
+Cohen_1986,unknown,unknown,,data set identified (Varga 2015 Table S1),p.23,"Cohen and Larsen (1967) ... x00000357 22 ... 0.25-1.44 941-1583",http://real.mtak.hu/20088/1/PROCEEDINGS_OF_THE_COMBUSTION_INSTITUTE_manuscript_u_123735.605529.pdf,the ChemKED reference (Slavic Review 1986) is wrong: the data are Cohen and Larsen 1967 (BRL report); paper not accessed
+Fujimoto_1967,unknown,unknown,,not accessed,,,,paper not accessed
+Herzler_2009,reflected,negligible,0,author manuscript (first hand),p.11,"pressure profiles of the mixtures without heat release showed only negligible pressure increases for observation times [<=] 4.5 ms so that gasdynamical effects could be neglected",https://elib.dlr.de/57726/1/Herzler2008cs_manuscript.pdf,
+Naumann_2011,reflected,present; no value,,Keromnes 2013 manuscript (same DLR tube and data),p.8; p.32,"Such long ignition delay times are strongly influenced by the pressure increase due to gasdynamics effect",https://elib.dlr.de/81756/1/Keromnes_Griebel2013CF_manuscript.pdf,the measured non-reacting pressure traces are in the Keromnes 2013 supplement (Fig. S1); not accessed
+Pang_2009,reflected,reported per experiment,1.94-6.55 %/ms (mean 3.5 %/ms),second hand (Burke 2012 manuscript),p.37,"Pang et al. [10] report pressure rise rates behind the reflected shock waves for each experiment that range from 1.94 to 6.55% ms-1 with an average pressure rise rate across all the experiments of 3.5% ms-1",https://burke.me.columbia.edu/sites/default/files/content/Burke_et_al-H2_Model_Revised_Manuscript_Submitted_7-25-11.pdf,the per-experiment values are in Pang 2009 (not accessed)
+Petersen_1996,unknown,unknown,,not accessed,,,,the DOI in the ChemKED file is the CH4 paper; Varga 2015 cites the H2 data as Petersen et al. Shock Waves (1996) 941-946
+Petersen_2003,unknown,unknown,,not accessed,,,,Varga 2015 cites Third Joint Meeting of the U.S. Sections of the Combustion Institute 2003
+Schott_1958,incident and reflected,unknown,,abstract only,abstract,"Agreement between incident and reflected shock experiments has been demonstrated.",https://api.openalex.org/works/doi:10.1063/1.1744674,which points are incident-shock and their time basis are not known
+Skinner_1965,unknown,unknown,,not accessed,,,,paper not accessed
+Slack_1977,reflected,not reported,,Burke 2012 manuscript; same lab NASA CR-2896,p.38 (Burke),"pressure rise rates for these conditions are not provided in their paper",https://ntrs.nasa.gov/api/citations/19780002290/downloads/19780002290.pdf,
+Wang_2003,unknown,unknown,,not accessed,,,,Varga 2015 Table S1: some sets contain steam; Ninnemann 2018 cites wall contamination effects
+Zhang_2012,unknown,unknown,,not accessed,,,,
