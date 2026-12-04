@@ -2,10 +2,14 @@ import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from minimal import job
+
 PROMETHEUS = "https://pr.omethe.us"
-MECHANISMS = {"Burke H2": 9, "Glarborg 2018": 37, "GRI-Mech 3.0": 41}
-LOCAL_FILES = {"GRI-Mech 3.0": Path("gri30.yaml")}
-SOURCES = Path(__file__).resolve().parent / "results" / "core" / "sources"
+MECHANISMS = {name: source["prometheus"] for name, source in job.JOB["mechanisms"].items()}     # name -> Prometheus ID
+# a local file relative to k_ranges when it is there, else a file that comes with Cantera (for example gri30.yaml)
+LOCAL_FILES = {name: (job.path_of(source["file"]) if job.path_of(source["file"]).exists() else Path(source["file"]))
+               for name, source in job.JOB["mechanisms"].items() if "file" in source}
+SOURCES = job.RESULTS / "core" / "sources"
 
 
 def prometheus(path):
@@ -30,4 +34,3 @@ def species_ids(name):
     """Return the Prometheus species ID of each species name of a mechanism."""
     names = json.loads(prometheus(f"/api/kineticmodel/{MECHANISMS[name]}/?fields=speciesname_set"))["speciesname_set"]
     return {s["name"]: s["species"] for s in names if s["species"]}
-

@@ -8,7 +8,7 @@ change, because a6 is only in H. The bath gases keep the values of their mechani
 reverse rates follow the new enthalpies. OH* (step 5) must move with OH, by the shift of OH in changes.csv.
 Run core.py first. This step writes results/thermo/atct.csv, results/thermo/<mechanism>.yaml and
 results/thermo/changes.csv.
-usage: python thermo.py
+run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 3 and to_step: 3 in the job file
 """
 import json
 import re
@@ -19,14 +19,14 @@ import cantera as ct
 import pandas as pd
 import yaml
 
-import core
-from mechanisms import MECHANISMS
+from minimal import core
+from minimal.mechanisms import MECHANISMS
+from minimal import job
 
-OUT = core.HERE / "results" / "thermo"
+OUT = core.RESULTS / "thermo"
 REFERENCE_TEMPERATURE = 298.15
 ATCT_API = "https://atct.anl.gov/api/v1/species/get/by-atctid/?atctid="
-ATCT_IDS = {"H": "12385-13-6*0", "H2": "1333-74-0*0", "O": "17778-80-2*0", "O2": "7782-44-7*0", "OH": "3352-57-6*0",
-            "H2O": "7732-18-5*0", "HO2": "3170-83-0*0", "H2O2": "7722-84-1*0", "O3": "10028-15-6*0"}
+ATCT_IDS = job.setting("system", "atct_ids")       # formula -> ATcT ID
 
 
 def atct_record(atct_id):
@@ -84,22 +84,3 @@ def with_atct(name, atct):
         changes.append({"mechanism": name, "species": species.name, "formula": formula, "own_dfH_kJ_per_mol": own,
                         "used_dfH_kJ_per_mol": used, "shift_kJ_per_mol": used - own, "source": source})
     return text, changes
-
-
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    atct = atct_table()
-    atct.to_csv(OUT / "atct.csv")
-    print(atct[["atct_id", "version", "dfH_298_kJ_per_mol", "uncertainty_kJ_per_mol"]].to_string(), "\n")
-    changes = []
-    for name in MECHANISMS:
-        text, rows = with_atct(name, atct)
-        (OUT / core.core_file(name).name).write_text(yaml.safe_dump(text, sort_keys=False, default_flow_style=None, width=120))
-        changes += rows
-    changes = pd.DataFrame(changes)
-    changes.to_csv(OUT / "changes.csv", index=False)
-    print(changes.pivot(index="formula", columns="mechanism", values="shift_kJ_per_mol").round(3).to_string())
-
-
-if __name__ == "__main__":
-    main()

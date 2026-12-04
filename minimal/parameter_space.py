@@ -27,7 +27,7 @@ range stays in its own columns for the report. A rate whose published k0 is zero
 results/parameters/zero_rates.csv.
 
 Run thermo.py first. This step writes results/parameters/parameters.csv and results/parameters/zero_rates.csv.
-usage: python parameter_space.py
+run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 4 and to_step: 4 in the job file
 """
 import json
 
@@ -35,15 +35,16 @@ import cantera as ct
 import numpy as np
 import pandas as pd
 
-import core
-import thermo
-from priors import nagy2015
+from minimal import core
+from minimal import thermo
+from minimal import nagy2015
+from minimal import job
 
-OUT = core.HERE / "results" / "parameters"
-ANCHOR_COUNT = 3
-ALLOWED_FACTOR = 2.0                       # the rule: lowest published value / 2 to highest * 2
-FCENT_MARGIN = 0.2                         # the rule for F_cent
-FCENT_LIMITS = (0.05, 1.0)
+OUT = core.RESULTS / "parameters"
+ANCHOR_COUNT = int(job.setting("parameters", "anchor_count"))
+ALLOWED_FACTOR = float(job.setting("parameters", "allowed_factor"))   # lowest published / factor to highest x factor
+FCENT_MARGIN = float(job.setting("parameters", "fcent_margin"))        # the rule for F_cent
+FCENT_LIMITS = tuple(float(v) for v in job.setting("parameters", "fcent_limits"))
 SI_TO_CM_MOL = 1000.0                      # 1 m3/kmol = 1000 cm3/mol
 
 
@@ -269,49 +270,3 @@ def add_allowed_ranges(table, mean_ln_kc):
 
 COLUMNS = ["key", "kind", "anchor_K", "units", *core.MECHANISMS, "mechanisms", "allowed_low", "allowed_high",
            "rule_low", "rule_high", "nagy", "nagy_low", "nagy_high", "low_from", "high_from"]
-
-
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    reactions = pd.read_csv(core.OUT / "reactions.csv")
-    measurements = pd.read_csv(core.MEASUREMENTS)
-    anchors = anchor_temperatures(measurements)
-    reference, other_colliders = colliders(measurements)
-    reverse_nagy_keys = [key for (key, _), row in nagy2015.TABLE_2.items() if row[1] < 0]
-
-    rows, zero_rates, ln_kc = [], [], {key: [] for key in reverse_nagy_keys}
-    for name in core.MECHANISMS:
-        gas = load_core_with_atct(name)
-        by_key = core_reactions_by_key(reactions, name)
-        values, zero = published_values(gas, by_key, anchors, reference, other_colliders)
-        rows += [(name, *row) for row in values]
-        zero_rates += [(name, *rate) for rate in zero]
-        for key in reverse_nagy_keys:
-            ln_kc[key].append(ln_kc_of(gas, by_key[key], key, anchors))
-
-    long = pd.DataFrame(rows, columns=["mechanism", "key", "kind", "anchor_K", "units", "value"])
-    table = long.pivot(index=["key", "kind", "anchor_K", "units"], columns="mechanism", values="value").reset_index()
-    # The row order is fixed: for each key, the rate parameters first and then the collider ratios, each group in
-    # alphabetical order of the kind. Later steps refer to a parameter by its row in parameters.csv.
-    table = (table.assign(is_ratio=table["kind"].map(is_collider_ratio))
-             .sort_values(["key", "is_ratio", "kind", "anchor_K"]).drop(columns="is_ratio").reset_index(drop=True))
-    add_allowed_ranges(table, {key: np.mean(values, axis=0) for key, values in ln_kc.items()})
-    table[COLUMNS].to_csv(OUT / "parameters.csv", index=False)
-    pd.DataFrame(zero_rates, columns=["mechanism", "key", "kind"]).to_csv(OUT / "zero_rates.csv", index=False)
-
-    print(f"anchors {', '.join(f'{t:.0f}' for t in anchors)} K; reference collider {reference}; "
-          f"other colliders {', '.join(other_colliders)}")
-    print("published k0 zero, no parameter: " + ("; ".join(f"{m}: {k} {d}" for m, k, d in zero_rates) or "none"))
-    for key, values in ln_kc.items():
-        print(f"ln Kc of {key}, for its reverse Nagy row: largest spread between the mechanisms {np.ptp(values, axis=0).max():.4f}")
-    group = table["kind"].where(~table["kind"].map(is_collider_ratio), "collider ratios")
-    for kind, part in table.groupby(group, sort=False):
-        print(f"{kind}: {part.groupby(['key', 'kind']).ngroups} rates, {len(part)} parameters; "
-              + "; ".join(f"{name} {part[name].notna().sum()}" for name in core.MECHANISMS))
-    print(f"all: {len(table)} parameters; " + "; ".join(f"{name} {table[name].notna().sum()}" for name in core.MECHANISMS)
-          + f"; a Nagy range at {(table.nagy != '').sum()} anchors, wider than the rule at "
-          + f"{((table.low_from == 'Nagy') | (table.high_from == 'Nagy')).sum()}")
-
-
-if __name__ == "__main__":
-    main()

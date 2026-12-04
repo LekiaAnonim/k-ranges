@@ -14,14 +14,14 @@ The check also reports, without a limit:
 - the time of one simulation and the cost of steps 8 and 9: quadratic terms (n + 1)(n + 2) / 2 for n active parameters,
   SAMPLES_PER_TERM samples for each term, each sample one simulation of every measurement.
 Run sensitivities.py first. This check writes results/sensitivities/check.csv.
-usage: python check_sensitivities.py
+usage (from k_ranges): python -m checks.check_sensitivities
 """
 import numpy as np
 import pandas as pd
 
-import core
-import fit_test
-import sensitivities as sens
+from minimal import core
+from minimal import fit_test
+from minimal import sensitivities as sens
 
 AGREE_RELATIVE = 0.2
 AGREE_SHARE = 0.95

@@ -1,35 +1,41 @@
 """Step 5 simulates the ignition delay of one measurement, at one point of the parameters, in one mechanism.
 
 Run parameter_space.py first. This step writes the model files to results/simulate/.
-usage: python simulate.py MECHANISM ROW   (ROW: a row of results/measurements.csv; prints its delay at the published point)
+run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 5 and to_step: 5 in the job file
+(ROW: a row of results/measurements.csv; step 5 prints its delay at the published point)
 """
 import json
 import os
 import re
-import sys
 
 import cantera as ct
 import numpy as np
 import pandas as pd
 import yaml
 
-import core
-import falloff_rate
-import parameter_space as space
-import thermo
+from minimal import core
+from minimal import falloff_rate
+from minimal import parameter_space as space
+from minimal import thermo
 from pyteck.simulation import PressureRiseProfile
+from minimal import job
 
-OUT = core.HERE / "results" / "simulate"
+OUT = core.RESULTS / "simulate"
 EXCITED_OH = core.HERE / "data" / "excited_oh.yaml"
 SOMERS_OH_KJ = 37.300          # H(298.15 K) of OH in Somers 2013 (RMG-models PCI2013/225-Somers), the base of OH* thermo
-STEPS_PER_DELAY = 500            # the largest time step is the measured delay / 500 (step 8 test: 1000 changes ln tau by <= 7.3e-4)
-END_FACTOR = 100.0
-IGNITION_FRACTION = 0.2        # of the equilibrium temperature rise at constant volume
-AFTER_IGNITION = 3.0
-ABSOLUTE_TOLERANCE = 1e-20     # of the solver, on mass fractions: OH* peaks near Y = 1e-15, the Cantera default, which
-                               # made its trace noise (step 8a); 1e-20 gives a smooth trace for 19 % more steps
-SIGNAL_DROP = 0.01             # the run ends when the signal is this fraction below its highest value so far, at
-                               # AFTER_IGNITION times the time of that value or later
+# the largest time step is the measured delay / STEPS_PER_DELAY (step 8 test: 1000 in place of 500 changes ln tau
+# by <= 7.3e-4)
+STEPS_PER_DELAY = int(job.setting("simulation", "steps_per_delay"))
+END_FACTOR = float(job.setting("simulation", "end_factor"))
+# of the equilibrium temperature rise at constant volume
+IGNITION_FRACTION = float(job.setting("simulation", "ignition_fraction"))
+AFTER_IGNITION = float(job.setting("simulation", "after_ignition"))
+# of the solver, on mass fractions: OH* peaks near Y = 1e-15, the Cantera default, which made its trace noise
+# (step 8a); 1e-20 gives a smooth trace for 19 % more steps
+ABSOLUTE_TOLERANCE = float(job.setting("simulation", "absolute_tolerance"))
+# the run ends when the signal is this fraction below its highest value so far, at AFTER_IGNITION times the time
+# of that value or later
+SIGNAL_DROP = float(job.setting("simulation", "signal_drop"))
 NO_CHANGE = (0.0, 0.0, 0.0)
 
 
@@ -91,7 +97,7 @@ def model_yaml(name, native=False):
                 split.setdefault(i, []).append(len(document["reactions"]))
                 document["reactions"].append(new)
             entry["efficiencies"] = efficiencies
-        document["extensions"] = [{"type": "python", "name": "falloff_rate"}]
+        document["extensions"] = [{"type": "python", "name": "minimal.falloff_rate"}]
         for i, reaction in enumerate(gas.reactions()):
             if not reaction.reaction_type.startswith("falloff"):
                 continue
@@ -271,18 +277,3 @@ def signal_time(times, values, signal_type, amount):
             return times[0], "ok"
         return times[j - 1] + (level - values[j - 1]) * (times[j] - times[j - 1]) / (values[j] - values[j - 1]), "ok"
     raise ValueError(f"signal type {signal_type} is not handled")
-
-
-def main(name, row):
-    parameters = pd.read_csv(space.OUT / "parameters.csv")
-    measurement = pd.read_csv(core.MEASUREMENTS).iloc[row]
-    mechanism = Mechanism(name, parameters)
-    mechanism.set_point()
-    delay, status = mechanism.ignition_delay(measurement)
-    print(f"{name}, {measurement.source} {measurement.temperature_K:.0f} K, {measurement.pressure_Pa / 101325:.2f} atm, "
-          f"signal {measurement.signal_target} {measurement.signal_type}: simulated {delay * 1e6:.2f} us ({status}), "
-          f"measured {measurement.delay_s * 1e6:.2f} us")
-
-
-if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))

@@ -7,14 +7,14 @@ The check also reports, without a limit: for each mechanism and source, the numb
 and the median, the lowest and the highest miss in measurement uncertainties (2σ); the points that fit in no
 mechanism; and the worst points.
 Run fit_test.py first. This check writes results/fit_test/by_source.csv.
-usage: python check_fit_test.py
+usage (from k_ranges): python -m checks.check_fit_test
 """
 import numpy as np
 import pandas as pd
 
-import core
-import fit_test
-import simulate
+from minimal import core
+from minimal import fit_test
+from minimal import simulate
 
 SAME_LIMIT = 1e-9
 WORST = 12

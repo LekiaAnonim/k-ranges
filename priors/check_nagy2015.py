@@ -7,11 +7,11 @@
 3. The mean rate of R1 at 1000 K must agree with Baulch 2005, 3.43e-10 T^-0.097 exp(-7560/T) cm3/molecule/s, within
    0.5 %. This shows that the units are cm, mol and s; alpha = 32.964 is 0.0024 above ln of the Baulch A, which is a
    rounding difference.
-usage: python priors/check_nagy2015.py   (from k_ranges/)
+usage (from k_ranges): python -m priors.check_nagy2015
 """
 import numpy as np
 
-import nagy2015 as nagy
+from minimal import nagy2015 as nagy
 
 ROUND = 0.003   # R4 and R11 differ by up to 0.0022 (cause not known: grid or rounding of r near +-1); 0.5 % in k
 AVOGADRO = 6.02214076e23

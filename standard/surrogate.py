@@ -1,68 +1,51 @@
 """Step 8b fits one quadratic surrogate of ln tau for each measurement in each mechanism.
 
-The active parameters are the parameters of the region of step 8a. They move in that region, and the other
-parameters stay at their published values. The region has one of two shapes (--region-shape):
-- axis: the box of region.csv, one range for each parameter. Each active parameter has the coordinate
-  x = (p - centre) / half_width of the region, thus x = -1 at region_low and x = +1 at region_high.
-- ridge: the box of ridge_<mechanism>.npz in the directions z of start_point.ridge_region: narrow across the ridge of
-  the data, long along it, and cut to the allowed box. Here x = (p - centre) / half_width of the allowed box. The
-  ridge region is a convex polytope (A p <= b). Two samplers draw uniform samples in it (--sampler):
-  - rejection: Sobol points in the z box (cut to the range of z over the allowed box); a point is kept only when its
-    parameters are inside the allowed box. The kept fraction is reported.
-  - hit-and-run: a random walk. From the current point, it takes a random direction (scaled by the width of the
-    region along each parameter), finds where the line leaves the polytope on both sides, and jumps to a uniform
-    point on that chord. It starts at the Chebyshev centre (the centre of the largest ball inside the polytope),
-    leaves out BURN_IN_THINS * thin steps, and keeps every thin-th point (thin = THIN_PER_PARAMETER * the number of
-    parameters). The fitted samples come from one chain (seed SEED) and the held-back samples from an independent
-    chain (seed SEED + 1), so a held-back sample is not a near neighbour of a fitted one.
-  With --sampler auto, a trial of 2^14 rejection points decides: hit-and-run when the kept fraction is below
-  HIT_AND_RUN_BELOW, else rejection. Rejection keeps Sobol's even cover; hit-and-run works in any dimension.
-The region is near the start point of step 8a, thus the samples stay away from the ignition regimes far from the
-data. The quadratics are in x for both shapes, thus a measurement keeps its own active parameters.
+The active parameters move in the ridge-aligned region of step 8a (ridge_<mechanism>.npz), and the other parameters
+stay at their published values. The region is a box in the directions z of region.ridge_region: narrow across
+the ridge of the data, long along it. It is cut to the allowed box, thus it is a convex polytope {p: A p <= b}. Each
+active parameter has the coordinate x = (p - centre) / half_width of the allowed box.
 
-The surrogate model of a measurement is fitted only to the parameters that are active at that point: their step-7
-sensitivity times the width of the region along that parameter, divided by the measurement uncertainty, is more than
-sensitivities.ACTIVE_LIMIT.
+A hit-and-run random walk draws samples that are close to uniform in the polytope. From the current point, it takes
+a random direction (scaled by the width of the region along each parameter), finds where the line leaves the
+polytope on both sides, and jumps to a uniform point on that chord. It starts at the Chebyshev centre (the centre of
+the largest ball inside the polytope), leaves out BURN_IN_THINS * thin steps, and keeps every thin-th point
+(thin = THIN_PER_PARAMETER * the number of parameters). The fitted samples come from one chain (seed SEED), and the
+held-back samples (one in HELD_BACK_EVERY) come from an independent chain (seed SEED + 1). Thus a held-back sample is
+not a near neighbour of a fitted one, and its error measures the error of the surrogate at a new point.
 
-The samples are a scrambled Sobol sequence. 
-Their number is SAMPLES_PER_TERM times the number of quadratic terms of the point with the most active parameters. 
-
-We held back some of the samples so the surrogate model fit error is not based on the data it was fitted on. (HELD_BACK_EVERY-th)
-
-Each sample is one simulation of every measurement.
+The surrogate of a measurement uses only the parameters that are active at that point: their step-7 sensitivity
+times the width of the region along that parameter, divided by the measurement uncertainty, is more than
+sensitivities.ACTIVE_LIMIT. The number of samples is SAMPLES_PER_TERM times the number of quadratic terms of the
+point with the most active parameters. Each sample is one simulation of every measurement.
 
 Run start_point.py first. This step writes <out>/<mechanism>_samples.npz (x, ln tau and the status of each
 simulation) and <out>/<mechanism>_surrogates.npz (the region, c, b, A, the fit error and the held-back error of each
 measurement).
-usage: python surrogate.py [MECHANISM ...] [--region DIR] [--region-shape axis|ridge] [--sampler auto|rejection|hit-and-run]
-                           [--samples N] [--out DIR]
-       defaults: every mechanism, the region of results/start_point, axis, all samples, DIR = results/surrogate
-       test:     python surrogate.py --region results/start_point_test --out results/surrogate_test
-                 python surrogate.py --region results/start_point_test --region-shape ridge --out results/surrogate_test_ridge
+usage (from k_ranges): python -m standard.surrogate [MECHANISM ...] [--region DIR] [--samples N] [--out DIR]
+       defaults: every mechanism, the region of results/start_point, all samples, DIR = results/surrogate
+       test:     python -m standard.surrogate --region results/start_point_test --out results/surrogate_test
 """
 import argparse
 import time
-import warnings
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
-from scipy.stats import qmc
 
-import core
-import fit_test
-import parameter_space as space
-import sensitivities as sens
-import start_point
+from minimal import core
+from minimal import fit_test
+from minimal import parameter_space as space
+from standard import region
+from minimal import sensitivities as sens
+from standard import start_point
 
-OUT = core.HERE / "results" / "surrogate"
+OUT = core.RESULTS / "surrogate"
 SAMPLES_PER_TERM = 3
 HELD_BACK_EVERY = 5                      # every 5th sample is held back: 20 % of the samples
 BLOCK = 64
 SEED = 8
 STATUS_CODES = {"ok": 0, "extreme at the end": 1}
-HIT_AND_RUN_BELOW = 1e-3                 # the kept fraction of rejection below which --sampler auto uses hit-and-run
 THIN_PER_PARAMETER = 10
 BURN_IN_THINS = 10
 
@@ -86,24 +69,6 @@ def active_sets(name, rows, widths, measurements):
     position = {row: j for j, row in enumerate(data["parameter_rows"])}
     S = np.nan_to_num(data["central"][[position[row] for row in rows]]).T                   # measurements x active
     return np.abs(S) * widths[None, :] / measurements.uncertainty_2sigma.to_numpy()[:, None] > sens.ACTIVE_LIMIT
-
-
-def sobol(dimensions):
-    """Return a scrambled Sobol generator (scipy warns when a count is not a power of 2; the warning is hidden)."""
-    warnings.simplefilter("ignore")
-    return qmc.Sobol(d=dimensions, scramble=True, seed=SEED)
-
-
-def axis_frame(name, region_dir):
-    """Return the active rows, the centre and half-width of x, the width of the region along each parameter, a
-    function that gives the x of n samples, and the facts of the region to save."""
-    region = pd.read_csv(region_dir / "region.csv", float_precision="round_trip")
-    own = region[region.mechanism == name]
-    low, high = own.region_low.to_numpy(), own.region_high.to_numpy()
-    draw = lambda count: (2 * sobol(len(low)).random(count) - 1, 1.0,
-                          np.arange(count) % HELD_BACK_EVERY == HELD_BACK_EVERY - 1)
-    return own.parameter_row.to_numpy(), (low + high) / 2, (high - low) / 2, high - low, draw, {
-        "region_low": low, "region_high": high, "sampler": "Sobol"}
 
 
 def chebyshev_centre(A, b):
@@ -135,9 +100,10 @@ def hit_and_run(A, b, count, scale, seed):
     return np.array(kept[:count])
 
 
-def ridge_frame(name, region_dir, sampler="auto"):
-    """Return the same as axis_frame for the ridge-aligned region of step 8a; draw also returns the mask of the
-    held-back samples."""
+def region_frame(name, region_dir):
+    """Return the active rows, the centre and the half-width of x (the allowed box), the width of the region along
+    each parameter, a function that draws the x of n samples and the mask of the held-back samples, and the facts of
+    the region to save."""
     ridge = np.load(region_dir / f"ridge_{core.core_file(name).stem}.npz")
     start, low, high, Vt = ridge["start"], ridge["allowed_low"], ridge["allowed_high"], ridge["Vt"]
     width = high - low
@@ -152,28 +118,15 @@ def ridge_frame(name, region_dir, sampler="auto"):
     n = len(start)
     A = np.vstack([np.eye(n), -np.eye(n), directions, -directions])
     b = np.concatenate([high, -low, z_high + directions @ start, -(z_low + directions @ start)])
-    trial = start + width * ((z_low + sobol(n).random(2 ** 14) * (z_high - z_low)) @ Vt)
-    trial_fraction = float(np.all((trial >= low) & (trial <= high), axis=1).mean())
-    chosen = sampler if sampler != "auto" else ("hit-and-run" if trial_fraction < HIT_AND_RUN_BELOW else "rejection")
 
-    def rejection(count):
-        generator, kept, tried = sobol(n), [], 0
-        while sum(len(k) for k in kept) < count:
-            z = z_low + generator.random(2 ** 14) * (z_high - z_low)
-            p = start + width * (z @ Vt)
-            kept.append(p[np.all((p >= low) & (p <= high), axis=1)])
-            tried += len(z)
-        p = np.vstack(kept)[:count]
-        return (p - centre) / half, count / tried, np.arange(count) % HELD_BACK_EVERY == HELD_BACK_EVERY - 1
-
-    def walk(count):
+    def draw(count):
         held = count // HELD_BACK_EVERY
         scale = np.maximum(widths, 1e-12) / n
         p = np.vstack([hit_and_run(A, b, count - held, scale, SEED), hit_and_run(A, b, held, scale, SEED + 1)])
-        return (p - centre) / half, trial_fraction, np.arange(count) >= count - held
+        return (p - centre) / half, np.arange(count) >= count - held
 
-    return ridge["parameter_rows"], centre, half, widths, rejection if chosen == "rejection" else walk, {
-        "start": start, "Vt": Vt, "z_low": z_low, "z_high": z_high, "sampler": chosen}
+    return ridge["parameter_rows"], centre, half, widths, draw, {"start": start, "Vt": Vt, "z_low": z_low,
+                                                                 "z_high": z_high}
 
 
 def simulate_samples(name, parameters, measurements, active_rows, centre, half_width, x, out, sample_limit=None):
@@ -244,26 +197,24 @@ def evaluate(c, b, A, x):
     return c[None, :] + x @ b.T + np.einsum("sj,ijk,sk->si", x, A, x)
 
 
-def main(names, region_dir=start_point.OUT, shape="axis", sampler="auto", sample_limit=None, out=OUT):
+def main(names, region_dir=start_point.OUT, sample_limit=None, out=OUT):
     out.mkdir(parents=True, exist_ok=True)
     parameters = pd.read_csv(space.OUT / "parameters.csv")
     measurements = pd.read_csv(core.MEASUREMENTS)
     for name in names:
-        frames = axis_frame(name, region_dir) if shape == "axis" else ridge_frame(name, region_dir, sampler)
-        active_rows, centre, half_width, widths, draw, facts = frames
+        active_rows, centre, half_width, widths, draw, facts = region_frame(name, region_dir)
         at_point = active_sets(name, active_rows, widths, measurements)
         largest = int(at_point.sum(axis=1).max())
         count = SAMPLES_PER_TERM * quadratic_terms(largest)
-        x, kept, held_back = draw(count)
-        print(f"{name} ({shape} region, {facts['sampler']}): {len(active_rows)} active parameters, at most {largest} at "
-              f"one point, median {int(np.median(at_point.sum(axis=1)))}; {count} samples ({int(held_back.sum())} held "
-              f"back); kept fraction of rejection {kept:.2e}", flush=True)
+        x, held_back = draw(count)
+        print(f"{name}: {len(active_rows)} active parameters, at most {largest} at one point, median "
+              f"{int(np.median(at_point.sum(axis=1)))}; {count} samples ({int(held_back.sum())} held back)", flush=True)
         ln_tau, status = simulate_samples(name, parameters, measurements, active_rows, centre, half_width, x, out,
                                           sample_limit)
         done = (status >= 0).all(axis=1)
         c, b, A, fit_error, held_back_error, used = fit(x[done], ln_tau[done], status[done], held_back[done], at_point)
         np.savez_compressed(out / f"{core.core_file(name).stem}_surrogates.npz", parameter_rows=active_rows,
-                            region_shape=shape, centre=centre, half_width=half_width, kept_fraction=kept,
+                            centre=centre, half_width=half_width,
                             at_point=at_point, c=c, b=b, A=A, fit_error=fit_error, held_back_error=held_back_error,
                             samples_used=used, **facts)
         in_uncertainties = held_back_error / measurements.uncertainty_2sigma.to_numpy()
@@ -276,10 +227,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mechanisms", nargs="*", default=list(core.MECHANISMS))
     parser.add_argument("--region", type=lambda path: core.HERE / path, default=start_point.OUT)
-    parser.add_argument("--region-shape", choices=["axis", "ridge"], default="axis")
-    parser.add_argument("--sampler", choices=["auto", "rejection", "hit-and-run"], default="auto")
     parser.add_argument("--samples", type=int, default=None)
     parser.add_argument("--out", type=lambda path: core.HERE / path, default=OUT)
     arguments = parser.parse_args()
-    main(arguments.mechanisms, arguments.region, arguments.region_shape, arguments.sampler, arguments.samples,
-         arguments.out)
+    main(arguments.mechanisms, arguments.region, arguments.samples, arguments.out)

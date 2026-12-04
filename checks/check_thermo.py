@@ -9,15 +9,15 @@
    measurement uncertainties (2σ)
    of that point.
 Run thermo.py first. This check writes results/thermo/check.csv.
-usage: python check_thermo.py
+usage (from k_ranges): python -m checks.check_thermo
 """
 import cantera as ct
 import numpy as np
 import pandas as pd
 
-import check_core
-import core
-import thermo
+from checks import check_core
+from minimal import core
+from minimal import thermo
 
 ENTHALPY_LIMIT = 1.0                                        # J/mol
 SAME_LIMIT = 1e-9                                           # relative

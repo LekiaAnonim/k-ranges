@@ -1,4 +1,8 @@
-"""Step 1 reads the shock-tube ignition delays of the ChemKED files into one table.
+"""Step 1 reads the measurements of the experiments of the job (job.py) from the ChemKED files into one table.
+
+Only shock-tube ignition delays can be read and simulated now (job.SIMULATED). Step 1 also writes
+available_experiments.csv: every pair (experiment type, apparatus kind) in the folder of the data, with its files
+and data points, thus the user can see what other experiments are in the data.
 
 It leaves out two groups of points, and it writes them with their reason to left_out_points.csv:
 - the points named in LEFT_OUT (errors in the files);
@@ -7,10 +11,9 @@ It leaves out two groups of points, and it writes them with their reason to left
   pressure rise for these points (data/facility_effects.csv). Olm et al. 2014 and Varga et al. 2015 and 2016 left out
   these points for the same reason.
 
-usage: python measurements.py [--data DATA_FOLDER] [--out OUT_FOLDER]
-By default, it reads the hydrogen folder of the ChemKED database and writes to results/ next to this file.
+run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 1 and to_step: 1 in the job file
+By default, it reads the hydrogen folder of the ChemKED database and writes to the folder results of k_ranges.
 """
-import argparse
 import json
 import math
 import warnings
@@ -22,17 +25,23 @@ import pandas as pd
 import yaml
 from pyked import ChemKED
 
+from minimal import job
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-UNCERTAINTY_SIGMAS = 2.0                # a point fits within two standard deviations of its delay
-LOW_T_LIMIT = 1000.0                    # K
+UNCERTAINTY_SIGMAS = float(job.setting("measurements", "uncertainty_sigmas"))    # a point fits within this many sigma
+LOW_T_LIMIT = float(job.setting("measurements", "low_temperature_limit_K"))
+TEMPERATURE_RANGE = job.setting("measurements", "temperature_K")                 # K; None is no limit
+PRESSURE_RANGE = job.setting("measurements", "pressure_atm")                     # atm; None is no limit
+PA_PER_ATM = 101325.0
 LOW_T = (f"shock tube below {LOW_T_LIMIT:.0f} K without a pressure rise in the file: facility effects are not known "
          "(data/facility_effects.csv)")
 
-EXPONENT = "delay 10^4 times its neighbours (exponent e+002 where e-002 continues the series); not checked with the paper"
-LEFT_OUT = {("Zhang_2012_st_p10bar.yaml", i): EXPONENT for i in (5, 6, 7, 8, 9)}
-LEFT_OUT.update({("Zhang_2012_st_p5bar.yaml", i): EXPONENT for i in (5, 6)})
+# (file, index of the point) -> the reason, from the job: points with errors in their files
+LEFT_OUT = {(entry["file"], index): entry["reason"] for entry in job.setting("measurements", "left_out")
+            for index in entry["points"]}
+EXPERIMENTS = set(job.JOB["experiments"])      # the pairs (experiment type, apparatus kind) that step 1 keeps
 
 
 def formula_of(species):
@@ -76,13 +85,20 @@ def standard_deviations(document, path):
 
 
 def read(folder):
-    """Return one row for each shock-tube ignition delay of the ChemKED files under folder, and the number of data
-    points of each such file."""
+    """Return one row for each data point of the ChemKED files under folder whose experiment is in EXPERIMENTS, the
+    number of data points of each source of these files, and a table of every pair (experiment type, apparatus kind)
+    in folder with its files, its data points and if step 1 keeps it."""
     rows, points_in_files = [], Counter()
+    available = Counter()
     paths = sorted(Path(folder).rglob("*.yaml"))
     for number, path in enumerate(paths, start=1):
         document = yaml.load(open(path), Loader=LOADER)
-        if document.get("experiment-type") != "ignition delay" or (document.get("apparatus") or {}).get("kind") != "shock tube":
+        if not isinstance(document, dict) or "datapoints" not in document:
+            continue                                      # not a ChemKED file
+        experiment = (document.get("experiment-type"), (document.get("apparatus") or {}).get("kind"))
+        available[experiment + ("files",)] += 1
+        available[experiment + ("points",)] += len(document["datapoints"])
+        if experiment not in EXPERIMENTS:
             continue
         print(f"{number:3d}/{len(paths)}  {path.relative_to(folder)}", flush=True)
         sigmas = standard_deviations(document, path)
@@ -100,7 +116,12 @@ def read(folder):
                          "sigma_relative": sigma, "uncertainty_2sigma": math.log1p(UNCERTAINTY_SIGMAS * sigma),
                          "pressure_rise_per_s": (value_in(point.pressure_rise, "1/s") if point.pressure_rise is not None
                                                  else math.nan)})
-    return pd.DataFrame(rows), points_in_files
+    pairs = sorted({key[:2] for key in available}, key=lambda pair: (str(pair[0]), str(pair[1])))
+    experiments = pd.DataFrame([{"experiment_type": kind, "apparatus_kind": apparatus,
+                                 "files": available[(kind, apparatus, "files")],
+                                 "data_points": available[(kind, apparatus, "points")],
+                                 "kept_by_the_job": (kind, apparatus) in EXPERIMENTS} for kind, apparatus in pairs])
+    return pd.DataFrame(rows), points_in_files, experiments
 
 
 def plot(table, path):
@@ -133,57 +154,37 @@ def plot(table, path):
     fig.savefig(path, dpi=150)
 
 
+def outside(values, limits, scale, name, unit):
+    """Return the points with values outside limits ([low, high], None for no limit) and the reason."""
+    low, high = limits
+    out = pd.Series(False, index=values.index)
+    if low is not None:
+        out |= values < float(low) * scale
+    if high is not None:
+        out |= values > float(high) * scale
+    shown = [f"{limit} {unit}" if limit is not None else "no limit" for limit in (low, high)]
+    return out, f"outside the {name} range of the job ({shown[0]} to {shown[1]})"
+
+
 def leave_out(table):
-    """Split the table into the points kept and the points left out, with their reason: the points of LEFT_OUT, and
-    the points below LOW_T_LIMIT without a pressure rise."""
+    """Split the table into the points kept and the points left out, with their reason: the points of LEFT_OUT, the
+    points below LOW_T_LIMIT without a pressure rise, and the points outside TEMPERATURE_RANGE or PRESSURE_RANGE. A
+    point with more than one reason has the first one."""
     keys = list(zip(table["file"], table["index"]))
     named = pd.Series([k in LEFT_OUT for k in keys], index=table.index)
     if named.sum() != len(LEFT_OUT) or (table.loc[named, "delay_s"] < 1.0).any():
         raise ValueError("the points to leave out are not the ones named in LEFT_OUT: check the files")
     low = (table["temperature_K"] < LOW_T_LIMIT) & table["pressure_rise_per_s"].isna() & ~named
-    out = table[named | low].copy()
-    out["reason"] = [LEFT_OUT.get(k, LOW_T) for k in zip(out["file"], out["index"])]
-    return table[~(named | low)].reset_index(drop=True), out
+    hot, hot_reason = outside(table["temperature_K"], TEMPERATURE_RANGE, 1.0, "temperature", "K")
+    hot &= ~named & ~low
+    pressed, pressed_reason = outside(table["pressure_Pa"], PRESSURE_RANGE, PA_PER_ATM, "pressure", "atm")
+    pressed &= ~named & ~low & ~hot
+    dropped = named | low | hot | pressed
+    out = table[dropped].copy()
+    out["reason"] = [LEFT_OUT[k] if k in LEFT_OUT else LOW_T if is_low else hot_reason if is_hot else pressed_reason
+                     for k, is_low, is_hot in zip(zip(out["file"], out["index"]), low[dropped], hot[dropped])]
+    return table[~dropped].reset_index(drop=True), out
 
 
-def main(folder, out):
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    every, points_in_files = read(folder)
-    print(every)
-    print(points_in_files)
-    table, left_out = leave_out(every)
-    print(left_out['delay_s'])
-
-    table.to_csv(out / "measurements.csv", index=False)
-    left_out.to_csv(out / "left_out_points.csv", index=False)
-    # plot(table, out / "measurements.png")
-
-    # read_by_source = every["source"].value_counts()
-    # kept_by_source = table["source"].value_counts()
-    # print("source: points read / points in the files, kept")
-
-    # for source in sorted(points_in_files):
-    #     print(f"  {source:16s} {read_by_source.get(source, 0):4d} / {points_in_files[source]:4d}, kept {kept_by_source.get(source, 0):4d}"
-    #           + ("" if read_by_source.get(source, 0) == points_in_files[source] else "   DIFFERENT"))
-        
-    # print(f"left out {len(left_out)} points (results/left_out_points.csv): {left_out['reason'].iloc[0] if len(left_out) else ''}")
-    # sums = table["mixture"].map(lambda m: sum(json.loads(m).values()))
-    # species = Counter(s for m in table["mixture"] for s in json.loads(m))
-    # print(f"points {len(table)} | sources {table['source'].nunique()} | T {table['temperature_K'].min():.0f} to "
-    #       f"{table['temperature_K'].max():.0f} K | p {table['pressure_Pa'].min() / 101325:.3g} to {table['pressure_Pa'].max() / 101325:.3g} atm")
-    # print(f"mixture species {dict(species)} | mole fractions add to 1 within {abs(sums - 1).max():.1e}")
-    # print(f"signals {dict(Counter(zip(table['signal_target'], table['signal_type'])))}")
-    # print(f"sigma {table['sigma_relative'].min():.2f} to {table['sigma_relative'].max():.2f} (median {table['sigma_relative'].median():.2f}) | "
-    #       f"uncertainty (2 sigma, ln) {table['uncertainty_2sigma'].min():.3f} to {table['uncertainty_2sigma'].max():.3f} (median {table['uncertainty_2sigma'].median():.3f})")
-
-
-HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[2] / "Prometheus" / "ChemKED-database" / "hydrogen"
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Step 1: read the shock-tube ignition delays into one table.")
-    parser.add_argument("--data", default=DATA, type=Path, help=f"folder of the ChemKED files (default: {DATA})")
-    parser.add_argument("--out", default=HERE / "results", type=Path, help="folder of the results (default: results/)")
-    arguments = parser.parse_args()
-    main(arguments.data, arguments.out)
+HERE = Path(__file__).resolve().parents[1]       # the folder k_ranges
+DATA = job.path_of(job.setting("system", "data"))

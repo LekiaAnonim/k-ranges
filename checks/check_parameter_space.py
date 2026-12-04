@@ -29,15 +29,15 @@ same anchor values (the mean of the own values), it gives the largest difference
 between the anchors, at GRID_POINTS temperatures at equal steps in 1/T over the measured temperatures.
 Run parameter_space.py first. This check writes results/parameters/check.csv, shapes.csv, check_other_kinds.csv and
 prior_positions.csv.
-usage: python check_parameter_space.py
+usage (from k_ranges): python -m checks.check_parameter_space
 """
 import cantera as ct
 import numpy as np
 import pandas as pd
 
-import core
-import parameter_space as space
-from priors import nagy2015
+from minimal import core
+from minimal import parameter_space as space
+from minimal import nagy2015
 
 SAME_LIMIT = 1e-9                                           # in ln k
 RATIO_LIMIT = 1e-7                                          # in ln

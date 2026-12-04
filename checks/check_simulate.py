@@ -20,7 +20,7 @@ collider and thus has other reactions than the native model.
 The check also reports, without a limit, the simulated / measured delay of each mechanism at the published point at
 these points. No data file gives a pressure rise (step 1), thus these delays are at constant volume.
 Run simulate.py first. This check writes results/simulate/check.csv.
-usage: python check_simulate.py
+usage (from k_ranges): python -m checks.check_simulate
 """
 import tempfile
 import warnings
@@ -31,10 +31,10 @@ import pandas as pd
 import yaml
 from pyked import ChemKED
 
-import core
-import measurements as step1
-import parameter_space as space
-import simulate
+from minimal import core
+from minimal import measurements as step1
+from minimal import parameter_space as space
+from minimal import simulate
 
 RATE_STATES = 30
 RATE_LIMIT = 1e-9

@@ -1,0 +1,8 @@
+base: hydrogen.yaml
+run:
+  from_step: 8
+  to_step: 10
+  out: minimal_hand
+group:
+  parameter_rows: [25, 35]
+  measurement_rows: [262, 542, 214]

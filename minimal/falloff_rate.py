@@ -11,8 +11,9 @@ A point of the parameters changes the rate through CHANGES[label], which simulat
 """
 import cantera as ct
 import numpy as np
+from minimal import job
 
-FCENT_LIMITS = (0.05, 1.0)
+FCENT_LIMITS = tuple(float(v) for v in job.setting("parameters", "fcent_limits"))
 CHANGES = {}                                     # label -> the change at the current point; no entry means no change
 
 

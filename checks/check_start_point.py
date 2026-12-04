@@ -6,15 +6,16 @@
    (the files describe the points that they name).
 3. At each start point, every measurement of the group fits its published uncertainty, |miss_i| <= u_i, and every
    measurement that fits is in the group.
-4. In each mechanism, the number of measurements that fit did not go down from one kept round to the next.
-5. Each start point is inside the allowed box. The region of each parameter contains its start value and the linear
-   range of the group, and it is inside the allowed box.
+4. In each mechanism, each kept round fits more measurements, or the same number with a smaller total excess.
+5. Each start point is inside the allowed box, and the ridge region contains the start point (z = 0 in each
+   direction).
 The check also reports, without a limit: the group by source and mechanism; the misses of the measurements outside
 the group, in measurement uncertainties; the measurements that are in the group of every mechanism; the gap of the
-solver in the last kept round; the active parameters at an allowed end at the start point (they hold the result, see
-"What holds each end" in PLAN.md); and the width of the region against the allowed width.
+solver in the last kept round; and the active parameters at an allowed end at the start point (they hold the result,
+see "What holds each end" in PLAN.md).
 Run start_point.py first. This check writes <out>/check_by_source.csv.
-usage: python check_start_point.py [--out DIR]   (default DIR: results/start_point; the test: results/start_point_test)
+usage (from k_ranges): python -m checks.check_start_point [--out DIR]
+       (default DIR: results/start_point; the test: results/start_point_test)
 """
 import argparse
 import itertools
@@ -24,10 +25,10 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
 
-import core
-import fit_test
-import parameter_space as space
-import start_point
+from minimal import core
+from minimal import fit_test
+from minimal import parameter_space as space
+from standard import start_point
 
 SAME_LIMIT = 1e-9
 AT_END = 0.01                                 # within 1 % of the allowed width from an allowed end
@@ -67,36 +68,32 @@ def main(out):
     exact = dict(float_precision="round_trip")    # the default parser of pandas changes the last digits
     points = pd.read_csv(out / "start_point.csv", **exact)
     group_table = pd.read_csv(out / "group.csv", index_col="row", **exact)
-    region = pd.read_csv(out / "region.csv", **exact)
     names = [name for name in core.MECHANISMS if f"in_group {name}" in group_table]
 
     with ProcessPoolExecutor(max_workers=fit_test.WORKERS) as pool:
         for name in names:
             own = points[points.mechanism == name]
-            point = start_point.point_of(parameters, name, own.parameter_row.to_numpy(), own.start.to_numpy())
-            miss = start_point.ln_delays(pool, name, [point], measurements)[0] - ln_measured
+            point = fit_test.point_of(parameters, name, own.parameter_row.to_numpy(), own.start.to_numpy())
+            miss = fit_test.ln_delays(pool, name, [point], measurements)[0] - ln_measured
             saved = group_table[f"miss {name}"].to_numpy()
             same = float(np.nanmax(np.abs(miss - saved)))
             group = group_table[f"in_group {name}"].to_numpy()
-            fit = start_point.fits(saved, u)
+            fit = fit_test.fits(saved, u)
             state = np.load(out / f"state_{core.core_file(name).stem}.npz")
-            falling = np.diff(state["history"]) < 0
+            history, excesses = state["history"], state["excesses"]
+            better = (np.diff(history) > 0) | ((np.diff(history) == 0) & (np.diff(excesses) < 0))
             print(f"{name}: 2. new simulation against the saved misses: largest difference {same:.1e} -> "
                   f"{'pass' if same <= SAME_LIMIT else 'FAIL'}; 3. the group has {int(group.sum())} measurements, "
                   f"of them {int((group & fit).sum())} fit; measurements that fit outside the group "
                   f"{int((fit & ~group).sum())} -> {'pass' if np.array_equal(group, fit) else 'FAIL'}; 4. measurements "
-                  f"that fit by kept round {state['history'].tolist()} -> {'pass' if not falling.any() else 'FAIL'}; "
+                  f"that fit by kept round {history.tolist()}, total excess {np.round(excesses, 1).tolist()} -> "
+                  f"{'pass' if better.all() else 'FAIL'}; "
                   f"solver gap in the last kept round {state['gaps'][-1]:.1%}")
     inside = ((points.start >= points.allowed_low - TOLERANCE) & (points.start <= points.allowed_high + TOLERANCE)).all()
-    merged = region.merge(points[["mechanism", "parameter_row", "allowed_low", "allowed_high"]],
-                          on=["mechanism", "parameter_row"])
-    contains = ((merged.region_low <= merged.start + TOLERANCE) & (merged.region_high >= merged.start - TOLERANCE)
-                & (merged.region_low <= merged.group_low + TOLERANCE)
-                & (merged.region_high >= merged.group_high - TOLERANCE)
-                & (merged.region_low >= merged.allowed_low - TOLERANCE)
-                & (merged.region_high <= merged.allowed_high + TOLERANCE)).all()
-    print(f"5. start points inside the allowed box -> {'pass' if inside else 'FAIL'}; each region contains its start "
-          f"value and the linear range of the group, and is inside the box -> {'pass' if contains else 'FAIL'}")
+    contains = all(((r := np.load(out / f"ridge_{core.core_file(name).stem}.npz"))["z_low"] <= TOLERANCE).all()
+                   and (r["z_high"] >= -TOLERANCE).all() for name in names)
+    print(f"5. start points inside the allowed box -> {'pass' if inside else 'FAIL'}; each ridge region contains its "
+          f"start point -> {'pass' if contains else 'FAIL'}")
 
     columns = {}
     for name in names:
@@ -117,11 +114,8 @@ def main(out):
     at_end = (np.minimum(points.start - points.allowed_low, points.allowed_high - points.start) <= AT_END * width)
     for name, part in points.assign(at_end=at_end, change=points.start - points.published).groupby("mechanism", sort=False):
         biggest = part.loc[part.change.abs().idxmax()]
-        reg = merged[merged.mechanism == name]
-        share = ((reg.region_high - reg.region_low) / (reg.allowed_high - reg.allowed_low)).median()
         print(f"{name}: active parameters at an allowed end {int(part.at_end.sum())} of {len(part)}; largest change "
-              f"from the published point {biggest.change:+.3f} ({biggest.key} {biggest.kind} {biggest.anchor_K:.0f} K); "
-              f"median region width {share:.0%} of the allowed width")
+              f"from the published point {biggest.change:+.3f} ({biggest.key} {biggest.kind} {biggest.anchor_K:.0f} K)")
 
 
 if __name__ == "__main__":

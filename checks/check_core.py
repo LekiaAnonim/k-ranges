@@ -9,7 +9,7 @@ reactions among them. Every other reaction has a species with another element (C
 stay at zero, thus the rates of these reactions are zero, and this model is the full mechanism for the measured
 mixtures.
 Run core.py first. This check writes results/core/check.csv.
-usage: python check_core.py
+usage (from k_ranges): python -m checks.check_core
 """
 import json
 
@@ -17,7 +17,7 @@ import cantera as ct
 import numpy as np
 import pandas as pd
 
-import core
+from minimal import core
 
 CHECK_LIMIT = 0.005                                         # the core and the full mechanism agree within 0.5 % in the delay
 

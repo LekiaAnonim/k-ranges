@@ -1,0 +1,8 @@
+base: hydrogen.yaml
+run:
+  from_step: 8
+  to_step: 10
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal_gri
+sensitivities:
+  active_limit: 5

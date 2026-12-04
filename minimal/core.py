@@ -3,15 +3,20 @@ from collections import Counter
 from pathlib import Path
 
 import cantera as ct
-import pandas as pd
 import yaml
 
-from mechanisms import MECHANISMS, source_file, species_ids
+from minimal import job
+from minimal import mechanisms
+from minimal.mechanisms import source_file, species_ids
 
-HERE = Path(__file__).resolve().parent
-BATH_GASES = {"Ar", "He", "N2"}
-MEASUREMENTS = HERE / "results" / "measurements.csv"
-OUT = HERE / "results" / "core"
+MECHANISMS = mechanisms.MECHANISMS        # the other steps read the names of the mechanisms as core.MECHANISMS
+
+HERE = Path(__file__).resolve().parents[1]       # the folder k_ranges
+BATH_GASES = set(job.setting("system", "bath_gases"))
+RESULTS = job.RESULTS                            # the folder of the results of the job
+MEASUREMENTS = RESULTS / "measurements.csv"
+OUT = RESULTS / "core"
+FULL_PRECISION = "%.17g"          # the csv files keep every digit, thus a new simulation uses the same point
 
 
 def formula(species):
@@ -66,24 +71,3 @@ def keys(cores):
             key, forward = first.setdefault(frozenset([left, right]), (f"{' + '.join(a)} <=> {' + '.join(b)}", left))
             found[(name, i)] = (key, 1 if left == forward else -1)
     return found
-
-
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    mixtures = mixture_species(pd.read_csv(MEASUREMENTS))
-    print('Experimental mixture: ', mixtures)
-    cores = {}
-    for name in MECHANISMS:
-        cores[name] = core_model(name, mixtures)
-        for i, r in enumerate(cores[name].reactions()):
-            print(i, r.equation, r.rate.input_data)
-        cores[name].write_yaml(str(core_file(name)), skip_user_defined=True)
-        print(f"{name}: full {len(ct.Species.list_from_file(str(source_file(name))))} species -> core {cores[name].n_species} species, "
-              f"{cores[name].n_reactions} reactions", flush=True)
-    found = keys(cores)
-    table = pd.DataFrame([{"mechanism": name, "core index": i, "equation": r.equation, "key": found[(name, i)][0], "direction": found[(name, i)][1]}
-                          for name, gas in cores.items() for i, r in enumerate(gas.reactions())])
-    print('Mechanism core', table)
-
-if __name__ == "__main__":
-    main()
