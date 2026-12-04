@@ -1,0 +1,113 @@
+=== 4_middle: hand-worked example
+Burke H2: 2 active parameters, 3 measurements in the group
+Burke H2: the walks start at the middle of the group: largest |miss|/u 0.926 at the start point, 0.845 at the middle (linear margin 0.162); 15 direct simulations
+Burke H2:  parameter 0 low corner 34.6636: 1 rounds, 12 direct simulations; the walk stops because the linear program cannot move the parameter
+Burke H2:  parameter 0 high corner 34.9030: 18 rounds, 135 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:  parameter 1 low corner 24.0743: 6 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:  parameter 1 high corner 24.2619: 12 rounds, 93 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2: 4 corners in 6 s with 297 direct simulations
+Glarborg 2018: 2 active parameters, 3 measurements in the group
+Glarborg 2018: the walks start at the middle of the group: largest |miss|/u 0.901 at the start point, 0.868 at the middle (linear margin 0.135); 15 direct simulations
+Glarborg 2018:  parameter 0 low corner 34.6636: 8 rounds, 27 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 0 high corner 34.9533: 14 rounds, 105 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 1 low corner 24.0859: 10 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 1 high corner 24.2949: 12 rounds, 93 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018: 4 corners in 5 s with 282 direct simulations
+GRI-Mech 3.0: 2 active parameters, 2 measurements in the group
+GRI-Mech 3.0: the walks start at the middle of the group: largest |miss|/u 0.080 at the start point, 0.007 at the middle (linear margin 1.000); 10 direct simulations
+GRI-Mech 3.0:  parameter 0 low corner 34.6949: 30 rounds, 128 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 35.7958: 8 rounds, 104 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 24.2052: 26 rounds, 108 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 25.3007: 10 rounds, 52 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 4 corners in 7 s with 402 direct simulations
+Burke H2: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6636        34.9036
+     ln k H + O2 <=> O + OH       24.0743        24.2619
+Glarborg 2018: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6636        34.9542
+     ln k H + O2 <=> O + OH       24.0859        24.2949
+GRI-Mech 3.0: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6949        35.7984
+     ln k H + O2 <=> O + OH       24.2046        25.3007
+=== 4_middle: GRI-Mech 3.0
+GRI-Mech 3.0: 10 active parameters, 420 measurements in the group
+GRI-Mech 3.0: the walks start at the middle of the group: largest |miss|/u 0.995 at the start point, 0.992 at the middle (linear margin 0.009); 8820 direct simulations
+GRI-Mech 3.0:  parameter 0 low corner 28.8345: 6 rounds, 41160 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 28.9822: 6 rounds, 52500 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 32.1433: 6 rounds, 53340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 32.3506: 6 rounds, 30240 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 low corner 35.3403: 6 rounds, 19740 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 high corner 35.3823: 8 rounds, 28140 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 low corner 35.1534: 6 rounds, 29820 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 high corner 35.1893: 6 rounds, 19740 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 low corner 1.3773: 8 rounds, 28140 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 high corner 1.4269: 6 rounds, 19320 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 low corner 3.2691: 8 rounds, 28560 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 high corner 3.3391: 6 rounds, 30240 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 low corner 0.4825: 6 rounds, 19320 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 high corner 0.4994: 6 rounds, 42000 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 low corner -0.0400: 8 rounds, 28140 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 high corner 0.0850: 6 rounds, 44100 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 low corner 24.7813: 6 rounds, 19740 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 high corner 24.8044: 6 rounds, 41160 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 low corner 27.2125: 6 rounds, 19740 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 high corner 27.2249: 6 rounds, 19320 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 20 corners in 4631 s with 623280 direct simulations
+GRI-Mech 3.0: 21 of 21 points fit the whole group in direct simulation
+             kind                   key  verified_low  verified_high
+             ln k H + H2O2 <=> H2 + HO2       28.8345        28.9822
+             ln k   H + HO2 <=> OH + OH       32.1375        32.3506
+        ln k0(Ar)        H + O2 <=> HO2       35.3403        35.3823
+        ln k0(Ar)        H + O2 <=> HO2       35.1534        35.1902
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2        1.3773         1.4269
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2        3.2691         3.3391
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2        0.4825         0.4994
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2       -0.0400         0.0850
+             ln k     H + O2 <=> O + OH       24.7809        24.8044
+             ln k     H + O2 <=> O + OH       27.2121        27.2251
+=== 4_middle: report
+           stage test     mechanism walks_that_moved  simulations  largest_shortfall  median_shortfall  ends_short_by_more_than_0.01  width_ratio_median  width_ratio_lowest
+     walk_0_none hand      Burke H2           4 of 4          288             0.0095            0.0040                             0              0.9563              0.9377
+     walk_0_none hand  GRI-Mech 3.0           4 of 4          240             0.1627            0.0553                             2              0.8793              0.8592
+     walk_0_none hand Glarborg 2018           4 of 4          168             0.0915            0.0338                             3              0.6805              0.6757
+     walk_0_none  gri  GRI-Mech 3.0          1 of 20       139440             0.1517            0.0209                            14              0.0396              0.0059
+   walk_1_margin hand      Burke H2           4 of 4          183             0.0029            0.0001                             0              0.9954              0.9878
+   walk_1_margin hand  GRI-Mech 3.0           4 of 4          312             0.1200            0.0404                             2              0.9116              0.8970
+   walk_1_margin hand Glarborg 2018           4 of 4          162             0.0631            0.0151                             2              0.8190              0.7828
+   walk_1_margin  gri  GRI-Mech 3.0          2 of 20       151620             0.1294            0.0167                            12              0.1765              0.0136
+walk_2_bisection hand      Burke H2           4 of 4          297             0.0068            0.0030                             0              0.9707              0.9593
+walk_2_bisection hand  GRI-Mech 3.0           4 of 4          414             0.0850            0.0281                             2              0.9379              0.9272
+walk_2_bisection hand Glarborg 2018           4 of 4          276             0.0579            0.0138                             2              0.8343              0.8009
+walk_2_bisection  gri  GRI-Mech 3.0         20 of 20       493080             0.0477            0.0039                             5              0.7645              0.4467
+  walk_3_central hand      Burke H2           4 of 4          255             0.0012            0.0000                             0              1.0008              0.9948
+  walk_3_central hand  GRI-Mech 3.0           4 of 4          310             0.0011            0.0000                             0              1.0000              1.0000
+  walk_3_central hand Glarborg 2018           4 of 4          213             0.0000            0.0000                             0              1.0025              1.0000
+  walk_3_central  gri  GRI-Mech 3.0         20 of 20       666960             0.0188           -0.0000                             1              1.0064              0.9221
+   walk_4_middle hand      Burke H2           3 of 4          297             0.0001           -0.0002                             0              1.0039              0.9997
+   walk_4_middle hand  GRI-Mech 3.0           4 of 4          402             0.0533            0.0005                             1              0.9767              0.9531
+   walk_4_middle hand Glarborg 2018           4 of 4          282             0.0004           -0.0000                             0              1.0015              1.0000
+   walk_4_middle  gri  GRI-Mech 3.0         20 of 20       623280             0.0224           -0.0002                             1              1.0119              0.9005
+walk_0_none hand Burke H2: 2 x the linear program cannot move the parameter; 2 x the trust square is smaller than END_TOLERANCE
+walk_0_none hand GRI-Mech 3.0: 2 x the trust square is smaller than END_TOLERANCE; 2 x the linear program cannot move the parameter
+walk_0_none hand Glarborg 2018: 1 x the linear program cannot move the parameter; 3 x the trust square is smaller than END_TOLERANCE
+walk_0_none gri GRI-Mech 3.0: 20 x the trust square is smaller than END_TOLERANCE
+walk_1_margin hand Burke H2: 4 x the trust square is smaller than END_TOLERANCE
+walk_1_margin hand GRI-Mech 3.0: 2 x 40 rounds; 2 x the trust square is smaller than END_TOLERANCE
+walk_1_margin hand Glarborg 2018: 4 x the trust square is smaller than END_TOLERANCE
+walk_1_margin gri GRI-Mech 3.0: 20 x the trust square is smaller than END_TOLERANCE
+walk_2_bisection hand Burke H2: 4 x the trust square is smaller than END_TOLERANCE
+walk_2_bisection hand GRI-Mech 3.0: 1 x 40 rounds; 3 x the trust square is smaller than END_TOLERANCE
+walk_2_bisection hand Glarborg 2018: 4 x the trust square is smaller than END_TOLERANCE
+walk_2_bisection gri GRI-Mech 3.0: 20 x the trust square is smaller than END_TOLERANCE
+walk_3_central hand Burke H2: 4 x the trust square is smaller than END_TOLERANCE
+walk_3_central hand GRI-Mech 3.0: 4 x the trust square is smaller than END_TOLERANCE
+walk_3_central hand Glarborg 2018: 4 x the trust square is smaller than END_TOLERANCE
+walk_3_central gri GRI-Mech 3.0: 20 x the trust square is smaller than END_TOLERANCE
+walk_4_middle hand Burke H2: 1 x the linear program cannot move the parameter; 3 x the trust square is smaller than END_TOLERANCE
+walk_4_middle hand GRI-Mech 3.0: 4 x the trust square is smaller than END_TOLERANCE
+walk_4_middle hand Glarborg 2018: 4 x the trust square is smaller than END_TOLERANCE
+walk_4_middle gri GRI-Mech 3.0: 20 x the trust square is smaller than END_TOLERANCE
+=== done

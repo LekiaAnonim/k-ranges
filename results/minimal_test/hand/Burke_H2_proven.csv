@@ -1,0 +1,3 @@
+parameter_row,key,kind,allowed_low,allowed_high,verified_low,verified_high,region_low,region_high,proven_low,proven_low_status,proven_high,proven_high_status,failed_faces,proven
+25,H + O2 <=> HO2,ln k0(Ar),34.663619750554318,36.256799687328325,35.029384150950968,35.216084924791673,34.982708957490793,35.262760118251855,34.982708957522469,optimal,35.262760118229174,optimal,low (optimal) high (optimal),False
+35,H + O2 <=> O + OH,ln k,23.850830332294564,25.30067277249702,24.29823086761234,24.424473495928115,24.266670210533398,24.45603415300706,24.266670210538052,optimal,24.452659408733503,optimal,low (optimal),False

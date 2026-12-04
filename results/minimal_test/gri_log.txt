@@ -1,0 +1,419 @@
+=== chain B: walk, step 9 and step 10 from the start point of step 8a
+GRI-Mech 3.0: 10 active parameters, group 420 of 650 from step 8a
+GRI-Mech 3.0: 10 active parameters, 420 measurements in the group
+GRI-Mech 3.0:  parameter 0 low corner 28.8660: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 28.8660: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 32.2668: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 32.2668: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 low corner 35.3469: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 high corner 35.3469: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 low corner 35.1811: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 high corner 35.1840: 8 rounds, 11760 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 low corner 1.4129: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 high corner 1.4129: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 low corner 3.3229: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 high corner 3.3229: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 low corner 0.4868: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 high corner 0.4868: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 low corner 0.0111: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 high corner 0.0111: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 low corner 24.7879: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 high corner 24.7879: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 low corner 27.2207: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 high corner 27.2207: 6 rounds, 6720 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 20 corners in 1382 s with 139440 direct simulations
+GRI-Mech 3.0: 21 of 21 points fit the whole group in direct simulation
+             kind                   key  verified_low  verified_high
+             ln k H + H2O2 <=> H2 + HO2       28.8660        28.8703
+             ln k   H + HO2 <=> OH + OH       32.2668        32.2697
+        ln k0(Ar)        H + O2 <=> HO2       35.3469        35.3494
+        ln k0(Ar)        H + O2 <=> HO2       35.1811        35.1840
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2        1.4129         1.4153
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2        3.3229         3.3239
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2        0.4868         0.4869
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2        0.0111         0.0133
+             ln k     H + O2 <=> O + OH       24.7879        24.7902
+             ln k     H + O2 <=> O + OH       27.2207        27.2230
+GRI-Mech 3.0: 198 points (39 held back) x 420 measurements in 568 s
+GRI-Mech 3.0: epsilon / u: median 0.000, largest 0.001
+GRI-Mech 3.0: the ranges are NOT proven; parameters with a face that fails: 10 of 10
+             kind                   key  proven_low  verified_low  verified_high  proven_high                 failed_faces
+             ln k H + H2O2 <=> H2 + HO2     28.8649       28.8660        28.8703      28.8714 low (optimal) high (optimal)
+             ln k   H + HO2 <=> OH + OH     32.2660       32.2668        32.2697      32.2704 low (optimal) high (optimal)
+        ln k0(Ar)        H + O2 <=> HO2     35.3463       35.3469        35.3494      35.3500 low (optimal) high (optimal)
+        ln k0(Ar)        H + O2 <=> HO2     35.1804       35.1811        35.1840      35.1847 low (optimal) high (optimal)
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2      1.4123        1.4129         1.4153       1.4159 low (optimal) high (optimal)
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2      3.3227        3.3229         3.3239       3.3242 low (optimal) high (optimal)
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2      0.4867        0.4868         0.4869       0.4869 low (optimal) high (optimal)
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2      0.0105        0.0111         0.0133       0.0139 low (optimal) high (optimal)
+             ln k     H + O2 <=> O + OH     24.7874       24.7879        24.7902      24.7908 low (optimal) high (optimal)
+             ln k     H + O2 <=> O + OH     27.2201       27.2207        27.2230      27.2236 low (optimal) high (optimal)
+=== chain A: the whole minimal code from the published point
+GRI-Mech 3.0: 10 active parameters, 650 measurements
+GRI-Mech 3.0:  published point: 245 of 650 measurements fit
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipGRI-Mech 3.0:  radius 0.3000: predicted 349, direct 333 (kept)
+GRI-Mech 3.0:  radius 0.3000: predicted 384, direct 377 (kept)
+SolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverDaGRI-Mech 3.0:  radius 0.3000: predicted 399, direct 395 (kept)
+GRI-Mech 3.0:  radius 0.3000: predicted 401, direct 395 (not kept)
+ta::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::tranGRI-Mech 3.0:  radius 0.1500: predicted 401, direct 394 (not kept)
+sformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFGRI-Mech 3.0:  radius 0.0750: predicted 401, direct 395 (not kept)
+GRI-Mech 3.0:  radius 0.0375: predicted 399, direct 396 (kept)
+GRI-Mech 3.0:  radius 0.0375: predicted 400, direct 399 (kept)
+GRI-Mech 3.0:  radius 0.0375: predicted 400, direct 396 (not kept)
+GRI-Mech 3.0:  radius 0.0187: predicted 400, direct 394 (not kept)
+GRI-Mech 3.0: the group has 399 of 650 measurements; measurements that fit after each kept round: [245, 333, 377, 395, 396, 399]
+easibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+GRI-Mech 3.0: 10 active parameters, 399 measurements in the group
+GRI-Mech 3.0:  parameter 0 low corner 28.2630: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 28.2630: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 32.6266: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 32.6266: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 low corner 35.6967: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 high corner 35.6967: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 low corner 34.8726: 6 rounds, 5985 direct simulations; the walk stops because the linear program cannot move the parameter
+GRI-Mech 3.0:  parameter 3 high corner 34.8726: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 low corner 1.2622: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 high corner 1.2622: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 low corner 3.4574: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 high corner 3.4574: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 low corner 0.5264: 3 rounds, 4788 direct simulations; the walk stops because the linear program cannot move the parameter
+GRI-Mech 3.0:  parameter 6 high corner 0.5264: 4 rounds, 5187 direct simulations; the walk stops because the linear program cannot move the parameter
+GRI-Mech 3.0:  parameter 7 low corner -0.2247: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 high corner -0.2247: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 low corner 25.0947: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 high corner 25.0947: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 low corner 27.0218: 1 rounds, 3990 direct simulations; the walk stops because the linear program cannot move the parameter
+GRI-Mech 3.0:  parameter 9 high corner 27.0218: 6 rounds, 6384 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 20 corners in 898 s with 122094 direct simulations
+GRI-Mech 3.0: 21 of 21 points fit the whole group in direct simulation
+             kind                   key  verified_low  verified_high
+             ln k H + H2O2 <=> H2 + HO2       28.2630        28.2630
+             ln k   H + HO2 <=> OH + OH       32.6266        32.6266
+        ln k0(Ar)        H + O2 <=> HO2       35.6967        35.6967
+        ln k0(Ar)        H + O2 <=> HO2       34.8726        34.8726
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2        1.2622         1.2622
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2        3.4574         3.4574
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2        0.5264         0.5264
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2       -0.2247        -0.2247
+             ln k     H + O2 <=> O + OH       25.0947        25.0947
+             ln k     H + O2 <=> O + OH       27.0218        27.0218
+GRI-Mech 3.0: 198 points (39 held back) x 399 measurements in 554 s
+GRI-Mech 3.0: epsilon / u: median 0.000, largest 0.000
+GRI-Mech 3.0: the ranges are NOT proven; parameters with a face that fails: 10 of 10
+             kind                   key  proven_low  verified_low  verified_high  proven_high                 failed_faces
+             ln k H + H2O2 <=> H2 + HO2     28.2630       28.2630        28.2630      28.2630 low (optimal) high (optimal)
+             ln k   H + HO2 <=> OH + OH     32.6266       32.6266        32.6266      32.6266 low (optimal) high (optimal)
+        ln k0(Ar)        H + O2 <=> HO2     35.6967       35.6967        35.6967      35.6967 low (optimal) high (optimal)
+        ln k0(Ar)        H + O2 <=> HO2     34.8726       34.8726        34.8726      34.8726 low (optimal) high (optimal)
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2      1.2622        1.2622         1.2622       1.2622 low (optimal) high (optimal)
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2      3.4574        3.4574         3.4574       3.4574 low (optimal) high (optimal)
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2      0.5264        0.5264         0.5264       0.5264 low (optimal) high (optimal)
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2     -0.2247       -0.2247        -0.2247      -0.2247 low (optimal) high (optimal)
+             ln k     H + O2 <=> O + OH     25.0947       25.0947        25.0947      25.0947 low (optimal) high (optimal)
+             ln k     H + O2 <=> O + OH     27.0218       27.0218        27.0218      27.0218 low (optimal) high (optimal)
+=== done

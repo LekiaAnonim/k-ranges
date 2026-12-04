@@ -1,0 +1,5737 @@
+{
+ "slides": [
+  {
+   "step": "0",
+   "title": "The k_ranges workflow, step by step",
+   "question": "For each reaction: which values of its rate constant let a mechanism fit the measurements?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The example is small enough to follow every number, and it uses the real code and data:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "two parameters: a = change of ln k0(Ar) of H + O2 + M, b = change of ln k of H + O2 → O + OH, both at 1000 K;",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "three measurements A, B, C; three mechanisms: Burke H2, Glarborg 2018, GRI-Mech 3.0;",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "all other parameters stay at their published values.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each step has the same three parts: the question, the solution with every number, and the tables and figures with the numbers they show.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "0",
+   "title": "The steps",
+   "question": "What does each step give?",
+   "lines": [],
+   "table": {
+    "header": [
+     "Step",
+     "Code",
+     "What it gives"
+    ],
+    "rows": [
+     [
+      "1",
+      "measurements.py",
+      "the data and the uncertainty u of each measurement"
+     ],
+     [
+      "4",
+      "parameter_space.py",
+      "the parameters, the allowed box, the change of ln k(T)"
+     ],
+     [
+      "5–6",
+      "simulate.py, fit_test.py",
+      "the simulated delay and the miss at the published point"
+     ],
+     [
+      "7",
+      "sensitivities.py",
+      "S = d ln τ / d parameter, and the active parameters"
+     ],
+     [
+      "8a",
+      "start_point.py",
+      "the group: the most measurements that fit together; start point; ridge region"
+     ],
+     [
+      "8b",
+      "surrogate.py",
+      "samples in the ridge region (hit-and-run), one quadratic per measurement"
+     ],
+     [
+      "9",
+      "verified_ranges.py",
+      "the lowest and highest value that fits the group, checked directly"
+     ],
+     [
+      "10",
+      "proven_ranges.py",
+      "the outer bound with the surrogate error added"
+     ],
+     [
+      "11",
+      "combine.py",
+      "the overlap of the mechanisms"
+     ],
+     [
+      "12",
+      "report.py",
+      "the ranges, the groups, and every measurement outside a group"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "1",
+   "title": "Step 1. The three measurements",
+   "question": "What did each experiment measure?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each row is one shock-tube ignition delay from its data file. σ is the relative standard deviation of the delay in the file.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "",
+     "Source",
+     "T (K)",
+     "p (bar)",
+     "Mixture (mole fraction)",
+     "Signal",
+     "τ (ms)",
+     "σ"
+    ],
+    "rows": [
+     [
+      "A",
+      "Naumann 2011",
+      "1005",
+      "3.87",
+      "Ar 0.9516, H2 0.0081, O2 0.0403",
+      "OH* max",
+      "1.914",
+      "0.10"
+     ],
+     [
+      "B",
+      "Skinner 1965",
+      "1075",
+      "5.07",
+      "Ar 0.9, H2 0.08, O2 0.02",
+      "OH max",
+      "0.220",
+      "0.21"
+     ],
+     [
+      "C",
+      "Fujimoto 1967",
+      "1060",
+      "2.71",
+      "Ar 0.7, H2 0.2, O2 0.1",
+      "pressure d/dt max",
+      "0.126",
+      "0.10"
+     ]
+    ],
+    "colours": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "1",
+   "title": "Step 1. The measurement uncertainty u",
+   "question": "How far may a simulated delay be from the measured one?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "A delay fits within two standard deviations: τ_sim / τ_meas ≤ 1 + 2σ. In ln τ this is",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "u = ln(1 + 2σ)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A:  u = ln(1 + 2 × 0.10) = ln(1.20) = 0.1823",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B:  u = ln(1 + 2 × 0.21) = ln(1.42) = 0.3507",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C:  u = ln(1 + 2 × 0.10) = ln(1.20) = 0.1823",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "A measurement fits when |miss| ≤ u, with miss = ln τ_sim − ln τ_meas.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "4",
+   "title": "Step 4. The parameters and the allowed box",
+   "question": "Which values may a and b take?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "A parameter is the ln of one rate constant at one anchor temperature, in the direction of its key.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "a: H + O2 <=> HO2, ln k0(Ar), 1000 K (ln of cm6/mol2/s);  b: H + O2 <=> O + OH, ln k, 1000 K (ln of cm3/mol/s).",
+     "colour": null
+    },
+    {
+     "kind": "head",
+     "text": "The allowed range (our rule, and the Nagy 2015 range where it exists):"
+    },
+    {
+     "kind": "eq",
+     "text": "rule: lowest published − ln 2  to  highest published + ln 2;  allowed = rule ∪ Nagy",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "a: 35.3568 − 0.6931 = 34.6636;  35.5637 + 0.6931 = 36.2568",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "   no Nagy range → allowed 34.6636 to 36.2568",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "b: 24.5440 − 0.6931 = 23.8508;  24.6075 + 0.6931 = 25.3007",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "   Nagy 24.1881 to 25.2798 → allowed min = 23.8508, max = 25.3007",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Below, a and b are changes from each mechanism's own value, so each mechanism has its own box: low = allowed low − published, high = allowed high − published.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "published ln k0(Ar)",
+     "published ln k"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "35.3568",
+      "24.5832"
+     ],
+     [
+      "Glarborg 2018",
+      "35.3568",
+      "24.5440"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "35.5637",
+      "24.6075"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "4",
+   "title": "Step 4. Ranges and boxes",
+   "question": "How far may each mechanism move each parameter, down and up?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each panel is one parameter. The grey strip between the two thick lines is its allowed range. The range is the same for the three mechanisms (step 4):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "allowed = (lowest published − ln 2  to  highest published + ln 2)  ∪  Nagy 2015 range",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "a: 34.664 to 36.257; no Nagy range",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "b: 23.851 to 25.301; Nagy 24.188 to 25.280 lies inside the rule, so it changes nothing",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The markers are the published values. The arrows go from each published value to the two ends of the range: that is the box of the mechanism, as a change from its own value (the a and b of the later slides).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "ln 2 means a factor of 2 in k. A mechanism whose value is the lowest can go down by exactly ln 2 = 0.693 and up by more; the others can go down by more than 0.693.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_box_ranges.png",
+   "drawn": {
+    "header": [
+     "Parameter",
+     "Mechanism",
+     "Published",
+     "Down to low end",
+     "Up to high end"
+    ],
+    "rows": [
+     [
+      "a",
+      "Burke",
+      "35.3568",
+      "−0.6931",
+      "+0.9000"
+     ],
+     [
+      "a",
+      "Glarborg",
+      "35.3568",
+      "−0.6931",
+      "+0.9000"
+     ],
+     [
+      "a",
+      "GRI",
+      "35.5637",
+      "−0.9000",
+      "+0.6931"
+     ],
+     [
+      "b",
+      "Burke",
+      "24.5832",
+      "−0.7324",
+      "+0.7175"
+     ],
+     [
+      "b",
+      "Glarborg",
+      "24.5440",
+      "−0.6931",
+      "+0.7567"
+     ],
+     [
+      "b",
+      "GRI",
+      "24.6075",
+      "−0.7567",
+      "+0.6931"
+     ]
+    ]
+   },
+   "notes": "parameters.csv: rule_low, rule_high, nagy_low, nagy_high, allowed_low, allowed_high and the published column of each mechanism.",
+   "full": true
+  },
+  {
+   "step": "4",
+   "title": "Step 4. The allowed box of each mechanism",
+   "question": "What is the box, and what are the limits of a and b?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The box is the set of all points (a, b) that step 4 allows: each parameter between its allowed low and its allowed high value. It is the shaded rectangle with the thick frame.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The plot area is a little larger than the box, so the frame is seen. Later figures use the same frame.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "a and b are changes from the mechanism's own published value, so the published point is (0, 0), and the walls are the allowed values minus the published value:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke a: 34.6636 − 35.3568 = −0.6931;  36.2568 − 35.3568 = 0.9000",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke b: 23.8508 − 24.5832 = −0.7324;  25.3007 − 24.5832 = 0.7175",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Every range of the workflow lies inside the box. An end of a range on a wall comes from our allowed range, not from the data, and the report says so.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The other mechanisms use the same subtraction with their own published values (table).",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "a (change)",
+     "b (change)"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "−0.693 to 0.900",
+      "−0.732 to 0.717"
+     ],
+     [
+      "Glarborg 2018",
+      "−0.693 to 0.900",
+      "−0.693 to 0.757"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "−0.900 to 0.693",
+      "−0.757 to 0.693"
+     ]
+    ]
+   },
+   "figure": "fig_box.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Where"
+    ],
+    "rows": [
+     [
+      "left and right walls",
+      "a = −0.6931 and a = 0.9000",
+      "thick frame"
+     ],
+     [
+      "bottom and top walls",
+      "b = −0.7324 and b = 0.7175",
+      "thick frame"
+     ],
+     [
+      "published point",
+      "(0, 0)",
+      "white circle"
+     ]
+    ]
+   },
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "4",
+   "title": "Step 4. The change of ln k(T) through the anchors",
+   "question": "How does a change at one anchor change ln k at every temperature?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Between and beyond the anchors, the change of ln k has the Arrhenius form:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Δln k(T) = Δα + Δn ln T − Δε / T",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "It is the exact difference of two Arrhenius expressions: Δα = ln(A′/A), Δn = n′ − n, Δε = (Ea′ − Ea)/R. Three anchor values give three equations:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Δα + Δn × 6.9078 − Δε / 1000.0 = 0.3",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Δα + Δn × 7.2705 − Δε / 1437.3 = 0.0",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Δα + Δn × 7.8454 − Δε / 2554.0 = 0.0",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "→ Δα = −12.1381,  Δn = 1.4138,  Δε = −2671.8 K",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Check, at each anchor:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "−12.1381 + 1.4138 × 6.9078 + 2671.8 / 1000.0 = 0.3000",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "−12.1381 + 1.4138 × 7.2705 + 2671.8 / 1437.3 = 0.0000",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "−12.1381 + 1.4138 × 7.8454 + 2671.8 / 2554.0 = 0.0000",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_anchor_change.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Where"
+    ],
+    "rows": [
+     [
+      "anchors",
+      "1000.0 K, 1437.3 K, 2554.0 K",
+      "circles at 0.3, 0.0, 0.0"
+     ],
+     [
+      "curve",
+      "−12.138 + 1.414 ln T + 2671.8/T",
+      "900 to 3000 K; at 3000 K: 0.072"
+     ]
+    ]
+   },
+   "notes": "parameter_space.arrhenius_offset solves the same 3 × 3 system. Cantera then uses A′ = A e^Δα, n′ = n + Δn, Ea′ = Ea + R Δε.",
+   "full": false
+  },
+  {
+   "step": "5–6",
+   "title": "Steps 5 and 6. The simulated delay and the miss",
+   "question": "How far is each mechanism from each measurement?",
+   "lines": [
+    {
+     "kind": "eq",
+     "text": "miss = ln(τ_sim / τ_meas);  in u: miss / u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A (Burke): ln(5.885 / 1.914) = 1.1232;  / 0.1823 = 6.16 u",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B (Burke): ln(0.282 / 0.220) = 0.2492;  / 0.3507 = 0.71 u",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C (Burke): ln(0.096 / 0.126) = −0.2721;  / 0.1823 = −1.49 u",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "At the published values, A misses by 6 to 15 u in every mechanism: no mechanism fits all three as published.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "A: τ_sim; miss; miss/u",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "5.885 ms;  1.123;  6.16 u",
+      "0.282 ms;  0.249;  0.71 u",
+      "0.096 ms;  −0.272;  −1.49 u"
+     ],
+     [
+      "Glarborg 2018",
+      "7.036 ms;  1.302;  7.14 u",
+      "0.306 ms;  0.329;  0.94 u",
+      "0.101 ms;  −0.219;  −1.20 u"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "28.456 ms;  2.699;  14.80 u",
+      "0.648 ms;  1.081;  3.08 u",
+      "0.120 ms;  −0.047;  −0.26 u"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "5–6",
+   "title": "Steps 4 to 6. Ranges and delay bands",
+   "question": "Where may the parameters go, and where must the delays land?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Up: the parameters. Each grey horizontal strip is the allowed range of one parameter (step 4). The range is the same for the three mechanisms. The coloured lines are the published values.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "a = ln k0(Ar) of H + O2 <=> HO2 at 1000 K (ln of cm6/mol2/s): 34.6636 to 36.2568",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "b = ln k of H + O2 <=> O + OH at 1000 K (ln of cm3/mol/s): 23.8508 to 25.3007",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Right: the box of each mechanism is the same range, measured from its own published value: how far the parameter may go down and up. Burke and Glarborg have the same published ln k0(Ar).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Across: the measurements. Each coloured vertical strip is one measured delay with its band τ_meas × e^(±u) (step 1). A simulated delay inside the strip fits; the miss is how far outside it lies.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Markers: the delay that each mechanism simulates at its published values (steps 5 and 6). They sit at the height of the published value in each panel; each delay depends on a and b together.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: band 1.595 to 2.297 ms; simulated Burke 5.885 (+6.2 u), Glarborg 7.036 (+7.1 u), GRI 28.456 (+14.8 u)",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: band 0.155 to 0.312 ms; simulated Burke 0.282 (+0.7 u), Glarborg 0.306 (+0.9 u), GRI 0.648 (+3.1 u)",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: band 0.105 to 0.151 ms; simulated Burke 0.096 (−1.5 u), Glarborg 0.101 (−1.2 u), GRI 0.120 (−0.3 u)",
+     "colour": "C"
+    }
+   ],
+   "table": null,
+   "figure": "fig_ranges_bands.png",
+   "drawn": {
+    "header": [
+     "Parameter",
+     "Mechanism",
+     "Published",
+     "Box (change)"
+    ],
+    "rows": [
+     [
+      "a",
+      "Burke H2",
+      "35.3568",
+      "-0.693 to +0.900"
+     ],
+     [
+      "a",
+      "Glarborg 2018",
+      "35.3568",
+      "-0.693 to +0.900"
+     ],
+     [
+      "a",
+      "GRI-Mech 3.0",
+      "35.5637",
+      "-0.900 to +0.693"
+     ],
+     [
+      "b",
+      "Burke H2",
+      "24.5832",
+      "-0.732 to +0.717"
+     ],
+     [
+      "b",
+      "Glarborg 2018",
+      "24.5440",
+      "-0.693 to +0.757"
+     ],
+     [
+      "b",
+      "GRI-Mech 3.0",
+      "24.6075",
+      "-0.757 to +0.693"
+     ]
+    ]
+   },
+   "notes": "parameters.csv (allowed_low, allowed_high, the published columns); measurements.csv (delay_s, uncertainty_2sigma); fit_test results (simulated_s at the published values).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Part 1. Sample the allowed box",
+   "question": "We know only the box: what do random points of it tell us?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Up to here we have the measurements, their uncertainty u, the allowed box of each mechanism, and the miss of each mechanism at its published point. Nothing more.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The most direct idea: take many points of the box, simulate the delays at each point, and see which measurements fit there and which parameter values make them fit.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Part 1 does this with direct simulation only: first with the two parameters (a, b) and the three measurements A, B and C, then with the real 650 measurements.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "At the end of Part 1 we see what this approach cannot give, and why. Part 2 then gives a method that can.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. 200 random points of the box (Burke)",
+   "question": "At each random point (a, b), which measurements fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "200 points, uniform at random in the allowed box of Burke. At each point we simulate A, B and C directly and compute each miss. A measurement fits when |miss| ≤ u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each point is one choice of the parameters, and it fits its own set of measurements. Number of points by the set that fits:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "none 100, B 61, C 30, AB 8, ABC 1",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The table gives the 6 points where the most measurements fit: the parameter values (a, b) of the point, and the miss of each measurement in units of its u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Only 1 of 200 points fits all three. Half of the points fit nothing.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Point",
+     "a",
+     "b",
+     "miss/u: A",
+     "B",
+     "C",
+     "Fits"
+    ],
+    "rows": [
+     [
+      "17",
+      "−0.674",
+      "−0.453",
+      "−0.53",
+      "+0.84",
+      "−0.85",
+      "ABC"
+     ],
+     [
+      "7",
+      "−0.287",
+      "−0.087",
+      "−0.43",
+      "+0.35",
+      "−1.84",
+      "AB"
+     ],
+     [
+      "55",
+      "−0.127",
+      "0.020",
+      "+0.66",
+      "+0.30",
+      "−1.99",
+      "AB"
+     ],
+     [
+      "64",
+      "−0.377",
+      "−0.206",
+      "+0.14",
+      "+0.58",
+      "−1.43",
+      "AB"
+     ],
+     [
+      "65",
+      "−0.407",
+      "−0.231",
+      "+0.04",
+      "+0.60",
+      "−1.38",
+      "AB"
+     ],
+     [
+      "122",
+      "0.034",
+      "0.221",
+      "−0.10",
+      "−0.06",
+      "−2.64",
+      "AB"
+     ]
+    ]
+   },
+   "figure": "fig_samples_2d.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "points where nothing fits",
+      "100",
+      "small grey dot"
+     ],
+     [
+      "points where B fits",
+      "61",
+      "circle in the colour of B"
+     ],
+     [
+      "points where C fits",
+      "30",
+      "circle in the colour of C"
+     ],
+     [
+      "points where AB fit",
+      "8",
+      "black square, labelled"
+     ],
+     [
+      "points where ABC fit",
+      "1",
+      "black star, labelled"
+     ]
+    ]
+   },
+   "notes": "Uniform random points (seed 7); each is simulated with simulate.py and kept in simulations.json.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. An even grid instead of random points (Burke)",
+   "question": "Does an even grid show more than random points?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "A second way to sample the box: an even grid. Take 21 values of a, at equal steps from its lowest to its highest allowed value, and 21 values of b the same way. Every pair is a point: 21 × 21 = 441 points, each simulated directly.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Number of grid points by the set that fits:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "none 226, B 124, C 66, AB 20, AC 1, BC 1, ABC 3",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The grid covers the box evenly, so between neighbouring points we can find where each miss crosses −u and +u. These lines are the dashed curves, in the colour of each measurement: inside its two curves a measurement fits.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Here too few points fit all three: 3 of 441 = 0.7% of the box.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The grid grows fast: with n parameters it has 21ⁿ points. With the 15 parameters of the real test: 21^15 = 6.8 × 10¹⁹ points; at 19 s each, 4.1 × 10¹³ years. A grid works only with two or three parameters; this deck uses it to draw the two-parameter example.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_grid_2d.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "grid points where nothing fits",
+      "226",
+      "small grey dot"
+     ],
+     [
+      "grid points where B fits",
+      "124",
+      "circle in the colour of B"
+     ],
+     [
+      "grid points where C fits",
+      "66",
+      "circle in the colour of C"
+     ],
+     [
+      "grid points where AB fit",
+      "20",
+      "black square"
+     ],
+     [
+      "grid points where AC fit",
+      "1",
+      "black square"
+     ],
+     [
+      "grid points where BC fit",
+      "1",
+      "black square"
+     ],
+     [
+      "grid points where ABC fit",
+      "3",
+      "black star"
+     ],
+     [
+      "A: edges",
+      "miss/u = −1 and +1 between grid points",
+      "dashed, colour of A"
+     ],
+     [
+      "B: edges",
+      "miss/u = −1 and +1 between grid points",
+      "dashed, colour of B"
+     ],
+     [
+      "C: edges",
+      "miss/u = −1 and +1 between grid points",
+      "dashed, colour of C"
+     ]
+    ]
+   },
+   "notes": "direct_grid simulates the grid with simulate.py and keeps it in hand_example/grid_<mechanism>.npz. The time per point of the real test comes from deck/box_samples.py.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Where does each measurement fit? (Burke)",
+   "question": "At which values of a and b does each measurement fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each panel shows the same random points. The coloured points are those where the measurement fits; the grey points are those where it does not. This is answer (a): the parameter values at which each measurement fits.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: fits at 9 points; there a = −0.674 to 0.455, b = −0.453 to 0.713",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: fits at 70 points; there a = −0.674 to 0.868, b = −0.453 to 0.713",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: fits at 31 points; there a = −0.674 to 0.893, b = −0.703 to 0.417",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "The fitting points of each measurement lie in a band across the box, not in a round patch. Along each band, a and b rise together (correlation in the table): a larger a needs a larger b. Thus no single value of a makes a measurement fit; a combination of a and b does.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "We call this band the strip of the measurement. The dashed curves are its edges, miss = −u and +u, found on the even grid of the previous slide. A fits at the fewest points: its strip is the narrowest.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Measurement",
+     "Points where it fits",
+     "a at those points",
+     "b at those points",
+     "Correlation of a and b there"
+    ],
+    "rows": [
+     [
+      "A",
+      "9",
+      "−0.674 to 0.455",
+      "−0.453 to 0.713",
+      "0.99"
+     ],
+     [
+      "B",
+      "70",
+      "−0.674 to 0.868",
+      "−0.453 to 0.713",
+      "0.81"
+     ],
+     [
+      "C",
+      "31",
+      "−0.674 to 0.893",
+      "−0.703 to 0.417",
+      "0.97"
+     ]
+    ]
+   },
+   "figure": "fig_fit_bands.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "points where A fits",
+      "9",
+      "circle in the colour of A"
+     ],
+     [
+      "points where B fits",
+      "70",
+      "circle in the colour of B"
+     ],
+     [
+      "points where C fits",
+      "31",
+      "circle in the colour of C"
+     ],
+     [
+      "points where it does not fit",
+      "the other points",
+      "small grey dot"
+     ],
+     [
+      "edges of the strip",
+      "miss/u = −1 and +1 on the even grid",
+      "black dashed curve"
+     ]
+    ]
+   },
+   "notes": "The correlation is the Pearson coefficient of a and b over the points where the measurement fits.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Which parameter decides the fit? (two parameters)",
+   "question": "Is it a or b that makes a measurement fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "This is answer (b). For one measurement and one parameter, sort the values of the parameter at the points where the measurement fits, and at the points where it does not. Left: the share of points below each value, for the two sets.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "If the parameter does not matter, the two curves lie on top of each other. If it decides the fit, they are far apart. The largest vertical gap D measures this: 0 = no effect, 1 = this parameter alone decides.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The test of Kolmogorov and Smirnov gives p: the chance of a gap this large if the parameter did not matter. A star marks p < 0.05.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: D(a) = 0.45 (p = 0.04),  D(b) = 0.26 (p = 0.5)",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: D(a) = 0.25 (p = 0.004),  D(b) = 0.44 (p = 2e-08)",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: D(a) = 0.22 (p = 0.1),  D(b) = 0.33 (p = 0.006)",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "For B, both a and b matter: the strip is slanted, so a fit needs a and b in the right combination.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_decide_2d.png",
+   "drawn": {
+    "header": [
+     "Measurement",
+     "D(a); p",
+     "D(b); p"
+    ],
+    "rows": [
+     [
+      "A",
+      "0.454; 0.039",
+      "0.261; 0.52"
+     ],
+     [
+      "B",
+      "0.255; 0.0043",
+      "0.442; 1.6e-08"
+     ],
+     [
+      "C",
+      "0.217; 0.14",
+      "0.326; 0.0056"
+     ]
+    ]
+   },
+   "notes": "scipy.stats.ks_2samp on the values of a (or b) at the fitting and the other random points. Left: A and a, the pair with the largest D.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Which parameter decides the fit? (real data)",
+   "question": "With 650 measurements, which parameters decide which measurements fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The same test on the real data: 100 random points of the box per mechanism, each a direct simulation of all 650 delays. The parameters are those of the laptop test of step 8a (15 in Burke, 14 in Glarborg, 10 in GRI).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A measurement is tested when it fits at 5 or more points and misses at 5 or more. Its deciding parameter is the one with the largest D, if p is below 0.05 / (number of parameters).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure: Burke, the number of measurements that each parameter decides.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: tested 536; one parameter decides 384; most often: H + O2 = O + OH, ln k, 1437 K (261)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Glarborg: tested 547; one parameter decides 384; most often: H + O2 = O + OH, ln k, 1437 K (254)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "GRI: tested 533; one parameter decides 421; most often: H + O2 = O + OH, ln k, 1437 K (255)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A measurement that is tested but has no deciding parameter depends on several parameters together, like the slanted strips of the two-parameter example.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "Tested",
+     "One parameter decides",
+     "Several together",
+     "Not tested"
+    ],
+    "rows": [
+     [
+      "Burke",
+      "536",
+      "384",
+      "152",
+      "114"
+     ],
+     [
+      "Glarborg",
+      "547",
+      "384",
+      "163",
+      "103"
+     ],
+     [
+      "GRI",
+      "533",
+      "421",
+      "112",
+      "117"
+     ]
+    ]
+   },
+   "figure": "fig_decide_real.png",
+   "drawn": null,
+   "notes": "deck/box_samples.py gives the samples; scipy.stats.ks_2samp for each measurement and parameter.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. What the samples report (real data)",
+   "question": "How many measurements fit at the random points, and which fit at none of them?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each dot is one random point: it is placed at the number of measurements that fit there.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: median 186, best 319 of 650; fit at no point: 73; fit at every point: 0",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Glarborg: median 201, best 343 of 650; fit at no point: 68; fit at every point: 0",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "GRI: median 206, best 345 of 650; fit at no point: 66; fit at every point: 0",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The table gives the 6 sources with the most measurements that fit at none of the 100 points (3 more sources have a few).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "This does not prove that no point of the box fits them. A measurement that fits in 1 % of the box is missed by all 100 points with chance 0.99^100 = 37%; and only the parameters of the laptop test move. The walk of Part 2 agrees: of these measurements, it fits 0 (Burke), 0 (Glarborg), 0 (GRI) at its start point.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "What the samples report is real: these are direct simulations. But each number is about one point or one measurement at a time.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Source",
+     "Measurements",
+     "Fit at no point: Burke",
+     "Fit at no point: Glarborg",
+     "Fit at no point: GRI"
+    ],
+    "rows": [
+     [
+      "Asaba 1965",
+      "37",
+      "35",
+      "31",
+      "34"
+     ],
+     [
+      "Chaumeix 2007",
+      "17",
+      "14",
+      "16",
+      "10"
+     ],
+     [
+      "Naumann 2011",
+      "143",
+      "10",
+      "7",
+      "9"
+     ],
+     [
+      "Fujimoto 1967",
+      "18",
+      "7",
+      "7",
+      "7"
+     ],
+     [
+      "Schott 1958",
+      "17",
+      "3",
+      "3",
+      "1"
+     ],
+     [
+      "Petersen 2003",
+      "37",
+      "2",
+      "2",
+      "2"
+     ]
+    ]
+   },
+   "figure": "fig_samples_real.png",
+   "drawn": null,
+   "notes": "deck/box_samples.py: 100 uniform points of the box of the step-8a laptop test for each mechanism.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Can we read the k range off the samples? (Burke)",
+   "question": "Which values of a and b fit, according to the samples?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "For each set of measurements, the bar spans the values of a (left) and b (right) at the random points that fit every measurement of the set. The ticks are the points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "One measurement alone leaves a wide range: many values of a fit A, if b is free to follow.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The values that fit A, B and C at once come from 1 point(s): one point is not a range. To know the range we need many points where all three fit together, and they are only 0.7% of the box (3 of the 441 direct grid points).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "And if no point fits every measurement, which measurements must fit together? That is the next question: the group.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_sample_ranges.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "allowed range",
+      "a −0.693 to 0.900; b −0.732 to 0.717",
+      "thick bar, top"
+     ],
+     [
+      "A fits",
+      "a −0.674 to 0.455; b −0.453 to 0.713",
+      "bar and ticks"
+     ],
+     [
+      "B fits",
+      "a −0.674 to 0.868; b −0.453 to 0.713",
+      "bar and ticks"
+     ],
+     [
+      "C fits",
+      "a −0.674 to 0.893; b −0.703 to 0.417",
+      "bar and ticks"
+     ],
+     [
+      "AB fits",
+      "a −0.674 to 0.455; b −0.453 to 0.713",
+      "bar and ticks"
+     ],
+     [
+      "AC fits",
+      "a only −0.674 (one point); b only −0.453 (one point)",
+      "bar and ticks"
+     ],
+     [
+      "BC fits",
+      "a only −0.674 (one point); b only −0.453 (one point)",
+      "bar and ticks"
+     ],
+     [
+      "ABC fits",
+      "a only −0.674 (one point); b only −0.453 (one point)",
+      "bar and ticks"
+     ]
+    ]
+   },
+   "notes": "The same random points as the earlier slides of Part 1.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. A point's own set and a required set (Burke)",
+   "question": "What is the difference between the set that a point fits and the set that must fit together?",
+   "lines": [
+    {
+     "kind": "head",
+     "text": "A point's own set: an outcome."
+    },
+    {
+     "kind": "text",
+     "text": "Simulate one point and look which measurements fit there. The set comes out of the point:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "point (−0.674, −0.453): misses/u A −0.53, B +0.84, C −0.85 → fits ABC",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "point (−0.287, −0.087): misses/u A −0.43, B +0.35, C −1.84 → fits AB",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "point (0.303, 0.568): misses/u A −1.37, B −0.70, C −3.73 → fits B",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each point reports its own set. The figure counts the points of each combination: 5 combinations among the 200 points, and only 1 point for A, B and C together.",
+     "colour": null
+    },
+    {
+     "kind": "head",
+     "text": "A required set: a rule that we choose first."
+    },
+    {
+     "kind": "text",
+     "text": "Choose a list of measurements, then keep only the points that fit every measurement of the list. The range of a is the spread of a over the kept points. The table: each rule keeps other points and gives another range.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "So 'the range of a' has a meaning only after the required set is fixed, and the points cannot fix it, because each point reports a different set. The group is the required set that we choose (next slide).",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Required set: each kept point fits…",
+     "Points kept (of 200)",
+     "Range of a",
+     "Range of b"
+    ],
+    "rows": [
+     [
+      "A",
+      "9",
+      "−0.674 to 0.455",
+      "−0.453 to 0.713"
+     ],
+     [
+      "B",
+      "70",
+      "−0.674 to 0.868",
+      "−0.453 to 0.713"
+     ],
+     [
+      "C",
+      "31",
+      "−0.674 to 0.893",
+      "−0.703 to 0.417"
+     ],
+     [
+      "AB",
+      "9",
+      "−0.674 to 0.455",
+      "−0.453 to 0.713"
+     ],
+     [
+      "AC",
+      "1",
+      "only −0.674 (one point)",
+      "only −0.453 (one point)"
+     ],
+     [
+      "BC",
+      "1",
+      "only −0.674 (one point)",
+      "only −0.453 (one point)"
+     ],
+     [
+      "ABC",
+      "1",
+      "only −0.674 (one point)",
+      "only −0.453 (one point)"
+     ]
+    ]
+   },
+   "figure": "fig_combinations_2d.png",
+   "drawn": {
+    "header": [
+     "Combination",
+     "Points"
+    ],
+    "rows": [
+     [
+      "none",
+      "100"
+     ],
+     [
+      "B",
+      "61"
+     ],
+     [
+      "C",
+      "30"
+     ],
+     [
+      "AB",
+      "8"
+     ],
+     [
+      "ABC",
+      "1"
+     ]
+    ]
+   },
+   "notes": "The same random points as the earlier slides of Part 1. The figure is an UpSet plot: each bar is one combination, and the dots below name its measurements.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. What is a group? (GRI)",
+   "question": "If no point fits every measurement, which measurements must fit together?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "A group is a set of measurements that one point (a, b) fits all at once: |miss_i| ≤ u_i for each member i.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Why we need it: a range has a meaning only for a required set (previous slide). As the required set we take the largest set that fits at some point, because a left-out measurement is data that the ranges do not use.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "In Burke, A, B and C fit together (Part 1). In GRI, the table tests all 2³ = 8 sets on an even grid over the box of GRI, built as on the grid slide (21 × 21 = 441 points, each simulated directly):",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "No grid point fits A, B and C; the largest set that fits is AB (12 grid points). So the group of GRI leaves one measurement out, and the report gives its miss. No uncertainty is changed.",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "With 650 measurements there are 2^650 ≈ 10^196 sets: no computer can test them one by one, and the samples cannot show which one fits (next slide).",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Set",
+     "Size",
+     "Grid points that fit all (of 441), direct"
+    ],
+    "rows": [
+     [
+      "ABC",
+      "3",
+      "0"
+     ],
+     [
+      "AB",
+      "2",
+      "12"
+     ],
+     [
+      "AC",
+      "2",
+      "0"
+     ],
+     [
+      "BC",
+      "2",
+      "0"
+     ],
+     [
+      "A",
+      "1",
+      "15"
+     ],
+     [
+      "B",
+      "1",
+      "106"
+     ],
+     [
+      "C",
+      "1",
+      "59"
+     ],
+     [
+      "empty set",
+      "0",
+      "441"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "direct_grid: 21 × 21 direct simulations over the box of GRI.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Each point fits its own combination (Burke)",
+   "question": "Do the random points fit the same measurements, or each their own?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "A small piece of the real data: the first 8 of the 100 random points (rows; each is a value for each of the 15 parameters) and one measurement of each source (columns). Black: the measurement fits at that point.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "1. Each row has its own pattern: the points fit 9, 2, 4, 11, 3, 10, 4, 0 of these 14 measurements, each point a different combination.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "2. Fix a combination: the 5 shaded columns. A point is kept only if it is black in every shaded column: 1 of these 8 points are kept.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Point 4 fits the most (11 of 14), but it is out: fitting many measurements is not fitting the fixed ones.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "3. Over all 100 points, 31 fit these 5 measurements together. The longer the combination, the fewer points are kept (next slide): 50 measurements → 51 points; 100 measurements → 31 points; 200 measurements → 6 points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "So we first fix the combination (the group), and then select the points that fit all of it.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_fit_piece.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "columns",
+      "one measurement of each source that fits at 20% to 80% of the points (the one nearest 50 %)",
+      "labels at the top"
+     ],
+     [
+      "fixed combination",
+      "Petersen 2003 1511 K, Petersen 1996 1524 K, Cheng 1984 1239 K, Slack 1977 1184 K, Schott 1958 1626 K",
+      "blue columns"
+     ],
+     [
+      "fits",
+      "43 of 112 cells",
+      "black square"
+     ]
+    ]
+   },
+   "notes": "The combination is chosen greedily over all 100 points: each time the measurement that keeps the most points. deck/box_samples.py gives the samples.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Which points fit each combination? (Burke)",
+   "question": "As a combination grows, which points still fit it?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each column is a combination of the 14 measurements of the previous slide. Column 1 has one measurement; each next column adds one more (red dot at the top), the one that keeps the most points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each row is a group of the 100 random points, named by number. A black cell: these points fit every measurement of that column's combination. Row by row, the points stop at a later column.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The blue numbers count the black cells of each column, that is, the points that fit the whole combination:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "1: 53; 2: 47; 5: 31; 8: 13; 10: 4; 14: 2",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Every point that fits a long combination also fits the shorter ones, but not the other way. Only points 48, 54 fit all 14.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A better choice of combination does not help much: the best of all 16,383 combinations of each size keeps 1: 53; 5: 31; 8: 13; 14: 2 points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Thus a combination with many measurements is fitted by few random points, and with 650 measurements by almost none (next slide). We must fix the combination first, and then search for points that fit it.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_all_combinations.png",
+   "drawn": {
+    "header": [
+     "Column",
+     "Measurement added",
+     "Points that fit the combination",
+     "Best combination of this size (of all)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Petersen 2003, 1511 K",
+      "53",
+      "53"
+     ],
+     [
+      "2",
+      "Petersen 1996, 1524 K",
+      "47",
+      "47"
+     ],
+     [
+      "3",
+      "Cheng 1984, 1239 K",
+      "41",
+      "41"
+     ],
+     [
+      "4",
+      "Slack 1977, 1184 K",
+      "36",
+      "36"
+     ],
+     [
+      "5",
+      "Schott 1958, 1626 K",
+      "31",
+      "31"
+     ],
+     [
+      "6",
+      "Cohen 1986, 1091 K",
+      "20",
+      "23"
+     ],
+     [
+      "7",
+      "Pang 2009, 1102 K",
+      "20",
+      "20"
+     ],
+     [
+      "8",
+      "Wang 2003, 1105 K",
+      "13",
+      "13"
+     ],
+     [
+      "9",
+      "Zhang 2012, 1122 K",
+      "7",
+      "7"
+     ],
+     [
+      "10",
+      "Skinner 1965, 1075 K",
+      "4",
+      "5"
+     ],
+     [
+      "11",
+      "Fujimoto 1967, 1042 K",
+      "3",
+      "4"
+     ],
+     [
+      "12",
+      "Bhaskaran 1973, 1323 K",
+      "2",
+      "3"
+     ],
+     [
+      "13",
+      "Herzler 2009, 1192 K",
+      "2",
+      "3"
+     ],
+     [
+      "14",
+      "Naumann 2011, 1068 K",
+      "2",
+      "2"
+     ]
+    ]
+   },
+   "notes": "The same 100 direct points. Each column keeps the earlier measurements and adds the one that keeps the most points. The last column of the table tests all combinations of each size.",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. Many measurements fit, but not the same ones",
+   "question": "How many random points fit the same list of measurements?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Each random point fits many measurements: in Burke the median point fits 186 of 650, the best 319. But a range needs many points that fit the same measurements, all at once.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure counts them. Make a list of measurements, one at a time (each time the one that keeps the most points), and count the random points that fit every measurement of the list:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: 1 in the list → 99 points; 50 in the list → 51 points; 100 in the list → 31 points; 200 in the list → 6 points",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "From 242 measurements on, at most one point fits the whole list (Burke). The best point fits 319 measurements, and 0 other points fit all of them.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Glarborg and GRI behave the same (curves): at most one point fits the whole list from 231 (Glarborg), 259 (GRI) measurements on.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "So the samples give a range only for short lists, from a few points. Part 2 finds points where 413 (Burke), 420 (Glarborg), 420 (GRI) measurements fit together.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_sampling_fails.png",
+   "drawn": {
+    "header": [
+     "Mechanism",
+     "Points that fit the whole list, by length of the list",
+     "Style"
+    ],
+    "rows": [
+     [
+      "Burke",
+      "1: 99; 50: 51; 100: 31; 200: 6; one point or none from 242",
+      "- line"
+     ],
+     [
+      "Glarborg",
+      "1: 96; 50: 46; 100: 29; 200: 3; one point or none from 231",
+      "-- line"
+     ],
+     [
+      "GRI",
+      "1: 99; 50: 56; 100: 32; 200: 3; one point or none from 259",
+      ": line"
+     ]
+    ]
+   },
+   "notes": "The same 100 direct points per mechanism as the earlier slides. The list is built greedily: each time the measurement that keeps the most points.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Box sampling. What goes wrong",
+   "question": "Why can the samples not find the measurements that fit together?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "1. Each point fits a different set: 100 different sets among 100 points (Burke), 100 different sets among 100 points (Glarborg), 100 different sets among 100 points (GRI).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "2. Fitting separately is not fitting together. Pairs of measurements that each fit at 10% or more of the points, but never at the same point: 2992 (Burke), 2705 (Glarborg), 2385 (GRI).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "3. Few points fit the same list: from 242 measurements on, one point or none (Burke, previous slide). One point is not a range.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "4. The cost. One point = 650 delays = 19 s on 8 processes (Burke, measured). 1,000,000 points = 218 days.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "5. With two parameters, the points where all fit were 0.7% of the box, and 1 of 200 random points found them. Each more parameter that the data fix makes this share smaller.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Box sampling waits for luck. Part 2 does not wait: it starts at one point and moves, step by step, toward points where more measurements fit.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "Summary of Part 1.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Part 2. Walk to the group",
+   "question": "How do we find points where many measurements fit together?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Box sampling waits for luck. The walk does not: it starts at the published point and moves, one step at a time, to a nearby point where more measurements fit.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each step needs a few new tools. Each tool appears when the walk needs it: the sensitivities S, the linear model, the strip edges, the trust square, the solver, the direct check, and the middle.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The walk ends at a point where the most measurements fit together: their set is the group.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The miss of A in 3-D: a height over the box (Burke)",
+   "question": "What does the miss of A look like over the whole allowed box?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The floor is the allowed box of the two parameters a and b. Above each point (a, b) the height is the miss of A at that point, in units of its uncertainty u:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "height = miss / u = (ln τ_model(a, b) − ln τ_measured) / u",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "The surface comes from the 21 × 21 direct simulations of the grid (Part 1). It goes from −9.0 u to +25.3 u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A fits where the height is between −1 and +1: between the two dashed levels. There the surface is coloured. That is 5% of the grid points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The published point stands at +6.16 u: the delay of A is too long. To fit A, the walk must go down to the coloured part of the surface.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_A3d_height.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values"
+    ],
+    "rows": [
+     [
+      "surface",
+      "miss of A / u on the 21 × 21 direct grid"
+     ],
+     [
+      "coloured faces",
+      "|miss| ≤ u: A fits"
+     ],
+     [
+      "dashed rectangles",
+      "miss = −u and miss = +u"
+     ],
+     [
+      "white circle",
+      "published point (0, 0): +6.16 u"
+     ]
+    ]
+   },
+   "notes": "direct_grid() of this script; the same simulations as the grid of Part 1.",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The miss of A in 3-D: downhill, and how far? (Burke)",
+   "question": "Standing at the published point, which way and how far must the walk go to fit A?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The sensitivities S of A are the slope of its surface at the published point: how much the height changes per unit of a and per unit of b. S points uphill (the delay gets longer).",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "S of A = (9.566, −9.119);  |S| = 13.217;  slope |S| / u = 72.5 u per unit of distance",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "The miss is +6.16 u: too high. So the walk goes downhill, against S. Downhill is the steepest way down, so it reaches the band in the shortest distance.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "How far: the height must drop by the rise, and the slope gives the drop per unit of distance. Distance = rise over slope (right: the cut through the surface along the downhill direction):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "rise = (|miss| − u) / u = 5.16 u;  run = rise / (|S| / u) = (|miss| − u) / |S| = 0.0712",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "The straight slope (dashed) is the prediction. The direct simulation at the end of the run gives +1.95 u, not +1.00 u: the surface bends. That is why the walk simulates every point that it keeps, and measures S again at each new point.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_A3d_downhill.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values"
+    ],
+    "rows": [
+     [
+      "left: surface",
+      "the direct grid within ±0.3 of (0, 0)"
+     ],
+     [
+      "black triangle",
+      "run 0.0712 along −S; rise 5.16 u"
+     ],
+     [
+      "coloured dot",
+      "direct at (−0.0515, 0.0491): +1.95 u"
+     ],
+     [
+      "right: coloured line",
+      "13 direct simulations, distance −0.05 to 0.25"
+     ],
+     [
+      "right: dashed line",
+      "+6.16 − 72.5 × distance"
+     ]
+    ]
+   },
+   "notes": "pull() of this script; S are the sensitivities of step 7 at the published point; the cut and the landing point are direct simulations (simulations.json).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The miss of A in 3-D: the strip (Burke)",
+   "question": "Where do the strips of the flat maps come from?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Look straight down on the surface. The coloured part (where A fits) casts a shadow on the floor. That shadow is the strip of A: the points (a, b) where A fits.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Its two edges are where the surface crosses the levels +u and −u. Across the strip the surface is steep, so the strip is narrow. Along the strip the height stays inside the band.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The published point is above the band (+6.16 u), so its shadow lies outside the strip.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The flat maps of the walk show the strips of A, B and C on one floor. Their overlap is where all three fit: the target of the walk.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_A3d_strip.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values"
+    ],
+    "rows": [
+     [
+      "surface",
+      "miss of A / u on the 21 × 21 direct grid"
+     ],
+     [
+      "coloured floor",
+      "grid points where |miss| ≤ u (24 of 441)"
+     ],
+     [
+      "black lines on the floor",
+      "miss = −u and miss = +u (contours of the grid)"
+     ]
+    ]
+   },
+   "notes": "direct_grid() of this script.",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, round 1: which way to move? (Burke)",
+   "question": "Standing at the published point, how does the walk know which way to step?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "At the published point the walk simulates A, B and C, and measures how each delay changes when a or b moves a little: the sensitivities S = (change of ln τ per unit a, per unit b). S points the way in which the delay gets longer.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A step d = (Δa, Δb) changes a miss by about S · d = S_a Δa + S_b Δb. Too long a delay (miss > 0): the miss must drop, S · d < 0, so move against S. Too short (miss < 0): move along S. The strip edges run at right angles to S, so the shortest way to an edge is straight along ±S, where the miss changes by |S| per unit of distance. The miss must shrink by |miss| − u:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "distance = (|miss| − u) / |S|;   step = −sign(miss) × (|miss| − u) / |S|² × S",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: |S| = √(9.566² + −9.119²) = 13.217; |miss| − u = 1.1232 − 0.1823 = 0.9409; distance 0.0712; step (−0.0515, 0.0491); check: S · step = -0.9409",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "A: miss +6.16 u (delay too long); S = (9.566, −9.119) → move against S; predicted distance to its strip 0.071",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: miss +0.71 u: it fits; the step must keep it inside its strip; S = (1.044, −1.538)",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: miss −1.49 u (delay too short); S = (0.620, −1.113) → move along S; predicted distance to its strip 0.070",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "The pulls of A and C point 163° apart: no single direction serves both. The walk does not follow one arrow. It looks inside the dashed square for the point that lies inside the most strips (how: later slides), and simulates it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The step it keeps fits B (1 of 3, was 1): the same number, but closer to fitting. The next round starts there.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_round1.png",
+   "drawn": {
+    "header": [
+     "Try",
+     "Point (a, b)",
+     "Square half-width",
+     "Direct miss/u (A, B, C)",
+     "Fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(−0.300, −0.212)",
+      "0.300",
+      "+2.10, +0.77, −1.19",
+      "B",
+      "kept: closer"
+     ]
+    ]
+   },
+   "notes": "pull() and fit_set() in this script; strip edges and the target come from the direct grid. The pulls use the sensitivities S measured at the point (forward differences).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, round 2: B → BC (Burke)",
+   "question": "From the kept point, which way now?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Round 2 starts at the point that round 1 kept. The walk measures S again here, because the delays bend and S changes from point to point:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: (9.57, −9.12) → (6.32, −4.69); B: (1.04, −1.54) → (0.90, −1.33); C: (0.62, −1.11) → (0.55, −1.03)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: miss +2.10 u (delay too long); S = (6.321, −4.692) → move against S; predicted distance to its strip 0.026",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: miss +0.77 u: it fits; the step must keep it inside its strip; S = (0.904, −1.331)",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: miss −1.19 u (delay too short); S = (0.554, −1.026) → move along S; predicted distance to its strip 0.029",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Inside the dashed square the walk looks for the point that lies inside the most strips, and simulates it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The step it keeps fits BC (2 of 3, was 1). The next round starts there.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_round2.png",
+   "drawn": {
+    "header": [
+     "Try",
+     "Point (a, b)",
+     "Square half-width",
+     "Direct miss/u (A, B, C)",
+     "Fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(−0.395, −0.296)",
+      "0.300",
+      "+1.81, +0.87, −0.98",
+      "BC",
+      "kept: more fit"
+     ]
+    ]
+   },
+   "notes": "pull() and fit_set() in this script; strip edges and the target come from the direct grid. The pulls use the sensitivities S measured at the point (forward differences).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, round 3: BC → AC (Burke)",
+   "question": "From the kept point, which way now?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Round 3 starts at the point that round 2 kept. The walk measures S again here, because the delays bend and S changes from point to point:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: (6.32, −4.69) → (5.73, −4.38); B: (0.90, −1.33) → (0.88, −1.32); C: (0.55, −1.03) → (0.54, −1.02)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: miss +1.81 u (delay too long); S = (5.732, −4.381) → move against S; predicted distance to its strip 0.021",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: miss +0.87 u: it fits; the step must keep it inside its strip; S = (0.882, −1.316)",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: miss −0.98 u: it fits; the step must keep it inside its strip; S = (0.543, −1.022)",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Inside the dashed square the walk looks for the point that lies inside the most strips, and simulates it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The step it keeps fits AC (2 of 3, was 2): the same number, but closer to fitting. The next round starts there.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_round3.png",
+   "drawn": {
+    "header": [
+     "Try",
+     "Point (a, b)",
+     "Square half-width",
+     "Direct miss/u (A, B, C)",
+     "Fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(−0.631, −0.489)",
+      "0.300",
+      "+0.87, +1.06, −0.55",
+      "AC",
+      "kept: closer"
+     ]
+    ]
+   },
+   "notes": "pull() and fit_set() in this script; strip edges and the target come from the direct grid. The pulls use the sensitivities S measured at the point (forward differences).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, round 4: AC → AC (Burke)",
+   "question": "From the kept point, which way now?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Round 4 starts at the point that round 3 kept. The walk measures S again here, because the delays bend and S changes from point to point:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: (5.73, −4.38) → (4.23, −3.53); B: (0.88, −1.32) → (0.80, −1.26); C: (0.54, −1.02) → (0.50, −1.00)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: miss +0.87 u: it fits; the step must keep it inside its strip; S = (4.234, −3.526)",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: miss +1.06 u (delay too long); S = (0.801, −1.255) → move against S; predicted distance to its strip 0.013",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: miss −0.55 u: it fits; the step must keep it inside its strip; S = (0.503, −0.999)",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Inside the dashed square the walk looks for the point that lies inside the most strips, and simulates it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The step it keeps fits AC (2 of 3, was 2): the same number, but closer to fitting. The next round starts there.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_round4.png",
+   "drawn": {
+    "header": [
+     "Try",
+     "Point (a, b)",
+     "Square half-width",
+     "Direct miss/u (A, B, C)",
+     "Fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(−0.693, −0.513)",
+      "0.300",
+      "+0.18, +1.01, −0.57",
+      "AC",
+      "kept: closer"
+     ]
+    ]
+   },
+   "notes": "pull() and fit_set() in this script; strip edges and the target come from the direct grid. The pulls use the sensitivities S measured at the point (forward differences).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, round 5: AC → ABC (Burke)",
+   "question": "From the kept point, which way now?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Round 5 starts at the point that round 4 kept. The walk measures S again here, because the delays bend and S changes from point to point:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: (4.23, −3.53) → (3.52, −3.07); B: (0.80, −1.26) → (0.75, −1.21); C: (0.50, −1.00) → (0.47, −0.98)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: miss +0.18 u: it fits; the step must keep it inside its strip; S = (3.515, −3.071)",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: miss +1.01 u (delay too long); S = (0.747, −1.210) → move against S; predicted distance to its strip 0.003",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: miss −0.57 u: it fits; the step must keep it inside its strip; S = (0.475, −0.977)",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Inside the dashed square the walk looks for the point that lies inside the most strips, and simulates it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The step it keeps fits ABC (3 of 3, was 2). Now every measurement fits. The total excess Σ max(0, |miss|/u − 1) is 0, so no step can fit more or lower it, and the walk stops. It then moves to the middle, so that every measurement fits with room to spare (later slide).",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_round5.png",
+   "drawn": {
+    "header": [
+     "Try",
+     "Point (a, b)",
+     "Square half-width",
+     "Direct miss/u (A, B, C)",
+     "Fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(−0.693, −0.509)",
+      "0.300",
+      "+0.12, +0.9997, −0.59",
+      "ABC",
+      "kept: more fit"
+     ]
+    ]
+   },
+   "notes": "pull() and fit_set() in this script; strip edges and the target come from the direct grid. The pulls use the sensitivities S measured at the point (forward differences).",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, all rounds (Burke)",
+   "question": "How does the walk reach the part of the box where A, B and C all fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The walk, one round per panel. The coloured lines are the edges of each strip (Part 1): inside its two lines a measurement fits. Black: the small part of the box where A, B and C all fit, the target.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "In each round the walk does four things:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "1. It stands at one point and simulates it (white circle). Round 1 starts at the published point (0, 0).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "2. It measures there how each delay changes with a and b (S), and draws the pull of each measurement that does not fit (coloured arrow, previous slide). The dashed square is how far it may step in this round (why: later slides).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "3. It picks the point of the square where it expects the most measurements to fit (how: later slides), simulates it, and keeps it if more measurements fit there, or the same number closer to fitting (black dot and arrow). Otherwise it makes the square smaller and tries again (red cross).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "4. The kept point is where the next round stands.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: B → B → BC → AC → AC → ABC",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "After round 5 all three fit. The total excess Σ max(0, |miss|/u − 1) is then 0, so no step can fit more or lower it, and the walk stops. It then moves to the middle of the target (blue diamond), so that every measurement fits with room to spare (later slide).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Cost: 5 tried points and 8 points to look around, each 3 delays. The 200 random points of Part 1 found the target at 1 point.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk.png",
+   "drawn": {
+    "header": [
+     "Round",
+     "Stands at: fits",
+     "Square half-width",
+     "Tried point: fits",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "(0.000, 0.000): B",
+      "0.300",
+      "(−0.300, −0.212): B",
+      "kept"
+     ],
+     [
+      "2",
+      "(−0.300, −0.212): B",
+      "0.300",
+      "(−0.395, −0.296): BC",
+      "kept"
+     ],
+     [
+      "3",
+      "(−0.395, −0.296): BC",
+      "0.300",
+      "(−0.631, −0.489): AC",
+      "kept"
+     ],
+     [
+      "4",
+      "(−0.631, −0.489): AC",
+      "0.300",
+      "(−0.693, −0.513): AC",
+      "kept"
+     ],
+     [
+      "5",
+      "(−0.693, −0.513): AC",
+      "0.300",
+      "(−0.693, −0.509): ABC",
+      "kept"
+     ]
+    ]
+   },
+   "notes": "The same rules as start_point.search, on the two-parameter example. Strip edges and the black target come from the direct grid.",
+   "full": true
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, the miss in each round (Burke)",
+   "question": "How does each step change the miss of A, B and C?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The same walk, read as numbers: the miss of each measurement (direct simulation) at the published point and at the point that each round kept. Grey: the band where a measurement fits.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The walk keeps a step when more measurements fit, or the same number fit and the misses outside the band get smaller:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: +6.16 → +2.10 → +1.81 → +0.87 → +0.18 → +0.12 → −0.66",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: +0.71 → +0.77 → +0.87 → +1.06 → +1.01 → +0.9997 → +0.84",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: −1.49 → −1.19 → −0.98 → −0.55 → −0.57 → −0.59 → −0.84",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Round 3: A comes in, but B goes out (B +1.06 u). The number that fits stays the same, and the miss outside the band is smaller, so the walk keeps the step.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "After round 5 all three fit, but B sits at +0.9997 u: on the edge of its band.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The middle moves toward the centre of the part of the box where all three fit: A −0.66 u, B +0.84 u, C −0.84 u. Every measurement is now at least 0.16 u inside its band (the margin t, later slide).",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_misses.png",
+   "drawn": {
+    "header": [
+     "After round",
+     "A: miss/u",
+     "B: miss/u",
+     "C: miss/u",
+     "Fit"
+    ],
+    "rows": [
+     [
+      "published",
+      "+6.16",
+      "+0.71",
+      "−1.49",
+      "B"
+     ],
+     [
+      "1",
+      "+2.10",
+      "+0.77",
+      "−1.19",
+      "B"
+     ],
+     [
+      "2",
+      "+1.81",
+      "+0.87",
+      "−0.98",
+      "BC"
+     ],
+     [
+      "3",
+      "+0.87",
+      "+1.06",
+      "−0.55",
+      "AC"
+     ],
+     [
+      "4",
+      "+0.18",
+      "+1.01",
+      "−0.57",
+      "AC"
+     ],
+     [
+      "5",
+      "+0.12",
+      "+0.9997",
+      "−0.59",
+      "ABC"
+     ],
+     [
+      "middle",
+      "−0.66",
+      "+0.84",
+      "−0.84",
+      "ABC"
+     ]
+    ]
+   },
+   "notes": "The direct misses of the search (start_point rules) on the two-parameter example.",
+   "full": false
+  },
+  {
+   "step": "7",
+   "title": "Step 7. Sensitivities",
+   "question": "How much does each delay move when a or b moves?",
+   "lines": [
+    {
+     "kind": "eq",
+     "text": "S = [ln τ(p + h) − ln τ(p − h)] / (2h),  h = 0.05",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A, a: ln(9.8070×10⁻³ s) = −4.62466,  ln(3.7676×10⁻³ s) = −5.58131 → (−4.62466 − (−5.58131)) / 0.10 = 9.566",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "A, b: ln(3.8568×10⁻³ s) = −5.55792,  ln(9.6000×10⁻³ s) = −4.64599 → (−5.55792 − (−4.64599)) / 0.10 = −9.119",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "τ is in seconds. In milliseconds each ln τ is larger by ln 1000 = 6.9078 (ln 9.8070 = 2.2831), and the difference, so S, does not change.",
+     "colour": null
+    },
+    {
+     "kind": "head",
+     "text": "linear_change = |S| × allowed width / u  (active when > 0.1):"
+    },
+    {
+     "kind": "eq",
+     "text": "a at A: 9.566 × 1.5932 / 0.1823 = 83.6",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "",
+     "A: S_a, S_b",
+     "B: S_a, S_b",
+     "C: S_a, S_b"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "9.566, −9.119",
+      "1.044, −1.538",
+      "0.620, −1.113"
+     ],
+     [
+      "Glarborg 2018",
+      "10.306, −10.125",
+      "1.156, −1.648",
+      "0.666, −1.161"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "2.973, −2.899",
+      "3.145, −3.408",
+      "1.385, −1.868"
+     ],
+     [
+      "linear_change (Burke)",
+      "83.6, 72.5",
+      "4.7, 6.4",
+      "5.4, 8.8"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "sensitivities.py: central differences at the published point; h = 0.05 in ln k. Both parameters are active at all three measurements (linear_change > 0.1).",
+   "full": false
+  },
+  {
+   "step": "7",
+   "title": "Step 7. Why a linear model? (Burke)",
+   "question": "Why do we replace the simulation by a straight-line formula, and where does it fail?",
+   "lines": [
+    {
+     "kind": "head",
+     "text": "Why a straight-line (linear) model?"
+    },
+    {
+     "kind": "text",
+     "text": "Step 8a must find which measurements can fit at one point. That needs the miss at very many points (a, b). One direct simulation of A, B and C takes about 2 s here; the real problem has 650 measurements and 66 to 73 parameters.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The linear model uses the sensitivities S of step 7:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "miss(a, b) ≈ miss_pub + S_a a + S_b b",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "It costs nothing to evaluate, and it turns each test −u ≤ miss ≤ +u into two straight lines. Then a solver can search all groups at once (step 8a).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The cost: it is a tangent at the published point. The figure follows a at b = 0: solid = direct simulation, dashed = linear model.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A at a = −0.29: direct −1.92 u, linear −9.31 u",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "A at a = −0.69: direct −5.30 u, linear −30.21 u",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "A (1005 K, 3.9 bar) is near the second explosion limit, so its delay bends strongly. Therefore every point that the linear model proposes is simulated directly, and new S are made at each new point.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_linear_line.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Where"
+    ],
+    "rows": [
+     [
+      "A direct",
+      "25 direct simulations, a = −0.693 to 0.900",
+      "solid; miss/u from −5.30 to 22.87"
+     ],
+     [
+      "B direct",
+      "25 direct simulations, a = −0.693 to 0.900",
+      "solid; miss/u from −0.48 to 6.77"
+     ],
+     [
+      "C direct",
+      "25 direct simulations, a = −0.693 to 0.900",
+      "solid; miss/u from −3.00 to 9.57"
+     ],
+     [
+      "A linear",
+      "6.16 + 52.47 a (in u)",
+      "dashed; largest |direct − linear| = 30.51 u"
+     ],
+     [
+      "B linear",
+      "0.71 + 2.98 a (in u)",
+      "dashed; largest |direct − linear| = 3.38 u"
+     ],
+     [
+      "C linear",
+      "−1.49 + 3.40 a (in u)",
+      "dashed; largest |direct − linear| = 8.00 u"
+     ],
+     [
+      "band",
+      "−1 ≤ miss/u ≤ 1",
+      "grey"
+     ]
+    ]
+   },
+   "notes": "Direct simulations with simulate.py (kept in simulations.json); the linear model uses the central S of step 7.",
+   "full": false
+  },
+  {
+   "step": "7",
+   "title": "Step 7. The miss of A in 3-D: a flat plane (Burke)",
+   "question": "What does the linear model replace the surface with, and where is it wrong?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The linear model keeps only the slope S at one point. In 3-D it is the flat plane that touches the surface at the published point (dark grey):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "plane = (miss + S_a a + S_b b) / u = +6.16 + 52.5 a − 50.0 b",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "Near the published point the plane and the surface agree. Further away the surface bends and the plane does not. A plane has no edges inside the box, so above the top and below the bottom it is not drawn.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "At two points that the walk kept (circle: direct; square: plane; black bar: the error):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "round 1 point: direct +2.10 u; plane +1.00 u",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "round 5 point: direct +0.12 u; plane −4.73 u",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "So the walk uses the plane only to choose where to look. It simulates each point directly and makes a new plane (new S) at each new point.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_A3d_plane.png",
+   "drawn": {
+    "header": [
+     "Point",
+     "(a, b)",
+     "Direct miss/u",
+     "Plane miss/u",
+     "Error (u)"
+    ],
+    "rows": [
+     [
+      "round 1 point",
+      "(−0.300, −0.212)",
+      "+2.10",
+      "+1.00",
+      "1.10"
+     ],
+     [
+      "round 5 point",
+      "(−0.693, −0.509)",
+      "+0.12",
+      "−4.73",
+      "4.85"
+     ]
+    ]
+   },
+   "notes": "The plane uses the S of step 7 at the published point; the surface is the direct grid.",
+   "full": true
+  },
+  {
+   "step": "7",
+   "title": "Step 7. One measurement is a strip (A, Burke)",
+   "question": "Where are the low edge and the high edge of a measurement, and which points fit it?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "In Part 1 the random points where A fits formed a band across the box: the strip of A. With S we can draw that strip without random points: A fits where −u ≤ miss_A ≤ +u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Low edge: the line where miss_A = −u (the simulated delay is shorter than the measured one by u). High edge: the line where miss_A = +u. Put miss_A = miss_pub + S_a a + S_b b on each edge:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "low edge:  9.566 a − 9.119 b = −u − miss_pub = −0.182 − 1.123 = −1.306",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "high edge: 9.566 a − 9.119 b = u − miss_pub = 0.182 − 1.123 = −0.941",
+     "colour": "A"
+    },
+    {
+     "kind": "text",
+     "text": "Between the two parallel edges is the strip of A. Only its part inside the box is allowed (shaded).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "P = (−0.136, −0.019) is on the middle line of the strip: linear miss 0.00 u, direct 1.41 u. The published point misses A by 6.16 u: it is far outside the strip.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Dashed: the same two edges from direct simulation on a 21 × 21 grid in the box. They bend: the linear edges are good near the strip and wrong far from (0, 0).",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_strip_A.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Line or point",
+     "Style"
+    ],
+    "rows": [
+     [
+      "A low edge (linear)",
+      "9.566 a − 9.119 b = −1.306",
+      "solid"
+     ],
+     [
+      "A high edge (linear)",
+      "9.566 a − 9.119 b = −0.941",
+      "solid"
+     ],
+     [
+      "A edges (direct)",
+      "miss_A/u = −1 and +1 on 441 grid points",
+      "dashed"
+     ],
+     [
+      "strip in the box",
+      "(0.59, 0.72); (0.55, 0.72); (−0.69, −0.58); (−0.69, −0.62)",
+      "shaded (corners)"
+     ],
+     [
+      "P",
+      "(−0.1355, −0.0190)",
+      "black dot"
+     ]
+    ]
+   },
+   "notes": "The grid is kept in hand_example/grid_<mechanism>.npz (direct_grid).",
+   "full": false
+  },
+  {
+   "step": "7",
+   "title": "Step 7. The three strips (Burke)",
+   "question": "Which (a, b) fit A, B and C at once?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Near the published point:  miss(a, b) = miss_pub + S_a a + S_b b.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The test −u ≤ miss ≤ u becomes a strip between two parallel lines:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "−u − miss_pub ≤ S_a a + S_b b ≤ u − miss_pub",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: −0.182 − (1.123) = −1.306;  0.182 − (1.123) = −0.941",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: −0.351 − (0.249) = −0.600;  0.351 − (0.249) = 0.101",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: −0.182 − (−0.272) = 0.090;  0.182 − (−0.272) = 0.454",
+     "colour": "C"
+    },
+    {
+     "kind": "eq",
+     "text": "A: −1.306 ≤ 9.566 a − 9.119 b ≤ −0.941",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: −0.600 ≤ 1.044 a − 1.538 b ≤ 0.101",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: 0.090 ≤ 0.620 a − 1.113 b ≤ 0.454",
+     "colour": "C"
+    }
+   ],
+   "table": null,
+   "figure": "fig_strips_burke.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Line",
+     "Two points (a, b) on the line, at the left and right walls of the box"
+    ],
+    "rows": [
+     [
+      "A low edge",
+      "9.566 a − 9.119 b = −1.306",
+      "(−0.693, −0.584) and (0.900, 1.087)"
+     ],
+     [
+      "A high edge",
+      "9.566 a − 9.119 b = −0.941",
+      "(−0.693, −0.624) and (0.900, 1.047)"
+     ],
+     [
+      "B low edge",
+      "1.044 a − 1.538 b = −0.600",
+      "(−0.693, −0.080) and (0.900, 1.001)"
+     ],
+     [
+      "B high edge",
+      "1.044 a − 1.538 b = 0.101",
+      "(−0.693, −0.536) and (0.900, 0.545)"
+     ],
+     [
+      "C low edge",
+      "0.620 a − 1.113 b = 0.090",
+      "(−0.693, −0.467) and (0.900, 0.421)"
+     ],
+     [
+      "C high edge",
+      "0.620 a − 1.113 b = 0.454",
+      "(−0.693, −0.794) and (0.900, 0.093)"
+     ],
+     [
+      "allowed box",
+      "−0.693 ≤ a ≤ 0.900;  −0.732 ≤ b ≤ 0.717",
+      "black frame"
+     ]
+    ]
+   },
+   "notes": "Grey: the points that fit A, B and C. The edges are the lines S_a a + S_b b = −u − miss_pub and = u − miss_pub.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk, action 3: which move fits the most? (Burke, round 1)",
+   "question": "From the current point, what does each move predict for A, B and C?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Action 3 of the walk, Burke, round 1. The current point is the published point (cross). Here 1 of 3 fit.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "For a move to any point p, the linear model predicts the miss of each measurement from S:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "predicted miss_i(p) = miss_i(now) + S_i · (p − now);  i fits when |predicted miss_i| ≤ u_i",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each label gives, for one move, the predicted miss/u of A, B and C and whether each fits. A move fits a measurement when the point is between the two edges of its strip (coloured lines).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure shows 8 moves to the edge of the trust square (r = 0.3). The solver does not test moves one by one: it searches every point of the square at once (the mixed-integer program, slides below) and returns the point inside the most strips (star).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The star is only a prediction. Action 4 simulates it directly: A +2.10, B +0.77, C −1.19 → 1 fit (was 1); kept: same count, smaller excess (total excess = Σ max(0, |miss_i|/u_i − 1), next slides).",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_moves.png",
+   "drawn": {
+    "header": [
+     "Move",
+     "Point (a, b)",
+     "Predicted miss/u (A, B, C)",
+     "Fit"
+    ],
+    "rows": [
+     [
+      "move 1",
+      "(0.300, 0.000)",
+      "+21.90, +1.60, −0.47",
+      "1"
+     ],
+     [
+      "move 2",
+      "(0.300, 0.300)",
+      "+6.90, +0.29, −2.30",
+      "1"
+     ],
+     [
+      "move 3",
+      "(0.000, 0.300)",
+      "−8.84, −0.61, −3.32",
+      "1"
+     ],
+     [
+      "move 4",
+      "(−0.300, 0.300)",
+      "−24.59, −1.50, −4.34",
+      "0"
+     ],
+     [
+      "move 5",
+      "(−0.300, 0.000)",
+      "−9.58, −0.18, −2.51",
+      "1"
+     ],
+     [
+      "move 6",
+      "(−0.300, −0.300)",
+      "+5.42, +1.13, −0.68",
+      "1"
+     ],
+     [
+      "move 7",
+      "(−0.000, −0.300)",
+      "+21.17, +2.03, +0.34",
+      "1"
+     ],
+     [
+      "move 8",
+      "(0.300, −0.300)",
+      "+36.91, +2.92, +1.36",
+      "0"
+     ],
+     [
+      "solver's point",
+      "(−0.300, −0.212)",
+      "+1.00, +0.75, −1.22",
+      "2"
+     ]
+    ]
+   },
+   "notes": "The moves go in 8 directions to the edge of the trust square, cut to the box. The solver's point is the answer of start_point.largest_group in round 1.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. Where the pairs meet (GRI, linear model)",
+   "question": "Where are the corners of AB, AC and BC, and which pairs reach the box?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Two strips meet in a parallelogram: the points that fit both measurements. A pair fits together when part of its parallelogram lies in the box.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Its four corners: each edge of the first measurement crosses each edge of the second (2 × 2 = 4). One corner, A low edge with B low edge, by Cramer's rule:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "2.973 a − 2.899 b = −2.881;  3.145 a − 3.408 b = −1.431",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "det = 2.973×−3.408 − 3.145×−2.899 = −1.0135;  a = (−2.881×−3.408 − −1.431×−2.899) / det = −5.5938;  b = (2.973×−1.431 − 3.145×−2.881) / det = −4.7430",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure is zoomed out to show every corner. The box of GRI (−0.900 ≤ a ≤ 0.693, −0.757 ≤ b ≤ 0.693) is the thick frame on the right.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "AB and AC lie far to the left of the box, so in the linear model A cannot fit with B or with C. BC reaches into the box.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The parallelograms are long and thin because the strips of A, B and C are almost parallel: their rows S_i point almost the same way.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Pair",
+     "Corners (a, b) of the parallelogram",
+     "a range",
+     "In the box?"
+    ],
+    "rows": [
+     [
+      "AB",
+      "(−5.59, −4.74); (−7.60, −6.80); (−6.37, −5.67); (−4.37, −3.61)",
+      "−7.60 to −4.37",
+      "no: all of it is outside the box"
+     ],
+     [
+      "AC",
+      "(−3.24, −2.33); (−3.93, −3.04); (−3.49, −2.71); (−2.80, −2.00)",
+      "−3.93 to −2.80",
+      "no: all of it is outside the box"
+     ],
+     [
+      "BC",
+      "(−1.91, −1.35); (−2.99, −2.34); (−1.86, −1.50); (−0.78, −0.51)",
+      "−2.99 to −0.78",
+      "yes: part lies in the box"
+     ]
+    ]
+   },
+   "figure": "fig_pairs_gri.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Corners (a, b)",
+     "Style"
+    ],
+    "rows": [
+     [
+      "AB",
+      "(−5.594, −4.743); (−7.600, −6.800); (−6.374, −5.669); (−4.368, −3.611)",
+      "outline '-', corners: circles"
+     ],
+     [
+      "AC",
+      "(−3.242, −2.331); (−3.929, −3.036); (−3.487, −2.708); (−2.800, −2.003)",
+      "outline '--', corners: squares"
+     ],
+     [
+      "BC",
+      "(−1.914, −1.346); (−2.989, −2.339); (−1.855, −1.498); (−0.780, −0.506)",
+      "outline ':', corners: triangles"
+     ],
+     [
+      "the box",
+      "−0.900 ≤ a ≤ 0.693; −0.757 ≤ b ≤ 0.693",
+      "thick frame"
+     ]
+    ]
+   },
+   "notes": "Each corner solves two edge equations by Cramer's rule (cramer).",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The linear model against direct simulation (GRI)",
+   "question": "Is the linear answer right far from the published point?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The same plane from direct simulation on the 21 × 21 grid: the solid curves are where miss_i = −u_i and +u_i. The thin dashed lines are the linear edges of the previous slide.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Near (0, 0) the two agree. Far from it they do not: the edges of A bend, because A (1005 K, 3.9 bar) is near the second explosion limit.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Grey: the grid points where every member of AB fits (12 of 441). The circle is the start point that the search found: (−0.290, 0.134), misses A −0.32 u, B 0.37 u, C −2.75 u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "This is why the program's answer is never trusted alone: each point that it proposes is simulated directly, and the group is the set of measurements that fit in direct simulation.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_direct_gri.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "A direct edges",
+      "contours miss/u = −1 and +1 of the grid",
+      "solid"
+     ],
+     [
+      "B direct edges",
+      "contours miss/u = −1 and +1 of the grid",
+      "solid"
+     ],
+     [
+      "C direct edges",
+      "contours miss/u = −1 and +1 of the grid",
+      "solid"
+     ],
+     [
+      "linear edges",
+      "as on the previous slides",
+      "thin dashed"
+     ],
+     [
+      "AB fits (direct)",
+      "12 grid points",
+      "grey"
+     ],
+     [
+      "start point",
+      "(−0.2905, 0.1338)",
+      "white circle"
+     ]
+    ]
+   },
+   "notes": "direct_grid simulates the grid with simulate.py and keeps it in hand_example/grid_<mechanism>.npz.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The mixed-integer program: switches and excess (GRI, round 1)",
+   "question": "What does the program choose, and where does e_i come from?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "For each measurement i the program has two more numbers that the solver chooses:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "a switch y_i: 1 = i is in the group, 0 = i is left out;",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "an excess e_i ≥ 0: how much wider than u_i the band of i must be to reach the point, |miss_i| = u_i (1 + e_i). It is not data and it never changes u.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "|miss_i + S_i · (a, b)| ≤ u_i (1 + e_i),   u_i e_i ≤ big_i (1 − y_i)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "y_i = 1 forces e_i = 0: i must fit. y_i = 0 lets e_i grow to big_i / u_i, so i may be anywhere in the trust square. big_i is the largest |miss_i| there:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "big_i = |miss_i| + |S_ia| max|a| + |S_ib| max|b|",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: 2.699 + 2.973 × 0.300 + 2.899 × 0.300 = 4.461",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: 1.081 + 3.145 × 0.300 + 3.408 × 0.300 = 3.047",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: 0.047 + 1.385 × 0.300 + 1.868 × 0.300 = 1.023",
+     "colour": "C"
+    },
+    {
+     "kind": "eq",
+     "text": "maximise  (y_A + y_B + y_C) − w (e_A + e_B + e_C)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "w = 1 / (1 + Σ big_i / u_i) = 1 / (1 + 38.76) = 0.0251",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "First goal: the most switches at 1. Second goal (w is so small that it never outweighs one more measurement): bring the left-out measurements closer. Without it, the search stopped in Burke with B and C although A, B and C fit.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "answer: y = (0, 1, 0) at (−0.300, 0.143); e = (6.64, 0.00, 3.00)",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_program_gri.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "A edges",
+      "2.973 a − 2.899 b = −2.881 and −2.517",
+      "solid"
+     ],
+     [
+      "B edges",
+      "3.145 a − 3.408 b = −1.431 and −0.730",
+      "solid"
+     ],
+     [
+      "C edges",
+      "1.385 a − 1.868 b = −0.136 and 0.229",
+      "solid"
+     ],
+     [
+      "A band widened",
+      "2.973 a − 2.899 b = ±1.392 − (2.699)",
+      "dotted, through the program's point"
+     ],
+     [
+      "trust square",
+      "−0.300 ≤ a ≤ 0.300; −0.300 ≤ b ≤ 0.300",
+      "dashed"
+     ],
+     [
+      "program's point",
+      "(−0.3000, 0.1432)",
+      "white circle"
+     ],
+     [
+      "published point",
+      "(0, 0)",
+      "cross"
+     ]
+    ]
+   },
+   "notes": "start_point.largest_group; scipy milp (HiGHS). In the full run there are 650 switches.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The trust radius",
+   "question": "Why may the program move only a little in each round?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The linear model is trusted only near the point where its S were made. The program may move only inside a square of half-width r (the trust radius) about the current point, cut to the box:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "|a − a_now| ≤ r,  |b − b_now| ≤ r",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "r = 0.3 in the first round: a factor e^0.3 = 1.35 on k. It is our setting (start_point.FIRST_RADIUS), not a value from the data. The rule then changes it:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "a step that is not kept: r / 2 (not below 0.01); a kept step that fits as many as the program predicted: 2 r (not above 1.0).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure (Burke, along a at b = 0) shows the error of the linear model:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "inside ±0.3: largest error A 7.39 u, B 0.23 u, C 0.19 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "over the whole box:   largest error A 30.51 u, B 3.38 u, C 8.00 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "GRI, round 1: the square is −0.300 ≤ a ≤ 0.300, −0.300 ≤ b ≤ 0.300 (previous slide, dashed).",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_trust_error.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "A",
+      "|direct − linear| / u along a; largest 30.51 u at a = 0.900",
+      "solid"
+     ],
+     [
+      "B",
+      "|direct − linear| / u along a; largest 3.38 u at a = 0.900",
+      "solid"
+     ],
+     [
+      "C",
+      "|direct − linear| / u along a; largest 8.00 u at a = 0.900",
+      "solid"
+     ],
+     [
+      "trust radius",
+      "a = ±0.3",
+      "dashed"
+     ]
+    ]
+   },
+   "notes": "The same direct simulations as the slide 'Why a linear model?'.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. Branch and bound (GRI, round 1)",
+   "question": "How does the solver find the best switches without a list of all sets?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The relaxation: let each switch take any value from 0 to 1. That is a linear program, fast to solve, and its best value is an upper bound: no choice of whole switches can do better.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Split: when a switch is between 0 and 1, make two branches, the switch = 1 and = 0, and solve each.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Drop: a branch whose bound is not larger than the best whole answer, or that has no point.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Node 1 (nothing fixed) gives the bound 2.164: at most 2 measurements, since 2.164 < 3. Each node of the figure gives its bound and its relaxed y; the next slide lists every node. Orange: a dropped branch.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Answer: y = (0, 1, 0) at (−0.300, 0.143), the same as the solver of the code (HiGHS). HiGHS adds more rules, so its path can differ, but not its answer.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_bb_tree.png",
+   "drawn": {
+    "header": [
+     "Node",
+     "Fixed switches",
+     "Bound; relaxed y",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "1",
+      "none",
+      "2.164; (0.595, 1.000, 0.841)",
+      "y_A = 0.595: split on y_A"
+     ],
+     [
+      "2",
+      "y_A = 1",
+      "—",
+      "no point fits these switches"
+     ],
+     [
+      "3",
+      "y_A = 0",
+      "1.597; (0.000, 0.902, 1.000)",
+      "y_B = 0.902: split on y_B"
+     ],
+     [
+      "4",
+      "y_A = 0, y_B = 1",
+      "1.569; (0.000, 1.000, 0.841)",
+      "y_C = 0.841: split on y_C"
+     ],
+     [
+      "5",
+      "y_A = 0, y_B = 1, y_C = 1",
+      "—",
+      "no point fits these switches"
+     ],
+     [
+      "6",
+      "y_A = 0, y_B = 1, y_C = 0",
+      "0.758; (0.000, 1.000, 0.000)",
+      "all switches 0 or 1: new best"
+     ],
+     [
+      "7",
+      "y_A = 0, y_B = 0",
+      "0.695; (0.000, 0.000, 1.000)",
+      "bound ≤ best 0.758: dropped"
+     ]
+    ]
+   },
+   "notes": "branch_and_bound in this script: each node is a scipy linprog of start_point's program with relaxed switches. Black boxes: split or best; orange boxes: dropped.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The rounds of the search, checked by direct simulation",
+   "question": "Does the point of the program really fit, when the delays are simulated?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "One round: new S at the current point, the program in the trust square, then a direct simulation at the program's point. The step is kept when more measurements fit, or the same number with a smaller total excess:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "total excess = Σ max(0, |miss_i| / u_i − 1)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The excess only steers the search toward the measurements that do not fit yet; the test of the group stays |miss| ≤ u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A step that is not kept halves the trust radius and tries again from the same point. After a kept step, the kept point is the new current point, and new S come from forward differences there (h = 0.05); the next slide shows why.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The search stops when every measurement fits (the total excess is then 0, so no step can be better), when no step is kept, or when a kept step with the same count lowers the excess by less than 1%.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The program puts members exactly on an edge (miss = ±1.000 u). In direct simulation such a member is then just inside or just outside. Near ±1 the tables give as many digits as it takes to show which: +0.9997 fits, +1.00001 does not.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "The same rules as start_point.search, with the direct simulations of simulate.py.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. Why new S at each new point? (Burke)",
+   "question": "What is the new point, and why measure S again there?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The new point is the point that the last round kept: the program proposed it, and direct simulation showed more fits there (or the same number with misses closer to u).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "S is the slope of each delay at the point where it was measured. The delays bend, so the slope changes from point to point. A of Burke, at the published point and at the last point of the walk:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "S_A = (9.566, −9.119) at (0, 0);  (3.467, −3.039) at (−0.693, −0.509)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The figure tests both slopes at each tried point: the prediction from the published point with its S (dashed), and from the current point with its new S (solid), against direct simulation:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "round 2: largest error, old S 1.55 u; new S 0.81 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "round 3: largest error, old S 3.39 u; new S 1.87 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "round 4: largest error, old S 4.75 u; new S 0.28 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "round 5: largest error, old S 4.85 u; new S 0.00 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "In every round the S of the current point predicts better than the S of the published point. It is still not exact (round 3: 1.87 u), so every tried point is simulated directly before it is kept. B and C hardly bend: their lines lie near 0.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_new_S.png",
+   "drawn": {
+    "header": [
+     "Round",
+     "Tried point (a, b)",
+     "Error with old S (A, B, C)",
+     "Error with new S (A, B, C)"
+    ],
+    "rows": [
+     [
+      "2",
+      "(−0.395, −0.296)",
+      "1.55, 0.04, 0.05",
+      "0.81, 0.02, 0.02"
+     ],
+     [
+      "3",
+      "(−0.631, −0.489)",
+      "3.39, 0.08, 0.11",
+      "1.87, 0.06, 0.06"
+     ],
+     [
+      "4",
+      "(−0.693, −0.513)",
+      "4.75, 0.12, 0.15",
+      "0.28, 0.01, 0.01"
+     ],
+     [
+      "5",
+      "(−0.693, −0.509)",
+      "4.85, 0.12, 0.15",
+      "0.00, 0.00, 0.00"
+     ]
+    ]
+   },
+   "notes": "Old: miss at (0, 0) + S(0, 0) · point. New: miss at the current point + S(current) · (point − current). Both against the direct miss at the tried point.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The rounds of the search: Burke",
+   "question": "Which steps did the search keep, and why did it stop?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "5 steps kept; after the last one, 3 measurements fit, which is all of them, so the search stops. 'Program's group' is the linear prediction; the misses are direct.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Round",
+     "Radius",
+     "Program's group",
+     "Point (a, b)",
+     "Direct miss/u (A, B, C)",
+     "Fit (direct); total excess",
+     "Step"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.300",
+      "AB",
+      "(−0.300, −0.212)",
+      "+2.105, +0.774, −1.188",
+      "1 (was 1); 1.293",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "2",
+      "0.300",
+      "ABC",
+      "(−0.395, −0.296)",
+      "+1.812, +0.873, −0.978",
+      "2 (was 1); 0.812",
+      "kept: more fit"
+     ],
+     [
+      "3",
+      "0.300",
+      "ABC",
+      "(−0.631, −0.489)",
+      "+0.870, +1.056, −0.546",
+      "2 (was 2); 0.056",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "4",
+      "0.300",
+      "ABC",
+      "(−0.693, −0.513)",
+      "+0.179, +1.011, −0.573",
+      "2 (was 2); 0.011",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "5",
+      "0.300",
+      "ABC",
+      "(−0.693, −0.509)",
+      "+0.119, +0.9997, −0.591",
+      "3 (was 2); 0.000",
+      "kept: more fit"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The rounds of the search: Glarborg",
+   "question": "Which steps did the search keep, and why did it stop?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "7 steps kept; after the last one, 3 measurements fit, which is all of them, so the search stops. 'Program's group' is the linear prediction; the misses are direct.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Round",
+     "Radius",
+     "Program's group",
+     "Point (a, b)",
+     "Direct miss/u (A, B, C)",
+     "Fit (direct); total excess",
+     "Step"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.300",
+      "AB",
+      "(−0.300, −0.195)",
+      "+2.258, +0.909, −1.011",
+      "1 (was 1); 1.269",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "2",
+      "0.300",
+      "ABC",
+      "(−0.360, −0.230)",
+      "+1.561, +0.896, −0.987",
+      "2 (was 1); 0.561",
+      "kept: more fit"
+     ],
+     [
+      "3",
+      "0.300",
+      "ABC",
+      "(−0.388, −0.243)",
+      "+1.184, +0.878, −0.995",
+      "2 (was 2); 0.184",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "4",
+      "0.300",
+      "ABC",
+      "(−0.398, −0.247)",
+      "+1.053, +0.871, −0.998",
+      "2 (was 2); 0.053",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "5",
+      "0.300",
+      "ABC",
+      "(−0.621, −0.431)",
+      "+0.402, +1.051, −0.578",
+      "2 (was 2); 0.051",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "6",
+      "0.300",
+      "ABC",
+      "(−0.693, −0.462)",
+      "−0.260, +1.014, −0.588",
+      "2 (was 2); 0.014",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "7",
+      "0.300",
+      "ABC",
+      "(−0.693, −0.459)",
+      "−0.327, +0.9997, −0.610",
+      "3 (was 2); 0.000",
+      "kept: more fit"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The rounds of the search: GRI",
+   "question": "Which steps did the search keep, and why did it stop?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "2 steps kept; after the last one, 2 measurements fit. 'Program's group' is the linear prediction; the misses are direct.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Round",
+     "Radius",
+     "Program's group",
+     "Point (a, b)",
+     "Direct miss/u (A, B, C)",
+     "Fit (direct); total excess",
+     "Step"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.300",
+      "B",
+      "(−0.300, 0.143)",
+      "−0.808, +0.292, −2.835",
+      "2 (was 1); 1.835",
+      "kept: more fit"
+     ],
+     [
+      "2",
+      "0.600",
+      "AC",
+      "(−0.752, −0.426)",
+      "+3.157, +1.509, −0.788",
+      "1 (was 2); 2.666",
+      "not kept: fewer fit"
+     ],
+     [
+      "2",
+      "0.300",
+      "AB",
+      "(−0.485, −0.157)",
+      "+3.005, +1.126, −1.585",
+      "0 (was 2); 2.715",
+      "not kept: fewer fit"
+     ],
+     [
+      "2",
+      "0.150",
+      "AB",
+      "(−0.353, −0.007)",
+      "+2.279, +0.851, −2.076",
+      "1 (was 2); 2.355",
+      "not kept: fewer fit"
+     ],
+     [
+      "2",
+      "0.075",
+      "AB",
+      "(−0.294, 0.068)",
+      "+1.648, +0.683, −2.347",
+      "1 (was 2); 1.996",
+      "not kept: fewer fit"
+     ],
+     [
+      "2",
+      "0.037",
+      "AB",
+      "(−0.265, 0.106)",
+      "+1.358, +0.601, −2.482",
+      "1 (was 2); 1.840",
+      "not kept: fewer fit"
+     ],
+     [
+      "2",
+      "0.019",
+      "AB",
+      "(−0.281, 0.124)",
+      "+0.200, +0.446, −2.658",
+      "2 (was 2); 1.658",
+      "kept: same count, smaller excess"
+     ],
+     [
+      "3",
+      "0.037",
+      "AB",
+      "(−0.286, 0.087)",
+      "+1.251, +0.616, −2.439",
+      "1 (was 2); 1.690",
+      "not kept: fewer fit"
+     ],
+     [
+      "3",
+      "0.019",
+      "AB",
+      "(−0.272, 0.106)",
+      "+1.088, +0.572, −2.509",
+      "1 (was 2); 1.597",
+      "not kept: fewer fit"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The walk on the real data (laptop test)",
+   "question": "Does the walk do better than random points with 650 measurements?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The same walk on the real data (laptop test). Each kept step is a point that fits more measurements in direct simulation, or the same number with misses closer to u.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: 247 → 359 → 376 → 391 → 395 → 403 → 405 → 411 → 412 → middle 413; best random point 319 (100 points)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Glarborg: 228 → 354 → 374 → 388 → 397 → 410 → 412 → 416 → 418 → 418 → middle 420; best random point 343 (100 points)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "GRI: 245 → 364 → 397 → 413 → 418 → 420 → middle 420; best random point 345 (100 points)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each kept step costs one point simulation for each moving parameter (to measure S) and the tried points. Each point simulation is 650 delays.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The thin horizontal lines are the best random points of the earlier slide. The walk passes them at kept step 1 (Burke), 1 (Glarborg), 1 (GRI).",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_walk_real.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "Burke",
+      "247 → 359 → 376 → 391 → 395 → 403 → 405 → 411 → 412; middle 413",
+      "- line, circles; diamond"
+     ],
+     [
+      "Glarborg",
+      "228 → 354 → 374 → 388 → 397 → 410 → 412 → 416 → 418 → 418; middle 420",
+      "-- line, circles; diamond"
+     ],
+     [
+      "GRI",
+      "245 → 364 → 397 → 413 → 418 → 420; middle 420",
+      ": line, circles; diamond"
+     ],
+     [
+      "best random point, Burke",
+      "319",
+      "thin - line"
+     ],
+     [
+      "best random point, Glarborg",
+      "343",
+      "thin -- line"
+     ],
+     [
+      "best random point, GRI",
+      "345",
+      "thin : line"
+     ]
+    ]
+   },
+   "notes": "results/start_point_test/state_<mechanism>.npz (history) and group.csv; deck/box_samples.py.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a on the real data (laptop test)",
+   "question": "How many of the 650 measurements fit together?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Group sizes: Burke 413, Glarborg 420, GRI 420 of 650. The test moves the active parameters with the largest effect (active limit 5); the full run moves 66 to 73 parameters.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Measurements in the group of every mechanism: 387 of 650.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Source",
+     "Measurements",
+     "Burke",
+     "Glarborg",
+     "GRI"
+    ],
+    "rows": [
+     [
+      "Naumann 2011",
+      "143",
+      "84",
+      "87",
+      "88"
+     ],
+     [
+      "Cheng 1984",
+      "112",
+      "104",
+      "105",
+      "108"
+     ],
+     [
+      "Wang 2003",
+      "76",
+      "35",
+      "34",
+      "32"
+     ],
+     [
+      "Petersen 1996",
+      "71",
+      "59",
+      "61",
+      "59"
+     ],
+     [
+      "Herzler 2009",
+      "45",
+      "36",
+      "37",
+      "36"
+     ],
+     [
+      "Asaba 1965",
+      "37",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Petersen 2003",
+      "37",
+      "22",
+      "22",
+      "24"
+     ],
+     [
+      "Cohen 1986",
+      "19",
+      "18",
+      "18",
+      "17"
+     ],
+     [
+      "Zhang 2012",
+      "19",
+      "12",
+      "13",
+      "12"
+     ],
+     [
+      "Fujimoto 1967",
+      "18",
+      "4",
+      "4",
+      "4"
+     ],
+     [
+      "Chaumeix 2007",
+      "17",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Schott 1958",
+      "17",
+      "2",
+      "2",
+      "6"
+     ],
+     [
+      "Bhaskaran 1973",
+      "14",
+      "14",
+      "13",
+      "13"
+     ],
+     [
+      "Slack 1977",
+      "12",
+      "10",
+      "11",
+      "10"
+     ],
+     [
+      "Pang 2009",
+      "9",
+      "9",
+      "9",
+      "7"
+     ],
+     [
+      "Skinner 1965",
+      "4",
+      "4",
+      "4",
+      "4"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. How small is the part of the box where the group fits? (linear model)",
+   "question": "Why did the random points of Part 1 never find the group?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Part 1 showed, with 100 direct points, that random points cannot find the group. With the linear model we can score many more points: 1,000,000 random points of the box, with the linear model at the start point of the walk.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Keep the points where the first measurement of the group fits, then the points where the second also fits, and so on (each time the measurement that keeps the most points). The share that is left:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke: 1 measurement 99%; 50 together 43%; 0 after 320 of its 413",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Glarborg: 1 measurement 99%; 50 together 46%; 0 after 324 of its 420",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "GRI: 1 measurement 99%; 50 together 58%; 0 after 368 of its 420",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The walk found a point where the whole group fits. That part of the box is much smaller than one millionth of it: random points cannot hit it.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_group_share.png",
+   "drawn": {
+    "header": [
+     "Mechanism",
+     "Group",
+     "Curve ends at"
+    ],
+    "rows": [
+     [
+      "Burke",
+      "413",
+      "k = 320"
+     ],
+     [
+      "Glarborg",
+      "420",
+      "k = 324"
+     ],
+     [
+      "GRI",
+      "420",
+      "k = 368"
+     ]
+    ]
+   },
+   "notes": "shrinking_fraction in this script; results/start_point_test.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. Edges, corners, margin and middle of the group (Burke)",
+   "question": "Where are the corners and the middle of a group, and why start in the middle?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why move: the last point of the walk is the solver's answer, and a linear solver always answers at a corner of the group, where members sit on the edge of their strip. At the last point of Burke: A +0.119 u, B +0.9997 u, C −0.591 u.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "A member on its edge fits only just. A small error can push it out: the linear model, the surrogates of step 8b (allowed error 0.1 u) or the ODE solver. Steps 8b and 9 start from the middle, so every member should fit there with room to spare.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Left: the set that fits the group (ABC) in the linear model at the last point (grey). Right: its part inside the last trust square.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Edge: a line where one member sits exactly on its strip edge, miss_i = −u_i or +u_i. Corner: where two edges meet, or an edge meets a wall.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Margin t and middle: shrink every strip of the group to (1 − t) u. The middle is the point that stays inside for the largest t, so the member closest to its edge is as far from it as possible (one linear program):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "maximise t  with  |miss_i + S_i · step| ≤ u_i (1 − t)  for each i of the group",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "t = 0.160; linear misses at the middle: A −0.656 u, B 0.840 u, C −0.840 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "direct misses at the middle: A −0.660 u, B 0.840 u, C −0.840 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The middle is searched only inside the last trust square (r = 0.600), where the linear model holds. Here the middle lies inside that square, on the wall a = −0.6931 of the box.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The middle replaces the last point only when every member still fits in direct simulation. It is the start point of steps 8b and 9.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The room is t = 0.160 u, more than the 0.1 u error that step 8b allows: a surrogate error of that size cannot push a member out. The group itself limits the middle, not the trust square.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "Group",
+     "Last point (a, b)",
+     "Middle (a, b); margin t",
+     "Direct miss/u at the middle",
+     "Start point"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "ABC",
+      "(−0.6931, −0.5093)",
+      "(−0.6931, −0.4628); t = 0.160",
+      "−0.660, +0.840, −0.840",
+      "middle"
+     ],
+     [
+      "Glarborg 2018",
+      "ABC",
+      "(−0.6931, −0.4585)",
+      "(−0.6736, −0.4035); t = 0.148",
+      "−0.923, +0.848, −0.857",
+      "middle"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "AB",
+      "(−0.2812, 0.1244)",
+      "(−0.2905, 0.1338); t = 0.633",
+      "−0.324, +0.368, −2.747",
+      "middle"
+     ]
+    ]
+   },
+   "figure": "fig_group.png",
+   "drawn": {
+    "header": [
+     "Corner (a, b)",
+     "Conditions that hold with equality"
+    ],
+    "rows": [
+     [
+      "(−0.6790, −0.4260)",
+      "A at its low edge and C at its low edge"
+     ],
+     [
+      "(−0.6931, −0.4422)",
+      "A at its low edge and a at its lowest end of the last trust square (cut to the box)"
+     ],
+     [
+      "(−0.6931, −0.5094)",
+      "B at its high edge and a at its lowest end of the last trust square (cut to the box)"
+     ],
+     [
+      "(−0.5926, −0.4475)",
+      "A at its high edge and B at its high edge"
+     ],
+     [
+      "(−0.4961, −0.3373)",
+      "A at its high edge and C at its low edge"
+     ]
+    ]
+   },
+   "notes": "start_point.middle_of_group. The square of the last round limits the middle.",
+   "full": false
+  },
+  {
+   "step": "9",
+   "title": "Part 3. From the group to the k range",
+   "question": "Which values of each rate parameter fit the group?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The walk gave the group and one point where the whole group fits: the start point.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The goal is the k range: for each rate parameter, the values at which some point fits the whole group.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Part 3 shows how: where to look (the ridge region), cheap delays there (the surrogates), the ends of each range (verified, then proven), and the overlap of the mechanisms.",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "9",
+   "title": "From the group to the k range (Burke)",
+   "question": "What is the k range, and why is it hard to find?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The k range of a parameter: every value of it at which some point fits the whole group. The other parameters may take any allowed value there.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Grey: the direct grid points near the group; blue: those where A, B and C (the group of Burke) all fit. The range of a is the shadow of the blue points on the a axis:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "a from −0.693 to −0.534 (grid spacing 0.080)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "To find the ends exactly, a search must evaluate the delays of the whole group at very many points. One point of the real problem is 650 delays, about 19 s on 8 processes (Part 1). A search in 66 to 73 parameters needs too many such points.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "So Part 3 does four things:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "1. Fit a cheap formula for each delay, a quadratic surrogate, to direct simulations (step 8b).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "2. Fit it only where the group fits: the ridge region (step 8a, next slides).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "3. Search each end with the surrogates, then check it by direct simulation (step 9); bound what the search can miss (step 10).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "4. Combine the ranges of the mechanisms (step 11) and report (step 12).",
+     "colour": "A"
+    }
+   ],
+   "table": null,
+   "figure": "fig_group_to_range.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "grid points where the group fits",
+      "3 of 441",
+      "blue squares"
+     ],
+     [
+      "other grid points",
+      "direct, miss of a member above u",
+      "grey dots"
+     ],
+     [
+      "range of a on the grid",
+      "−0.693 to −0.534",
+      "blue bar"
+     ],
+     [
+      "start point",
+      "(−0.693, −0.463)",
+      "black diamond"
+     ]
+    ]
+   },
+   "notes": "The grid is coarse; step 9 finds the ends with the surrogates and checks them directly.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. Why a ridge region? (Burke)",
+   "question": "Where must the quadratic surrogates of step 8b be accurate, and why not the whole box?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Step 8b replaces each simulation by a quadratic, fitted to direct simulations at sample points. Steps 9 and 10 then search with the quadratics. A quadratic is accurate only over a small enough region.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Where must it be accurate? Only where the group can fit, because the ranges lie there (grey).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Over the whole box, the quadratic of A cannot follow the bend of ln τ near the explosion limit (the curved edges). A small region around the grey set is needed.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The grey set lies at a slant to the axes. A box along a and b around it covers more than the set; a region along the ridge covers the set and less of the rest. The table gives the held-back error of the quadratics fitted in each region, with the same number of samples:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "the whole box: 100.0 % of the box; A 2.683 u, B 0.149 u, C 0.245 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "a box along a and b about the group, × 1.5: 3.5 % of the box; A 0.055 u, B 0.001 u, C 0.000 u",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "the ridge region: 2.1 % of the box; A 0.007 u, B 0.000 u, C 0.000 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The limit of step 8b is 0.1 u for the members of the group. With two parameters both small regions pass; the whole box does not. With 66 to 73 parameters a box along the axes around a slanted set is much larger than the set, and the laptop test of step 8b measures the effect on the real data.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Region",
+     "Area",
+     "held-back error A (u)",
+     "B (u)",
+     "C (u)"
+    ],
+    "rows": [
+     [
+      "the whole box",
+      "100.0 %",
+      "2.683",
+      "0.149",
+      "0.245"
+     ],
+     [
+      "a box along a and b about the group, × 1.5",
+      "3.5 %",
+      "0.055",
+      "0.001",
+      "0.000"
+     ],
+     [
+      "the ridge region",
+      "2.1 %",
+      "0.007",
+      "0.000",
+      "0.000"
+     ]
+    ]
+   },
+   "figure": "fig_region_compare.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Corners (a, b)",
+     "Style"
+    ],
+    "rows": [
+     [
+      "fits the group (linear, at the start point)",
+      "(−0.681, −0.426); (−0.693, −0.439); (−0.693, −0.511); (−0.562, −0.434); (−0.461, −0.323)",
+      "grey"
+     ],
+     [
+      "box along a and b",
+      "(−0.693, −0.558); (−0.403, −0.558); (−0.403, −0.276); (−0.693, −0.276)",
+      "dotted"
+     ],
+     [
+      "ridge region",
+      "(−0.389, −0.288); (−0.495, −0.203); (−0.693, −0.406); (−0.693, −0.601)",
+      "dashed"
+     ],
+     [
+      "edges of A, B, C",
+      "direct grid, miss/u = ±1",
+      "solid curves"
+     ]
+    ]
+   },
+   "notes": "Each region: hit-and-run samples, direct simulations, surrogate.fit (as in step 8b).",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The ridge, step 1: scale S to M (Burke)",
+   "question": "What are S_ij, width_j and M_ij, and what do they show?",
+   "lines": [
+    {
+     "kind": "head",
+     "text": "The names:"
+    },
+    {
+     "kind": "text",
+     "text": "S_ij: the sensitivity of step 7 at the start point: the change of ln τ_i per unit change of parameter j.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "width_j: the allowed width of parameter j, allowed high − allowed low (step 4): width_a = 1.5932, width_b = 1.4498.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "u_i: the uncertainty of measurement i.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "M_ij = S_ij × width_j / u_i",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "M_ij is the number of uncertainties by which the delay of i moves when parameter j crosses its whole allowed range. A large |M_ij|: measurement i fixes parameter j tightly.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "In the scaled coordinates s_j = step_j / width_j (the box has width 1 in each direction), the strip of i is −1 ≤ miss_i / u_i + M_i · s ≤ 1: its edges are perpendicular to the row M_i (the arrows), and its width is 2 / |M_i|.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A: M = (2.900 × 1.5932 / 0.1823, −2.651 × 1.4498 / 0.1823) = (25.34, −21.08); width 2 / 32.96 = 0.0607",
+     "colour": "A"
+    },
+    {
+     "kind": "eq",
+     "text": "B: M = (0.687 × 1.5932 / 0.3507, −1.157 × 1.4498 / 0.3507) = (3.12, −4.78); width 2 / 5.71 = 0.3501",
+     "colour": "B"
+    },
+    {
+     "kind": "eq",
+     "text": "C: M = (0.444 × 1.5932 / 0.1823, −0.947 × 1.4498 / 0.1823) = (3.88, −7.53); width 2 / 8.47 = 0.2362",
+     "colour": "C"
+    },
+    {
+     "kind": "text",
+     "text": "Direction of each row: A -40°, B -57°, C -63°. Rows that point nearly the same way give strips that are nearly parallel, so the grey set is longer along them than across them.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_scaled.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "A edges",
+      "M · s = ±1 − (−0.660)",
+      "solid"
+     ],
+     [
+      "B edges",
+      "M · s = ±1 − (0.840)",
+      "solid"
+     ],
+     [
+      "C edges",
+      "M · s = ±1 − (−0.840)",
+      "solid"
+     ],
+     [
+      "arrow M_A",
+      "direction (0.769, −0.639)",
+      "arrow (length not to scale)"
+     ],
+     [
+      "arrow M_B",
+      "direction (0.546, −0.838)",
+      "arrow (length not to scale)"
+     ],
+     [
+      "arrow M_C",
+      "direction (0.458, −0.889)",
+      "arrow (length not to scale)"
+     ],
+     [
+      "fits the group",
+      "(0.007, 0.025); (0.000, 0.016); (0.000, −0.034); (0.082, 0.020); (0.145, 0.096)",
+      "grey"
+     ],
+     [
+      "start point",
+      "s = (0, 0)",
+      "white circle"
+     ]
+    ]
+   },
+   "notes": "start_point.ridge_region scales S in the same way.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The ridge, step 2: the directions (Burke)",
+   "question": "Along which directions do the data fix the parameters, and what is z?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Which directions of s do the data fix, and which do they leave free? The singular value decomposition of M answers it:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "MᵀM = [[667.0, -578.4], [-578.4, 524.0]]",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "λ = (tr ± √(tr² − 4 det)) / 2 = (1191.0 ± √(1191.0² − 4 × 14999.8)) / 2 = 1178.2, 12.73",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "σ = √λ = 34.33, 3.568",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "v1 = (−0.749, 0.662), v2 = (0.662, 0.749)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "v1 (stiff): across the strips. One unit of s along v1 moves the delays by σ1 = 34.33 u (root mean square over the group): the data fix this direction tightly.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "v2 (sloppy): along the strips. One unit moves them by only σ2 = 3.568 u: the data leave this direction almost free.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "z_k = v_k · s is the coordinate of a point along direction k; z = (z_1, z_2) is the same point in the turned axes (dotted lines). The start point is z = (0, 0).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "With n parameters there are n directions, and z has n coordinates. In step 7 (all active parameters, at the published point), 31 to 32 directions of each mechanism have σ > 1.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_directions.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values",
+     "Style"
+    ],
+    "rows": [
+     [
+      "v1 (stiff)",
+      "(−0.7492, 0.6623); σ1 = 34.326",
+      "orange arrow, dotted axis"
+     ],
+     [
+      "v2 (sloppy)",
+      "(0.6623, 0.7492); σ2 = 3.5680",
+      "blue arrow, dotted axis"
+     ],
+     [
+      "strips and grey set",
+      "as on the previous slide",
+      "thin lines, grey"
+     ]
+    ]
+   },
+   "notes": "start_point.ridge_region: numpy's singular value decomposition gives the same values.",
+   "full": false
+  },
+  {
+   "step": "8a",
+   "title": "Step 8a. The ridge region (Burke)",
+   "question": "Where must the surrogates of step 8b be correct?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Along each direction k, z_k = Vt_k · (step / width). The range of z_k over the set that fits the group is two linear programs; each end is a corner of that set:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "made 1.5 × wider about the middle: z_1 −0.0186 ± 1.5 × 0.0297 = −0.0631 to 0.0259",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "z_2 0.0716 ± 1.5 × 0.0967 = −0.0735 to 0.2167",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The ridge region is this z box, cut to the allowed box: narrow across the ridge, long along it.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "End",
+     "z",
+     "Corner (a, b)",
+     "Conditions that hold with equality"
+    ],
+    "rows": [
+     [
+      "z_1 (stiff), lowest",
+      "-0.0483",
+      "(−0.5621, −0.4336)",
+      "A at its high edge and B at its high edge"
+     ],
+     [
+      "z_1 (stiff), highest",
+      "0.0110",
+      "(−0.6813, −0.4265)",
+      "A at its low edge and C at its low edge"
+     ],
+     [
+      "z_2 (sloppy), lowest",
+      "-0.0251",
+      "(−0.6931, −0.5114)",
+      "B at its high edge and a at its lowest allowed value"
+     ],
+     [
+      "z_2 (sloppy), highest",
+      "0.1684",
+      "(−0.4614, −0.3234)",
+      "A at its high edge and C at its low edge"
+     ]
+    ]
+   },
+   "figure": "fig_ridge_region.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Line or point",
+     "Where"
+    ],
+    "rows": [
+     [
+      "allowed box",
+      "−0.693 ≤ a ≤ 0.900;  −0.732 ≤ b ≤ 0.717",
+      "black frame"
+     ],
+     [
+      "start point (middle)",
+      "a = −0.6931, b = −0.4628",
+      "marker circle"
+     ],
+     [
+      "ridge region",
+      "(−0.495, −0.203); (−0.693, −0.406); (−0.693, −0.601); (−0.389, −0.288)",
+      "dashed outline (corners)"
+     ]
+    ]
+   },
+   "notes": "start_point.group_extents and ridge_region. The figure is zoomed on the region.",
+   "full": false
+  },
+  {
+   "step": "8b",
+   "title": "Step 8b. One hit-and-run step (Burke)",
+   "question": "How are the samples drawn?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why: the quadratics need direct simulations at points spread over the ridge region. Random points of the box seldom land in it: here it is 2.1 % of the box, and with many parameters almost none land in it. Hit-and-run walks inside the region, so every point it gives is usable.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Hit-and-run walks inside the region. One step from the current point p:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "p = Chebyshev centre = (−0.6253, −0.4338), radius 0.0679",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "random direction d = (−0.2643, −0.2663)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "each wall g · x ≤ h: the line p + t d leaves it at t = (h − g · p) / (g · d)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "nearest walls: t_low = −0.7011, t_high = 0.2568",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "uniform t in [t_low, t_high]: t = −0.3958 → p′ = (−0.5207, −0.3283)",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The walk keeps every 20th point after a burn-in. 15 fitted samples from one chain, 3 held back from another chain: 3 × 6 quadratic terms = 18 samples.",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_samples.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Values (a, b)",
+     "Marker"
+    ],
+    "rows": [
+     [
+      "fitted samples",
+      "(−0.671, −0.531); (−0.559, −0.425); (−0.676, −0.562); (−0.614, −0.389) …",
+      "black circles"
+     ],
+     [
+      "held-back samples",
+      "(−0.458, −0.257); (−0.501, −0.336); (−0.604, −0.431)",
+      "orange squares"
+     ],
+     [
+      "first step",
+      "(−0.625, −0.434) → (−0.521, −0.328)",
+      "blue cross and line"
+     ]
+    ]
+   },
+   "notes": "surrogate.hit_and_run; the first step uses the same random numbers as the code (seed 8).",
+   "full": false
+  },
+  {
+   "step": "8b",
+   "title": "Step 8b. The quadratic surrogates and their held-back error",
+   "question": "Is the surrogate accurate enough?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why a quadratic: the linear model of Part 2 is a straight line and misses the bend of ln τ. A quadratic follows the bend inside the small ridge region. The held-back samples test this.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each measurement gets one quadratic in x = (p − centre) / half-width of the allowed box:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "ln τ ≈ c + b₁x₁ + b₂x₂ + A₁₁x₁² + 2A₁₂x₁x₂ + A₂₂x₂²",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The coefficients are a least-squares fit to the directly simulated ln τ of the fitted samples.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "A (Burke): c = −4.6041, b = (6.026, −5.153), A₁₁ = 4.145, A₁₂ = −3.420, A₂₂ = 2.959",
+     "colour": "A"
+    },
+    {
+     "kind": "head",
+     "text": "Check at the held-back sample with the largest error:"
+    },
+    {
+     "kind": "eq",
+     "text": "x = (−0.7585, −0.4538)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "−4.6041 + 6.026 ×−0.7585 − 5.153 ×−0.4538 + 4.145 ×−0.7585² − 6.839 ×−0.7585×−0.4538 + 2.959 ×−0.4538² = −6.1966",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "direct ln τ = −6.1978;  error = 0.0012 = 0.007 u  (limit 0.1 u)",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "Group",
+     "held-back error A (u)",
+     "B (u)",
+     "C (u)"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "ABC",
+      "0.007",
+      "0.000",
+      "0.000"
+     ],
+     [
+      "Glarborg 2018",
+      "ABC",
+      "0.009",
+      "0.000",
+      "0.000"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "AB",
+      "0.100",
+      "0.007",
+      "0.004"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "surrogate.fit and surrogate.evaluate. A measurement outside the group does not need the 0.1 u limit.",
+   "full": false
+  },
+  {
+   "step": "9",
+   "title": "Step 9. One end of a verified range (Burke)",
+   "question": "What is the lowest value of a that fits the group?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why: an end of the k range is the lowest (or highest) value of a parameter at which every member of the group fits. With the surrogates, each end is one small optimisation; direct simulation then checks it.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Lowest a such that every surrogate miss of the group is within u (SLSQP from several starts):",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "min a  subject to  |q_i(a, b) − ln τ_meas,i| ≤ u_i  for i in the group, (a, b) in the box",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "Burke low end: a = −0.6931, b = −0.4628 (changes)",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "surrogate misses there: A −0.650 u, B 0.840 u, C −0.840 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "C is closest to its edge (−0.840 u); a is at its allowed limit, so the allowed range holds this end.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "direct simulation there: A −0.660 u, B 0.840 u, C −0.840 u",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Every measurement of the group fits in direct simulation, so the end is verified. An end that does not fit moves toward the start point until it fits.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "absolute: ln k0(Ar) = 35.3568 −0.6931 = 34.6636",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "9",
+   "title": "Step 9. The verified ranges of the three mechanisms",
+   "question": "What is each verified range, and what holds its ends?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "An end where a parameter is at its allowed limit comes from the allowed range, not only from the data (check 2 of step 9). An end outside the ridge region uses the surrogate where it was not fitted: the full workflow then makes the region larger and samples again. The GRI ends need this.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "ln k0(Ar) range",
+     "ln k range",
+     "direct miss/u at a low (A, B, C)",
+     "at a high"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "34.6636 (a at its allowed limit) to 34.8909",
+      "24.0739 (a at its allowed limit) to 24.2545",
+      "−0.66, 0.84, −0.84",
+      "0.89, 0.83, −0.99"
+     ],
+     [
+      "Glarborg 2018",
+      "34.6695 to 34.9395",
+      "24.0881 to 24.2867",
+      "−1.00, 0.85, −0.85",
+      "0.86, 0.86, −0.99"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "34.8371 (outside the ridge region) to 35.6245 (outside the ridge region)",
+      "24.3028 (outside the ridge region) to 25.3007 (b at its allowed limit, outside the ridge region)",
+      "−0.13, 0.99, −1.48",
+      "0.98, 0.06, −3.49"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "In the example the ranges are searched with the quadratic surrogates of step 8b; the ends are simulated directly. A measurement outside the group (GRI A) may miss at the ends.",
+   "full": false
+  },
+  {
+   "step": "10",
+   "title": "Step 10. Proven ranges",
+   "question": "Which values can surely not fit?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why: the search of step 9 can stop before the true end, and the surrogate has an error. Step 10 gives a range that surely contains every value that fits.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The surrogate has an error. The proven range widens each u by the held-back error e_i:",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "|q_i(a, b) − ln τ_meas,i| ≤ u_i + e_i",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "No value outside this range can fit the group, as long as the true error is at most e_i.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "In two parameters, the outer bound is found directly. In 66 to 73 parameters, step 10 solves a convex relaxation that is sure to contain the range.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "Each verified range lies inside its proven range.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "GRI: the ends lie outside the ridge region, where the surrogate was not fitted. These proven ranges hold only after step 9 makes the region larger and step 8b samples it again.",
+     "colour": "A"
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "ln k0(Ar) proven",
+     "ln k proven",
+     "widened limits u + e (group)"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "34.6636 to 34.9035",
+      "24.0738 to 24.2619",
+      "0.182 + 0.001, 0.351 + 0.000, 0.182 + 0.000"
+     ],
+     [
+      "Glarborg 2018",
+      "34.6636 to 34.9538",
+      "24.0853 to 24.2948",
+      "0.182 + 0.002, 0.351 + 0.000, 0.182 + 0.000"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "34.8261 to 35.8949",
+      "24.2938 to 25.3007",
+      "0.182 + 0.018, 0.351 + 0.002"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "11",
+   "title": "Step 11. The overlap of the mechanisms",
+   "question": "Which values fit in every mechanism?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "Why: each mechanism gives its own range. The values that every mechanism allows are the overlap.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "At a value in the overlap, every mechanism fits every measurement of its group, each with its own value of the other parameter.",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "overlap = [highest low end, lowest high end]",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "ln k0(Ar): max(34.6636, 34.6695, 34.8371) = 34.8371;  min(34.8909, 34.9395, 35.6245) = 34.8909 → 34.8371 to 34.8909",
+     "colour": null
+    },
+    {
+     "kind": "eq",
+     "text": "ln k: max(24.0739, 24.0881, 24.3028) = 24.3028;  min(24.2545, 24.2867, 25.3007) = 24.2545 → empty (gap 0.0483)",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": "fig_overlap.png",
+   "drawn": {
+    "header": [
+     "Drawn",
+     "Range",
+     "Mark"
+    ],
+    "rows": [
+     [
+      "ln k0(Ar), H + O2 + M: Burke",
+      "34.6636 to 34.8909",
+      "bar"
+     ],
+     [
+      "ln k0(Ar), H + O2 + M: Glarborg",
+      "34.6695 to 34.9395",
+      "bar"
+     ],
+     [
+      "ln k0(Ar), H + O2 + M: GRI",
+      "34.8371 to 35.6245",
+      "bar"
+     ],
+     [
+      "ln k0(Ar), H + O2 + M: overlap",
+      "34.8371 to 34.8909",
+      "black bar"
+     ],
+     [
+      "ln k, H + O2 → O + OH: Burke",
+      "24.0739 to 24.2545",
+      "bar"
+     ],
+     [
+      "ln k, H + O2 → O + OH: Glarborg",
+      "24.0881 to 24.2867",
+      "bar"
+     ],
+     [
+      "ln k, H + O2 → O + OH: GRI",
+      "24.3028 to 25.3007",
+      "bar"
+     ],
+     [
+      "ln k, H + O2 → O + OH: overlap",
+      "empty",
+      "black bar"
+     ]
+    ]
+   },
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "12",
+   "title": "Step 12. The report",
+   "question": "What does the report say for each mechanism?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The report gives, for each mechanism, the group, each measurement outside it with its miss at the start point, and the verified range of each parameter.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "For ln k of H + O2 → O + OH, it also gives the Nagy 2015 range at 1000 K: 24.188 to 25.280.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "No uncertainty is changed: a measurement that does not fit stays in the data and is listed.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Mechanism",
+     "Group",
+     "Outside the group (miss at the start point)",
+     "ln k0(Ar) verified",
+     "ln k verified",
+     "Ends not set by the data alone"
+    ],
+    "rows": [
+     [
+      "Burke H2",
+      "ABC",
+      "none",
+      "34.664 to 34.891",
+      "24.074 to 24.255",
+      "a at its allowed limit"
+     ],
+     [
+      "Glarborg 2018",
+      "ABC",
+      "none",
+      "34.670 to 34.939",
+      "24.088 to 24.287",
+      "none"
+     ],
+     [
+      "GRI-Mech 3.0",
+      "AB",
+      "C: −2.75 u",
+      "34.837 to 35.624",
+      "24.303 to 25.301",
+      "b at its allowed limit; outside the ridge region"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "",
+   "full": false
+  },
+  {
+   "step": "0",
+   "title": "B2BDC and k_ranges: the same idea",
+   "question": "How does this workflow relate to the B2BDC notebook?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "B2BDC (Frenklach and co-workers): the feasible set is every parameter point of the prior box where each model prediction is inside the bounds of its measurement. The result is the range of a quantity over that set, as an inner bound (a point that is found and checked) and an outer bound (a proof by a semidefinite program).",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "k_ranges uses the same idea:",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "the set that fits the group = the feasible set; the allowed box = the prior box;",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "step 9 (verified ranges) = the inner bound; step 10 (proven ranges) = the outer bound;",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "the quadratics of step 8b with their held-back error = the surrogate models with their fit error.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The notebook (Prometheus/.../B2BDC/b2bdc copy 3.ipynb) works this for Herzler 2009 with 2 parameters and surrogates of degree 4, and solves the sum-of-squares certificate with CVXPY (CLARABEL).",
+     "colour": null
+    }
+   ],
+   "table": null,
+   "figure": null,
+   "drawn": null,
+   "notes": "The notebook settings N_TOP and POLY_DEGREE are read from the notebook file.",
+   "full": false
+  },
+  {
+   "step": "0",
+   "title": "Why not the B2BDC notebook as it is?",
+   "question": "What in this problem does the notebook not handle?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "The notebook is right for a small problem. These data differ in three ways, and each one forces a change. The mathematics of the bounds stays the same.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The notebook can still serve as an independent check of step 10 on this two-parameter example (not done yet).",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Item",
+     "B2BDC notebook",
+     "k_ranges",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Data that conflict",
+      "consistency measure C_D < 0: widen every u (or each u by its own amount: vector consistency)",
+      "the largest group of single measurements; no u changes; the report lists the others with their miss",
+      "your decision: report the data as they are"
+     ],
+     [
+      "Where the surrogate holds",
+      "the whole prior box",
+      "the ridge region of the group",
+      "held-back error of A in this example: whole box 2.683 u, ridge region 0.007 u (limit 0.1 u)"
+     ],
+     [
+      "Parameters",
+      "2",
+      "66 to 73 active in each mechanism",
+      "terms of one surrogate at 73 parameters: degree 4 1,353,275; degree 2 2,775"
+     ],
+     [
+      "Outer bound (step 10)",
+      "sum-of-squares certificate of degree 4",
+      "S-procedure for quadratics (degree 2)",
+      "size of the positive semidefinite matrix at 73 parameters: degree 4 2,775 rows; degree 2 74 rows"
+     ],
+     [
+      "Which data to leave out",
+      "Lagrange multipliers name the measurements in conflict; remove one, solve again",
+      "one mixed-integer program per round picks the whole group",
+      "removal one at a time does not promise the largest group, and each removal needs a new solve (laptop test: left out of 650: Burke 237, Glarborg 230, GRI 230)"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "Counts: a polynomial of degree d in n parameters has C(n + d, d) terms; a degree-4 certificate uses a basis of C(n + 2, 2) monomials, a quadratic one n + 1.",
+   "full": false
+  },
+  {
+   "step": "0",
+   "title": "Sources. The parts of the walk",
+   "question": "Where does each part of the walk come from?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "No single published method does the walk of step 8a. Each of its parts is a published method.",
+     "colour": null
+    },
+    {
+     "kind": "text",
+     "text": "The pull arrows of the round slides are a picture of one measurement. The program uses all the strips together.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Part of the walk",
+     "Published method",
+     "Sources"
+    ],
+    "rows": [
+     [
+      "The pull: move along or against S by (|miss| − u) / |S|",
+      "Orthogonal projection onto a strip |miss + S · d| ≤ u: the relaxation method for linear inequalities (a relative of Kaczmarz's method)",
+      "Kaczmarz 1937, Bull. Int. Acad. Pol. Sci. Lett. A 35, 355–357; Agmon 1954, Canad. J. Math. 6, 382–392; Motzkin and Schoenberg 1954, Canad. J. Math. 6, 393–404"
+     ],
+     [
+      "A linear step inside the trust region, a check by direct simulation, new S at the new point",
+      "Sequential linear programming; for least squares, the Levenberg–Marquardt method",
+      "Griffith and Stewart 1961, Management Sci. 7, 379–392; Levenberg 1944, Quart. Appl. Math. 2, 164–168; Marquardt 1963, J. SIAM 11, 431–441"
+     ],
+     [
+      "The largest group: one switch for each measurement in a mixed-integer program",
+      "The maximum feasible subsystem problem (NP-hard). The first integer programs for it minimized the misclassified points of a linear classifier",
+      "Ibaraki and Muroga 1970, IEEE Trans. Syst. Sci. Cybern. 6, 53–62; Liittschwager and Wang 1978, Management Sci. 24, 1515–1525; Amaldi and Kann 1995, Theor. Comput. Sci. 147, 181–210; Chinneck 2001, INFORMS J. Comput. 13, 210–223"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "Each citation was checked against a bibliographic record (journal, volume, pages) on 2026-11-25.",
+   "full": false
+  },
+  {
+   "step": "0",
+   "title": "Sources. Kinetics methods that use S",
+   "question": "Which combustion methods are near the walk?",
+   "lines": [
+    {
+     "kind": "text",
+     "text": "These methods use the sensitivities S, the prior box or the bound |miss| ≤ u. None of them walks to the largest group with a direct-simulation check of each step.",
+     "colour": null
+    }
+   ],
+   "table": {
+    "header": [
+     "Method",
+     "What it shares with step 8a",
+     "What it does differently",
+     "Sources"
+    ],
+    "rows": [
+     [
+      "Solution mapping (GRI-Mech)",
+      "S picks the parameters; the prior box",
+      "fits algebraic surrogates of each response, then optimizes on the surrogates",
+      "Frenklach, Wang and Rabinowitz 1992, Prog. Energy Combust. Sci. 18, 47–73"
+     ],
+     [
+      "B2BDC and its consistency measure",
+      "the bound |miss| ≤ u; the prior box",
+      "tests if the whole dataset is consistent; Lagrange multipliers name the data in conflict",
+      "Frenklach, Packard, Seiler and Feeley 2004, Int. J. Chem. Kinet. 36, 57–66; Feeley, Seiler, Packard and Frenklach 2004, J. Phys. Chem. A 108 (44)"
+     ],
+     [
+      "B2BDC vector consistency measure",
+      "the goal: the most data that fit together",
+      "finds the fewest bounds to widen; works on surrogates",
+      "Hegde, Li, Oreluk, Packard and Frenklach 2018, SIAM/ASA J. Uncertain. Quantif. 6, 429–456"
+     ],
+     [
+      "MUM-PCE",
+      "S at the published point",
+      "least squares to all data; the uncertainty of the result",
+      "Sheen and Wang 2011, Combust. Flame 158, 2358–2374"
+     ],
+     [
+      "Optima++ (Turányi group)",
+      "direct simulation; prior bounds from direct measurements",
+      "minimizes an error function over all data",
+      "Turányi et al. 2012, Int. J. Chem. Kinet. 44, 284–302; Varga et al. 2015, Proc. Combust. Inst. 35, 589–596"
+     ]
+    ]
+   },
+   "figure": null,
+   "drawn": null,
+   "notes": "Each citation was checked against a bibliographic record on 2026-11-25. The pages of Feeley et al. 2004 were not found in the records, so the slide gives the volume and the issue only. Frenklach 1984 (Combust. Flame 58) was not found in the records, so the slide leaves it out.",
+   "full": false
+  }
+ ]
+}

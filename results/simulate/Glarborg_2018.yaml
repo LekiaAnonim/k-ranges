@@ -244,4 +244,4 @@ reactions:
 - equation: H2O + O2 <=> H + OH + O2
   rate-constant: {A: 9.15e+24, b: -3.322, Ea: 505385360.0}
 extensions:
-- {type: python, name: falloff_rate}
+- {type: python, name: minimal.falloff_rate}

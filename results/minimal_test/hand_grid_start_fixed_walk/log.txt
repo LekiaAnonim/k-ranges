@@ -1,0 +1,56 @@
+steps 8.2, 9, 10; mechanisms: Burke H2, Glarborg 2018, GRI-Mech 3.0; active limit 0.1; results of steps 8 to 10 in /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal_test/hand_grid_start_fixed_walk; 8 simulation workers
+=== step 8, part 2: the walk to the corners (19:29:00 UTC)
+Burke H2: 2 active parameters, 3 measurements in the group
+Burke H2:  parameter 0 low corner 34.6649: 6 rounds, 45 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:  parameter 0 high corner 34.9036: 12 rounds, 90 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:  parameter 1 low corner 24.0747: 6 rounds, 45 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:  parameter 1 high corner 24.2607: 10 rounds, 75 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2: 4 corners in 6 s with 255 direct simulations
+Glarborg 2018: 2 active parameters, 3 measurements in the group
+Glarborg 2018:  parameter 0 low corner 34.6636: 10 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 0 high corner 34.9542: 14 rounds, 72 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 1 low corner 24.0855: 10 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:  parameter 1 high corner 24.2939: 12 rounds, 57 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018: 4 corners in 4 s with 213 direct simulations
+GRI-Mech 3.0: 2 active parameters, 2 measurements in the group
+GRI-Mech 3.0:  parameter 0 low corner 34.6938: 28 rounds, 118 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 35.8517: 8 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 24.2050: 26 rounds, 108 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 25.2995: 8 rounds, 42 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 4 corners in 6 s with 310 direct simulations
+=== step 8, part 2: the walk to the corners: ended in 23 s
+=== step 9: the verified range (19:29:22 UTC)
+Burke H2: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6649        34.9036
+     ln k H + O2 <=> O + OH       24.0747        24.2619
+Glarborg 2018: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6636        34.9542
+     ln k H + O2 <=> O + OH       24.0855        24.2950
+GRI-Mech 3.0: 5 of 5 points fit the whole group in direct simulation
+     kind               key  verified_low  verified_high
+ln k0(Ar)    H + O2 <=> HO2       34.6938        35.8517
+     ln k H + O2 <=> O + OH       24.2038        25.2995
+=== step 9: the verified range: ended in 7 s
+=== step 10: the proven range (19:29:30 UTC)
+Burke H2: 18 points (3 held back) x 3 measurements in 6 s
+Burke H2: epsilon / u: median 0.009, largest 0.653
+Burke H2: the ranges are proven; parameters with a face that fails: 0 of 2
+     kind               key  proven_low  verified_low  verified_high  proven_high failed_faces
+ln k0(Ar)    H + O2 <=> HO2     34.6636       34.6649        34.9036      34.9568             
+     ln k H + O2 <=> O + OH     24.0668       24.0747        24.2619      24.2899             
+Glarborg 2018: 18 points (3 held back) x 3 measurements in 1 s
+Glarborg 2018: epsilon / u: median 0.017, largest 0.779
+Glarborg 2018: the ranges are proven; parameters with a face that fails: 0 of 2
+     kind               key  proven_low  verified_low  verified_high  proven_high failed_faces
+ln k0(Ar)    H + O2 <=> HO2     34.6636       34.6636        34.9542      35.0269             
+     ln k H + O2 <=> O + OH     24.0719       24.0855        24.2950      24.3347             
+GRI-Mech 3.0: 18 points (3 held back) x 2 measurements in 2 s
+GRI-Mech 3.0: epsilon / u: median 5.242, largest 8.761
+GRI-Mech 3.0: the ranges are NOT proven; parameters with a face that fails: 1 of 2
+     kind               key  proven_low  verified_low  verified_high  proven_high   failed_faces
+ln k0(Ar)    H + O2 <=> HO2     34.6636       34.6938        35.8517      36.0440               
+     ln k H + O2 <=> O + OH     24.3031       24.2038        25.2995      25.3007 high (optimal)
+=== step 10: the proven range: ended in 10 s
+=== done (2026-12-04 19:29:39 UTC)
