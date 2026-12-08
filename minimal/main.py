@@ -18,7 +18,6 @@ its step. The step modules have the computation only. run.py runs the drivers fr
 | 10 | write_proven_ranges | proven_range.py | <out>/<mechanism>_proven.csv, _region.npz |
 """
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cantera as ct
@@ -225,7 +224,7 @@ def screen_sensitivities(names):
 def find_largest_group(names, active_limit, out, parameter_rows=None, measurement_rows=None):
     """Step 8, part 1: the largest group of measurements that fit together, and the start point."""
     out.mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor(max_workers=fit_test.WORKERS) as pool:
+    with fit_test.simulation_pool() as pool:
         for name in names:
             problem = pr.problem_of(name, parameter_rows, measurement_rows, active_limit)
             print(f"{name}: {len(problem.rows)} active parameters, {len(problem.u)} measurements", flush=True)
@@ -240,7 +239,7 @@ def find_largest_group(names, active_limit, out, parameter_rows=None, measuremen
 
 def walk_to_all_corners(names, out):
     """Step 8, part 2: the low and the high corner of each active parameter, by a walk from the start point."""
-    with ProcessPoolExecutor(max_workers=fit_test.WORKERS) as pool:
+    with fit_test.simulation_pool() as pool:
         for name in names:
             problem, start = walk_to_corners.group_problem(name, out)
             start_miss = pr.misses(pool, problem, start)[0]
@@ -266,7 +265,7 @@ def walk_to_all_corners(names, out):
 
 def write_verified_ranges(names, out):
     """Step 9: the verified range of each active parameter, from the start point and the corners."""
-    with ProcessPoolExecutor(max_workers=fit_test.WORKERS) as pool:
+    with fit_test.simulation_pool() as pool:
         for name in names:
             problem, start = walk_to_corners.group_problem(name, out)
             corners = np.load(out / f"{problem.stem}_corners.npz")["corner"]
@@ -283,7 +282,7 @@ def write_verified_ranges(names, out):
 
 def write_proven_ranges(names, out):
     """Step 10: the proven range of each active parameter in a region about the verified ranges."""
-    with ProcessPoolExecutor(max_workers=fit_test.WORKERS) as pool:
+    with fit_test.simulation_pool() as pool:
         for name in names:
             problem, _ = walk_to_corners.group_problem(name, out)
             verified = pd.read_csv(out / f"{problem.stem}_verified.csv")

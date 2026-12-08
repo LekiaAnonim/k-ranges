@@ -43,7 +43,8 @@ simulations gives the true answer.
 | `main.py` | one driver for each step: it reads the files, calls the step module and writes the files |
 | `run.py` | it reads a job file and runs the drivers from `from_step` to `to_step` |
 | `jobs/` | example job files |
-| `run_minimal.slurm` | it submits `run.py` with one job file to Slurm |
+| `run_minimal.slurm` | it submits `run.py` with one job file to Slurm, on one node |
+| `run_minimal_mpi.slurm` | it submits `run.py` with one job file to Slurm, over more than one node (MPI) |
 
 The step modules have the computation only. The steps are 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk), 9
 and 10. Step 8 means 8.1 and 8.2. Each step reads the files of the steps before it. Thus a run can start at a step
@@ -83,6 +84,20 @@ For a new job, copy a job file and change its values. For example, `from_step: 9
 `run_minimal.slurm` gives the job file to `run.py`. Its head gives the Slurm settings (32 cores, 64 GB, 2 days).
 Add the partition of your cluster there. The job runs one simulation process on each core of the job.
 
+**More than one node.** A pool of processes (`executor: process`) uses only the node of `run.py`, thus a job with more
+nodes leaves the other nodes without work. With `executor: mpi`, the pool is the `MPIPoolExecutor` of `mpi4py`, and
+each rank of the MPI job on each node is a simulation process. `run_minimal_mpi.slurm` starts the job:
+
+```
+sbatch minimal/run_minimal_mpi.slurm minimal/jobs/hydrogen_mpi.yaml
+```
+
+The environment needs `mpi4py`, built with the MPI of the cluster (the head of the script gives an example). Every
+rank reads the job file when it starts, thus the script sets `K_RANGES_JOB` before `srun`. `run.py` stops when this
+variable names another job file, and when a job under `mpi4py.futures` has `executor: process`. The nodes
+share only the simulations. The mixed-integer programs of step 8.1 and the relaxation of step 10 run on
+the node of rank 0.
+
 The jobs in `jobs/`:
 
 | Job file | Job |
@@ -90,6 +105,7 @@ The jobs in `jobs/`:
 | `hydrogen.yaml` | steps 1 to 10 for every mechanism of the hydrogen study |
 | `gri_from_step_8.yaml` | the laptop test: steps 8 to 10 for GRI-Mech 3.0, with an active limit of 5 (10 active parameters) |
 | `hand_example.yaml` | the hand-worked example: steps 8 to 10, parameters 25 and 35, measurements 262, 542 and 214 |
+| `hydrogen_mpi.yaml` | `hydrogen.yaml` over more than one node (`executor: mpi`), for `run_minimal_mpi.slurm` |
 
 The hand-worked example (two parameters, three measurements):
 
@@ -119,7 +135,8 @@ file must give them, directly or through `base:`. The other sections have defaul
 | `selected_mechanisms` | the mechanisms of steps 1 and 5 to 10 | `all`, or a list of names of the section `mechanisms`. Steps 2, 3 and 4 always do every mechanism. |
 | `results` | the folder of the results of every step | a path. Steps 1 to 7 write files with fixed names, thus each study needs its own folder. |
 | `out` | the folder of steps 8 to 10, in `results` | a name |
-| `workers` | the simulation processes | `auto` (the cores of the Slurm job; outside Slurm, every core but 2), or a number |
+| `executor` | the pool of simulation processes | `process`: processes on the node of `run.py`. `mpi`: the ranks of an MPI job, on one or more nodes (below). |
+| `workers` | the simulation processes of `process` | `auto` (the cores of the Slurm job; outside Slurm, every core but 2), or a number. With `mpi`, every rank but rank 0 is a simulation process. |
 
 Steps 1 to 7 cost about 187,000 simulations for each mechanism, most of them in step 7.
 

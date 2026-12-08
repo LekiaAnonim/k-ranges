@@ -4,6 +4,7 @@ run:
   selected_mechanisms: all
   results: results
   out: minimal
+  executor: process
   workers: auto
 
 system:

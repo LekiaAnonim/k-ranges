@@ -2,8 +2,8 @@
 
 A job file (YAML) gives the job. minimal/jobs/hydrogen.yaml has every key with its value for the hydrogen study, and
 minimal/README.md ("The keys of a job file") gives the meaning of each key and its possible values. The sections:
-  run            the steps, the mechanisms of steps 1 and 5 to 10, the folder of the results and the number of
-                 simulation processes
+  run            the steps, the mechanisms of steps 1 and 5 to 10, the folder of the results, and the pool of
+                 simulation processes (on one node, or over the nodes of an MPI job)
   system         the name, the folder of the ChemKED files, the bath gases and the ATcT ID of each species (step 3)
   mechanisms     each mechanism of the study, with its Prometheus ID and, when there is one, a local Cantera file
   experiments    the pairs (experiment type, apparatus kind) that step 1 keeps
@@ -39,10 +39,13 @@ VARIABLE = "K_RANGES_JOB"
 # models. Thus these pairs are possible in ChemKED (PYKED_SCHEMA) but not in this code yet.
 SIMULATED = {("ignition delay", "shock tube")}
 
+# process: a pool of processes on the node of run.py. mpi: the MPIPoolExecutor of mpi4py over the ranks of an MPI
+# job, on one or more nodes (fit_test.simulation_pool).
+EXECUTORS = ("process", "mpi")
 STUDY_SECTIONS = ("system", "mechanisms", "experiments")
 DEFAULTS = {
     "run": {"from_step": "1", "to_step": "10", "selected_mechanisms": "all", "results": "results", "out": "minimal",
-            "workers": "auto"},
+            "executor": "process", "workers": "auto"},
     "measurements": {"temperature_K": [None, None], "pressure_atm": [None, None], "uncertainty_sigmas": 2.0,
                      "low_temperature_limit_K": 1000.0, "left_out": []},
     "parameters": {"anchor_count": 3, "allowed_factor": 2.0, "fcent_margin": 0.2, "fcent_limits": [0.05, 1.0]},
@@ -93,6 +96,8 @@ def checked(given, source):
         job[section].update(values or {})
     for key in ("from_step", "to_step"):
         job["run"][key] = str(job["run"][key])               # YAML reads 8.1 as a number and "8.1" as text
+    if job["run"]["executor"] not in EXECUTORS:
+        stop(f"run.executor is {job['run']['executor']}; it must be one of {', '.join(EXECUTORS)}")
 
     system = given["system"]
     if set(system) != SYSTEM_KEYS:

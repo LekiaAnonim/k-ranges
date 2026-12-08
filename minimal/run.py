@@ -17,10 +17,12 @@ folders of the results record the jobs that made them.
 
 usage (from k_ranges):  python -m minimal.run JOB_FILE
   example:              python -m minimal.run minimal/jobs/hydrogen.yaml
-Slurm:                  sbatch minimal/run_minimal.slurm JOB_FILE
+Slurm, one node:        sbatch minimal/run_minimal.slurm JOB_FILE
+Slurm, several nodes:   sbatch minimal/run_minimal_mpi.slurm JOB_FILE   (with run.executor: mpi in the job file)
 """
 import argparse
 import os
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,14 +69,28 @@ def step_call(step, job, main, measurements):
 
 def run(job_file):
     # The steps read the job when Python imports them, and the simulation processes inherit the environment. Thus
-    # the variable comes first, and the steps are imported after it.
+    # the variable comes first, and the steps are imported after it. The ranks of an MPI job start before this
+    # function, thus run_minimal_mpi.slurm sets the variable before srun, and it must name this job file.
+    given = os.environ.get("K_RANGES_JOB")
+    if given and Path(given).resolve() != Path(job_file).resolve():
+        raise SystemExit(f"K_RANGES_JOB is {given}, but the job file is {job_file}: the simulation processes would "
+                         "read another job")
     os.environ["K_RANGES_JOB"] = str(Path(job_file).resolve())
-    from minimal import fit_test, job, main, measurements
+    from minimal import job                      # job.py imports no step, thus it can check the pool first
+
+    if job.setting("run", "executor") == "mpi" and not given:
+        raise SystemExit("run.executor is mpi: set K_RANGES_JOB to the job file before srun, thus every rank reads "
+                         "the same job (minimal/run_minimal_mpi.slurm does this)")
+    if job.setting("run", "executor") == "process" and "mpi4py.futures" in sys.modules:
+        raise SystemExit("the job started under mpi4py.futures, but run.executor is process: the other ranks would "
+                         "do nothing. Set run.executor to mpi in the job file.")
+    from minimal import fit_test, main, measurements
 
     steps = steps_between(job.setting("run", "from_step"), job.setting("run", "to_step"))
     began_utc = datetime.now(timezone.utc)
     record = yaml.safe_dump({"job_file": str(job.FILE), "started_utc": f"{began_utc:%Y-%m-%d %H:%M:%S}",
-                             "simulation_workers": fit_test.WORKERS, "steps": steps,
+                             "executor": job.setting("run", "executor"), "simulation_workers": fit_test.WORKERS,
+                             "steps": steps,
                              **{key: (list(map(list, value)) if key == "experiments" else value)
                                 for key, value in job.JOB.items()}},
                             sort_keys=False, allow_unicode=True)
@@ -84,12 +100,15 @@ def run(job_file):
         job.OUT.mkdir(parents=True, exist_ok=True)
         (job.OUT / "job.yaml").write_text(record)
     print(f"job {job.FILE}:\n{record}", flush=True)
-    for step in steps:
-        driver, *driver_arguments = step_call(step, job, main, measurements)
-        print(f"=== {TITLES[step]} ({datetime.now(timezone.utc):%H:%M:%S} UTC)", flush=True)
-        began = time.perf_counter()
-        driver(*driver_arguments)
-        print(f"=== {TITLES[step]}: ended in {time.perf_counter() - began:.0f} s", flush=True)
+    try:
+        for step in steps:
+            driver, *driver_arguments = step_call(step, job, main, measurements)
+            print(f"=== {TITLES[step]} ({datetime.now(timezone.utc):%H:%M:%S} UTC)", flush=True)
+            began = time.perf_counter()
+            driver(*driver_arguments)
+            print(f"=== {TITLES[step]}: ended in {time.perf_counter() - began:.0f} s", flush=True)
+    finally:
+        fit_test.close_pool()                    # the MPI pool, when there is one
     print(f"=== done ({datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC)", flush=True)
 
 

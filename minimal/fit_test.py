@@ -10,6 +10,7 @@ values of some parameters), fits and excess (the fit test and the total excess, 
 Run simulate.py first. This step writes results/fit_test/<mechanism>.csv, one row per measurement.
 run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 6 and to_step: 6 in the job file
 """
+import contextlib
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -38,7 +39,53 @@ def worker_count():
     return max(1, usable - 2)
 
 
-WORKERS = worker_count() if job.setting("run", "workers") == "auto" else int(job.setting("run", "workers"))
+def mpi_worker_count():
+    """Return the number of MPI worker processes: every rank of the job but rank 0, which runs run.py. The job must
+    start with python -m mpi4py.futures (run_minimal_mpi.slurm), else the ranks are not workers."""
+    try:
+        from mpi4py import MPI
+    except ImportError:
+        raise SystemExit("run.executor is mpi, but this Python environment has no mpi4py (minimal/README.md, more "
+                         "than one node)")
+    ranks = MPI.COMM_WORLD.Get_size()
+    if ranks < 2:
+        raise SystemExit("run.executor is mpi, but the job has only one MPI rank. Start it with "
+                         "srun python -m mpi4py.futures -m minimal.run JOB_FILE (minimal/run_minimal_mpi.slurm).")
+    return ranks - 1
+
+
+EXECUTOR = job.setting("run", "executor")
+if EXECUTOR == "mpi":
+    WORKERS = mpi_worker_count()
+else:
+    WORKERS = worker_count() if job.setting("run", "workers") == "auto" else int(job.setting("run", "workers"))
+
+_mpi_pool = None                                   # the MPI pool of the job, made one time (simulation_pool)
+
+
+def simulation_pool(workers=None):
+    """Return the pool of simulation processes, for a with statement.
+    run.executor process: a ProcessPoolExecutor with workers (default WORKERS) processes on this node. The with
+    statement ends the processes.
+    run.executor mpi: the MPIPoolExecutor of mpi4py over every other rank of the job, on every node of the job. It is
+    made one time and used by every step. The with statement does not end it; close_pool() ends it at the end of
+    the job. MPIPoolExecutor.map has the same arguments as ProcessPoolExecutor.map."""
+    global _mpi_pool
+    if EXECUTOR != "mpi":
+        return ProcessPoolExecutor(max_workers=workers or WORKERS)
+    if _mpi_pool is None:
+        from mpi4py.futures import MPIPoolExecutor
+        _mpi_pool = MPIPoolExecutor()
+    return contextlib.nullcontext(_mpi_pool)
+
+
+def close_pool():
+    """End the MPI pool of the job, when there is one."""
+    global _mpi_pool
+    if _mpi_pool is not None:
+        _mpi_pool.shutdown()
+        _mpi_pool = None
+
 
 _loaded = {}                                       # the mechanisms of this process, loaded one time
 
@@ -67,7 +114,7 @@ def misses(name, measurements, point=None, workers=WORKERS):
     """Return measurements with the simulated delay, the status, the miss (ln) and the miss in uncertainties of each,
     at a point of the parameters (None: the published point) in one mechanism."""
     chunks = np.array_split(measurements.index.to_numpy(), workers)
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with simulation_pool(workers) as pool:
         parts = pool.map(simulate_rows, [name] * workers, [point] * workers,
                          [measurements.loc[chunk] for chunk in chunks])
         results = pd.DataFrame([r for part in parts for r in part]).set_index("row")

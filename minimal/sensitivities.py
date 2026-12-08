@@ -9,14 +9,13 @@ linear_change = S × (allowed_high − allowed_low) / uncertainty_2sigma
 For one parameter, largest_linear_change is the largest |linear_change| over the points.
 A parameter is active when largest_linear_change > ACTIVE_LIMIT.
 
-The simulations run in fit_test.WORKERS processes, and each process loads each mechanism one time.
+The simulations run in the pool of fit_test.simulation_pool, and each process loads each mechanism one time.
 The later steps use active_rows (the active parameters of a mechanism) and forward_sensitivities (S by forward
 differences, with the same steps h, at any point).
 Run fit_test.py first. This step writes results/sensitivities/<mechanism>.npz (the parameters, the measurements, the
 forward, backward and central sensitivities and linear_change) and <mechanism>_screening.csv, one row per parameter.
 run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 7 and to_step: 7 in the job file
 """
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -45,7 +44,7 @@ def perturbed_delays(name, parameters, measurements, workers=fit_test.WORKERS):
     delays = {+1: np.full((len(own), len(measurements)), np.nan), -1: np.full((len(own), len(measurements)), np.nan)}
     status, seconds = [], []
     position = {row: i for i, row in enumerate(measurements.index)}
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with fit_test.simulation_pool(workers) as pool:
         results = pool.map(fit_test.simulate_rows, [name] * len(tasks), [t[2] for t in tasks], [t[3] for t in tasks])
         for (j, sign, _, _), part in zip(tasks, results):
             for r in part:
