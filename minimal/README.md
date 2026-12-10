@@ -397,6 +397,13 @@ radius becomes half as large. After some rejections, the radius is smaller than 
 central differences.
 - Evidence: in the laptop test, the full walk needed 519,120 direct simulations and 5,071 s for GRI-Mech 3.0. The
   minimal walk with the additions of limitation 3 needed 666,960 direct simulations and 4,973 s.
+- Done (2026-12-10): the walks share the slopes at the start point. All 2n walks start at the same point, and each walk
+  calculated the same central slopes there. Now `walk_to_all_corners` calculates them one time and gives them to
+  each walk. The corners file gives these simulations as `start_simulations`.
+  - Test: the walk ran again from the group files of stage 3, on the hand-worked example and on GRI-Mech 3.0
+    (results/minimal_test/shared_start_slopes). The corners, the misses, the rounds and the reasons for the stop are
+    the same as in stage 3, with a difference of 0.
+  - GRI-Mech 3.0: 507,360 direct simulations in place of 666,960 (24 % fewer), and 4,185 s in place of 4,973 s.
 - Addition (prototype, not in the full code): end-targeted active learning (`end_targeted.py`). A Gaussian process of
   each measurement replaces most direct simulations. In the laptop test, it needed 21,000 direct simulations. Its
   median gain over step 9 is 0.96 of the gain of the walk.

@@ -32,8 +32,13 @@ Each of the three additions (margin, bisection, central differences) has a reaso
     model more accurate, thus direct simulation rejects fewer steps.
 minimal/README.md (limitation 3) gives the test of each addition.
 
+All walks start at the same point, thus the slopes at the start point are the same for each walk. The step calculates
+them one time and gives them to each walk. The corners are the same as when each walk calculates them again.
+
 Run largest_group.py first. This step writes <out>/<mechanism>_corners.npz. For each active parameter and each side,
 the file has the corner, the misses of the group there, the rounds, the direct simulations and the reason for the stop.
+The direct simulations of each walk do not include the slopes at the start point. The file gives these simulations
+one time, as start_simulations.
 run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 8.2 and to_step: 8.2 in the job file
 """
 
@@ -88,10 +93,12 @@ def last_fitting_point(pool, problem, p, step):
     return p + inside * step, miss_inside, simulations
 
 
-def walk(pool, problem, start, start_miss, k, sign):
+def walk(pool, problem, start, start_miss, start_slopes, k, sign):
     """Walk from the start point to the corner of parameter k on one side. Return the corner, the misses of the group
-    there, the rounds, the direct simulations and the reason for the stop."""
-    p, miss, S = start.copy(), start_miss, None
+    there, the rounds, the direct simulations and the reason for the stop. All walks start at the same point, thus the
+    caller calculates the slopes there (start_slopes) one time, and the direct simulations of the walk do not
+    include them."""
+    p, miss, S = start.copy(), start_miss, start_slopes
     radius, simulations = FIRST_RADIUS, 0
     curvature = np.zeros(len(miss))
     for rounds in range(1, MOST_ROUNDS + 1):

@@ -1,0 +1,130 @@
+job /private/tmp/claude-501/-Users-lekiaprosper-CoMoChEng/fa423f03-6ca5-4a35-8438-3ca43f98d980/scratchpad/jobs/shared_gri.yaml:
+job_file: /private/tmp/claude-501/-Users-lekiaprosper-CoMoChEng/fa423f03-6ca5-4a35-8438-3ca43f98d980/scratchpad/jobs/shared_gri.yaml
+started_utc: '2026-12-10 02:15:05'
+executor: process
+simulation_workers: 8
+steps:
+- '8.2'
+run:
+  from_step: '8.2'
+  to_step: '8.2'
+  selected_mechanisms:
+  - GRI-Mech 3.0
+  results: results
+  out: minimal_test/shared_start_slopes/gri
+  executor: process
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 0.1
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  most_rounds: 40
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+system:
+  name: hydrogen
+  data: ../../../Prometheus/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 8, part 2: the walk to the corners (02:15:05 UTC)
+GRI-Mech 3.0: 10 active parameters, 420 measurements in the group
+GRI-Mech 3.0:  parameter 0 low corner 28.8353: 6 rounds, 21420 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 0 high corner 28.9758: 6 rounds, 44940 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 low corner 32.1339: 6 rounds, 53340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 1 high corner 32.3521: 8 rounds, 39900 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 low corner 35.3394: 6 rounds, 11340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 2 high corner 35.3819: 6 rounds, 21420 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 low corner 35.1528: 6 rounds, 21000 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 3 high corner 35.1889: 6 rounds, 11340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 low corner 1.3772: 8 rounds, 19740 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 4 high corner 1.4265: 6 rounds, 10920 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 low corner 3.2686: 8 rounds, 29820 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 5 high corner 3.3375: 6 rounds, 36540 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 low corner 0.4826: 6 rounds, 10500 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 6 high corner 0.4998: 6 rounds, 31920 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 low corner -0.0402: 8 rounds, 29820 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 7 high corner 0.0879: 6 rounds, 35280 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 low corner 24.7819: 6 rounds, 11340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 8 high corner 24.8036: 6 rounds, 35700 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 low corner 27.2127: 6 rounds, 11340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:  parameter 9 high corner 27.2249: 6 rounds, 11340 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0: 20 corners in 4185 s with 507360 direct simulations (8400 for the slopes at the start point)
+=== step 8, part 2: the walk to the corners: ended in 4192 s
+=== done (2026-12-10 04:37:49 UTC)

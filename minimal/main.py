@@ -248,19 +248,24 @@ def walk_to_all_corners(names, out):
             print(f"{name}: {len(problem.rows)} active parameters, {len(problem.u)} measurements in the group",
                   flush=True)
             began, corners = time.perf_counter(), []
+            # all walks start at the start point, thus they use the same slopes there
+            start_slopes = pr.central_slopes(pool, problem, start)
+            start_simulations = 2 * start_slopes.size
             for k in range(len(problem.rows)):
                 for sign, side in ((1, "low"), (-1, "high")):
-                    p, miss, rounds, simulations, reason = walk_to_corners.walk(pool, problem, start, start_miss, k,
-                                                                                sign)
+                    p, miss, rounds, simulations, reason = walk_to_corners.walk(pool, problem, start, start_miss,
+                                                                                start_slopes, k, sign)
                     corners.append((k, sign, p, miss, rounds, simulations, reason))
                     print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds, {simulations} direct "
                           f"simulations; the walk stops because {reason}", flush=True)
             np.savez(out / f"{problem.stem}_corners.npz", parameter=np.array([c[0] for c in corners]),
                      side=np.array([c[1] for c in corners]), corner=np.array([c[2] for c in corners]),
                      miss=np.array([c[3] for c in corners]), rounds=np.array([c[4] for c in corners]),
-                     simulations=np.array([c[5] for c in corners]), reason=np.array([c[6] for c in corners]))
+                     simulations=np.array([c[5] for c in corners]), reason=np.array([c[6] for c in corners]),
+                     start_simulations=start_simulations)
             print(f"{name}: {len(corners)} corners in {time.perf_counter() - began:.0f} s with "
-                  f"{sum(c[5] for c in corners)} direct simulations", flush=True)
+                  f"{start_simulations + sum(c[5] for c in corners)} direct simulations ({start_simulations} for the "
+                  f"slopes at the start point)", flush=True)
 
 
 def write_verified_ranges(names, out):
