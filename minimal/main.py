@@ -292,7 +292,7 @@ def write_proven_ranges(names, out):
             problem, _ = walk_to_corners.group_problem(name, out)
             verified = pd.read_csv(out / f"{problem.stem}_verified.csv")
             n = len(problem.rows)
-            middle, half = proven_range.region_of(problem, verified)
+            middle, half, low_face_inside, high_face_inside = proven_range.region_of(problem, verified)
             # 2. the samples
             total = proven_range.SAMPLES_PER_TERM * (n + 1) * (n + 2) // 2
             held = total // proven_range.HELD_BACK_EVERY
@@ -323,24 +323,33 @@ def write_proven_ranges(names, out):
                     entry[f"proven_{side}_status"] = program.status
                 # 5. the faces of the region inside the allowed box
                 failed = []
-                for side, inside_box in ((-1, entry["region_low"] > problem.low[k]),
-                                         (1, entry["region_high"] < problem.high[k])):
+                for side, inside_box in ((-1, low_face_inside[k]), (1, high_face_inside[k])):
                     if inside_box:
                         face, _ = proven_range.relaxation(c, b, A, wider, np.zeros(n), [lambda v: v[k] == side])
                         face.solve(solver=cp.CLARABEL)
                         if face.status != "infeasible":
                             failed.append(f"{'low' if side < 0 else 'high'} ({face.status})")
                 entry["failed_faces"] = " ".join(failed)
+                # 6. each verified end fits in direct simulation, thus a correct proven range contains it
+                excluded, tolerance = [], proven_range.BOUND_TOLERANCE * half[k]
+                if entry["proven_low"] > entry["verified_low"] + tolerance:
+                    excluded.append(f"low by {entry['proven_low'] - entry['verified_low']:.3g}")
+                if entry["proven_high"] < entry["verified_high"] - tolerance:
+                    excluded.append(f"high by {entry['verified_high'] - entry['proven_high']:.3g}")
+                entry["excludes_verified"] = " ".join(excluded)
                 rows.append(entry)
             table = pd.DataFrame(rows)
-            # one failed face lets F leave the region, thus no bound holds; one bound that is not found proves nothing
+            # one failed face lets F leave the region, thus no bound holds; one bound that is not found proves nothing;
+            # one bound that excludes a verified end shows that epsilon is not a bound on the error of the quadratics
             table["proven"] = bool((table.failed_faces == "").all()
+                                   and (table.excludes_verified == "").all()
                                    and table.proven_low_status.isin(proven_range.FEASIBLE).all()
                                    and table.proven_high_status.isin(proven_range.FEASIBLE).all())
             table.to_csv(out / f"{problem.stem}_proven.csv", index=False, float_format=core.FULL_PRECISION)
             np.savez(out / f"{problem.stem}_region.npz", middle=middle, half=half, w=w, held_back=held_back,
                      miss=miss, c=c, b=b, A=A, epsilon=epsilon)
             print(f"{name}: the ranges are {'proven' if table.proven.all() else 'NOT proven'}; parameters with a "
-                  f"face that fails: {int((table.failed_faces != '').sum())} of {n}", flush=True)
+                  f"face that fails: {int((table.failed_faces != '').sum())} of {n}; parameters with a bound that "
+                  f"excludes a verified end: {int((table.excludes_verified != '').sum())} of {n}", flush=True)
             print(table[["kind", "key", "proven_low", "verified_low", "verified_high", "proven_high",
-                         "failed_faces"]].round(4).to_string(index=False), flush=True)
+                         "failed_faces", "excludes_verified"]].round(4).to_string(index=False), flush=True)

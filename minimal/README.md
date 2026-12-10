@@ -447,6 +447,18 @@ another point can be larger. Then the relaxation removes points that fit.
   On the hand-worked example, the errors at the bounds were 0.8 to 4.7 times the held-back error. This addition tests
   the error only at the points of the bounds.
 - Place: in `main.write_proven_ranges`, after the bounds and before the face test.
+- Done (2026-12-10): a first check of the bounds. Each verified end fits in direct simulation, thus a correct proven
+  range contains it. A bound can exclude a verified end by more than 1e-6 of the half-width of the region. Then
+  step 10 gives NOT proven and names the bound in the column `excludes_verified`. The check needs no simulation. It
+  finds a false bound only when the bound excludes a verified end.
+  - Before this check, a round-off error hid the false bound of the hand-worked example (grid start, fixed walk). The
+    high face of its region was one round-off step inside the allowed limit of ln k, thus the face test ran there and
+    failed. Now `proven_range.region_of` finds the faces inside the allowed box before the cut to the box.
+  - Test (results1/minimal_test/step10_guard_test): step 10 ran again on the hand-worked example. The bounds are the
+    same as before. GRI-Mech 3.0 is NOT proven, because the bound 24.3031 excludes the verified end 24.2038 by
+    0.0993. Burke H2 and Glarborg 2018 stay proven.
+  - On the cluster run with an active limit of 3, the round-off error added 3 failed faces: 2 for Burke H2 and 1 for
+    Glarborg 2018. No bound excludes a verified end. The ranges of the three mechanisms stay NOT proven.
 
 **8. The region is too small, thus a face fails.** The region comes from the verified ranges. When the walk stops
 short (limitation 3), the feasible set crosses a face of the region.

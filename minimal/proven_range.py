@@ -17,7 +17,11 @@
   5. The bounds hold only inside the region. A face of the region that is inside the allowed box passes when the
      relaxation with w_k = 1 (or w_k = -1) has no solution: then no point of F lies on that face. When every such face
      passes, the part of F that is connected to the start point cannot leave the region, and the bounds are the proven
-     range. When one face fails, F can leave the region there, thus no bound of any parameter is proven.
+     range. When one face fails, F can leave the region there, thus no bound of any parameter is proven. A face that
+     is on the allowed limit needs no test, because F cannot leave the allowed box (region_of).
+  6. Each verified end of step 9 fits in direct simulation, thus it is a point of F, and a correct proven range
+     contains it. When a bound excludes a verified end by more than BOUND_TOLERANCE of the half-width, epsilon is not
+     a bound on the error of the quadratics, and no bound of any parameter is proven. This test needs no simulation.
 The proof has two conditions. First, epsilon is the largest error at the held-back points, not a sure bound on the
 error at every point. Second, the proof does not exclude a separate part of F at a different place in the allowed
 box.
@@ -38,14 +42,23 @@ SAMPLES_PER_TERM = int(job.setting("proven_range", "samples_per_term"))
 HELD_BACK_EVERY = int(job.setting("proven_range", "held_back_every"))
 SEED = int(job.setting("proven_range", "seed"))
 FEASIBLE = ("optimal", "optimal_inaccurate")
+# item 6, as a fraction of the half-width of the region: 100 times the tolerance of the solver (1e-8 in w). A verified
+# end on the allowed limit and a bound on the same limit differ by a rounding error (3e-12 in the hand-worked example)
+BOUND_TOLERANCE = 1e-6
 
 
 def region_of(problem, verified):
-    """Return the middle and the half-width of the region along each parameter (item 1 of the module docstring)."""
+    """Return the middle and the half-width of the region along each parameter (item 1 of the module docstring).
+    Also return, for each parameter, if the low face and the high face of the region are inside the allowed box.
+    Only these faces need the test of item 5. The comparison uses the faces before the cut to the allowed box. After
+    the cut, middle - half and middle + half can differ from the allowed limit by a rounding error, and a face on the
+    allowed limit then seems to be inside the box."""
     middle = (verified.verified_low.to_numpy() + verified.verified_high.to_numpy()) / 2
     half = REGION_FACTOR * (verified.verified_high.to_numpy() - verified.verified_low.to_numpy()) / 2
-    low, high = np.maximum(problem.low, middle - half), np.minimum(problem.high, middle + half)
-    return (low + high) / 2, (high - low) / 2
+    low_face_inside, high_face_inside = middle - half > problem.low, middle + half < problem.high
+    low = np.where(low_face_inside, middle - half, problem.low)
+    high = np.where(high_face_inside, middle + half, problem.high)
+    return (low + high) / 2, (high - low) / 2, low_face_inside, high_face_inside
 
 
 def features(w):
