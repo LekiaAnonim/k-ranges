@@ -5,6 +5,7 @@ run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 5 and to_st
 (ROW: a row of results/measurements.csv; step 5 prints its delay at the published point)
 """
 import json
+import fcntl
 import os
 import re
 
@@ -116,11 +117,21 @@ def model_yaml(name, native=False):
 
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{core.core_file(name).stem}{'_native' if native else ''}.yaml"
-    # Several processes write the same file at the same time. Each process writes its own temporary file and then
-    # replaces the model file in one operation, so no process reads a file that another process is still writing.
+    # MPI workers can initialize the same mechanism concurrently. Lock publication of the shared model and reuse
+    # the first complete file; replacing a model that another worker has already opened can fail on shared filesystems
+    # (for example, Lustre reports ``Text file busy``).
+    lock_path = path.with_suffix(path.suffix + ".lock")
     temporary = path.with_suffix(f".{os.getpid()}.tmp")
-    temporary.write_text(yaml.safe_dump(document, sort_keys=False, default_flow_style=None, width=120))
-    os.replace(temporary, path)
+    with lock_path.open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            if not path.exists():
+                temporary.write_text(yaml.safe_dump(document, sort_keys=False, default_flow_style=None, width=120))
+                os.replace(temporary, path)
+        finally:
+            if temporary.exists():
+                temporary.unlink()
+            fcntl.flock(lock, fcntl.LOCK_UN)
     return path, split
 
 

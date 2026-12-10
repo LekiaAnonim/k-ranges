@@ -1,7 +1,7 @@
 generator: YamlWriter
 cantera-version: 3.2.0
-git-commit: unknown
-date: Tue Nov 17 19:31:00 2026
+git-commit: 9da1e98
+date: Tue Dec  8 14:20:52 2026
 phases:
 - name: gas
   thermo: ideal-gas

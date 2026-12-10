@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=k-ranges-minimal-mpi
+#SBATCH --partition=west
 #SBATCH --nodes=3
 #SBATCH --ntasks-per-node=20
 #SBATCH --cpus-per-task=1
@@ -17,10 +18,22 @@
 # Activate the Python environment, go to the folder k_ranges, then for example:
 #   sbatch minimal/run_minimal_mpi.slurm minimal/jobs/hydrogen_mpi.yaml
 # PYTHON=/path/to/python sets the Python of the environment (default: python on the PATH).
-# MPI_LAUNCH sets the command that starts the ranks (default: srun). For example, MPI_LAUNCH="srun --mpi=pmix" when
-# the cluster needs it, or MPI_LAUNCH="mpirun -n $SLURM_NTASKS" for an MPI that srun cannot start.
+# MPI_LAUNCH sets the command that starts the ranks (default: mpirun, using the Slurm allocation).
+# Use MPI_LAUNCH="srun --mpi=pmix" only with a compatible Slurm/OpenMPI PMIx configuration.
 
 set -euo pipefail
+module load OpenMPI/4.1.6
+export SLURM_EXPORT_ENV=ALL
+
+unset PYTHONPATH
+export PYTHONNOUSERSITE=1
+export PYTHON=/projects/westgroup/lekia.p/miniforge3/envs/ratecamp/bin/python
+
+source /projects/westgroup/lekia.p/miniforge3/etc/profile.d/conda.sh
+conda activate ratecamp
+
+which python
+python -c 'import mpi4py; from mpi4py import MPI; print(MPI.Get_library_version())'
 
 # sbatch runs a copy of this file, thus the folder k_ranges comes from the folder of the submission.
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
@@ -35,7 +48,7 @@ if [[ $# -ne 1 || ! -f "$1" ]]; then
 fi
 
 PYTHON="${PYTHON:-python}"
-MPI_LAUNCH="${MPI_LAUNCH:-srun}"
+MPI_LAUNCH="${MPI_LAUNCH:-mpirun}"
 # Every rank reads the job when it imports the steps, thus every rank must have the same job file before it starts.
 K_RANGES_JOB="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 export K_RANGES_JOB

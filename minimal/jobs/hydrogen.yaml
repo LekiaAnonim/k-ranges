@@ -1,5 +1,5 @@
 run:
-  from_step: 1
+  from_step: 8
   to_step: 10
   selected_mechanisms: all
   results: results
@@ -9,7 +9,7 @@ run:
 
 system:
   name: hydrogen
-  data: ../../../Prometheus/ChemKED-database/hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
   bath_gases: [Ar, He, N2]
   atct_ids:
     H: "12385-13-6*0"
@@ -61,7 +61,7 @@ simulation:
 sensitivities:
   step_ln: 0.05
   step_fcent: 0.02
-  active_limit: 0.1
+  active_limit: 3
 
 group:
   parameter_rows: null

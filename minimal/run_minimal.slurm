@@ -1,8 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=k-ranges-minimal
+#SBATCH --partition=west
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=20
 #SBATCH --mem=64G
 #SBATCH --time=2-00:00:00
 #SBATCH --output=minimal-%x-%j.out

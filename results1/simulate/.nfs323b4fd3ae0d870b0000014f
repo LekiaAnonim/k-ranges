@@ -1,0 +1,247 @@
+generator: YamlWriter
+cantera-version: 3.2.0
+git-commit: unknown
+date: Tue Nov 17 19:31:00 2026
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements: [Ar, N, H, O]
+  species: [AR, N2, H2, O2, H, O, OH, HO2, H2O, H2O2, OH*]
+  kinetics: bulk
+  skip-undeclared-third-bodies: true
+  state:
+    T: 298.15
+    density: 1.632918078716866
+    Y: {AR: 1.0}
+species:
+- name: AR
+  composition: {Ar: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.49989, 2.13038e-07, 8.97321e-10, -2.31396e-12, 1.30201e-15, -745.354, 4.38024]
+    - [2.49989, 1.56135e-07, -7.76109e-11, 1.52928e-14, -1.05304e-18, -745.328, 4.3803]
+- name: N2
+  composition: {N: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [3.53604, -0.000158271, -4.26984e-07, 2.37543e-09, -1.39708e-12, -1047.5, 2.94604]
+    - [2.93803, 0.00141838, -5.03281e-07, 8.07555e-11, -4.76064e-15, -917.181, 5.95522]
+- name: H2
+  composition: {H: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.37694, 0.00773917, -1.88735e-05, 1.95517e-08, -7.17096e-12, -921.172549266628, 0.547185]
+    - [2.90208, 0.000868993, -1.65864e-07, 1.90852e-11, -9.31122e-16, -797.948549266628, -0.845591]
+- name: O2
+  composition: {O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [3.78498, -0.00302002, 9.92029e-06, -9.7784e-09, 3.28878e-12, -1064.1352169550912, 3.64781]
+    - [3.6598, 0.000659877, -1.44158e-07, 2.14656e-11, -1.36504e-15, -1216.025216955091, 3.42074]
+- name: H
+  composition: {H: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [2.49976, 6.73824e-07, 1.11807e-09, -3.70192e-12, 2.14234e-15, 25473.795887439188, -0.445574]
+    - [2.49985, 2.34583e-07, -1.16172e-10, 2.25708e-14, -1.52992e-18, 25473.795887439188, -0.445865]
+- name: O
+  composition: {O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [3.15907, -0.0032151, 6.49256e-06, -5.98755e-09, 2.06876e-12, 29129.87766325588, 2.09078]
+    - [2.5516, -3.83085e-05, 8.43197e-10, 4.01267e-12, -4.17477e-16, 29228.87766325588, 4.87617]
+- name: OH
+  composition: {H: 1.0, O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [3.97585, -0.00228555, 4.33443e-06, -3.59927e-09, 1.26707e-12, 3397.62635041774, -0.0355397]
+    - [2.84582, 0.00109724, -2.89121e-07, 4.091e-11, -2.31382e-15, 3721.2863504177403, 5.8034]
+- name: HO2
+  composition: {H: 1.0, O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.26251, -0.00445642, 2.05165e-05, -2.35794e-08, 9.05614e-12, 244.76465386480783, 3.88224]
+    - [4.10564, 0.00204047, -3.65878e-07, 1.85973e-11, 4.98818e-16, 25.612553864807825, 3.30808]
+- name: H2O
+  composition: {H: 2.0, O: 1.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.20148, -0.00205584, 6.56547e-06, -5.52907e-09, 1.78283e-12, -30290.830979535076, -0.860611]
+    - [2.73118, 0.00295137, -8.3536e-07, 1.26089e-10, -8.40532e-15, -29912.730979535077, 6.55183]
+- name: H2O2
+  composition: {H: 2.0, O: 2.0}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 1000.0, 6000.0]
+    data:
+    - [4.23854, -0.000249611, 1.59858e-05, -2.0692e-08, 8.29766e-12, -17640.078907347062, 3.5885]
+    - [4.54017, 0.00415971, -1.30877e-06, 2.00824e-10, -1.15509e-14, -17942.878907347065, 0.855882]
+- name: OH*
+  composition: {O: 1, H: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1000.0, 5000.0]
+    data:
+    - [3.637266, 0.000185091, -1.6761646e-06, 2.387202e-09, -8.431442e-13, 50048.361279884615, 1.3588605]
+    - [2.88273, 0.0010139743, -2.276877e-07, 2.174683e-11, -5.126305e-16, 50292.06127988461, 5.595712]
+reactions:
+- equation: H + O2 <=> O + OH
+  rate-constant: {A: 100000000000.0, b: 0.0, Ea: 63956624.0}
+- equation: H2 + O <=> H + OH
+  rate-constant: {A: 3800000000.0, b: 0.0, Ea: 33254432.0}
+  duplicate: true
+- equation: H2 + O <=> H + OH
+  rate-constant: {A: 880000000000.0, b: 0.0, Ea: 80228200.0}
+  duplicate: true
+- equation: H2 + OH <=> H + H2O
+  rate-constant: {A: 220000.0, b: 1.51, Ea: 14351120.0}
+- equation: 2 OH <=> H2O + O
+  rate-constant: {A: 20000.0, b: 1.651, Ea: 2640104.0}
+  duplicate: true
+- equation: 2 OH <=> H2O + O
+  rate-constant: {A: 260000000.0, b: -0.057, Ea: -3460168.0}
+  duplicate: true
+- equation: H2 + M <=> 2 H + M
+  type: three-body
+  rate-constant: {A: 4.6e+16, b: -1.4, Ea: 436725920.0}
+  efficiencies: {AR: 0.0, CO: 1.9, CO2: 3.8, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0}
+  duplicate: true
+- equation: H2 + AR <=> 2 H + AR
+  rate-constant: {A: 5800000000000000.0, b: -1.1, Ea: 436725920.0}
+  duplicate: true
+- equation: H + O + M <=> OH + M
+  type: three-body
+  rate-constant: {A: 4700000000000.0, b: -1.0, Ea: 0.0}
+  efficiencies: {AR: 0.0, CO: 1.9, CO2: 3.8, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0}
+- equation: 2 O + M <=> O2 + M
+  type: three-body
+  rate-constant: {A: 19000000.0, b: 0.0, Ea: -7480992.0}
+  efficiencies: {AR: 0.0, CO: 1.9, CO2: 3.8, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0}
+- equation: H2O + M <=> H + OH + M
+  type: three-body
+  rate-constant: {A: 6.1e+24, b: -3.322, Ea: 505385360.0}
+  efficiencies: {CO: 1.9, CO2: 3.8, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}
+  duplicate: true
+- equation: H2O + H2O <=> H + OH + H2O
+  rate-constant: {A: 1.0e+23, b: -2.44, Ea: 502833120.0}
+  duplicate: true
+- equation: H + O2 <=> HO2
+  type: k-ranges-troe
+  label: Glarborg 2018:R12
+  low: [636600000000000.0, -1.72, 2195763.2]
+  high: [4700000000.0, 0.44, 0.0]
+  troe: [0.5, 1.0e-30, 1.0000000000000002e+30]
+  collider_efficiencies: [0.67, 1.0, 2.0, 0.78, 1.0, 1.0, 1.0, 1.0, 14.0, 1.0, 1.0]
+- equation: H + HO2 <=> H2 + O2
+  rate-constant: {A: 2800.0, b: 2.09, Ea: -6070984.0}
+- equation: H + HO2 <=> 2 OH
+  rate-constant: {A: 71000000000.0, b: 0.0, Ea: 1234280.0}
+- equation: H + HO2 <=> H2O + O
+  rate-constant: {A: 1400000000.0, b: 0.0, Ea: 0.0}
+- equation: HO2 + O <=> O2 + OH
+  rate-constant: {A: 29000000.0, b: 1.0, Ea: -3029216.0}
+- equation: HO2 + OH <=> H2O + O2
+  rate-constant: {A: 1.9e+17, b: -2.49, Ea: 2443456.0}
+  duplicate: true
+- equation: HO2 + OH <=> H2O + O2
+  rate-constant: {A: 1200000.0, b: 1.24, Ea: -5481040.0}
+  duplicate: true
+- equation: 2 HO2 <=> H2O2 + O2
+  rate-constant: {A: 1200000.0, b: 0.771, Ea: -7635800.0}
+  duplicate: true
+- equation: 2 HO2 <=> H2O2 + O2
+  rate-constant: {A: 1300000000.0, b: 0.295, Ea: 30949048.0}
+  duplicate: true
+- equation: H2O2 <=> 2 OH
+  type: k-ranges-troe
+  label: Glarborg 2018:R21
+  low: [2.5e+21, -2.3, 203965816.0]
+  high: [2000000000000.0, 0.9, 203965816.0]
+  troe: [0.43, 1.0e-30, 1.0000000000000002e+30]
+  collider_efficiencies: [1.0, 1.5, 3.7, 1.2, 1.0, 1.0, 1.0, 1.0, 7.5, 7.7, 1.0]
+- equation: H + H2O2 <=> H2O + OH
+  rate-constant: {A: 24000000000.0, b: 0.0, Ea: 16610480.0}
+- equation: H + H2O2 <=> H2 + HO2
+  rate-constant: {A: 48000000000.0, b: 0.0, Ea: 33262800.0}
+- equation: H2O2 + O <=> HO2 + OH
+  rate-constant: {A: 9600.0, b: 2.0, Ea: 16610480.0}
+- equation: H2O2 + OH <=> H2O + HO2
+  rate-constant: {A: 1700000000.0, b: 0.0, Ea: 1330512.0}
+  duplicate: true
+- equation: H2O2 + OH <=> H2O + HO2
+  rate-constant: {A: 76000000000.0, b: 0.0, Ea: 30417680.0}
+  duplicate: true
+- equation: H + O + M <=> OH* + M
+  type: three-body
+  rate-constant: {A: 1.5e+13 cm^6/mol^2/s, b: 0.0, Ea: 5975.0 cal/mol}
+  efficiencies: {H2: 1.0, H2O: 6.5, O2: 0.4, N2: 0.4, AR: 0.35}
+- equation: OH* + H2O <=> OH + H2O
+  rate-constant: {A: 5.93e+12 cm^3/mol/s, b: 0.5, Ea: -860.0 cal/mol}
+- equation: OH* + H2 <=> OH + H2
+  rate-constant: {A: 2.95e+12 cm^3/mol/s, b: 0.5, Ea: -444.0 cal/mol}
+- equation: OH* + N2 <=> OH + N2
+  rate-constant: {A: 1.08e+11 cm^3/mol/s, b: 0.5, Ea: -1242.0 cal/mol}
+- equation: OH* + OH <=> OH + OH
+  rate-constant: {A: 6.01e+12 cm^3/mol/s, b: 0.5, Ea: -764.0 cal/mol}
+- equation: OH* + H <=> OH + H
+  rate-constant: {A: 1.31e+12 cm^3/mol/s, b: 0.5, Ea: -167.0 cal/mol}
+- equation: OH* + AR <=> OH + AR
+  rate-constant: {A: 1.69e+12 cm^3/mol/s, b: 0.0, Ea: 4135.0 cal/mol}
+- equation: OH* <=> OH
+  rate-constant: {A: 1.45e+06 1/s, b: 0.0, Ea: 0.0 cal/mol}
+- equation: OH* + O2 <=> OH + O2
+  rate-constant: {A: 2.1e+12 cm^3/mol/s, b: 0.5, Ea: -478.0 cal/mol}
+- equation: H2 + H2 <=> 2 H + H2
+  rate-constant: {A: 1.15e+17, b: -1.4, Ea: 436725920.0}
+- equation: H2 + H2O <=> 2 H + H2O
+  rate-constant: {A: 5.52e+17, b: -1.4, Ea: 436725920.0}
+- equation: H2 + N2 <=> 2 H + N2
+  rate-constant: {A: 4.6e+16, b: -1.4, Ea: 436725920.0}
+- equation: H2 + O2 <=> 2 H + O2
+  rate-constant: {A: 4.6e+16, b: -1.4, Ea: 436725920.0}
+- equation: H + O + AR <=> OH + AR
+  rate-constant: {A: 3525000000000.0, b: -1.0, Ea: 0.0}
+- equation: H + O + H2 <=> OH + H2
+  rate-constant: {A: 11750000000000.0, b: -1.0, Ea: 0.0}
+- equation: H + O + H2O <=> OH + H2O
+  rate-constant: {A: 56400000000000.0, b: -1.0, Ea: 0.0}
+- equation: H + O + N2 <=> OH + N2
+  rate-constant: {A: 4700000000000.0, b: -1.0, Ea: 0.0}
+- equation: H + O + O2 <=> OH + O2
+  rate-constant: {A: 4700000000000.0, b: -1.0, Ea: 0.0}
+- equation: 2 O + H2 <=> O2 + H2
+  rate-constant: {A: 47500000.0, b: 0.0, Ea: -7480992.0}
+- equation: 2 O + H2O <=> O2 + H2O
+  rate-constant: {A: 228000000.0, b: 0.0, Ea: -7480992.0}
+- equation: 2 O + N2 <=> O2 + N2
+  rate-constant: {A: 19000000.0, b: 0.0, Ea: -7480992.0}
+- equation: 2 O + O2 <=> O2 + O2
+  rate-constant: {A: 19000000.0, b: 0.0, Ea: -7480992.0}
+- equation: H2O + AR <=> H + OH + AR
+  rate-constant: {A: 6.1e+24, b: -3.322, Ea: 505385360.0}
+- equation: H2O + H2 <=> H + OH + H2
+  rate-constant: {A: 1.83e+25, b: -3.322, Ea: 505385360.0}
+- equation: H2O + N2 <=> H + OH + N2
+  rate-constant: {A: 1.22e+25, b: -3.322, Ea: 505385360.0}
+- equation: H2O + O2 <=> H + OH + O2
+  rate-constant: {A: 9.15e+24, b: -3.322, Ea: 505385360.0}
+extensions:
+- {type: python, name: minimal.falloff_rate}

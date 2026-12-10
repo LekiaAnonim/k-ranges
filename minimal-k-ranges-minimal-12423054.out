@@ -1,0 +1,357 @@
+job 12423054 on c3043; cores for the job: 20
+python: /projects/westgroup/lekia.p/miniforge3/envs/ratecamp/bin/python
+job /scratch/lekia.p/k-ranges/minimal/jobs/hydrogen.yaml:
+job_file: /scratch/lekia.p/k-ranges/minimal/jobs/hydrogen.yaml
+started_utc: '2026-12-05 11:33:29'
+simulation_workers: 20
+steps:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+run:
+  from_step: '1'
+  to_step: '7'
+  selected_mechanisms:
+  - Burke H2
+  - Glarborg 2018
+  - GRI-Mech 3.0
+  results: results
+  out: minimal
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 0.1
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  most_rounds: 40
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+system:
+  name: hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 1: the measurements (11:33:29 UTC)
+  1/162  Asaba_1965/Asaba_1965_st.yaml
+  2/162  Asaba_1965/Asaba_1965_st_2.yaml
+  3/162  Asaba_1965/Asaba_1965_st_3.yaml
+  4/162  Bhaskaran_1973/Bhaskaran_1973_st_p2.5atm.yaml
+  5/162  Chaumeix_2007/Chaumeix_2007_st_p207kPa.yaml
+  6/162  Chaumeix_2007/Chaumeix_2007_st_p213.5kPa.yaml
+  7/162  Chaumeix_2007/Chaumeix_2007_st_p221kPa.yaml
+  8/162  Cheng_1984/Cheng_1984_st.yaml
+  9/162  Cheng_1984/Cheng_1984_st_2.yaml
+ 10/162  Cohen_1986/Cohen_1986_st.yaml
+ 71/162  Fujimoto_1967/Fujimoto_1967_st.yaml
+ 72/162  Fujimoto_1967/Fujimoto_1967_st_2.yaml
+ 77/162  Herzler_2009/Herzler_2009_st.yaml
+ 78/162  Herzler_2009/Herzler_2009_st_2.yaml
+ 79/162  Herzler_2009/Herzler_2009_st_p1.05atm.yaml
+ 80/162  Herzler_2009/Herzler_2009_st_p15.9atm.yaml
+ 81/162  Herzler_2009/Herzler_2009_st_p3.96atm.yaml
+ 82/162  Herzler_2009/Herzler_2009_st_p3.99atm.yaml
+119/162  Naumann_2011/Naumann_2011_st.yaml
+120/162  Naumann_2011/Naumann_2011_st_2.yaml
+121/162  Naumann_2011/Naumann_2011_st_3.yaml
+122/162  Naumann_2011/Naumann_2011_st_4.yaml
+123/162  Naumann_2011/Naumann_2011_st_p0.999bar.yaml
+124/162  Naumann_2011/Naumann_2011_st_p15.1bar.yaml
+125/162  Naumann_2011/Naumann_2011_st_p15.8bar.yaml
+126/162  Naumann_2011/Naumann_2011_st_p16.5bar.yaml
+127/162  Naumann_2011/Naumann_2011_st_p18bar.yaml
+128/162  Naumann_2011/Naumann_2011_st_p4.03bar.yaml
+129/162  Naumann_2011/Naumann_2011_st_p4.14bar.yaml
+130/162  Naumann_2011/Naumann_2011_st_p4.22bar.yaml
+133/162  Pang_2009/Pang_2009_st_p3.28atm.yaml
+134/162  Pang_2009/Pang_2009_st_p3.56atm.yaml
+135/162  Petersen_1996/Petersen_1996_st_p33atm.yaml
+136/162  Petersen_1996/Petersen_1996_st_p33atm_2.yaml
+137/162  Petersen_1996/Petersen_1996_st_p57atm.yaml
+138/162  Petersen_1996/Petersen_1996_st_p64atm.yaml
+139/162  Petersen_1996/Petersen_1996_st_p64atm_2.yaml
+140/162  Petersen_1996/Petersen_1996_st_p64atm_3.yaml
+141/162  Petersen_1996/Petersen_1996_st_p87atm.yaml
+142/162  Petersen_2003/Petersen_2003_st_p1atm.yaml
+143/162  Petersen_2003/Petersen_2003_st_p1atm_2.yaml
+144/162  Petersen_2003/Petersen_2003_st_p1atm_3.yaml
+148/162  Schott_1958/Schott_1958_st.yaml
+149/162  Skinner_1965/Skinner_1965_st_p5atm.yaml
+150/162  Slack_1977/Slack_1977_st_p2atm.yaml
+153/162  Wang_2003/Wang_2003_st_p16atm.yaml
+154/162  Wang_2003/Wang_2003_st_p4atm.yaml
+155/162  Wang_2003/Wang_2003_st_p4atm_2.yaml
+156/162  Wang_2003/Wang_2003_st_p4atm_3.yaml
+157/162  Wang_2003/Wang_2003_st_p4atm_4.yaml
+158/162  Wang_2003/Wang_2003_st_p9.5atm.yaml
+160/162  Zhang_2012/Zhang_2012_st_p10bar.yaml
+161/162  Zhang_2012/Zhang_2012_st_p20bar.yaml
+162/162  Zhang_2012/Zhang_2012_st_p5bar.yaml
+         source  ...  pressure_rise_per_s
+0    Asaba_1965  ...                  NaN
+1    Asaba_1965  ...                  NaN
+2    Asaba_1965  ...                  NaN
+3    Asaba_1965  ...                  NaN
+4    Asaba_1965  ...                  NaN
+..          ...  ...                  ...
+781  Zhang_2012  ...                  NaN
+782  Zhang_2012  ...                  NaN
+783  Zhang_2012  ...                  NaN
+784  Zhang_2012  ...                  NaN
+785  Zhang_2012  ...                  NaN
+
+[786 rows x 13 columns]
+Counter({'Naumann_2011': 186, 'Cheng_1984': 112, 'Wang_2003': 78, 'Petersen_1996': 71, 'Herzler_2009': 67, 'Pang_2009': 46, 'Asaba_1965': 37, 'Petersen_2003': 37, 'Fujimoto_1967': 33, 'Zhang_2012': 26, 'Cohen_1986': 22, 'Chaumeix_2007': 17, 'Schott_1958': 17, 'Slack_1977': 16, 'Bhaskaran_1973': 14, 'Skinner_1965': 7})
+194     0.000524
+198     0.000393
+201     0.000184
+202     0.002227
+203     0.002019
+         ...    
+767    25.655470
+768    35.304490
+769    29.242200
+784    12.662520
+785    15.434410
+Name: delay_s, Length: 136, dtype: float64
+the experiments in the data (available_experiments.csv):
+                     experiment_type                        apparatus_kind  files  data_points  kept_by_the_job
+                      ignition delay             rapid compression machine     71          212            False
+                      ignition delay                            shock tube     54          786             True
+laminar burning velocity measurement outwardly propagating spherical flame      4           35            False
+              speciation measurement               burner stabilized flame      3            3            False
+              speciation measurement                          flow reactor     21           21            False
+              speciation measurement                   jet stirred reactor      9            9            False
+=== step 1: the measurements: ended in 3 s
+=== step 2: the cores of the mechanisms (11:33:32 UTC)
+Experimental mixture:  {'O2', 'H2', 'Ar', 'N2', 'H2O'}
+0 H + O2 <=> O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 104000000000.00002, 'b': 0.0, 'Ea': 63956624.00000001}}
+1 H2 + O <=> H + OH {'type': 'Arrhenius', 'rate-constant': {'A': 3818000000.0000005, 'b': 0.0, 'Ea': 33254432.0}}
+2 H2 + O <=> H + OH {'type': 'Arrhenius', 'rate-constant': {'A': 879200000000.0001, 'b': 0.0, 'Ea': 80207280.0}}
+3 H2 + OH <=> H + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 216000.00000000003, 'b': 1.51, 'Ea': 14351120.000000002}}
+4 2 OH <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 33.400000000000006, 'b': 2.42, 'Ea': -8075120.0}}
+5 H2 + M <=> 2 H + M {'type': 'Arrhenius', 'rate-constant': {'A': 4.577000000000001e+16, 'b': -1.4, 'Ea': 436725920.0}}
+6 H2 + AR <=> 2 H + AR {'type': 'Arrhenius', 'rate-constant': {'A': 5840000000000001.0, 'b': -1.1, 'Ea': 436725920.0}}
+7 2 O + M <=> O2 + M {'type': 'Arrhenius', 'rate-constant': {'A': 6165000000.000001, 'b': -0.5, 'Ea': 0.0}}
+8 2 O + AR <=> O2 + AR {'type': 'Arrhenius', 'rate-constant': {'A': 18860000.000000004, 'b': 0.0, 'Ea': -7480992.000000001}}
+9 H + O + M <=> OH + M {'type': 'Arrhenius', 'rate-constant': {'A': 4714000000000.001, 'b': -1.0, 'Ea': 0.0}}
+10 H2O + M <=> H + OH + M {'type': 'Arrhenius', 'rate-constant': {'A': 6.064000000000001e+24, 'b': -3.322, 'Ea': 505385360.0}}
+11 H2O + H2O <=> H + OH + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 1.0060000000000002e+23, 'b': -2.44, 'Ea': 502833120.0}}
+12 H + O2 (+M) <=> HO2 (+M) {'type': 'falloff', 'low-P-rate-constant': {'A': 636600000000000.1, 'b': -1.72, 'Ea': 2195763.2000000007}, 'high-P-rate-constant': {'A': 4651000000.000001, 'b': 0.44, 'Ea': 0.0}, 'Troe': {'A': 0.5, 'T3': 1e-30, 'T1': 1.0000000000000002e+30}}
+13 H + HO2 <=> H2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 2750.0000000000005, 'b': 2.09, 'Ea': -6070984.000000001}}
+14 H + HO2 <=> 2 OH {'type': 'Arrhenius', 'rate-constant': {'A': 70790000000.00002, 'b': 0.0, 'Ea': 1234280.0000000002}}
+15 HO2 + O <=> O2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 28500000.000000004, 'b': 1.0, 'Ea': -3028797.6000000006}}
+16 HO2 + OH <=> H2O + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 28900000000.000004, 'b': 0.0, 'Ea': -2079448.0}}
+17 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 420000000000.00006, 'b': 0.0, 'Ea': 50132688.0}}
+18 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 130000000.00000001, 'b': 0.0, 'Ea': -6816991.2}}
+19 H2O2 (+M) <=> 2 OH (+M) {'type': 'falloff', 'low-P-rate-constant': {'A': 2.4900000000000005e+21, 'b': -2.3, 'Ea': 203965816.0}, 'high-P-rate-constant': {'A': 2000000000000.0, 'b': 0.9, 'Ea': 203965816.0}, 'Troe': {'A': 0.43, 'T3': 1e-30, 'T1': 1.0000000000000002e+30}}
+20 H + H2O2 <=> H2O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 24100000000.000004, 'b': 0.0, 'Ea': 16610480.000000002}}
+21 H + H2O2 <=> H2 + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 48200000000.00001, 'b': 0.0, 'Ea': 33262800.000000004}}
+22 H2O2 + O <=> HO2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 9550.0, 'b': 2.0, 'Ea': 16610480.000000002}}
+23 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 1740000000.0000002, 'b': 0.0, 'Ea': 1330512.0}}
+24 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 75900000000.00002, 'b': 0.0, 'Ea': 30417680.000000004}}
+Burke H2: full 13 species -> core 10 species, 25 reactions
+0 H + O2 <=> O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 100000000000.00002, 'b': 0.0, 'Ea': 63956624.00000001}}
+1 H2 + O <=> H + OH {'type': 'Arrhenius', 'rate-constant': {'A': 3800000000.0000005, 'b': 0.0, 'Ea': 33254432.0}}
+2 H2 + O <=> H + OH {'type': 'Arrhenius', 'rate-constant': {'A': 880000000000.0001, 'b': 0.0, 'Ea': 80228200.0}}
+3 H2 + OH <=> H + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 220000.00000000003, 'b': 1.51, 'Ea': 14351120.000000002}}
+4 2 OH <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 20000.000000000004, 'b': 1.651, 'Ea': 2640104.0}}
+5 2 OH <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 260000000.00000003, 'b': -0.057, 'Ea': -3460168.0}}
+6 H2 + M <=> 2 H + M {'type': 'Arrhenius', 'rate-constant': {'A': 4.600000000000001e+16, 'b': -1.4, 'Ea': 436725920.0}}
+7 H2 + AR <=> 2 H + AR {'type': 'Arrhenius', 'rate-constant': {'A': 5800000000000001.0, 'b': -1.1, 'Ea': 436725920.0}}
+8 H + O + M <=> OH + M {'type': 'Arrhenius', 'rate-constant': {'A': 4700000000000.001, 'b': -1.0, 'Ea': 0.0}}
+9 2 O + M <=> O2 + M {'type': 'Arrhenius', 'rate-constant': {'A': 19000000.000000004, 'b': 0.0, 'Ea': -7480992.000000001}}
+10 H2O + M <=> H + OH + M {'type': 'Arrhenius', 'rate-constant': {'A': 6.100000000000001e+24, 'b': -3.322, 'Ea': 505385360.0}}
+11 H2O + H2O <=> H + OH + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 1.0000000000000001e+23, 'b': -2.44, 'Ea': 502833120.0}}
+12 H + O2 (+M) <=> HO2 (+M) {'type': 'falloff', 'low-P-rate-constant': {'A': 636600000000000.1, 'b': -1.72, 'Ea': 2195763.2000000007}, 'high-P-rate-constant': {'A': 4700000000.000001, 'b': 0.44, 'Ea': 0.0}, 'Troe': {'A': 0.5, 'T3': 1e-30, 'T1': 1.0000000000000002e+30}}
+13 H + HO2 <=> H2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 2800.0000000000005, 'b': 2.09, 'Ea': -6070984.000000001}}
+14 H + HO2 <=> 2 OH {'type': 'Arrhenius', 'rate-constant': {'A': 71000000000.00002, 'b': 0.0, 'Ea': 1234280.0000000002}}
+15 H + HO2 <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 1400000000.0000002, 'b': 0.0, 'Ea': 0.0}}
+16 HO2 + O <=> O2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 29000000.000000004, 'b': 1.0, 'Ea': -3029216.0}}
+17 HO2 + OH <=> H2O + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 1.9000000000000003e+17, 'b': -2.49, 'Ea': 2443456.0000000005}}
+18 HO2 + OH <=> H2O + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 1200000.0000000002, 'b': 1.24, 'Ea': -5481040.0}}
+19 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 1200000.0000000002, 'b': 0.771, 'Ea': -7635800.0}}
+20 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 1300000000.0000002, 'b': 0.295, 'Ea': 30949048.0}}
+21 H2O2 (+M) <=> 2 OH (+M) {'type': 'falloff', 'low-P-rate-constant': {'A': 2.5000000000000005e+21, 'b': -2.3, 'Ea': 203965816.0}, 'high-P-rate-constant': {'A': 2000000000000.0, 'b': 0.9, 'Ea': 203965816.0}, 'Troe': {'A': 0.43, 'T3': 1e-30, 'T1': 1.0000000000000002e+30}}
+22 H + H2O2 <=> H2O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 24000000000.000004, 'b': 0.0, 'Ea': 16610480.000000002}}
+23 H + H2O2 <=> H2 + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 48000000000.00001, 'b': 0.0, 'Ea': 33262800.000000004}}
+24 H2O2 + O <=> HO2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 9600.000000000002, 'b': 2.0, 'Ea': 16610480.000000002}}
+25 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 1700000000.0000002, 'b': 0.0, 'Ea': 1330512.0}}
+26 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 76000000000.00002, 'b': 0.0, 'Ea': 30417680.000000004}}
+Glarborg 2018: full 148 species -> core 10 species, 27 reactions
+0 2 O + M <=> O2 + M {'type': 'Arrhenius', 'rate-constant': {'A': 120000000000.00002, 'b': -1.0, 'Ea': 0.0}}
+1 H + O + M <=> OH + M {'type': 'Arrhenius', 'rate-constant': {'A': 500000000000.0001, 'b': -1.0, 'Ea': 0.0}}
+2 H2 + O <=> H + OH {'type': 'Arrhenius', 'rate-constant': {'A': 38.7, 'b': 2.7, 'Ea': 26191840.0}}
+3 HO2 + O <=> O2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 20000000000.000004, 'b': 0.0, 'Ea': 0.0}}
+4 H2O2 + O <=> HO2 + OH {'type': 'Arrhenius', 'rate-constant': {'A': 9630.0, 'b': 2.0, 'Ea': 16736000.0}}
+5 H + O2 + M <=> HO2 + M {'type': 'Arrhenius', 'rate-constant': {'A': 2800000000000.0005, 'b': -0.86, 'Ea': 0.0}}
+6 H + O2 + O2 <=> HO2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 20800000000000.004, 'b': -1.24, 'Ea': 0.0}}
+7 H + O2 + H2O <=> HO2 + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 11260000000000.002, 'b': -0.76, 'Ea': 0.0}}
+8 H + O2 + N2 <=> HO2 + N2 {'type': 'Arrhenius', 'rate-constant': {'A': 26000000000000.004, 'b': -1.24, 'Ea': 0.0}}
+9 H + O2 + AR <=> HO2 + AR {'type': 'Arrhenius', 'rate-constant': {'A': 700000000000.0001, 'b': -0.8, 'Ea': 0.0}}
+10 H + O2 <=> O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 26500000000000.004, 'b': -0.6707, 'Ea': 71299544.0}}
+11 2 H + M <=> H2 + M {'type': 'Arrhenius', 'rate-constant': {'A': 1000000000000.0002, 'b': -1.0, 'Ea': 0.0}}
+12 2 H + H2 <=> H2 + H2 {'type': 'Arrhenius', 'rate-constant': {'A': 90000000000.00002, 'b': -0.6, 'Ea': 0.0}}
+13 2 H + H2O <=> H2 + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 60000000000000.01, 'b': -1.25, 'Ea': 0.0}}
+14 H + OH + M <=> H2O + M {'type': 'Arrhenius', 'rate-constant': {'A': 2.2000000000000004e+16, 'b': -2.0, 'Ea': 0.0}}
+15 H + HO2 <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 3970000000.0000005, 'b': 0.0, 'Ea': 2807464.0000000005}}
+16 H + HO2 <=> H2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 44800000000.00001, 'b': 0.0, 'Ea': 4468512.0}}
+17 H + HO2 <=> 2 OH {'type': 'Arrhenius', 'rate-constant': {'A': 84000000000.00002, 'b': 0.0, 'Ea': 2656840.0}}
+18 H + H2O2 <=> H2 + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 12100.000000000002, 'b': 2.0, 'Ea': 21756800.000000004}}
+19 H + H2O2 <=> H2O + OH {'type': 'Arrhenius', 'rate-constant': {'A': 10000000000.000002, 'b': 0.0, 'Ea': 15062400.000000002}}
+20 H2 + OH <=> H + H2O {'type': 'Arrhenius', 'rate-constant': {'A': 216000.00000000003, 'b': 1.51, 'Ea': 14351120.000000002}}
+21 2 OH (+M) <=> H2O2 (+M) {'type': 'falloff', 'low-P-rate-constant': {'A': 2300000000000.0005, 'b': -0.9, 'Ea': -7112800.0}, 'high-P-rate-constant': {'A': 74000000000.00002, 'b': -0.37, 'Ea': 0.0}, 'Troe': {'A': 0.7346, 'T3': 94.0, 'T1': 1756.0, 'T2': 5182.0}}
+22 2 OH <=> H2O + O {'type': 'Arrhenius', 'rate-constant': {'A': 35.7, 'b': 2.4, 'Ea': -8828240.0}}
+23 HO2 + OH <=> H2O + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 14500000000.000002, 'b': 0.0, 'Ea': -2092000.0}}
+24 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 2000000000.0000002, 'b': 0.0, 'Ea': 1786568.0}}
+25 H2O2 + OH <=> H2O + HO2 {'type': 'Arrhenius', 'rate-constant': {'A': 1700000000000000.2, 'b': 0.0, 'Ea': 123051440.00000001}}
+26 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 130000000.00000001, 'b': 0.0, 'Ea': -6819920.000000001}}
+27 2 HO2 <=> H2O2 + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 420000000000.00006, 'b': 0.0, 'Ea': 50208000.0}}
+28 HO2 + OH <=> H2O + O2 {'type': 'Arrhenius', 'rate-constant': {'A': 5000000000000.001, 'b': 0.0, 'Ea': 72508720.00000001}}
+GRI-Mech 3.0: full 53 species -> core 10 species, 29 reactions
+Mechanism core        mechanism  core index  ...                      key  direction
+0       Burke H2           0  ...        H + O2 <=> O + OH          1
+1       Burke H2           1  ...        H2 + O <=> H + OH          1
+2       Burke H2           2  ...        H2 + O <=> H + OH          1
+3       Burke H2           3  ...      H2 + OH <=> H + H2O          1
+4       Burke H2           4  ...      OH + OH <=> H2O + O          1
+..           ...         ...  ...                      ...        ...
+76  GRI-Mech 3.0          24  ...  H2O2 + OH <=> H2O + HO2          1
+77  GRI-Mech 3.0          25  ...  H2O2 + OH <=> H2O + HO2          1
+78  GRI-Mech 3.0          26  ...  HO2 + HO2 <=> H2O2 + O2          1
+79  GRI-Mech 3.0          27  ...  HO2 + HO2 <=> H2O2 + O2          1
+80  GRI-Mech 3.0          28  ...    HO2 + OH <=> H2O + O2          1
+
+[81 rows x 5 columns]
+=== step 2: the cores of the mechanisms: ended in 1 s
+=== step 3: the ATcT enthalpies (11:33:34 UTC)
+              atct_id version  dfH_298_kJ_per_mol  uncertainty_kJ_per_mol
+formula                                                                  
+H        12385-13-6*0   1.228             217.998                  0.0000
+H2        1333-74-0*0   1.228               0.000                  0.0000
+H2O       7732-18-5*0   1.228            -241.798                  0.0220
+H2O2      7722-84-1*0   1.228            -135.386                  0.0570
+HO2       3170-83-0*0   1.228              12.110                  0.1400
+O        17778-80-2*0   1.228             249.229                  0.0021
+O2        7782-44-7*0   1.228               0.000                  0.0000
+OH        3352-57-6*0   1.228              37.525                  0.0220 
+
+mechanism  Burke H2  GRI-Mech 3.0  Glarborg 2018
+formula                                         
+Ar            0.000         0.000          0.000
+H             0.018         0.001         -0.000
+H2           -0.002        -0.000          0.000
+H2O           0.048         0.027          0.035
+H2O2          0.723         0.493          0.071
+HO2          -0.442        -0.442         -0.147
+N2            0.000         0.000          0.000
+O             0.031         0.055          0.001
+O2            0.001        -0.000          0.000
+OH            0.275        -1.822          0.035
+=== step 3: the ATcT enthalpies: ended in 2 s
+=== step 4: the parameter space (11:33:36 UTC)
+anchors 1000, 1437, 2554 K; reference collider Ar; other colliders H2, H2O, N2, O2
+published k0 zero, no parameter: Glarborg 2018: O + O <=> O2 ln k0(Ar)
+ln Kc of H2O2 <=> OH + OH, for its reverse Nagy row: largest spread between the mechanisms 0.1161
+ln k: 14 rates, 42 parameters; Burke H2 39; Glarborg 2018 42; GRI-Mech 3.0 42
+ln k0(Ar): 6 rates, 18 parameters; Burke H2 18; Glarborg 2018 15; GRI-Mech 3.0 18
+collider ratios: 24 rates, 24 parameters; Burke H2 24; Glarborg 2018 20; GRI-Mech 3.0 24
+F_cent: 2 rates, 6 parameters; Burke H2 6; Glarborg 2018 6; GRI-Mech 3.0 3
+ln k_inf: 2 rates, 6 parameters; Burke H2 6; Glarborg 2018 6; GRI-Mech 3.0 3
+all: 96 parameters; Burke H2 93; Glarborg 2018 89; GRI-Mech 3.0 90; a Nagy range at 25 anchors, wider than the rule at 13
+=== step 4: the parameter space: ended in 0 s
+=== step 5: one simulation (11:33:37 UTC)
+Burke H2, Asaba_1965 2258 K, 0.40 atm, signal OH max: simulated 72.56 us (ok), measured 18.60 us
+Glarborg 2018, Asaba_1965 2258 K, 0.40 atm, signal OH max: simulated 72.59 us (ok), measured 18.60 us
+GRI-Mech 3.0, Asaba_1965 2258 K, 0.40 atm, signal OH max: simulated 77.19 us (ok), measured 18.60 us
+=== step 5: one simulation: ended in 3 s
+=== step 6: the fit test at the published point (11:33:39 UTC)
+Burke H2: 650 measurements in 43 s (one simulation: median 264 ms, 95 % 817 ms); status {'ok': 650}; fit 247 of 650 (38%); median |miss| 1.33 uncertainties (2 sigma)
+Glarborg 2018: 650 measurements in 43 s (one simulation: median 271 ms, 95 % 830 ms); status {'ok': 650}; fit 228 of 650 (35%); median |miss| 1.41 uncertainties (2 sigma)
+GRI-Mech 3.0: 650 measurements in 32 s (one simulation: median 212 ms, 95 % 1013 ms); status {'ok': 650}; fit 245 of 650 (38%); median |miss| 1.52 uncertainties (2 sigma)
+=== step 6: the fit test at the published point: ended in 118 s
+=== step 7: the sensitivities (11:35:37 UTC)
+Burke H2: 93 parameters x 650 measurements in 2253 s (one simulation: median 265 ms, mean 367 ms); status {'ok': 120900}; active (largest_linear_change > 0.1): 71; largest singular values [357.5, 141.2, 91.5, 52.3, 41.7, 36.7, 31.7, 25.5]
+Glarborg 2018: 89 parameters x 650 measurements in 2233 s (one simulation: median 274 ms, mean 381 ms); status {'ok': 115700}; active (largest_linear_change > 0.1): 72; largest singular values [366.1, 143.5, 89.8, 53.9, 43.4, 36.4, 32.4, 25.5]
+GRI-Mech 3.0: 90 parameters x 650 measurements in 2045 s (one simulation: median 212 ms, mean 346 ms); status {'ok': 117000}; active (largest_linear_change > 0.1): 66; largest singular values [363.2, 125.2, 74.0, 53.2, 42.6, 40.3, 26.8, 23.9]
+=== step 7: the sensitivities: ended in 6531 s
+=== done (2026-12-05 13:24:28 UTC)
