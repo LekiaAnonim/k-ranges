@@ -218,6 +218,209 @@ the full code (the folder `standard`). `minimal/README.md` gives the limitations
 limitation, it gives the addition of the full code and its place in the minimal code. We put the additions into the
 minimal code one at a time, and we record the result of each addition there.
 
+### Steps 8 to 10 as one refine loop (proposed 2026-12-10)
+
+**Why.** Steps 8, 9 and 10 of the minimal code each run one time, in a chain. Each step uses one assumption, and
+no later step corrects it. The cluster run (job 12540682, ACTIVE_LIMIT = 3) and two checks on its results show
+where each assumption fails (`checks/check_ends_and_faces.py`, `results/minimal/faces_check.csv` and
+`results/minimal/ends_check.csv`):
+
+| Step | Assumption | Result of the checks |
+|---|---|---|
+| 8, the walk | A local walk from one start point finds the ends of each range. | GRI-Mech 3.0: at 7 failed faces, a point 0.25 × the verified width past the verified end fits all 429 measurements. |
+| 10, the region | F stays in the region (1.5 × the verified range). | One failed face stops all proven ranges of its mechanism. |
+| 10, epsilon | The largest held-back error is a bound on the error at every point. | Glarborg 2018: at 11 face points, the quadratics fit with u + epsilon, but direct simulation misses by 1.01 to 1.38 u. |
+| 10, the relaxation | One Shor relaxation over the full region is tight. | Burke H2: at all 32 face points, the quadratics miss by 1.02 to 1.22 × (u + epsilon). |
+
+Check 5 shows that the walk ends are tight along two directions: the parameter axis and the walk direction. Only 14
+of 588 points past an end fit, and each has a largest miss of 0.9995 u or more. Thus the walk misses the ends that
+need many parameters to move together.
+
+A correction of one step does not make the result robust. Thus steps 8.2, 9 and 10 become one loop. In the loop,
+each failure gives the data for the next action.
+
+**The state of the loop.**
+- A list of boxes. Together, the boxes contain every point of F. At the start, there is one box: the allowed box of
+  the active parameters.
+- The fitting points (a technical name in this plan): the points where the group fits in direct simulation. At the start, there is one fitting
+  point: the start point of step 8.1.
+- For each box: its samples with their direct misses, one quadratic for each measurement of the group, and epsilon.
+
+**One round of the loop.**
+1. In each box, the Shor relaxation gives the outer bound at each end of each parameter, and its point w. When the
+   relaxation of a box has no solution, the box contains no point of F. The loop removes this box.
+2. Each box becomes the smallest box that contains its outer bounds (bound tightening). The samples inside the new
+   box stay. New samples fill the box to 3 × T(n). Then the loop fits the quadratics and epsilon again.
+3. Direct simulation of the group at the point of the relaxation at each end gives one of three results:
+   - The group fits. The point is a new fitting point, and the inner bound moves to it.
+   - The quadratics do not fit at the point. The relaxation is loose. The loop cuts the box into two halves along
+     the parameter of the end.
+   - The quadratics fit, but the group does not fit. The point becomes a sample of its box. The loop fits the
+     quadratics and epsilon of the box again.
+4. When a fitting point is outside all boxes, epsilon is not a bound. The loop stops, and the report gives the point.
+
+**The inner bound.** The verified range of a parameter goes from its lowest to its highest value at the fitting
+points. A search on the quadratics moves each fitting point outward. The quadratics give the slopes, thus the search
+needs no simulation. Direct simulation then accepts the new point, or bisection finds the last point that fits, as
+in step 9.
+
+This search replaces the walk of step 8.2. On the cluster, the walk used 2.8 to 3.3 × 10⁶ simulations for
+each mechanism, most of them for central slopes.
+
+**The stop rule.** An end is closed when its outer bound minus its inner bound is at most GAP_TOLERANCE × the
+verified width. We do not know GAP_TOLERANCE yet; the gate test gives data for it. The loop also stops at a budget
+of simulations. The report gives each end with its gap and its state: closed, or open with the reason (the budget,
+epsilon, or too many boxes).
+
+**What stays an assumption.** Epsilon is the largest error at the samples, not a sure bound. Each simulated point of
+the relaxation tests epsilon where an error has the largest effect. But a finite number of samples cannot make
+epsilon a bound. The report says this.
+
+The first box is the allowed box. Thus the two conditions of step 10 about
+the region and about a separate part of F are not necessary.
+
+**The risk: the cost.** In 17 to 21 dimensions, the number of boxes can increase quickly. One box needs 3 × T(n)
+samples, and each sample simulates all measurements of the group. For 21 parameters and 434 measurements, this is
+759 × 434 = about 330 000 simulations.
+
+A quadratic in fewer parameters for each measurement helps less than we need. At the start point, we counted the
+parameters that change a measurement by more than 0.3 u over the allowed width. The median count is 5. But it is
+13 to 16 at 90 %, and 16 to 20 at most. Two things decrease the cost:
+- A box far from F has misses much larger than u. Thus one coarse fit can remove it.
+- The walk simulations of the cluster run are samples near F, and the loop can use them again.
+
+**The gate test** (`checks/gate_bound_tightening.py`, GRI-Mech 3.0, 17 active parameters, 429 measurements). It does
+steps 1 and 2 of the loop on one box, without cuts:
+- Round 0: 513 samples for the fit (3 × T(17)) and 129 held-back samples, uniform in the allowed box. Then the
+  quadratics, epsilon and the 34 outer bounds.
+- Each next round: the box goes from the outer bounds of the last round. The samples inside the box stay, and new
+  samples fill it. The test stops after 5 rounds, at 1 000 000 simulations, or when no width decreases by more
+  than 5 %.
+- The known fitting points: the start point, the 35 verified end points of step 9, and the 7 face points that fit.
+  Each box must contain all of them.
+- Reported for each round: the simulations, the failed simulations, epsilon / u (median, 90 % and largest), the
+  box width / allowed width and the box width / verified width of each parameter, the known points outside the box,
+  and the time.
+
+The decision rule (written before the run):
+- **The loop can start from the allowed box** when the widths do not decrease more within the budget, the median epsilon
+  is at most 0.3 u, and every box contains all known fitting points. Then cuts close the rest of each gap.
+- **The loop needs a different first box** when round 0 removes less than 25 % of the allowed width for most
+  parameters. Then a quadratic on the allowed box is too coarse.
+- **Epsilon is not a bound** when a box excludes a known fitting point. Then the loop needs a different error
+  estimate before other work.
+- The report gives all other results, and you decide.
+
+**Result of the first gate test (2026-12-10).** The loop cannot start from the allowed box. Round 0 used 642 samples
+× 429 measurements (100 minutes on 8 processes).
+- Epsilon / u: median 1.30, 90 % 6.85, largest 37. The median error is larger than the measurement uncertainty.
+- Round 0 removed nothing from 14 of the 17 parameters. Only H + O₂ ⇌ O + OH became narrower: 0.80, 0.15 and 0.98
+  of the allowed width at its three anchors.
+- The next box contained all 43 known fitting points.
+- 15 simulations (on 10 samples) gave a delay of 0; the fit does not use them.
+We stopped round 1, because its box was almost the same. You chose option 1: a first box near the fitting points
+that grows (2026-12-10).
+
+**Two tests on the step 10 data, before gate test 2.** They need no new samples. The face-point test called 53
+failed faces "the relaxation is loose", because the quadratics do not fit at the point of the relaxation.
+- With the RLT conditions (the products of the box limits) in addition, 3 of these 53 faces pass.
+- A local search on the quadratics (SLSQP) from the point of the relaxation finds a point on the face where all
+  quadratics fit for 43 of the 53 faces. Direct simulation at these points misses (median 1.14 to 1.24 u). But
+  epsilon of these regions is small: the median epsilon / u is 0.000 to 0.001, and 90 % is 0.018 to 0.033.
+
+Thus at the faces, the quadratics are wrong by about 0.2 u, much more than epsilon. The held-back samples are random
+points of the box, and they do not test the faces and the corners, where the relaxation goes. This error makes a
+bound wider, not wrong. But it shows that epsilon is not a bound at the extreme points. Thus item 3 of a round is the
+main action of the loop. A point on a failed face becomes a sample, and the loop fits the quadratics again.
+
+**Gate test 2** (`checks/gate_growing_box.py`, GRI-Mech 3.0). It does the loop with one box and no cuts:
+- The first box is 1.5 × the smallest box that contains the 43 known fitting points, cut to the allowed box. The
+  samples of the step 10 region and of the first gate test stay where they are inside the box.
+- The relaxation has the RLT conditions. The known fitting points are not samples of the fit; they test epsilon.
+- For each failed face, the local search finds the best point on the face, and direct simulation tests it. When the
+  group fits, the box grows on that side by 0.5 × its width. When only the quadratics fit, the point becomes a
+  sample. When the quadratics do not fit, the face stays failed, because this test has no cuts.
+- The test stops when every face passes, after 12 rounds, at 900 000 simulations, or when the same faces fail in 3
+  rounds with no growth.
+
+The decision rule (written before the run):
+- **Option 1 works** when every face passes within the budget, the outer bounds contain all fitting points, and no
+  fitting point is outside u + epsilon of the quadratics.
+- **Cuts are necessary** when the failed faces that remain are "the relaxation is loose", or when the same faces
+  fail again after their points became samples. Then the next test adds cuts.
+- **The box grows too much** when it reaches the allowed limit on most sides. Then the quadratics have the problem of
+  the first gate test, and cuts are necessary from the start.
+
+**Result of gate test 2 (2026-12-11).** Cuts are necessary. The test stopped after 3 rounds (112 812 simulations),
+because the same 28 of 32 faces failed in each round. No face point fitted, thus the box did not grow.
+- In each round, 25 or 26 failed faces were "only the quadratics fit", and 2 or 3 were "the relaxation is loose".
+  The points of the first group became samples. The error of the quadratics at the new face points became smaller
+  (median 0.097, 0.042 and 0.033 u), but the same faces failed again.
+- All 43 known fitting points fit again in direct simulation (8 of them within the noise, largest miss 1.000045 u).
+  No quadratic excluded a known fitting point.
+- Epsilon / u: median 0.0006, 90 % 0.035, largest 0.73. Only 16 of 429 measurements have epsilon above 0.1 u.
+
+The cause is a small set of measurements near the second explosion limit. At the face points, the measurement with
+the largest miss has a median epsilon of 0.23 u. Seven measurements are the largest miss at the face points: Herzler
+2009 and Naumann 2011 (OH* peak, 1002 to 1069 K, about 4 atm) and Slack 1977 (OH, 1004 and 1024 K, 2 atm). Their
+wide bands u + epsilon let the relaxation reach the faces. The quadratics of the other 422 measurements are good.
+
+**Two tests on the samples of gate test 2.** They need no new samples. Only the face points need simulation.
+1. Epsilon only from held-back points where the measurement fits. Then 9 faces pass. But the quadratics then
+   exclude 26 of the 43 known fitting points (by up to 0.0075 u). Thus this epsilon is not valid, and we do not use
+   it. Epsilon from held-back points with a miss of at most 1.5 u excludes no known point, but only 5 faces pass.
+2. The local search for a point on a face used u + epsilon. Thus it found points that use the wide bands, and these
+   points did not fit. In test 1, the search had smaller bands, and 5 of its face points fit in direct simulation.
+   These faces are on parameter rows 6 (high), 13 (low), 27 (low) and 37 (low and high). Thus F reaches these faces, and the box must
+   grow there. The search for a fitting point must use u, not u + epsilon. The relaxation test still uses
+   u + epsilon.
+
+**Gate test 3** (`checks/gate_cut_boxes.py`, GRI-Mech 3.0, on the cluster with
+`checks/gate_cut_boxes_mpi.slurm`). It does the loop with a box that grows and with cuts:
+- The outer box starts as in gate test 2. It is a union of pieces. Each piece has its own samples, quadratics and
+  epsilon. At the start, the outer box is one piece.
+- A face of a piece is open when it is on a face of the outer box inside the allowed box. The relaxation of the
+  piece with u + epsilon tests each open face. When the relaxation has no solution, the face of the piece passes.
+  The halves of a cut piece keep the faces that passed.
+- For each face that fails, the local search finds the point of the face with the smallest largest |q_i| / u_i.
+  The search uses u. Direct simulation of the group at the point gives one of two results:
+  - The group fits. The outer box grows on that side by 0.5 × its width. The grown outer box becomes one piece,
+    and the earlier pieces end. Only the new part gets new samples: as many as a uniform fill of the grown box puts
+    there.
+  - The group does not fit. The point becomes a sample, and the piece is cut into two halves. The cut goes along
+    the parameter with the largest effect on the quadratic of the measurement with the largest miss at the point.
+- A piece gets new samples (to 642, as in gate test 2) only when it has an open face. The samples of the earlier
+  tests stay.
+- The first design made a new piece for each grown side. One laptop round showed that this costs too much: 13
+  sides grew, and each new piece needed 642 samples (about 3.7 × 10⁶ simulations in the next round). One grown
+  piece needs about 640 samples (275 000 simulations).
+- The test stops when no open face is left, after 30 rounds, at 6 000 000 simulations, or at more than 64 pieces.
+  When no open face is left, the relaxation of each piece gives the outer bound of each parameter.
+
+The cost: a cut makes two halves, and each half needs about 321 new samples. Thus one cut costs up to 275 000
+simulations. On 59 processes, this is about 20 minutes (about 250 simulations each second in the cluster run of
+steps 8 to 10). On the laptop, it is about 45 minutes.
+
+The decision rule (written before the run):
+- **The loop works** when no open face is left within the budget, the outer bounds contain all fitting points, and
+  no quadratic excludes a fitting point. Then the gap between the outer bound and the fitting points at each end
+  gives data for GAP_TOLERANCE.
+- **Cuts do not help** when the faces still fail after 3 cuts of the same region, and epsilon of the measurement
+  with the largest miss at the face points does not decrease. Then the measurements near the second explosion limit
+  need a different method.
+- **Epsilon is not a bound** when a quadratic excludes a fitting point by more than the simulation noise.
+- **The cost is too large** when the test stops at the budget or at 64 pieces with open faces. The report gives the
+  open faces and their pieces.
+
+**One laptop round of gate test 3 (2026-12-11).** This round used the box of gate test 2 and its samples
+(30 459 simulations, `results/minimal/gate_cut_boxes_laptop_round0/`):
+- 4 of 32 faces passed. 28 faces failed.
+- At 13 of the 28 face points, the group fits in direct simulation (largest miss 0.987 to 0.999 u). Thus F reaches
+  13 faces of the box: 1.5 × the span of the 43 known fitting points. The walk of step 8 missed these points.
+- At 15 face points, the group does not fit (largest miss 1.002 to 1.245 u). At 13 of them, the measurement with the
+  largest miss is one of the seven measurements near the second explosion limit.
+- No quadratic excluded a fitting point.
+
 ## What we leave out at the start
 
 - the joint fit (step 8c finds only the shared group, and each mechanism keeps its own point), the uncertainty
