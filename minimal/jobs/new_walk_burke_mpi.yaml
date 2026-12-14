@@ -1,0 +1,8 @@
+# Steps 8.2 and 9 again with the new walk (2026-12-13), for one mechanism, on the cluster.
+# Submit with minimal/run_new_walk_mpi.slurm, which copies the group file of results/minimal first.
+base: hydrogen_mpi.yaml
+run:
+  from_step: 8.2
+  to_step: 9
+  selected_mechanisms: [Burke H2]
+  out: minimal_new_walk

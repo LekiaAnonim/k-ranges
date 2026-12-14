@@ -6,30 +6,59 @@ highest p_k). A walk finds each corner. It starts at the start point of largest_
 has three parts:
   1. At the current point p, direct simulation gives the misses of the group, and central differences give the
      slopes S (problem.central_slopes).
-  2. A linear program finds the step s that moves p_k as far as possible to its side, with
-     |miss_i + S_i s| <= band_i for every measurement of the group, |s_j| <= radius x (allowed width of parameter j)
-     and p + s in the allowed box. The band is u_i - margin_i, but never smaller than |miss_i|. Thus the step s = 0
-     is a solution. The margin is curvature_i x radius^2 (item 3).
+  2. Two linear programs find the step s. The band of measurement i is u_i - margin_i. The margin is
+     curvature_i x radius^2 (item 3), but never smaller than the edge margin,
+     EDGE_MARGIN x u_i x radius / FIRST_RADIUS. The excess e_i of a measurement is the amount by which its linear
+     miss is outside its band: |miss_i + S_i s| <= band_i + e_i, with 0 <= e_i <= the excess at p. Thus the step
+     s = 0 is a solution, and no measurement goes further outside its band. In both programs,
+     |s_j| <= radius x (allowed width of parameter j), p + s is in the allowed box, and s_k does not move p_k away
+     from its corner. Without this last condition, a test walk of GRI-Mech 3.0 moved p_k back by 0.074 of the
+     allowed width in one round: the margins became larger with the radius, and the first program moved the
+     measurements inside at the cost of p_k.
+       a. When a measurement is outside its band at p, the first program finds the smallest total excess,
+          sum of e_i / u_i. This program moves the measurements on the edge back inside their band.
+       b. The second program moves p_k as far as possible to its side. Its total excess is not larger than the
+          total excess of the first program.
   3. Direct simulation at p + s. The error of the linear model of measurement i is
      |miss_i(p + s) - (miss_i + S_i s)|. The new curvature_i is this error divided by the square of the step size
      (the largest |s_j| / allowed width), or CURVATURE_MEMORY x the earlier curvature_i when this is larger. If every
-     measurement of the group fits at p + s, the walk moves to p + s and the radius becomes two times larger. If not,
-     bisection on the line from p to p + s finds the last point that fits, to END_TOLERANCE of the allowed width. The
-     walk moves to this point, and the radius becomes half as large.
-The walk stops in three conditions:
-  - the program moves p_k by less than END_TOLERANCE of its allowed width, and the margin is zero;
+     measurement of the group fits at p + s, the walk moves to p + s. Then the radius becomes two times larger when
+     the step moves p_k by END_TOLERANCE of its allowed width or more, and half as large when it does not. If the
+     group does not fit at p + s, bisection on the line from p to p + s finds the last point that fits, to
+     END_TOLERANCE of the allowed width. The walk moves to this point, and the radius becomes half as large.
+The walk tests a step with direct simulation when the step moves p_k by END_TOLERANCE of its allowed width or more.
+It also tests a step that makes the total excess smaller and moves some parameter by END_TOLERANCE of its allowed
+width or more. The walk stops in three conditions:
+  - the programs give no step to test, and the margin is zero;
   - the radius becomes smaller than END_TOLERANCE;
   - the walk did MOST_ROUNDS rounds.
-When the program cannot move p_k with a margin, the radius becomes half as large. Thus the margin becomes 4 times
-smaller. Each point where the walk moves is in F (direct simulation), thus each corner is in F.
+When the programs give no step to test and the margin is not zero, the radius becomes half as large. Thus the margin
+becomes 2 to 4 times smaller. Each point where the walk moves is in F (direct simulation), thus each corner is in F.
 
-Each of the three additions (margin, bisection, central differences) has a reason:
+Each of the five additions (margin, bisection, central differences, the first program, the edge margin) has a
+reason:
   - The linear program puts measurements exactly on the edge of their uncertainty. The curvature of ln tau then puts
     some of them just outside, and direct simulation rejects the step. The margin keeps the step inside.
-  - The margin cannot move a measurement that is already on the edge, because its band is never smaller than
-    |miss_i|. Bisection keeps the part of a rejected step that fits.
+  - Bisection keeps the part of a rejected step that fits. Thus the walk moves to a point where a measurement is on
+    its edge.
   - The error of a forward difference is about the curvature times its step. Central differences make the linear
     model more accurate, thus direct simulation rejects fewer steps.
+  - Without the first program and the edge margin, the band of a measurement on the edge was never smaller than
+    |miss_i|. Thus the program kept this measurement on the edge, a very small change put it outside, and direct
+    simulation rejected the next step again. In the cluster run of 2026-12-10, each of the 34 walks of GRI-Mech 3.0
+    had a rejected step in every round. The radius became half as large in every round, thus no walk could go
+    further than 2 x FIRST_RADIUS of the allowed width. The 34 walks went 0.023 to 0.074 of the allowed width. Each
+    of the 34 corners had 6 to 14 measurements above 0.99 u.
+  - The curvature margin alone is too small for a measurement at the edge. At the start point of the cluster run,
+    4 measurements were at 0.9995 to 1.0000 u. A step of 0.05 of the allowed width changed them by only 0.0001 to
+    0.0017 u in direct simulation, but this put them outside. The curvature margin that such an error gives is
+    about 0.0001 u. The edge margin (EDGE_MARGIN = 0.01 at the first radius) is about 6 times the largest of these
+    changes. The first program moves the measurements on the edge back inside this margin. The edge margin becomes
+    smaller with the radius, thus the walk can come close to the edge at the end.
+  - A step that only moves measurements inside does not make the radius larger. In a test walk of GRI-Mech 3.0,
+    such steps fitted, and the radius became 0.4. Then the margins took much of each band, and p_k moved by only
+    0.014 of the allowed width in 8 rounds. A smaller radius makes the margins smaller, thus the next step can move
+    p_k.
 minimal/README.md (limitation 3) gives the test of each addition.
 
 All walks start at the same point, thus the slopes at the start point are the same for each walk. The step calculates
@@ -54,6 +83,8 @@ FIRST_RADIUS = float(job.setting("walk", "first_radius"))
 END_TOLERANCE = float(job.setting("walk", "end_tolerance"))          # as a fraction of the allowed width
 # an earlier curvature counts with this factor in each new round
 CURVATURE_MEMORY = float(job.setting("walk", "curvature_memory"))
+# the smallest margin at the first radius, as a fraction of u; it becomes smaller in proportion to the radius
+EDGE_MARGIN = float(job.setting("walk", "edge_margin"))
 MOST_ROUNDS = int(job.setting("walk", "most_rounds"))
 
 
@@ -64,17 +95,41 @@ def group_problem(name, out):
     return problem, saved["start"]
 
 
-def corner_step(problem, miss, S, p, k, sign, radius, margin):
-    """Return the step of the linear program (item 2 of the module docstring). sign 1 gives the low corner (the
-    program minimises s_k), and sign -1 gives the high corner."""
-    band = np.maximum(problem.u - margin, np.abs(miss))
-    half = radius * problem.width
-    bounds = list(zip(np.maximum(problem.low - p, -half), np.minimum(problem.high - p, half)))
-    result = linprog(sign * np.eye(len(p))[k], A_ub=np.vstack([S, -S]),
-                     b_ub=np.concatenate([band - miss, band + miss]), bounds=bounds, method="highs")
+def solved(objective, A_ub, b_ub, bounds):
+    """Return the solution of one linear program, or raise an error when HiGHS does not solve it."""
+    result = linprog(objective, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
     if not result.success:
         raise RuntimeError(result.message)
-    return result.x
+    return result
+
+
+def corner_step(problem, miss, S, p, k, sign, radius, margin):
+    """Return the step of the two linear programs (item 2 of the module docstring), the total excess at p and the
+    total excess of the step in the linear model. A total excess is the sum of e_i / u_i. sign 1 gives the low
+    corner (the second program minimises s_k), and sign -1 gives the high corner."""
+    n, m = len(p), len(miss)
+    band = problem.u - margin
+    excess_at_p = np.maximum(np.abs(miss) - band, 0.0)
+    half = radius * problem.width
+    lowest, highest = np.maximum(problem.low - p, -half), np.minimum(problem.high - p, half)
+    # p_k never moves away from its corner
+    if sign == 1:
+        highest[k] = 0.0
+    else:
+        lowest[k] = 0.0
+    bounds = list(zip(lowest, highest)) + list(zip(np.zeros(m), excess_at_p))
+    # the unknowns are (s, e); |miss + S s| <= band + e is S s - e <= band - miss and -S s - e <= band + miss
+    A_ub = np.block([[S, -np.eye(m)], [-S, -np.eye(m)]])
+    b_ub = np.concatenate([band - miss, band + miss])
+    excess_weights = np.concatenate([np.zeros(n), 1 / problem.u])
+    total_at_p = float(excess_weights[n:] @ excess_at_p)
+    if total_at_p > 0:
+        smallest = solved(excess_weights, A_ub, b_ub, bounds).fun
+        # the second program keeps the total excess of the first; the small addition is for the tolerance of HiGHS
+        A_ub = np.vstack([A_ub, excess_weights])
+        b_ub = np.append(b_ub, smallest + 1e-6 * (1 + smallest))
+    x = solved(np.concatenate([sign * np.eye(n)[k], np.zeros(m)]), A_ub, b_ub, bounds).x
+    return x[:n], total_at_p, float(excess_weights @ x)
 
 
 def last_fitting_point(pool, problem, p, step):
@@ -93,11 +148,11 @@ def last_fitting_point(pool, problem, p, step):
     return p + inside * step, miss_inside, simulations
 
 
-def walk(pool, problem, start, start_miss, start_slopes, k, sign):
+def walk(pool, problem, start, start_miss, start_slopes, k, sign, report=None):
     """Walk from the start point to the corner of parameter k on one side. Return the corner, the misses of the group
     there, the rounds, the direct simulations and the reason for the stop. All walks start at the same point, thus the
     caller calculates the slopes there (start_slopes) one time, and the direct simulations of the walk do not
-    include them."""
+    include them. When report is a function, the walk gives it one line of text for each round."""
     p, miss, S = start.copy(), start_miss, start_slopes
     radius, simulations = FIRST_RADIUS, 0
     curvature = np.zeros(len(miss))
@@ -105,9 +160,14 @@ def walk(pool, problem, start, start_miss, start_slopes, k, sign):
         if S is None:
             S = pr.central_slopes(pool, problem, p)
             simulations += 2 * S.size
-        margin = curvature * radius ** 2
-        step = corner_step(problem, miss, S, p, k, sign, radius, margin)
-        if abs(step[k]) < END_TOLERANCE * problem.width[k]:
+        margin = np.maximum(curvature * radius ** 2, EDGE_MARGIN * problem.u * radius / FIRST_RADIUS)
+        step, excess_at_p, excess_of_step = corner_step(problem, miss, S, p, k, sign, radius, margin)
+        size = np.max(np.abs(step) / problem.width)
+        moves_parameter = abs(step[k]) >= END_TOLERANCE * problem.width[k]
+        moves_inside = excess_of_step < excess_at_p - 1e-6 and size >= END_TOLERANCE
+        if not (moves_parameter or moves_inside):
+            if report:
+                report(f"round {rounds}: no step to test, radius {radius:.5f}")
             if not np.any(margin > 0):
                 return p, miss, rounds, simulations, "the linear program cannot move the parameter"
             radius /= 2                                   # a smaller square has a margin 4 times smaller
@@ -116,18 +176,27 @@ def walk(pool, problem, start, start_miss, start_slopes, k, sign):
             continue
         trial_miss = pr.misses(pool, problem, p + step)[0]
         simulations += len(trial_miss)
-        size = np.max(np.abs(step) / problem.width)
         error = np.abs(trial_miss - (miss + S @ step))
         # fmax: a failed simulation (nan) does not change the curvature
         curvature = np.fmax(CURVATURE_MEMORY * curvature, error / size ** 2)
-        if pr.fits(trial_miss, problem).all():
-            p, miss, S, radius = p + step, trial_miss, None, 2 * radius
+        fits = pr.fits(trial_miss, problem).all()
+        kept = 1.0
+        if fits:
+            p, miss, S = p + step, trial_miss, None
+            radius = 2 * radius if moves_parameter else radius / 2
         else:
             last_point, last_miss, count = last_fitting_point(pool, problem, p, step)
             simulations += count
+            kept = float(np.max(np.abs(last_point - p) / problem.width) / size)
             radius /= 2
             if last_miss is not None:
                 p, miss, S = last_point, last_miss, None
-            if radius < END_TOLERANCE:
-                return p, miss, rounds, simulations, "the trust square is smaller than END_TOLERANCE"
+        if report:
+            report(f"round {rounds}: step {size:.5f} of the width (p_k {step[k] / problem.width[k]:+.5f}), total "
+                   f"excess {excess_at_p:.4f} -> {excess_of_step:.4f} in the linear model, "
+                   f"{'fits' if fits else f'rejected, {kept:.2f} of the step kept'}; p_k = {p[k]:.4f}, largest "
+                   f"|miss| / u {np.max(np.abs(miss) / problem.u):.4f}, radius {radius:.5f}, {simulations} "
+                   f"simulations")
+        if radius < END_TOLERANCE:
+            return p, miss, rounds, simulations, "the trust square is smaller than END_TOLERANCE"
     return p, miss, rounds, simulations, f"{MOST_ROUNDS} rounds"

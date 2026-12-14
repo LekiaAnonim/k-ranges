@@ -25,7 +25,7 @@ verified range <= true range <= proven range, when the conditions of step 10 hol
 | Step | File | It finds | It reads | It writes |
 |---|---|---|---|---|
 | 8, part 1 | `largest_group.py` | the group (a maximum feasible subsystem) and the start point | the published point | `<mechanism>_group.npz` |
-| 8, part 2 | `walk_to_corners.py` | the 2n corners of F, each by a walk with linear programs and direct simulation | the group and the start point | `<mechanism>_corners.npz` |
+| 8, part 2 | `walk_to_corners.py` | the 2n corners of F, each by a walk with linear programs and direct simulation | the group and the start point | `<mechanism>_corners.npz`; `<mechanism>_walks/` with every direct simulation of the walks |
 | 9 | `verified_range.py` | the verified range: the lowest and the highest value of each parameter over the start point and the corners, each checked again by direct simulation | the start point and the corners | `<mechanism>_verified.csv` |
 | 10 | `proven_range.py` | the proven range: one quadratic for each measurement in a box about the verified ranges, and the Shor relaxation | the verified ranges | `<mechanism>_proven.csv` |
 
@@ -45,6 +45,7 @@ simulations gives the true answer.
 | `jobs/` | example job files |
 | `run_minimal.slurm` | it submits `run.py` with one job file to Slurm, on one node |
 | `run_minimal_mpi.slurm` | it submits `run.py` with one job file to Slurm, over more than one node (MPI) |
+| `figures/` | the figures of the limitations, their captions, and a deck that shows them (see Limitations) |
 
 The step modules have the computation only. The steps are 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk), 9
 and 10. Step 8 means 8.1 and 8.2. Each step reads the files of the steps before it. Thus a run can start at a step
@@ -92,8 +93,16 @@ each rank of the MPI job on each node is a simulation process. `run_minimal_mpi.
 sbatch minimal/run_minimal_mpi.slurm minimal/jobs/hydrogen_mpi.yaml
 ```
 
+The batch script loads Explorer's `OpenMPI/4.1.6` module inside the job and checks that Python can load MPI
+before starting the worker ranks. It uses `mpirun`, which reads the nodes and task counts from the Slurm
+allocation, avoiding the direct `srun` PMI/PMIx startup failure seen with this configuration. `MPI_LAUNCH`
+can override the launcher. Change the module name in the script when using another cluster.
+
 The environment needs `mpi4py`, built with the MPI of the cluster (the head of the script gives an example). Every
-rank reads the job file when it starts, thus the script sets `K_RANGES_JOB` before `srun`. `run.py` stops when this
+node must have access to the same Python environment. The script resolves `PYTHON` (default: `python`) to an
+absolute executable path and exports the batch environment to the Slurm steps. To select an environment
+explicitly, submit with `PYTHON=/path/to/env/bin/python sbatch minimal/run_minimal_mpi.slurm minimal/jobs/hydrogen_mpi.yaml`.
+Every rank reads the job file when it starts, thus the script sets `K_RANGES_JOB` before launching MPI. `run.py` stops when this
 variable names another job file, and when a job under `mpi4py.futures` has `executor: process`. The nodes
 share only the simulations. The mixed-integer programs of step 8.1 and the relaxation of step 10 run on
 the node of rank 0.
@@ -238,6 +247,7 @@ of OH* noisy.
 | `first_radius` | the half-width of the first trust square, as a fraction of each allowed width |
 | `end_tolerance` | the walk stops when a step is smaller than this fraction of the allowed width |
 | `curvature_memory` | an earlier curvature counts with this factor in each new round |
+| `edge_margin` | the smallest margin of each measurement at the first radius, as a fraction of u; it becomes smaller with the radius |
 | `most_rounds` | the largest number of rounds of one walk |
 
 **proven_range** (step 10)
@@ -251,7 +261,7 @@ of OH* noisy.
 
 ## Results on the hand-worked example
 
-The result files of this section and the next are in `results/minimal_test`: `hand` (the group from the published
+The result files of this section and the next are in `results1/minimal_test`: `hand` (the group from the published
 point), `hand_grid_start` (the group of the grid), `gri_from_step_8a`, `gri_own_search` and the log `gri_log.txt`.
 These files and the two sections come from the minimal walk before the additions of limitation 3. Limitation 3 gives
 the results of the walk with the additions.
@@ -328,14 +338,32 @@ What the results show:
 ## Limitations, their evidence and the additions of the full code
 
 Each limitation has four parts: what happens, the evidence, the addition of the full code, and its place in the
-minimal code. The evidence comes from the result files in `results/minimal_test` and from the result files of the
+minimal code. The evidence comes from the result files in `results1/minimal_test` and from the result files of the
 full code.
+
+Each limitation has a figure in `figures/`. Most figures use the hand-worked example. With two parameters, the
+feasible set F is an area on a map, and direct simulation shows this area. `figures/captions.md` gives the caption of
+each figure with its numbers.
+
+To make the figures again (from k_ranges):
+```
+K_RANGES_JOB=minimal/jobs/hand_example.yaml python -m minimal.figures.limitation_data
+python -m minimal.figures.limitation_figures
+NODE_PATH=<folder with pptxgenjs> node minimal/figures/build_limitations_deck.js
+```
+The first command makes the direct simulations of the maps and of the group search. It is the slow command. It
+writes them to `results1/minimal_test/limitation_figures`. The second command makes the figures, the captions and
+`figures/limitation_numbers.json`. The third command makes the deck `figures/minimal_limitations.pptx` from the
+figures and the numbers.
 
 ### Step 8, part 1: the group
 
 **1. The search stops at a group that is too small.** The search keeps a step only when more measurements fit. Near
 an explosion limit, the linear model is wrong: a step that promises more measurements gives fewer in direct
 simulation. Then the search keeps no step, and it stops.
+
+![Limitation 1](figures/limitation_1_group.png)
+
 - Evidence: on the hand-worked example, the minimal code finds BC (Burke H2, Glarborg 2018) and C (GRI-Mech 3.0). The
   grid shows ABC and AB. For Burke H2, the linear model predicted 3 measurements and direct simulation gave 1. A
   wrong group makes every later step wrong. For the group BC of Burke H2, the verified range of ln k0(Ar) is 35.0294
@@ -349,21 +377,48 @@ simulation. Then the search keeps no step, and it stops.
 
 **2. Some measurements of the group are on the edge of their uncertainty at the start point.** The search ends at the
 point where the last program put measurements on the edge.
-- Evidence: in the laptop test of the full code, the move to the middle of the group (`moved_to_middle`) added 1
+
+The full code then moves to the point of largest margin. At this point, the measurement of the group that is closest
+to its edge is as far inside as possible. One linear program finds the step to this point, inside the trust square.
+The program finds the largest t with |miss_i + S_i s| <= u_i (1 - t) for each measurement i of the group. Direct
+simulation keeps the move only when the whole group fits there. The code calls this point the middle of the group.
+
+![Limitation 2](figures/limitation_2_edge.png)
+
+- Evidence: in the laptop test of the full code, the move to the point of largest margin (`moved_to_middle`) added 1
   measurement for Burke H2 and 2 for Glarborg 2018 (groups of 413, 420 and 420, against 412, 418 and 420 without the
-  move). The three added measurements were 1.000 to 1.002 u at the last point and 0.924 to 0.987 u at the middle.
+  move). The three added measurements were 1.000 to 1.002 u at the last point and 0.924 to 0.987 u at the new point.
 - Addition in the full code: `start_point.middle_of_group` and `moved_to_middle`.
 - Place: in `main.find_largest_group`, after `search` and before `np.savez`.
-- Test of the move for the walk (2026-12-04): the walk started at the middle of the group, after the three additions
-  of limitation 3 (stage 4 in the table of limitation 3). For GRI-Mech 3.0, the middle had a linear margin of only
+- Test of the move for the walk (2026-12-04): the walk started at the point of largest margin, after the three additions
+  of limitation 3 (stage 4 in the table of limitation 3). For GRI-Mech 3.0, this point had a linear margin of only
   0.009 u, and the largest |miss| / u became 0.992 in place of 0.995. The verified widths did not become better.
   Thus the move is not in the walk. Its effect on the size of the group is not tested in the minimal code.
 
 ### Step 8, part 2: the walk to the corners
 
 **3. The walk stops short of the corner.** The linear program puts measurements exactly on the edge of their
-uncertainty. The curvature of ln tau then puts some of them just outside. Direct simulation rejects the step, and the
-radius becomes half as large. After some rejections, the radius is smaller than END_TOLERANCE and the walk stops.
+uncertainty in the linear model. The linear model is not exact, thus direct simulation puts some of them just
+outside. Direct simulation rejects the step, and the radius becomes half as large. After some rejections, the radius
+is smaller than END_TOLERANCE and the walk stops.
+
+The first figure shows one step of the walk without additions (stage 0). The step starts at the point where this
+walk stopped: GRI-Mech 3.0, group AB, the low corner of ln k0(Ar). Measurement B is on its edge there, and the
+program moves along this edge. The linear model with forward-difference slopes gives 1.000 u at the end of the step.
+
+Direct simulation gives 1.026 u, and B is outside after 0.05 of the step. Along the step, direct simulation is
+almost a straight line. Thus the error is in the slope, not in the curvature along the step. The error of a forward
+difference with a step h is about the curvature of ln tau times h / 2. Here h = 0.05, and this step is large
+compared with the steps of the walk.
+
+The linear model with central-difference slopes gives 1.024 u, close to direct simulation. For measurement A, the
+forward slope gives -0.92 u at the end of the step, and direct simulation gives -0.36 u. The second figure shows
+what each addition changed.
+
+![Limitation 3: one step of stage 0](figures/limitation_3_curvature.png)
+
+![Limitation 3: the stages](figures/limitation_3_walk.png)
+
 - Evidence: on the hand-worked example with the true group, 7 of 12 walks stop for this reason. The verified range is
   shorter than the range of the full walk at 9 of 12 ends. The largest differences are 0.163 and 0.110
   (GRI-Mech 3.0, the low ends of ln k0(Ar) and ln k). The next is 0.091 (Glarborg 2018, the high end of ln k0(Ar)).
@@ -386,15 +441,47 @@ radius becomes half as large. After some rejections, the radius is smaller than 
   | 1: margin | 0.0029, 0.063, 0.120 | 2 of 20 | 0.177 (0.014) | 0.129 | 12 | 151,620 |
   | 2: 1 and bisection | 0.0068, 0.058, 0.085 | 20 of 20 | 0.765 (0.447) | 0.048 | 5 | 493,080 |
   | 3: 2 and central differences | 0.0012, 0.0000, 0.0011 | 20 of 20 | 1.006 (0.922) | 0.019 | 1 | 666,960 |
-  | 4: 3 and the move to the middle | 0.0001, 0.0004, 0.053 | 20 of 20 | 1.012 (0.901) | 0.022 | 1 | 623,280 |
+  | 4: 3 and the move to the point of largest margin | 0.0001, 0.0004, 0.053 | 20 of 20 | 1.012 (0.901) | 0.022 | 1 | 623,280 |
 
   The minimal walk has stages 1 to 3. The margin alone did not move the walks of GRI-Mech 3.0, because the band of a
   measurement on the edge stays at |miss|. Bisection moved all 20 walks. Central differences then gave the widths
   of the full walk. Stage 4 did not make the widths better, and the hand-worked example of GRI-Mech 3.0 became worse
   (limitation 2). The stage 3 walk of GRI-Mech 3.0 took 4,973 s on the laptop.
+- Stage 3 stops short in the cluster run (2026-12-10, GRI-Mech 3.0, 17 active parameters, 429 measurements). Each
+  of the 34 walks had a rejected step in every round, and stopped after 6 or 8 rounds. The walks went 0.023 to 0.074
+  of the allowed width, and each corner had 6 to 14 measurements above 0.99 u. Later, the gate tests found fitting
+  points much further out (for example, row 6 to 31.357, where the walk stopped at 30.784).
+  - The cause: 4 measurements were at 0.9995 to 1.0000 u at the start point. A step changed them by only 0.0001 to
+    0.0017 u in direct simulation, but this put them outside. The band of a measurement on the edge was never smaller
+    than |miss|, thus the next step failed again.
+- Added (2026-12-13), in `walk_to_corners.py`:
+  - a first linear program that moves the measurements outside their band back inside it, before the second program
+    moves p_k;
+  - an edge margin of EDGE_MARGIN x u x radius / FIRST_RADIUS (job key `edge_margin`, 0.01);
+  - p_k never moves away from its corner (without this, one round moved p_k back by 0.074 of the width);
+  - the radius becomes two times larger only after a step that moves p_k. After a step that fits and only moves
+    measurements inside, it becomes half as large (without this, the radius became 0.4, and p_k moved by only 0.014
+    of the width in 8 rounds).
+  - Test (`checks/check_walk_back_inside.py`, 12 rounds for each corner, from the start point of the cluster run):
+
+    | Corner | Cluster walk | New walk | Furthest known fitting point | Allowed end | Simulations |
+    |---|---|---|---|---|---|
+    | row 6, high | 30.784 (0.038 of the width) | 31.537 (0.339) | 31.357 | 31.589 | 170,742 in 1,281 s |
+    | row 12, high | 32.256 (0.042) | 32.667 (0.265) | 32.667 | 32.667 | 153,153 in 1,191 s |
+
+    The group fits at both new corners in a new direct simulation (largest |miss| / u 0.997 and 0.990). Both walks
+    stopped at 12 rounds. The row 12 walk is at the allowed end. The row 6 walk is 0.021 of the width from it.
+- Added (2026-12-13): step 8.2 keeps every direct simulation. The folder `<out>/<mechanism>_walks/` has `start.npz`
+  (the misses and the slopes at the start point) and one file for each walk (the points, the misses, the call of
+  `problem.misses` for each point, and the corner). A walk that has its file does not run again, thus a job can
+  continue after the time limit of the cluster. `problem.recording` keeps the simulations. The cluster job for the
+  three mechanisms is `minimal/run_new_walk_mpi.slurm` with the job files `minimal/jobs/new_walk_*_mpi.yaml`.
 
 **4. The walk is expensive.** Each new point of the walk needs the slopes: 2n simulations of the whole group with
 central differences.
+
+![Limitation 4](figures/limitation_4_cost.png)
+
 - Evidence: in the laptop test, the full walk needed 519,120 direct simulations and 5,071 s for GRI-Mech 3.0. The
   minimal walk with the additions of limitation 3 needed 666,960 direct simulations and 4,973 s.
 - Done (2026-12-10): the walks share the slopes at the start point. All 2n walks start at the same point, and each walk
@@ -413,6 +500,9 @@ central differences.
 
 **5. Nothing shows how far the true end is beyond the verified end.** Each verified end is a point of F. The minimal
 code does not test a point beyond the end.
+
+![Limitation 5](figures/limitation_5_beyond.png)
+
 - Evidence: on the hand-worked example, the grid check gives a shortfall of 0 at all ends, but the full walk reaches
   further at 9 of 12 ends (limitation 3).
 - Addition in the full code: the check of step 9 (`checks/check_verified_ranges.py`) simulates a line 0.01 beyond each
@@ -425,8 +515,16 @@ chain uses the walk for the verified range, and the surrogates appear only in st
 
 ### Step 10: the proven range
 
-**6. One quadratic is not accurate over the whole box.** The box about the verified ranges is wide, and ln tau
-changes fast near an explosion limit.
+**6. One quadratic is not accurate over the whole region.** The region is the box where step 10 works. Its centre is
+the middle of the verified ranges. Its half-width is 1.5 times half the verified width, and the allowed limits cut
+it. Step 10 samples points in the region and fits one quadratic of each measurement. epsilon is the largest error at
+the held-back points.
+
+As in B2BDC, step 10 adds epsilon to the uncertainty: a point fits the surrogate problem when |quadratic| <= u +
+epsilon. The region can be wide, and ln tau changes fast near an explosion limit.
+
+![Limitation 6](figures/limitation_6_quadratic.png)
+
 - Evidence: on the hand-worked example with the true group, the largest epsilon / u is 0.649 (Burke H2), 0.326
   (Glarborg 2018) and 10.04 (GRI-Mech 3.0, median 5.68). The proven range of ln k0(Ar) of GRI-Mech 3.0 is 34.6636 to
   36.1001. The full code gives 34.6768 to 35.8536.
@@ -438,6 +536,9 @@ changes fast near an explosion limit.
 
 **7. A bound can be false inside the region.** epsilon is the largest error at the held-back points. The error at
 another point can be larger. Then the relaxation removes points that fit.
+
+![Limitation 7](figures/limitation_7_false_bound.png)
+
 - Evidence: for GRI-Mech 3.0, the bound on the low end of ln k is 24.3053. At ln k = 24.205 and
   ln k0(Ar) = 34.6955, inside the region, the group fits in direct simulation. The error of the quadratic of
   measurement A there is 1.61 times its epsilon, and epsilon came from 3 held-back points. Check 4 finds 5 points
@@ -462,6 +563,9 @@ another point can be larger. Then the relaxation removes points that fit.
 
 **8. The region is too small, thus a face fails.** The region comes from the verified ranges. When the walk stops
 short (limitation 3), the feasible set crosses a face of the region.
+
+![Limitation 8](figures/limitation_8_region.png)
+
 - Evidence: on the hand-worked example, the high face of ln k0(Ar) fails for Glarborg 2018 and GRI-Mech 3.0. For
   Glarborg 2018, check 4 finds 2 points that fit past the high end of ln k0(Ar). It finds 1 point that fits past the
   high end of ln k. These points are outside the region. In the laptop test of the full code, 19 of 20 faces of the
@@ -473,6 +577,9 @@ short (limitation 3), the feasible set crosses a face of the region.
 
 **9. A separate part of F is not excluded.** The face test shows that the part of F connected to the start point
 stays in the region. It cannot show that no other part of F exists in the allowed box.
+
+![Limitation 9](figures/limitation_9_island.png)
+
 - Evidence: none yet. The full code has the same limitation.
 - Addition: step 10b (`island_search.py`), not written yet.
 
@@ -488,7 +595,7 @@ stays in the region. It cannot show that no other part of F exists in the allowe
 Put one addition at a time into the minimal code. After each addition, run `checks/check_minimal_on_grid.py` and the
 laptop test of GRI-Mech 3.0. Write the numbers before and after the addition in this file. The proposed order:
 1. Done (2026-12-04): the walk (limitation 3). The curvature margin, bisection on a rejected step and central
-   differences are in the minimal walk. The move to the middle of the group did not make the walk better
+   differences are in the minimal walk. The move to the point of largest margin did not make the walk better
    (limitation 2).
 2. The group (limitation 1): the total excess. Test: 420 measurements for GRI-Mech 3.0, and ABC and AB on the grid.
 3. Step 10 (limitations 6, 7 and 8): the test of epsilon at the bounds, the pieces in the ridge frame and the growth

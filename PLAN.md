@@ -421,6 +421,530 @@ The decision rule (written before the run):
   largest miss is one of the seven measurements near the second explosion limit.
 - No quadratic excluded a fitting point.
 
+**Result of gate test 3 (2026-12-11, cluster job 12603030).** The test stopped after 30 rounds with open faces. Thus
+it gave no outer bounds. It used 2 716 857 simulations in about 2.9 hours (`results/minimal/gate_cut_boxes/`).
+- In no round did a quadratic exclude a point where the group fits. Thus the test did not show that epsilon is not a
+  bound.
+- At 37 of 1 322 face points, the group fits in direct simulation. With the 43 known points, 80 points fit. On 9 of
+  17 parameters, these points span at least 2 times the verified range of step 9:
+
+| Parameter row | Reaction | Verified range of step 9 / allowed range | Span of the 80 points / allowed range |
+|---|---|---|---|
+| 1 | H + H2O2 <=> H2 + HO2 | 0.12 | 0.28 |
+| 6 | H + HO2 <=> H2 + O2 | 0.12 | 0.71 |
+| 12 | H + HO2 <=> OH + OH | 0.13 | 0.81 |
+| 13 | H + HO2 <=> OH + OH | 0.10 | 0.34 |
+| 27 | H + O2 (+ Ar) <=> HO2 | 0.10 | 0.39 |
+| 34 | H + O2 (+ O2) <=> HO2, ratio to Ar | 0.10 | 0.31 |
+| 37 | H + O2 <=> O + OH | 0.09 | 0.21 |
+| 38 | H2 + O <=> H + OH | 0.07 | 0.21 |
+| 67 | H2O2 (+ Ar) <=> OH + OH | 0.07 | 0.25 |
+
+- On rows 6 and 12, the outer box reached the allowed limit on the two sides.
+- At 1 285 face points, the group does not fit. The largest miss is near u: median 1.04 u, and 90 % are below
+  1.17 u. At 1 263 of these points, the largest miss is less than u + epsilon of that measurement. Thus F is very
+  near these faces, and the relaxation with u + epsilon cannot exclude them.
+- At 1 034 of these points, the measurement with the largest miss is one of 8 OH* peak delays of Herzler 2009 and
+  Naumann 2011. Four are at 1002 to 1060 K and 4 bar, near the second explosion limit. Four are at 1052 to 1178 K
+  and 15 to 18 bar.
+- Cuts make epsilon smaller, but slowly. After the last growth (round 25), 3 levels of cuts made 8 pieces of 1/8 of
+  the volume. The median epsilon of the measurement with the largest miss went from 0.84 u to 0.32 u. The miss at
+  the face points is only about 0.05 u more than u.
+- The design has a fault. Each growth makes the outer box one piece again, and the cuts stop. From round 10 to
+  round 25, the loop did the same 3 rounds again: a growth, two levels of cuts, and one face point that fits.
+- The solver gave "optimal_inaccurate" in 605 of 1 322 face tests. The test counts these faces as failed. Thus the
+  solver does not make a bound too wide, but some faces can fail only because of the solver.
+
+Under the decision rule, "the loop works" and "epsilon is not a bound" do not apply. The outcome "cuts do not help"
+applies in part: the faces still fail after more than 3 cuts, but epsilon decreases. The test stopped at the limit of 30 rounds,
+not at the budget or at 64 pieces.
+
+**A test without the measurements with a large epsilon** (`checks/gate_faces_without_measurements.py`, no new
+simulations). It used the 8 pieces of round 29 with their quadratics. In each piece, the relaxation left out each
+measurement with epsilon / u above a threshold. Then it tested the 184 faces of the pieces on the open faces of the
+outer box:
+
+| epsilon / u above | Measurements left out in a piece (median, largest) | Faces that pass |
+|---|---|---|
+| none left out | 0, 0 | 72 |
+| 0.5 | 3.5, 13 | 71 |
+| 0.2 | 16.5, 35 | 69 |
+| 0.1 | 39.5, 53 | 66 |
+| 0.05 | 65, 88 | 55 |
+
+- With all measurements, none of the 108 faces that failed in round 29 passes. Thus the test gives the result of the
+  run.
+- Fewer measurements cannot make more faces pass. A point that the relaxation with all measurements allows is also
+  allowed when some measurements are left out. The test agrees with this.
+- Thus the measurements with a large epsilon are not the cause of the failed faces. They are the measurements that
+  limit F near these faces, and the proof needs them. Their quadratics must be better near the faces.
+- In at least one piece, 42 measurements have epsilon above 0.2 u. 31 of them are at 1000 to 1060 K and 2 to 5 bar,
+  near the second explosion limit. Ten others are from Naumann 2011 (1006 to 1223 K, 4 to 18 bar). One is
+  from Petersen 1996 (1344 K, 65 bar).
+
+**A test with a smaller epsilon** (`checks/gate_faces_with_smaller_epsilon.py`, no new simulations). It used the
+112 faces of the 8 pieces of round 29 that fail with all measurements and the full epsilon. More samples make
+epsilon smaller, but they do not change u. Thus a face that fails with epsilon = 0 for all measurements cannot pass
+when only epsilon becomes smaller.
+
+| Change of epsilon | Measurements changed (median) | Faces that pass (of 112) |
+|---|---|---|
+| 0 for the measurements with epsilon / u above 0.5 | 2 | 2 |
+| 0 above 0.2 | 13 | 12 |
+| 0 above 0.1 | 37 | 21 |
+| 0 above 0.05 | 66 | 29 |
+| 0 for all measurements | 429 | 37 |
+| 0.5 × epsilon | 429 | 19 |
+| 0.25 × epsilon | 429 | 25 |
+| 0.1 × epsilon | 429 | 30 |
+
+- 75 of the 112 faces fail also with epsilon = 0 for all measurements. Thus a smaller epsilon can make at most 37
+  faces pass. Samples only for the measurements with epsilon above 0.2 u can make at most 12 faces pass.
+- For 21 of these 75 faces, the local search of round 29 found a point of the face where all quadratics are inside
+  u. There, the quadratics have an error, because direct simulation gives a miss above u. More samples can make the
+  quadratics better, but this test cannot show if that is sufficient.
+- For 52 of these 75 faces, the quadratics are above u on all of the face, but only by a small value: the local
+  search gives a median of 1.002 u. The relaxation is not sufficiently tight to show this small difference.
+- The faces that pass with epsilon = 0 are farther from F: the local search gives a median of 1.056 u.
+
+Thus the faces of the outer box are too near F. A face this near F needs quadratics and a relaxation with errors
+smaller than the distance from the face to F.
+
+**The fix of the growth (after the run).** A growth does not make the outer box one piece now. The pieces and their
+cuts stay. Each piece that touches a grown side grows with it to the new face. This piece loses its quadratics and
+the faces that it passed, and its new part gets new samples. The other pieces keep their quadratics and their passed
+faces.
+
+A test with fake simulations did 2 rounds with growths (rounds 2 and 3). After them, the 16 pieces fill the outer
+box with no gap and no overlap: each of 200 000 random points is in one piece. But the cost increases quickly:
+- The pieces asked for 541, 1 219, 4 688 and 10 084 new samples in rounds 1 to 4.
+- The cause is that each piece needs its own samples.
+- With the fault, each growth made one piece again, thus the cost stayed small.
+
+**The margin rule (2026-12-12, two laptop rounds).** When the group does not fit at a face point, but the largest
+miss is at most 1.1 u, the face is near F. Then the point becomes a sample, and the outer box grows on that side.
+There is no cut. The outer bound stays a proof, but it can be wider than F. The test started
+from the samples of the cluster run and from its 80 points where the group fits
+(`results/minimal/gate_cut_boxes_margin/`).
+- At all 80 points, the group fits again in direct simulation (at 8 of them within the noise).
+- Round 0 used one piece with the samples of the cluster run and no new samples. 2 of 25 faces passed. At 17 face
+  points, the largest miss was 1.007 to 1.090 u, thus the box grew on 17 sides. At 6 face points, it was 1.13 to
+  1.21 u, thus the piece was cut.
+- Round 1 used 1 282 new samples (550 000 simulations, 82 minutes). 14 of 48 faces of the 2 pieces passed.
+- Of the 17 sides that grew, 7 passed in round 1 on the two pieces: rows 26 (low), 35 (low), 36 (low and high),
+  37 (low) and 38 (low and high).
+- The other 10 sides failed again, although the face points are now farther from F. At the 23 face points that do
+  not fit, the largest miss is 1.11 to 1.85 u (median 1.29 u).
+- The pieces became larger, thus epsilon increased: the largest epsilon / u went from 1.64 to 3.17.
+- At 29 of the 34 failed faces of round 1, the measurement with the largest miss is one of 6 OH* peak delays. They
+  are near the second explosion limit (Herzler 2009 and Naumann 2011, 1002 to 1069 K, 3.6 to 4.2 bar).
+- After round 1, the box has 0.96 to 1.00 of the allowed width on rows 6, 12, 13 and 27.
+
+Thus the margin rule moves faces to where a proof is possible, but the growth makes epsilon larger.
+
+**The test with a smaller epsilon on round 1 of the margin rule** (`checks/gate_faces_with_smaller_epsilon.py
+"GRI-Mech 3.0" gate_cut_boxes_margin 1`, no new simulations). The test made the 2 pieces again as round 1 fitted them.
+It found the same 34 failed faces as the run.
+
+| Change of epsilon | Measurements changed | Faces that pass (of 34) |
+|---|---|---|
+| 0 for the 10 measurements that are the largest miss at a face point of round 1 | 10 | 12 |
+| 0 above 0.2 | 66 (median) | 20 |
+| 0 for all measurements | 429 | 21 |
+| 0.25 × epsilon | 429 | 14 |
+| 0.1 × epsilon | 429 | 20 |
+
+- 21 of 34 faces can pass with a smaller epsilon. In the cluster run, this was 37 of 112. Thus the margin rule moved
+  the faces to where a smaller epsilon can help.
+- 12 faces pass when only the 10 measurements have epsilon = 0. Eight of the 10 are OH* peak delays of Herzler 2009
+  and Naumann 2011. The other two are Wang 2003 (OH, 1210 K, 4 bar) and Petersen 1996 (OH, 1314 K, 65 bar).
+- 13 faces fail also with epsilon = 0. They are on rows 6 (low), 25 (high), 31 (low and high), 34 (high),
+  35 (high) and 67 (low). Six of these 7 sides did not grow in round 0, because their face points missed by more
+  than 1.1 u. Thus these faces are still near F: the largest miss at their face points is 1.04 to 1.31 u.
+- Epsilon = 0 is the limit. Real samples give an epsilon above 0, thus these numbers are the most faces that can
+  pass.
+
+**The cheap cuts (2026-12-12, laptop).** A cut keeps the quadratics of the piece now. Each half keeps them in its
+own coordinates, with the same epsilon. Only the measurements with epsilon above 0.2 u in the piece get new
+quadratics in a half. Their new samples simulate only these measurements. For each of these measurements, the half
+keeps the quadratic with the smaller epsilon.
+
+A piece that a growth stretches makes no cut in that round, because the stretch removes the quadratics that the
+halves keep.
+
+With the margin rule, no cut occurred (`results/minimal/gate_cut_boxes_cheap/`, from the end of the margin run):
+- In rounds 0 and 1, 1 and 2 face points were near F. Each round grew the box, and all 4 cuts waited.
+- Round 0 again, with the samples of round 1 in the fits, gave 6 near face points on 6 sides. These sides stretched
+  all 4 pieces, thus all 4 cuts waited again.
+- Thus the margin rule grows the box in almost each round, and the cheap cuts do not occur.
+
+Without the margin rule (MARGIN = 1, `results/minimal/gate_cut_boxes_cheap_no_margin/`, 3 rounds from the same
+start), the box did not grow. The group does not fit at any of the 232 face points.
+
+| Round | Pieces tested | Simulations for samples | Faces passed | Faces failed | Cuts | Measurements refit (better) | epsilon / u, 90 % | epsilon / u, largest |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 4 | 0 | 40 | 48 | 4 | 0 | 0.59 | 4.46 |
+| 1 | 8 | 0 | 14 | 79 | 8 | 742 (612) | 0.38 | 2.26 |
+| 2 | 16 | 284 832 | 51 | 105 | 13 | 1 168 (716) | 0.30 | 2.26 |
+
+- In round 1, each half had sufficient samples from the earlier runs. Thus the refit needed no new simulation.
+- In round 2, the 16 halves got 3 923 new samples with 73 measurements each (mean). Full samples need 1 682 967
+  simulations. Thus the cheap cuts cost 17 % of a full fill. The round took 67 minutes.
+- At the face points, the largest miss is 1.09 to 1.11 u (10th percentile) and 1.25 to 1.28 u (median).
+- The local search on the quadratics gives a median of 1.12 to 1.14 u. Thus the quadratics alone keep the faces out
+  of F. The faces fail because epsilon is too large.
+- At the measurement with the largest miss, the median epsilon / u went from 1.57 to 0.69 to 0.54 in rounds 0 to 2.
+- The quadratics exclude none of the 80 points where the group fits. The 29 pieces fill the outer box with no gap and no overlap: each of
+  200 000 random points is in one piece.
+
+Thus the cheap cuts make epsilon smaller at 17 % of the cost of a full fill. But the number of failed faces
+increases faster than the number of passed faces, because each half has its own faces. At this rate, MOST_PIECES =
+64 stops the test in about 2 rounds.
+
+The test found 2 faults in the code, and we fixed them. The round summary read the quadratics after a growth removed
+them. A new start of a run filled the new parts again, although their samples were in the saved file.
+
+**A new piece for each grown side (2026-12-12, three laptop rounds).** A growth does not stretch a piece now. The new
+part of the outer box on each grown side is a new piece. When more than one side grows, the sides grow one after the
+other. The new piece of a side covers the outer box after the sides before it. Thus the old pieces keep their boxes,
+their quadratics and their passed faces, and a piece cuts also in a round with a growth.
+
+The test started from the end
+of the margin run, with the margin rule (`results/minimal/gate_cut_boxes_new_part/`).
+
+| Round | Pieces tested | Full samples | Cheap samples (simulations) | Faces passed | Faces failed | Near | Cuts | New pieces | epsilon / u, 90 % | epsilon / u, largest |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 4 | 0 | 0 | 40 | 48 | 7 | 4 | 5 | 0.60 | 4.37 |
+| 1 | 13 | 1 927 | 0 | 60 | 101 | 3 | 13 | 2 | 0.54 | 6.01 |
+| 2 | 28 | 780 | 3 827 (366 011) | 67 | 125 | 0 | 24 | 0 | 0.41 | 6.64 |
+
+- Growth and cuts occur in the same round now. After round 1, no side grew. The box has the full allowed width on
+  rows 6, 12, 13 and 27.
+- The new pieces are large, thus their epsilon is large. At the measurement with the largest miss, the median
+  epsilon / u is 2.06 (round 1) and 2.33 (round 2) on the new pieces.
+- The faces are far from F now. In round 2, the median largest miss at a face point is 1.57 u (halves) and 1.76 u
+  (new pieces). The local search on the quadratics gives 1.24 u and 1.22 u. Thus the quadratics keep the faces out of
+  F, but epsilon is too large for a proof.
+- In round 2, the measurement with the largest miss is one of 6 OH* peak delays at 92 of the 125 failed faces.
+  Five are near the second explosion limit (Herzler 2009 and Naumann 2011, 1002 to 1069 K, 3.9 to 4.2 bar). One is
+  Naumann 2011 at 1178 K and 17.6 bar.
+- The cheap samples of round 2 cost 22 % of full samples (366 011 of 1 641 783 simulations).
+- The quadratics exclude none of the 80 points where the group fits. The 52 pieces fill the outer box with no gap and
+  no overlap: each of 200 000 random points is in one piece.
+- The 3 rounds used 1 679 180 simulations. The laptop slept for part of round 1, thus the wall time is not a measure
+  of the cost.
+
+Thus a new piece for each grown side solves the conflict between the growth and the cuts. But the proof does not
+close: the number of failed faces increases in each round. The test below shows that the cause is epsilon of many
+measurements, not only of the 6 OH* peak delays. The distance from the faces to F is not the cause.
+
+**The test with a smaller epsilon on round 2 of the new-piece run** (`checks/gate_replay_smaller_epsilon.py`, no new
+simulations). In this run, a half keeps the quadratics of its piece. Thus a new fit from the samples does not give
+the quadratics of the run. This test replays the run: each simulation gets the saved misses of the run in the same
+order. The replay made each point of the run with no change, and it found the same 274 failed faces in rounds 0 to 2.
+Then the test solved the relaxation of each of the 125 failed faces of round 2 again with a smaller epsilon.
+
+| Change of epsilon | Measurements changed (median) | Faces that pass (of 125) |
+|---|---|---|
+| 0 for the 6 OH* peak delays | 6 | 27 |
+| 0 for the 19 measurements that are the largest miss at a face point of round 2 | 19 | 70 |
+| 0 above 0.5 | 46 | 71 |
+| 0 above 0.2 | 80 | 98 |
+| 0 above 0.1 | 124 | 114 |
+| 0 for all measurements | 429 | 120 |
+| 0.5 × epsilon | 429 | 44 |
+| 0.25 × epsilon | 429 | 76 |
+| 0.1 × epsilon | 429 | 103 |
+
+- 120 of the 125 faces pass with epsilon = 0. In round 29 of the cluster run, this was 37 of 112. Thus the faces are
+  now sufficiently far from F, and a smaller epsilon can close almost all of them.
+- The 6 OH* peak delays alone make only 27 faces pass. At the 92 faces where one of them is the largest miss, 20
+  faces pass. Thus the other measurements also block these faces.
+- Epsilon must become much smaller. Half of epsilon makes 44 faces pass, and one tenth of epsilon makes 103 faces
+  pass.
+- 5 faces fail also with epsilon = 0. Four are on piece 44 (rows 32, 33, 34 and 67), and one is on the new piece 46
+  (row 32). At these faces, the local search gives 1.11 to 1.31 u.
+- Of the 20 failed faces of the 2 new pieces, 19 pass with epsilon = 0, but only 1 passes when only the 6 OH* peak
+  delays have epsilon = 0.
+- Epsilon = 0 is the limit. Real samples give an epsilon above 0, thus these numbers are the most faces that can pass.
+
+**The offline test of cubic terms** (`checks/gate_cubic_epsilon.py`, no new simulations). The test used the 28 pieces
+of round 2 and the samples that the round used. For each piece, it fitted the quadratic of each measurement with a
+miss at 642 samples or more.
+
+The test then added cubic terms for each measurement with epsilon / u above 0.2: 2124
+pairs of a piece and a measurement, with 130 different measurements. All shapes used the same samples (median 524)
+and the same held-back samples. A full cubic has 1140 terms, more than the samples, thus the test did not fit it.
+
+| Shape | Terms | Epsilon / u (median) | Epsilon / u (largest) | New epsilon / epsilon of the quadratic (median) | Pairs with half the epsilon or less |
+|---|---|---|---|---|---|
+| Quadratic | 171 | 0.52 | 6.64 | 1.00 | 0 % |
+| Quadratic and w_j^3 | 188 | 0.50 | 6.44 | 0.96 | 0.1 % |
+| Quadratic and cubic terms in the top 4 parameters | 191 | 0.40 | 5.60 | 0.78 | 12 % |
+| Quadratic and cubic terms in the top 6 parameters | 227 | 0.37 | 6.19 | 0.69 | 22 % |
+| Quadratic and cubic terms in the top 8 parameters | 291 | 0.36 | 5.85 | 0.65 | 27 % |
+
+- No pair has one tenth of the epsilon of the quadratic or less. The test with a smaller epsilon showed that epsilon
+  must become about 10 times smaller.
+- For the 6 OH* peak delays, the result is almost the same: the median ratio is 0.68 to 0.96.
+- The largest epsilon stays above 5.6 u with all shapes.
+
+Thus cubic terms make epsilon smaller by about one third, but not by a factor of 10. A polynomial of a higher degree
+in all of the piece does not close the proof at this cost.
+
+**The offline test of a minimax fit** (`checks/gate_minimax_epsilon.py`, no new simulations). The proof uses the
+largest error, but the least-squares fit makes the mean square error small. In round 2, the largest held-back error
+is a median of 4.7 times the root-mean-square error. A minimax fit makes the largest error at the fit samples as small
+as possible. The quadratic keeps its form, thus the face test does not change. The test used the same 2124 pairs and
+the same samples as the test of cubic terms.
+
+| Fit of the quadratic | Largest error at the fit samples / u (median) | Epsilon / u (median) | Epsilon / u (largest) |
+|---|---|---|---|
+| Least squares | 0.41 | 0.52 | 6.64 |
+| Minimax | 0.13 | 0.55 | 6.80 |
+
+- The minimax fit makes epsilon smaller for only 46 % of the pairs. The median ratio to least squares is 1.02.
+- At the fit samples, the minimax error is 0.13 u, but at the held-back samples it is 0.55 u. Thus the quadratic
+  does not follow the miss between the samples. A different fit of the same quadratic cannot change this.
+- Pieces with more samples have a smaller epsilon: a median of 0.42 u with 609 to 2338 samples, and 0.57 u with 520
+  samples or fewer. This is not a factor of 10.
+
+Thus neither cubic terms nor a minimax fit makes epsilon 10 times smaller. With one quadratic for all of the allowed
+box, the first gate test had epsilon / u of 1.30 (median) and 37 (largest). A smaller piece gives a smaller epsilon. Of the
+methods that we tested, only a smaller piece makes epsilon much smaller.
+
+**The change of epsilon in one cut** (`checks/gate_epsilon_per_cut.py`, no new simulations). The test replays the
+new-piece run. The replay made each point of the run again with no change, and it found the same 274 failed faces.
+
+In rounds 1 and 2, cuts made 34 halves. Each measurement with epsilon / u above 0.2 in the piece got a new quadratic
+in each half: 2904 pairs of a half and a measurement. The ratio is epsilon of the new quadratic over epsilon of the
+piece.
+
+| Pairs | Number | Ratio (10th percentile) | Ratio (median) | Ratio (90th percentile) | Geometric mean of the ratio | Ratio of 0.5 or less |
+|---|---|---|---|---|---|---|
+| Round 1 | 744 | 0.29 | 0.70 | 1.13 | 0.63 | 27 % |
+| Round 2 | 2160 | 0.37 | 0.84 | 1.41 | 0.77 | 19 % |
+| Cut along the parameter with the largest change of the measurement | 1628 | 0.28 | 0.69 | 1.24 | 0.64 | 30 % |
+| Cut along a different parameter | 1276 | 0.49 | 0.91 | 1.42 | 0.87 | 11 % |
+| Epsilon / u above 1 in the piece | 644 | 0.28 | 0.69 | 1.18 | 0.62 | 31 % |
+| All | 2904 | | 0.80 | | 0.73 | 21 % |
+
+- A cut makes epsilon smaller for 71 % of the pairs. The geometric mean of the ratio is 0.73 for each cut.
+- At this ratio, epsilon becomes 10 times smaller after 7.4 cuts in a row. When each cut goes along the parameter
+  with the largest change of the measurement, 5.2 cuts are sufficient.
+- The cut of the run goes along the parameter with the largest change of the measurement for 56 % of the pairs. A
+  cut can follow only one parameter, but a piece has many measurements with a large epsilon.
+- The ratio was 0.63 in round 1 and 0.77 in round 2. Thus the gain of a cut can become smaller in smaller pieces.
+
+**The offline test of a cut rule with epsilon weights** (`checks/gate_cut_rule_test.py`, no new simulations). In the
+new rule (`cut_votes_by_epsilon` in `checks/gate_cut_boxes.py`), each measurement with epsilon / u above 0.2 votes. Its
+vote is epsilon / u times its change along each parameter over its largest change. The run does not use this rule.
+
+The test used the 13 pieces that the run cut at the end of round 1. In round 2, their halves got samples of the
+measurements with epsilon / u above 0.2. Thus these samples fill all of each piece. For each of the 17 parameters,
+the test fitted the quadratics in the two halves of a cut along that parameter. The ratio is epsilon of the half
+over epsilon of the piece, for 1080 pairs of a piece and a measurement.
+
+| Rule for the cut parameter | Geometric mean of the ratio | Ratio of 0.5 or less | Cuts in a row for one tenth of epsilon | Same parameter as the best |
+|---|---|---|---|---|
+| Rule of the run | 0.77 | 19 % | 8.9 | 6 of 13 |
+| Epsilon weights | 0.76 | 21 % | 8.2 | 7 of 13 |
+| Measurement with the largest epsilon / u alone | 0.75 | 21 % | 7.9 | 8 of 13 |
+| Best parameter for each piece | 0.68 | 26 % | 6.1 | 13 of 13 |
+
+- With the rule of the run, the test gives the ratio of round 2 again (0.77).
+- The rule with epsilon weights chooses the parameter of the run (row 25) for 12 of the 13 pieces. It makes the
+  ratio smaller only from 0.77 to 0.76.
+- Even the best parameter gives a ratio of 0.68 for each cut, thus 6.1 cuts in a row for one tenth of epsilon. The
+  test chose this parameter from the same data, thus no rule can do better on these pieces.
+- A cut makes a piece smaller along one of 17 parameters. The error of a quadratic comes from all parameters, thus one
+  cut removes only a small part of it.
+
+Thus the cut rule is not the cause of the slow decrease of epsilon. The rule with epsilon weights gives no useful gain.
+
+### Gate test 4: a global search of the allowed box (design, 2026-12-13)
+
+**Why.** Gate test 3 looks only near the known fitting points. Thus it can prove a range only for the part of F that
+contains these points. F can have other parts (islands) in the allowed box. Also, gate test 3 gives no proven range
+until all faces pass.
+
+A global search tests all of the allowed box, and it removes each piece where the relaxation
+shows that no point of F can be. The pieces that stay contain all of F, if epsilon is a bound of the error of the
+quadratics. Thus the range of the pieces that stay is a proven range at the end of each round.
+
+The first gate test was a global search with one piece and no cuts. It removed nothing from 14 of the 17 parameters
+(epsilon / u: median 1.30, largest 37). Gate test 4 adds cuts, and it starts from the pieces of the new-piece run.
+All rules of the test apply to each system: no rule names a measurement, a parameter or a type of signal.
+
+**The steps** (`checks/gate_global_search.py`, GRI-Mech 3.0):
+1. The start. The 52 pieces of the new-piece run fill the outer box, which is 2.4 × 10⁻⁷ of the allowed volume. The
+   rest of the allowed box is 21 slabs (`new_part_boxes` from the outer box to the allowed box). Each slab has 8.3 ×
+   10⁻⁷ to 0.54 of the allowed volume. In this test, the 52 pieces stay, and they give their box limits.
+2. The measurements of a slab. A slab gets 20 pilot samples with all 429 measurements. For each measurement, the
+   smallest |miss| / u at the pilot samples shows how well that measurement can remove the slab. The 40 measurements
+   with the largest value are the set of the slab. A pilot sample where the group fits is a new fitting point.
+3. The removal test. Uniform samples fill the slab to 642, with the measurements of the set only. The quadratics and
+   epsilon are those of gate test 3. When the relaxation of the slab with u + epsilon (with the RLT conditions) has
+   no solution, the test removes the slab. A relaxation with fewer measurements has more solutions, thus a removal
+   with the set is also a removal with all 429 measurements.
+4. A slab that stays. The local search on the quadratics finds the point of the slab with the smallest largest
+   |q_i| / u_i. Direct simulation with all 429 measurements tests this point:
+   - The group fits: the point is a new fitting point.
+   - The group does not fit: the point becomes a sample. The 20 measurements with the largest miss at the point that
+     are not in the set join the set, and the samples of the slab get their misses.
+   Then the slab is cut into two halves, with the cheap cut of gate test 3. The cut goes along one parameter. For
+   this parameter, the relaxed bound of the slab is farthest outside the range of the fitting points (over the
+   allowed width).
+5. The proven range at the end of each round. For each parameter, it goes from the lowest to the highest relaxed
+   bound of the pieces that stay. A piece without quadratics gives its box limits.
+6. The test stops after 3 rounds, at 3 000 000 simulations, or at 200 pieces.
+
+Round 0 costs about 21 × (20 × 429 + 642 × 40) = 720 000 simulations. At the rate of round 2 of the new-piece run,
+this is about 2 hours on the laptop.
+
+The known fitting points test epsilon. Each of them must be in a piece that stays. A removed piece that contains a
+fitting point shows that epsilon is not a bound.
+
+The report of each round gives:
+- the pieces that stay, the removed pieces, and the removed share of the allowed volume;
+- the measurements of each piece, and epsilon / u;
+- the proven range of each parameter, over the allowed width and over the verified width;
+- the new fitting points, the simulations and the time.
+
+The decision rule (written before the run):
+- **The global search works** when round 0 removes at least 11 of the 21 slabs, and no removed piece contains a
+  fitting point. Then the next step is a longer run on the cluster.
+- **The global search is too coarse** when round 0 removes fewer than 6 of the 21 slabs, and after round 2 the
+  removed share is less than half of the allowed volume. Then large pieces have the problem of the first gate test.
+  The report then gives an estimate of the cost before more work.
+- **Epsilon is not a bound** when a removed piece contains a known fitting point. Then the error estimate must change
+  before other work.
+- **F has a part that gate test 3 did not see** when a new fitting point is outside the outer box. The report gives
+  the point, and you decide.
+- The report gives all other results, and you decide.
+
+**The result of round 0** (`results/minimal/gate_global_search/GRI-Mech_3.0/`, 2026-12-13):
+
+| Item | Result |
+|---|---|
+| Slabs removed | 1 of 21 (4.1 × 10⁻⁶ of the allowed volume) |
+| Removed pieces that contain a fitting point | 0 |
+| New fitting points | 0 |
+| Relaxations with a solver error | 0 |
+| Proven range / allowed width | 1.0 for all 17 parameters |
+| Proven range / verified width | 1.2 to 84 |
+| Epsilon / u of a slab | median 0.004 to 5.1; largest 1.7 to 53 |
+| Simulations and time | 960 040 in 6.1 hours |
+
+At the best point of each slab, the quadratics gave a largest |q| / u of 0.77 to 1.38. Direct simulation gave a
+largest |miss| / u of 2.4 to 8.5 at the same points. Thus the quadratics are not accurate in large pieces, and the
+relaxation with u + epsilon removes almost nothing.
+
+Round 0 removed fewer than 6 slabs. Thus the first condition of "too coarse" is true. We stopped the test in round 1
+(your decision, 2026-12-13). Thus the second condition has no test. Each cut makes epsilon about 0.73 times smaller.
+Thus two more rounds give a median epsilon / u of about 1.8 in the two largest slabs, which is still too large.
+
+**The conclusion.** With these quadratics, no proven range is possible in the allowed box of GRI-Mech 3.0. A
+narrower box from evaluated uncertainties does not help much. The allowed box already contains the ranges of Nagy et
+al. (2015) for rows 0, 1, 6, 12 and 13. Nagy gives no range for k0(Ar) or for the collider ratios. The result
+that we can get is the verified range. The next work is the corner walk (the section below).
+
+### The corner walk stops short (2026-12-13)
+
+**What happens.** In the cluster run of 2026-12-10, the 34 walks of GRI-Mech 3.0 went only 0.023 to 0.074 of the
+allowed width. Each walk had a rejected step in every round, and each walk stopped after 6 or 8 rounds. The gate
+tests later found fitting points much further out. For example, a fitting point has row 6 at 31.357, but the walk
+stopped at 30.784. Thus the verified ranges of step 9 are too narrow.
+
+**The cause.** At the start point, 4 measurements were at 0.9995 to 1.0000 u. The linear program kept them on the
+edge. Direct simulation changed them by 0.0001 to 0.0017 u, and this put them outside.
+
+**The change** (`minimal/walk_to_corners.py`, minimal/README.md limitation 3):
+1. A first linear program moves the measurements outside their band back inside it.
+2. Each measurement has an edge margin of 0.01 u at the first radius. The margin becomes smaller with the radius.
+3. A step never moves p_k away from its corner.
+4. The radius becomes two times larger only after a step that moves p_k.
+
+**The test** (`checks/check_walk_back_inside.py`, two corners, 12 rounds each):
+
+| Corner | Old walk | New walk | Furthest known fitting point | Allowed end |
+|---|---|---|---|---|
+| row 6, high | 30.784 | 31.537 | 31.357 | 31.589 |
+| row 12, high | 32.256 | 32.667 | 32.667 | 32.667 |
+
+The group fits at both new corners in a new direct simulation. Each walk used about 160 000 simulations and 21
+minutes on the laptop. The new walk went 7 to 9 times further than the old walk.
+
+**Next.** Run steps 8.2 and 9 again for the three mechanisms, with the new walk. A walk can use 40 rounds. Each round
+costs about 15 000 simulations for GRI-Mech 3.0. Thus GRI-Mech 3.0 alone can need up to 20 million simulations
+(34 walks), and the run must be on the cluster.
+
+### The VCM check of the measurements that step 8.1 leaves out (after gate test 3)
+
+**Why.** Step 8.1 finds the largest group of measurements that fit at one point. This is a maximum feasible
+subsystem. It leaves out 221 of 650 measurements (GRI-Mech 3.0), 216 (Burke H2) and 219 (Glarborg 2018). The step
+gives only "in the group" or "out". It does not give these three things:
+1. The distance of each measurement that is out. A measurement that misses by 0.02 u and a measurement that misses
+   by 5 u are both "out".
+2. The effect of our allowed bounds. A measurement can be out because an unknown must go past its allowed limit.
+   These limits (÷2 and ×2 for the collider ratios, F_cent ± 0.2) are our rule, not evaluated uncertainties.
+3. A proof. Step 8.1 uses a linear model in a trust square from the published point. It does not prove that the
+   group is the largest, or that the full set cannot fit.
+
+The vector consistency measure (VCM) of B2BDC gives these three things (Hegde et al., arXiv 1701.04695, eq. 4.9).
+It gives each measurement and each parameter bound a relaxation. Then it finds the point where the sum of the
+relaxations is smallest.
+
+**What stays.** Step 8.1 stays. The VCM with the 1-norm is the convex form of the maximum feasible subsystem (the
+0-norm, eq. 4.1). The paper shows that the 1-norm can select the wrong measurement (section 4.2). With 4 wrong
+measurements, it usually selected the 4 and about 4 more.
+
+Thus step 8.1 selects the group, and the VCM check only
+reports. The check does not change the group, a measurement or an uncertainty.
+
+**What the check does.**
+- The quadratics come from the pieces of the refine loop, where they are valid. Gate test 1 showed that quadratics
+  on the full allowed box have a median error of 1.3 u, and thus the check does not use them.
+- The samples of the pieces have misses only for the group. Thus the check simulates the measurements that are
+  out at the same samples, and it fits their quadratics and epsilon.
+- Run 1: the measurements of the group cannot change (null coefficients). Each measurement that is out has a
+  relaxation Δ_i ≥ 0 in units of u_i: |q_i(w)| ≤ u_i (1 + Δ_i) + epsilon_i. The program finds the smallest sum of
+  the Δ_i.
+- Run 2: as run 1, and each allowed bound that the outer box touches also has a relaxation, in units of the allowed
+  width. Only such a bound can keep a measurement out of the group. The result shows if a measurement fits only past an
+  allowed bound.
+- The lower bound of each sum comes from the semidefinite relaxation (with the RLT conditions, as in gate test 3).
+  The upper bound comes from a local search on the quadratics (SLSQP). Direct simulation at the point of the local
+  search tests the relaxations.
+
+**The code.** Each equation of the paper has one function that does the equation exactly as the paper writes it.
+The function has the same variables, objective and constraints as the equation. The description at the top of the
+function gives the equation.
+- One function does the VCM with relaxation coefficients (eq. 4.9).
+- One function does its semidefinite lower bound (eq. A.7).
+- A test shows that these functions give the result of the linear example of the paper (section 4.2 and appendix C:
+  δ* = (0.75, 0) for r = (2, 1) and α = 4).
+- Our additions are separate functions that use the exact functions: epsilon in the bands, the RLT conditions and
+  the direct simulation of the local point. An addition does not change an exact function.
+
+**The report.** One row for each measurement that is out:
+- the source file, the temperature, the pressure and the mixture;
+- the relaxation Δ_i of run 1 and of run 2, and epsilon_i / u_i;
+- the miss in direct simulation at the point of the local search.
+A relaxation smaller than epsilon_i / u_i shows nothing, because the quadratic cannot resolve it. The report says
+this. One row for each allowed bound with a relaxation larger than zero.
+
+**The use.** The report gives a list of sources to examine, with the distance of each source from the group. We do
+not make the group larger with these results. We do not change an uncertainty without data that supports the
+change. The relaxations are not unique, thus a person decides about each source.
+
+**The cost.** The measurements that are out need simulations at the samples of each piece. For one piece of 642
+samples in GRI-Mech 3.0, this is 642 × 221 = about 142 000 simulations. Each semidefinite program has the
+measurements of the group and the measurements that are out (650 in total). The number of pieces after gate test 3
+gives the full cost.
+
+**When.** After gate test 3, and after you start the next limitation of the minimal code.
+
 ## What we leave out at the start
 
 - the joint fit (step 8c finds only the shared group, and each mechanism keeps its own point), the uncertainty

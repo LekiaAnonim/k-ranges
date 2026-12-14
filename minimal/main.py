@@ -13,7 +13,7 @@ its step. The step modules have the computation only. run.py runs the drivers fr
 | 6 | test_published_fit | fit_test.py | results/fit_test/<mechanism>.csv |
 | 7 | screen_sensitivities | sensitivities.py | results/sensitivities/<mechanism>.npz, <mechanism>_screening.csv |
 | 8, part 1 | find_largest_group | largest_group.py | <out>/<mechanism>_group.npz |
-| 8, part 2 | walk_to_all_corners | walk_to_corners.py | <out>/<mechanism>_corners.npz |
+| 8, part 2 | walk_to_all_corners | walk_to_corners.py | <out>/<mechanism>_corners.npz, <out>/<mechanism>_walks/ |
 | 9 | write_verified_ranges | verified_range.py | <out>/<mechanism>_verified.csv, _verified_points.npz |
 | 10 | write_proven_ranges | proven_range.py | <out>/<mechanism>_proven.csv, _region.npz |
 """
@@ -238,26 +238,61 @@ def find_largest_group(names, active_limit, out, parameter_rows=None, measuremen
 
 
 def walk_to_all_corners(names, out):
-    """Step 8, part 2: the low and the high corner of each active parameter, by a walk from the start point."""
+    """Step 8, part 2: the low and the high corner of each active parameter, by a walk from the start point.
+
+    The folder <out>/<mechanism>_walks keeps every direct simulation of the step. start.npz has the misses and the
+    slopes at the start point, with their simulations. One file for each walk, for example parameter_3_high.npz, has
+    the points and the misses of all simulations of the walk, the number of the call of problem.misses for each point,
+    and the corner with the rounds and the reason for the stop. Each file is written when its walk ends. When the step
+    runs again (for example after the time limit of the cluster), it reads the files that exist and does not walk
+    again. Thus the step can continue after an interruption."""
     with fit_test.simulation_pool() as pool:
         for name in names:
             problem, start = walk_to_corners.group_problem(name, out)
-            start_miss = pr.misses(pool, problem, start)[0]
-            if not pr.fits(start_miss, problem).all():
-                raise RuntimeError(f"{name}: the group does not fit at the start point")
+            walks = out / f"{problem.stem}_walks"
+            walks.mkdir(parents=True, exist_ok=True)
             print(f"{name}: {len(problem.rows)} active parameters, {len(problem.u)} measurements in the group",
                   flush=True)
             began, corners = time.perf_counter(), []
             # all walks start at the start point, thus they use the same slopes there
-            start_slopes = pr.central_slopes(pool, problem, start)
+            start_file = walks / "start.npz"
+            if start_file.exists():
+                saved = np.load(start_file)
+                if not np.array_equal(saved["start"], start):
+                    raise RuntimeError(f"{start_file} has another start point; remove the folder {walks}")
+                start_miss, start_slopes = saved["start_miss"], saved["start_slopes"]
+                print(f"{name}: the misses and the slopes at the start point come from {start_file}", flush=True)
+            else:
+                with pr.recording() as record:
+                    start_miss = pr.misses(pool, problem, start)[0]
+                    start_slopes = pr.central_slopes(pool, problem, start)
+                points, misses, calls = record.arrays(len(problem.rows), len(problem.u))
+                np.savez(start_file, start=start, start_miss=start_miss, start_slopes=start_slopes, points=points,
+                         misses=misses, call=calls)
+            if not pr.fits(start_miss, problem).all():
+                raise RuntimeError(f"{name}: the group does not fit at the start point")
             start_simulations = 2 * start_slopes.size
             for k in range(len(problem.rows)):
                 for sign, side in ((1, "low"), (-1, "high")):
-                    p, miss, rounds, simulations, reason = walk_to_corners.walk(pool, problem, start, start_miss,
-                                                                                start_slopes, k, sign)
+                    walk_file = walks / f"parameter_{k}_{side}.npz"
+                    if walk_file.exists():
+                        saved = np.load(walk_file)
+                        p, miss, rounds = saved["corner"], saved["corner_miss"], int(saved["rounds"])
+                        simulations, reason = int(saved["simulations"]), str(saved["reason"])
+                        print(f"{name}:  parameter {k} {side} corner {p[k]:.4f} comes from {walk_file.name}",
+                              flush=True)
+                    else:
+                        def report(text, k=k, side=side):
+                            print(f"{name}:   parameter {k} {side}, {text}", flush=True)
+                        with pr.recording() as record:
+                            p, miss, rounds, simulations, reason = walk_to_corners.walk(
+                                pool, problem, start, start_miss, start_slopes, k, sign, report=report)
+                        points, misses, calls = record.arrays(len(problem.rows), len(problem.u))
+                        np.savez(walk_file, points=points, misses=misses, call=calls, corner=p, corner_miss=miss,
+                                 rounds=rounds, simulations=simulations, reason=reason)
+                        print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds, {simulations} "
+                              f"direct simulations; the walk stops because {reason}", flush=True)
                     corners.append((k, sign, p, miss, rounds, simulations, reason))
-                    print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds, {simulations} direct "
-                          f"simulations; the walk stops because {reason}", flush=True)
             np.savez(out / f"{problem.stem}_corners.npz", parameter=np.array([c[0] for c in corners]),
                      side=np.array([c[1] for c in corners]), corner=np.array([c[2] for c in corners]),
                      miss=np.array([c[3] for c in corners]), rounds=np.array([c[4] for c in corners]),

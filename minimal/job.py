@@ -54,7 +54,8 @@ DEFAULTS = {
     "sensitivities": {"step_ln": 0.05, "step_fcent": 0.02, "active_limit": 0.1},
     "group": {"parameter_rows": None, "measurement_rows": None, "first_radius": 0.3,
               "smallest_radius": 0.01, "milp_seconds": 300},
-    "walk": {"first_radius": 0.05, "end_tolerance": 1e-3, "curvature_memory": 0.5, "most_rounds": 40},
+    "walk": {"first_radius": 0.05, "end_tolerance": 1e-3, "curvature_memory": 0.5, "edge_margin": 0.01,
+             "most_rounds": 40},
     "proven_range": {"region_factor": 1.5, "samples_per_term": 3, "held_back_every": 5, "seed": 10},
 }
 SYSTEM_KEYS = {"name", "data", "bath_gases", "atct_ids"}

@@ -4,7 +4,11 @@ measurements, direct simulation at points of the active parameters, the fit test
 A point p is a vector of the active parameters. Every other parameter stays at its published value. The miss of
 measurement i at p is miss_i(p) = ln tau_sim,i(p) - ln tau_meas,i. Measurement i fits at p when |miss_i(p)| <= u_i,
 with u_i its measurement uncertainty (2 sigma). A failed simulation gives a miss of nan, and nan does not fit.
+
+A record (recording) keeps the point and the misses of every direct simulation of misses() while it is open, also the
+simulations of the slopes. Thus a step can save every simulation that it made.
 """
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -62,10 +66,48 @@ def with_measurements(problem, measurement_rows):
     return Problem(problem.name, problem.rows, problem.parameters, problem.measurements.loc[list(measurement_rows)])
 
 
+class SimulationRecord:
+    """The points and the misses of the direct simulations of misses() while the record is open. Each call of
+    misses() has a number, and each point keeps the number of its call."""
+
+    def __init__(self):
+        self.points, self.misses, self.calls = [], [], []
+
+    def add(self, points, misses_at_points):
+        self.calls.append(np.full(len(points), len(self.calls)))
+        self.points.append(np.array(points, dtype=float))
+        self.misses.append(np.array(misses_at_points, dtype=float))
+
+    def arrays(self, parameter_count, measurement_count):
+        """Return the points, the misses and the call numbers as arrays (empty arrays when there is no simulation)."""
+        if not self.points:
+            return np.empty((0, parameter_count)), np.empty((0, measurement_count)), np.empty(0, dtype=int)
+        return np.vstack(self.points), np.vstack(self.misses), np.concatenate(self.calls)
+
+
+OPEN_RECORDS = []
+
+
+@contextmanager
+def recording():
+    """Open a record of the direct simulations of misses(), and close it at the end of the with block."""
+    record = SimulationRecord()
+    OPEN_RECORDS.append(record)
+    try:
+        yield record
+    finally:
+        OPEN_RECORDS.remove(record)
+
+
 def misses(pool, problem, points):
-    """Return the miss of each measurement at each point (points x measurements), by direct simulation."""
-    full = [fit_test.point_of(problem.parameters, problem.name, problem.rows, p) for p in np.atleast_2d(points)]
-    return fit_test.ln_delays(pool, problem.name, full, problem.measurements) - problem.ln_measured
+    """Return the miss of each measurement at each point (points x measurements), by direct simulation. Each open
+    record keeps the points and the misses."""
+    points = np.atleast_2d(points)
+    full = [fit_test.point_of(problem.parameters, problem.name, problem.rows, p) for p in points]
+    result = fit_test.ln_delays(pool, problem.name, full, problem.measurements) - problem.ln_measured
+    for record in OPEN_RECORDS:
+        record.add(points, result)
+    return result
 
 
 def fits(miss, problem):

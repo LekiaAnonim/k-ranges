@@ -74,6 +74,7 @@ walk:
   first_radius: 0.05
   end_tolerance: 1.0e-3
   curvature_memory: 0.5
+  edge_margin: 0.01
   most_rounds: 40
 
 proven_range:
