@@ -1,0 +1,92 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000019</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Ryu, S.O., Hwang, S.M., Rabinowitz, M.J., Chemical Physics Letters, 1995, (242), (3), 279_284.</description>
+        <referenceDOI>10.1016/0009-2614(95)00733-K</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1.</table>
+        <figure>Fig. 3. open circle and open square (not used)</figure>
+        <details>
+            <author>Ryu, S O and Hwang, S M and Rabinowitz, M J</author>
+            <journal>Chem Phys Lett</journal>
+            <number>3</number>
+            <pages>279--284</pages>
+            <title>Rate coefficient of the O + H$_{2}$=OH + H reaction determined via shock tube-laser absorption spectroscopy</title>
+            <volume>242</volume>
+            <year>1995</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>1424</x1><x2>1.50e+012</x2></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.55e+012</x2></dataPoint>
+        <dataPoint><x1>1449</x1><x2>1.54e+012</x2></dataPoint>
+        <dataPoint><x1>1528</x1><x2>2.28e+012</x2></dataPoint>
+        <dataPoint><x1>1529</x1><x2>1.96e+012</x2></dataPoint>
+        <dataPoint><x1>1559</x1><x2>2.29e+012</x2></dataPoint>
+        <dataPoint><x1>1564</x1><x2>2.23e+012</x2></dataPoint>
+        <dataPoint><x1>1671</x1><x2>2.94e+012</x2></dataPoint>
+        <dataPoint><x1>1691</x1><x2>3.25e+012</x2></dataPoint>
+        <dataPoint><x1>1715</x1><x2>3.19e+012</x2></dataPoint>
+        <dataPoint><x1>1732</x1><x2>3.58e+012</x2></dataPoint>
+        <dataPoint><x1>1769</x1><x2>3.65e+012</x2></dataPoint>
+        <dataPoint><x1>1898</x1><x2>5.00e+012</x2></dataPoint>
+        <dataPoint><x1>1948</x1><x2>5.26e+012</x2></dataPoint>
+        <dataPoint><x1>1951</x1><x2>5.29e+012</x2></dataPoint>
+        <dataPoint><x1>2093</x1><x2>7.14e+012</x2></dataPoint>
+        <dataPoint><x1>2123</x1><x2>7.40e+012</x2></dataPoint>
+        <dataPoint><x1>2127</x1><x2>7.44e+012</x2></dataPoint>
+        <dataPoint><x1>2285</x1><x2>9.12e+012</x2></dataPoint>
+        <dataPoint><x1>2334</x1><x2>9.90e+012</x2></dataPoint>
+        <dataPoint><x1>2350</x1><x2>1.01e+013</x2></dataPoint>
+        <dataPoint><x1>2370</x1><x2>1.04e+013</x2></dataPoint>
+        <dataPoint><x1>2405</x1><x2>1.09e+013</x2></dataPoint>
+        <dataPoint><x1>2416</x1><x2>1.08e+013</x2></dataPoint>
+        <dataPoint><x1>2427</x1><x2>1.11e+013</x2></dataPoint>
+        <dataPoint><x1>1424</x1><x2>1.50e+012</x2></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.58e+012</x2></dataPoint>
+        <dataPoint><x1>1449</x1><x2>1.62e+012</x2></dataPoint>
+        <dataPoint><x1>1528</x1><x2>2.14e+012</x2></dataPoint>
+        <dataPoint><x1>1529</x1><x2>1.99e+012</x2></dataPoint>
+        <dataPoint><x1>1559</x1><x2>2.36e+012</x2></dataPoint>
+        <dataPoint><x1>1564</x1><x2>2.30e+012</x2></dataPoint>
+        <dataPoint><x1>1671</x1><x2>3.04e+012</x2></dataPoint>
+        <dataPoint><x1>1691</x1><x2>3.31e+012</x2></dataPoint>
+        <dataPoint><x1>1715</x1><x2>3.19e+012</x2></dataPoint>
+        <dataPoint><x1>1732</x1><x2>3.40e+012</x2></dataPoint>
+        <dataPoint><x1>1769</x1><x2>3.71e+012</x2></dataPoint>
+        <dataPoint><x1>1898</x1><x2>4.70e+012</x2></dataPoint>
+        <dataPoint><x1>1948</x1><x2>5.59e+012</x2></dataPoint>
+        <dataPoint><x1>1951</x1><x2>5.40e+012</x2></dataPoint>
+        <dataPoint><x1>2093</x1><x2>7.36e+012</x2></dataPoint>
+        <dataPoint><x1>2123</x1><x2>6.79e+012</x2></dataPoint>
+        <dataPoint><x1>2127</x1><x2>7.77e+012</x2></dataPoint>
+        <dataPoint><x1>2285</x1><x2>8.83e+012</x2></dataPoint>
+        <dataPoint><x1>2334</x1><x2>9.90e+012</x2></dataPoint>
+        <dataPoint><x1>2350</x1><x2>9.94e+012</x2></dataPoint>
+        <dataPoint><x1>2370</x1><x2>1.08e+013</x2></dataPoint>
+        <dataPoint><x1>2405</x1><x2>1.09e+013</x2></dataPoint>
+        <dataPoint><x1>2416</x1><x2>1.03e+013</x2></dataPoint>
+        <dataPoint><x1>2427</x1><x2>1.13e+013</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, OH absorption</method>
+</kdetermination>

@@ -1,0 +1,51 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000088</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2016-12-05</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>R. Patrick, M.J. Pilling, Chem. Phys. Lett. 91 (1982) 343-347</description>
+        <referenceDOI>10.1016/0009-2614(82)83297-1</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1</table>
+        <details>
+            <author>Patrick, R and Pilling, M J</author>
+            <journal>Chem Phys Lett</journal>
+            <pages>343--347</pages>
+            <title>The Temperature Dependence of the HO$_{2}$ + HO$_{2}$ Reaction</title>
+            <volume>91</volume>
+            <year>1982</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"    units="K"             />
+        <property name="pressure"          id="x2"   label="p"      sourcetype="reported"    units="Torr"          />
+        <property name="rate coefficient"  id="x3"   label="k_obs"  sourcetype="calculated"  units="mol-1 cm3 s-1" />
+
+        <dataPoint><x1>298</x1><x2>700</x2><x3>2.20410E+12</x3></dataPoint>
+        <dataPoint><x1>317</x1><x2>700</x2><x3>1.91504E+12</x3></dataPoint>
+        <dataPoint><x1>330</x1><x2>700</x2><x3>1.97526E+12</x3></dataPoint>
+        <dataPoint><x1>345</x1><x2>700</x2><x3>1.44531E+12</x3></dataPoint>
+        <dataPoint><x1>358</x1><x2>700</x2><x3>1.63802E+12</x3></dataPoint>
+        <dataPoint><x1>380</x1><x2>700</x2><x3>1.14421E+12</x3></dataPoint>
+        <dataPoint><x1>407</x1><x2>700</x2><x3>1.15023E+12</x3></dataPoint>
+        <dataPoint><x1>425</x1><x2>700</x2><x3>1.10807E+12</x3></dataPoint>
+        <dataPoint><x1>455</x1><x2>700</x2><x3>1.22249E+12</x3></dataPoint>
+        <dataPoint><x1>510</x1><x2>700</x2><x3>6.50391E+11</x3></dataPoint>
+    </dataGroup>
+    <method>flash photolysis, UV absorption of HO2</method>
+</kdetermination>

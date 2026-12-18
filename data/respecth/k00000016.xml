@@ -1,0 +1,57 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000016</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Michael, J.V., Su, M.-C., Sutherland, J.W., Carroll, J.J., A. F. Wagner, Journal of Physical Chemistry A, 2002, (106), 5297-5313.</description>
+        <referenceDOI>10.1021/jp020229w</referenceDOI>
+        <location>Main article</location>
+        <table>TO DO</table>
+        <figure>Fig. 5., H + O2 + N2</figure>
+        <details>
+            <author>J. V. Michael and M.-C. Su and J. W. Sutherland and J. J. Carroll and A. F. Wagner</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <month>may</month>
+            <number>21</number>
+            <pages>5297--5313</pages>
+            <publisher>American Chemical Society ({ACS})</publisher>
+            <title>Rate Constants For H $\mathplus$ O2$\mathplus$ M $\rightarrow$ {HO}2$\mathplus$ M in Seven Bath Gases</title>
+            <volume>106</volume>
+            <year>2002</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LPH+O2+M=HO2+M" order="3" bulkgas="N2">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="mol-2 cm6 s-1" />
+
+        <dataPoint><x1>2.988615e+002</x1><x2>1.598240e+016</x2></dataPoint>
+        <dataPoint><x1>4.746571e+002</x1><x2>8.942960e+015</x2></dataPoint>
+        <dataPoint><x1>4.934237e+002</x1><x2>8.234580e+015</x2></dataPoint>
+        <dataPoint><x1>5.209787e+002</x1><x2>8.493400e+015</x2></dataPoint>
+        <dataPoint><x1>5.685387e+002</x1><x2>9.612610e+015</x2></dataPoint>
+        <dataPoint><x1>5.735747e+002</x1><x2>8.493400e+015</x2></dataPoint>
+        <dataPoint><x1>5.582902e+002</x1><x2>7.983650e+015</x2></dataPoint>
+        <dataPoint><x1>5.803233e+002</x1><x2>6.899880e+015</x2></dataPoint>
+        <dataPoint><x1>6.072535e+002</x1><x2>7.190540e+015</x2></dataPoint>
+        <dataPoint><x1>6.218992e+002</x1><x2>6.689620e+015</x2></dataPoint>
+        <dataPoint><x1>6.506389e+002</x1><x2>5.963230e+015</x2></dataPoint>
+        <dataPoint><x1>6.784377e+002</x1><x2>5.722180e+015</x2></dataPoint>
+        <dataPoint><x1>6.641864e+002</x1><x2>4.648590e+015</x2></dataPoint>
+        <dataPoint><x1>7.075873e+002</x1><x2>4.703720e+015</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube</method>
+</kdetermination>

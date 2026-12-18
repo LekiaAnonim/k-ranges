@@ -1,0 +1,66 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000015</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Blair,L.S., Getzinger, R.W., Combustion and Flame, 1970, (14), (1), 5-12.</description>
+        <referenceDOI>10.1016/S0010-2180(70)80004-9</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2.</table>
+        <details>
+            <author>Blair, L S and Getzinger, R W</author>
+            <journal>Combust Flame</journal>
+            <number>1</number>
+            <pages>5--12</pages>
+            <title>A shock tube study of recombination in the hydrogen-oxygen reaction using infrared emission from water vapor</title>
+            <volume>14</volume>
+            <year>1970</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LPH+O2+M=HO2+M" order="3" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="mol-2 cm6 s-1" />
+
+        <dataPoint><x1>1559</x1><x2>3.1e+015</x2></dataPoint>
+        <dataPoint><x1>1573</x1><x2>2.5e+015</x2></dataPoint>
+        <dataPoint><x1>1605</x1><x2>4.3e+015</x2></dataPoint>
+        <dataPoint><x1>1650</x1><x2>4.6e+015</x2></dataPoint>
+        <dataPoint><x1>1521</x1><x2>2.1e+015</x2></dataPoint>
+        <dataPoint><x1>1536</x1><x2>2.7e+015</x2></dataPoint>
+        <dataPoint><x1>1554</x1><x2>2.8e+015</x2></dataPoint>
+        <dataPoint><x1>1561</x1><x2>2.5e+015</x2></dataPoint>
+        <dataPoint><x1>1444</x1><x2>3.3e+015</x2></dataPoint>
+        <dataPoint><x1>1539</x1><x2>2.3e+015</x2></dataPoint>
+        <dataPoint><x1>1587</x1><x2>1.8e+015</x2></dataPoint>
+        <dataPoint><x1>1601</x1><x2>2.2e+015</x2></dataPoint>
+        <dataPoint><x1>1622</x1><x2>1.3e+015</x2></dataPoint>
+        <dataPoint><x1>1634</x1><x2>1.8e+015</x2></dataPoint>
+        <dataPoint><x1>1647</x1><x2>2.3e+015</x2></dataPoint>
+        <dataPoint><x1>1435</x1><x2>4.1e+015</x2></dataPoint>
+        <dataPoint><x1>1519</x1><x2>3.6e+015</x2></dataPoint>
+        <dataPoint><x1>1555</x1><x2>1.5e+015</x2></dataPoint>
+        <dataPoint><x1>1576</x1><x2>1.0e+015</x2></dataPoint>
+        <dataPoint><x1>1603</x1><x2>4.2e+015</x2></dataPoint>
+        <dataPoint><x1>1604</x1><x2>3.1e+015</x2></dataPoint>
+        <dataPoint><x1>1612</x1><x2>3.3e+015</x2></dataPoint>
+        <dataPoint><x1>1615</x1><x2>2.4e+015</x2></dataPoint>
+        <dataPoint><x1>1630</x1><x2>7.6e+015</x2></dataPoint>
+        <dataPoint><x1>1632</x1><x2>2.7e+015</x2></dataPoint>
+        <dataPoint><x1>1650</x1><x2>4.0e+015</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube</method>
+</kdetermination>

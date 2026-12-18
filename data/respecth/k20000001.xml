@@ -1,0 +1,76 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k20000001</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>Z. Hong, R.D. Cook, D.F. Davidson, R.K. Hanson, The Journal of Physical Chemistry A 114 (2010), 5718-5727</description>
+        <referenceDOI>10.1021/jp100204z</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1, kR1</table>
+        <details>
+            <author>Hong, Zekai and Cook, Robert D. and Davidson, David F. and Hanson, Ronald K.</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <number>18</number>
+            <pages>5718-5727</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>A Shock Tube Study of OH + H2O2 = H2O + HO2 and H2O2 + M = 2OH + M using Laser Absorption of H2O and OH</title>
+            <volume>114</volume>
+            <year>2010</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.100</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"   units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"   units="cm3 mol-1 s-1" />
+        <property name="pressure"          id="x3"   label="p"        sourcetype="reported"   units="atm"           />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="estimated"  units="unitless"       reference="rate coefficient"  kind="relative"  bound="plusminus" />
+
+        <dataPoint><x1>1020</x1><x2>3.6E+12</x2><x3>2.192</x3><x4>0.13</x4></dataPoint>
+        <dataPoint><x1>1039</x1><x2>4.0E+12</x2><x3>2.192</x3><x4>0.13</x4></dataPoint>
+        <dataPoint><x1>1045</x1><x2>4.2E+12</x2><x3>2.066</x3><x4>0.13</x4></dataPoint>
+        <dataPoint><x1>1052</x1><x2>3.8E+12</x2><x3>1.966</x3><x4>0.13</x4></dataPoint>
+        <dataPoint><x1>1089</x1><x2>4.2E+12</x2><x3>2.239</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1100</x1><x2>4.0E+12</x2><x3>1.947</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1106</x1><x2>4.0E+12</x2><x3>2.126</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1128</x1><x2>4.3E+12</x2><x3>1.884</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1133</x1><x2>4.4E+12</x2><x3>2.070</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1134</x1><x2>4.5E+12</x2><x3>1.874</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1147</x1><x2>4.3E+12</x2><x3>1.224</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1160</x1><x2>4.7E+12</x2><x3>2.008</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1176</x1><x2>4.7E+12</x2><x3>1.810</x3><x4>0.14</x4></dataPoint>
+        <dataPoint><x1>1190</x1><x2>4.7E+12</x2><x3>1.152</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1192</x1><x2>5.1E+12</x2><x3>1.949</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1221</x1><x2>5.5E+12</x2><x3>1.921</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1233</x1><x2>5.2E+12</x2><x3>1.746</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1249</x1><x2>5.1E+12</x2><x3>1.113</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1277</x1><x2>6.0E+12</x2><x3>2.031</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1277</x1><x2>6.2E+12</x2><x3>2.020</x3><x4>0.15</x4></dataPoint>
+        <dataPoint><x1>1313</x1><x2>6.5E+12</x2><x3>1.057</x3><x4>0.16</x4></dataPoint>
+        <dataPoint><x1>1317</x1><x2>6.5E+12</x2><x3>2.011</x3><x4>0.16</x4></dataPoint>
+        <dataPoint><x1>1344</x1><x2>6.8E+12</x2><x3>1.974</x3><x4>0.16</x4></dataPoint>
+        <dataPoint><x1>1374</x1><x2>7.9E+12</x2><x3>1.945</x3><x4>0.16</x4></dataPoint>
+        <dataPoint><x1>1398</x1><x2>6.8E+12</x2><x3>1.909</x3><x4>0.16</x4></dataPoint>
+        <dataPoint><x1>1424</x1><x2>6.5E+12</x2><x3>1.868</x3><x4>0.17</x4></dataPoint>
+        <dataPoint><x1>1430</x1><x2>7.4E+12</x2><x3>1.039</x3><x4>0.17</x4></dataPoint>
+        <dataPoint><x1>1461</x1><x2>8.2E+12</x2><x3>1.834</x3><x4>0.17</x4></dataPoint>
+    </dataGroup>
+    <method>shock tube, reflected shock wave, laser absorption diagnostics for H2O and OH</method>
+    <comment>The measurements can be represented by the Arrhenius expression k2 [...] with an overall uncertainty ranging from +-13% at low temperatures to +-17% at high temperatures.</comment>
+</kdetermination>

@@ -1,0 +1,71 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000090</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2016-12-05</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>R.-R. Lii, R.A. Gorse Jr., M.C. Sauer Jr., S. Gordon, J. Phys. Chem. 83 (1979) 1803-1804,</description>
+        <referenceDOI>10.1021/j100476a025</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 1 (digitized)</figure>
+        <details>
+            <author>Lii, Ruey-Rong and Gorse, Robert A Jr and Sauer, Myran C Jr and Gordon, Sheffield</author>
+            <journal>J Phys Chem</journal>
+            <number>13</number>
+            <pages>1803--1804</pages>
+            <title>Negative Activation Energy for the Self-Reaction of HO$_{2}$ in the Gas Phase. Dimerization of HO$_{2}$</title>
+            <volume>83</volume>
+            <year>1979</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="pressure"          id="x2"   label="p"      sourcetype="reported"   units="Torr"          />
+        <property name="rate coefficient"  id="x3"   label="k_obs"  sourcetype="digitized"  units="mol-1 cm3 s-1" />
+
+        <dataPoint><x1>277.6</x1><x2>1200</x2><x3>2.79480E+12</x3></dataPoint>
+        <dataPoint><x1>278.1</x1><x2>1200</x2><x3>3.28814E+12</x3></dataPoint>
+        <dataPoint><x1>279.3</x1><x2>1200</x2><x3>2.58554E+12</x3></dataPoint>
+        <dataPoint><x1>281.4</x1><x2>1200</x2><x3>3.09636E+12</x3></dataPoint>
+        <dataPoint><x1>284.2</x1><x2>1200</x2><x3>2.84414E+12</x3></dataPoint>
+        <dataPoint><x1>287.3</x1><x2>1200</x2><x3>2.76408E+12</x3></dataPoint>
+        <dataPoint><x1>288.3</x1><x2>1200</x2><x3>2.85332E+12</x3></dataPoint>
+        <dataPoint><x1>291.0</x1><x2>1200</x2><x3>2.70614E+12</x3></dataPoint>
+        <dataPoint><x1>292.7</x1><x2>1200</x2><x3>2.59329E+12</x3></dataPoint>
+        <dataPoint><x1>296.2</x1><x2>1200</x2><x3>2.54772E+12</x3></dataPoint>
+        <dataPoint><x1>296.2</x1><x2>1200</x2><x3>2.61126E+12</x3></dataPoint>
+        <dataPoint><x1>296.2</x1><x2>1200</x2><x3>2.71488E+12</x3></dataPoint>
+        <dataPoint><x1>300.4</x1><x2>1200</x2><x3>2.23486E+12</x3></dataPoint>
+        <dataPoint><x1>304.2</x1><x2>1200</x2><x3>2.58316E+12</x3></dataPoint>
+        <dataPoint><x1>305.1</x1><x2>1200</x2><x3>2.11130E+12</x3></dataPoint>
+        <dataPoint><x1>308.1</x1><x2>1200</x2><x3>1.94648E+12</x3></dataPoint>
+        <dataPoint><x1>308.1</x1><x2>1200</x2><x3>2.15651E+12</x3></dataPoint>
+        <dataPoint><x1>310.3</x1><x2>1200</x2><x3>1.74442E+12</x3></dataPoint>
+        <dataPoint><x1>310.5</x1><x2>1200</x2><x3>1.81991E+12</x3></dataPoint>
+        <dataPoint><x1>334.1</x1><x2>1200</x2><x3>1.56189E+12</x3></dataPoint>
+        <dataPoint><x1>335.4</x1><x2>1200</x2><x3>1.67630E+12</x3></dataPoint>
+        <dataPoint><x1>367.0</x1><x2>1200</x2><x3>1.00312E+12</x3></dataPoint>
+        <dataPoint><x1>367.2</x1><x2>1200</x2><x3>1.16775E+12</x3></dataPoint>
+        <dataPoint><x1>379.3</x1><x2>1200</x2><x3>1.15945E+12</x3></dataPoint>
+        <dataPoint><x1>380.0</x1><x2>1200</x2><x3>1.21381E+12</x3></dataPoint>
+        <dataPoint><x1>382.0</x1><x2>1200</x2><x3>1.07634E+12</x3></dataPoint>
+        <dataPoint><x1>382.2</x1><x2>1200</x2><x3>1.04629E+12</x3></dataPoint>
+        <dataPoint><x1>397.1</x1><x2>1200</x2><x3>9.95522E+11</x3></dataPoint>
+        <dataPoint><x1>397.3</x1><x2>1200</x2><x3>1.06451E+12</x3></dataPoint>
+    </dataGroup>
+    <method>pulse-radiolysis technique</method>
+</kdetermination>

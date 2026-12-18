@@ -1,0 +1,70 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000035</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>2</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Javoy, S., Naudet, V., Abid, S., Paillard, C.E., International Journal of Chemical Kinetics, 2000, (32), 686-695.</description>
+        <referenceDOI>wrongdoi</referenceDOI>
+        <location>Main article</location>
+        <table>Table III.</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Javoy, S and Naudet, V and Abid, S and Paillard, C E</author>
+            <journal>Int J Chem Kinet</journal>
+            <pages>686--695</pages>
+            <title>{Rate Constant for the Reaction of O with H$_{2}$ at High Temperature by Resonance Absorption Measurements of O Atoms</title>
+            <volume>32</volume>
+            <year>2000</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"  sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k"  sourcetype="reported"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>2691</x1><x2>2.75e+013</x2></dataPoint>
+        <dataPoint><x1>2695</x1><x2>2.60e+013</x2></dataPoint>
+        <dataPoint><x1>2717</x1><x2>2.65e+013</x2></dataPoint>
+        <dataPoint><x1>2753</x1><x2>2.50e+013</x2></dataPoint>
+        <dataPoint><x1>2763</x1><x2>2.55e+013</x2></dataPoint>
+        <dataPoint><x1>2766</x1><x2>2.30e+013</x2></dataPoint>
+        <dataPoint><x1>2766</x1><x2>3.15e+013</x2></dataPoint>
+        <dataPoint><x1>2790</x1><x2>2.20e+013</x2></dataPoint>
+        <dataPoint><x1>2797</x1><x2>3.15e+013</x2></dataPoint>
+        <dataPoint><x1>2836</x1><x2>3.05e+013</x2></dataPoint>
+        <dataPoint><x1>2837</x1><x2>2.95e+013</x2></dataPoint>
+        <dataPoint><x1>2845</x1><x2>3.30e+013</x2></dataPoint>
+        <dataPoint><x1>2869</x1><x2>3.15e+013</x2></dataPoint>
+        <dataPoint><x1>2895</x1><x2>3.35e+013</x2></dataPoint>
+        <dataPoint><x1>2927</x1><x2>3.80e+013</x2></dataPoint>
+        <dataPoint><x1>2945</x1><x2>3.10e+013</x2></dataPoint>
+        <dataPoint><x1>2963</x1><x2>3.60e+013</x2></dataPoint>
+        <dataPoint><x1>2967</x1><x2>3.25e+013</x2></dataPoint>
+        <dataPoint><x1>2984</x1><x2>3.65e+013</x2></dataPoint>
+        <dataPoint><x1>2992</x1><x2>2.95e+013</x2></dataPoint>
+        <dataPoint><x1>3006</x1><x2>4.20e+013</x2></dataPoint>
+        <dataPoint><x1>3035</x1><x2>3.80e+013</x2></dataPoint>
+        <dataPoint><x1>3082</x1><x2>4.00e+013</x2></dataPoint>
+        <dataPoint><x1>3129</x1><x2>4.20e+013</x2></dataPoint>
+        <dataPoint><x1>3133</x1><x2>3.60e+013</x2></dataPoint>
+        <dataPoint><x1>3212</x1><x2>4.25e+013</x2></dataPoint>
+        <dataPoint><x1>3216</x1><x2>4.00e+013</x2></dataPoint>
+        <dataPoint><x1>3245</x1><x2>5.20e+013</x2></dataPoint>
+        <dataPoint><x1>3356</x1><x2>5.50e+013</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, O ARAS</method>
+</kdetermination>

@@ -1,0 +1,54 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000087</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>O. Dobis, S.W. Benson, Journal of the American Chemical Society 115 (1993), 8798-8809</description>
+        <referenceDOI>10.1021/ja00072a038</referenceDOI>
+        <location>Main article</location>
+        <table>Table IV, k7</table>
+        <details>
+            <author>Dobis, Otto and Benson, Sidney W.</author>
+            <journal>Journal of the American Chemical Society</journal>
+            <number>19</number>
+            <pages>8798-8809</pages>
+            <title>Reaction of the ethyl radical with oxygen at millitorr pressures at 243-368 K and a study of the Cl + HO2, ethyl + HO2, and HO2 + HO2 reactions</title>
+            <volume>115</volume>
+            <year>1993</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="He">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.100</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"   units="K"                  />
+        <property name="pressure"          id="x2"   label="p"        sourcetype="estimated"  units="Torr"               />
+        <property name="rate coefficient"  id="x3"   label="k_obs"    sourcetype="reported"   units="cm3 molecule-1 s-1" />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="reported"   units="cm3 molecule-1 s-1"  reference="rate coefficient"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>243</x1><x2>0.0027</x2><x3>4.07E-12</x3><x4>1.5E-13</x4></dataPoint>
+        <dataPoint><x1>268</x1><x2>0.0041</x2><x3>3.30E-12</x3><x4>1.4E-13</x4></dataPoint>
+        <dataPoint><x1>298</x1><x2>0.0026</x2><x3>2.70E-12</x3><x4>2.0E-13</x4></dataPoint>
+        <dataPoint><x1>333</x1><x2>0.0061</x2><x3>2.29E-12</x3><x4>1.2E-13</x4></dataPoint>
+        <dataPoint><x1>368</x1><x2>0.0032</x2><x3>1.90E-12</x3><x4>1.2E-13</x4></dataPoint>
+    </dataGroup>
+    <method>very low pressure reactor (VLPR), mass spectrometry</method>
+    <comment>Pressure was estimated as an average based on the values in Table III.</comment>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 22/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, pressure, uncertainty, sourcetypes are added. k values in (cm3 mol-1 s-1) are repleced with values in the reported unit (cm3 molecule-1 s-1).</comment>
+</kdetermination>

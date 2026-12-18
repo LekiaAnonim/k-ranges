@@ -1,0 +1,73 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000034</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Michael, J.V., Sutherland, J.W., Harding, L.B., Wagner, A.F., Proceedings of the Combustion Institute, 2000, (28), 1471-1478., Table 2.</description>
+        <referenceDOI>10.1016/S0082-0784(00)80543-3</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2.</table>
+        <figure>Fig. 2. open circle (not used)</figure>
+        <details>
+            <author>J.V. Michael and J.W. Sutherland and L.B. Harding and A.F. Wagner</author>
+            <journal>Proceedings of the Combustion Institute</journal>
+            <month>jan</month>
+            <number>2</number>
+            <pages>1471--1478</pages>
+            <publisher>Elsevier {BV</publisher>
+            <title>Initiation in H2/O2: Rate constants for H2$\mathplus$O2$\rightarrow$H$\mathplus${HO}2 at high temperature</title>
+            <volume>28</volume>
+            <year>2000</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2 + O2 = HO2 + H" order="2" bulkgas="He">
+        <reactant1>H2</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3_molecule-1_s-1" />
+
+        <dataPoint><x1>2097</x1><x2>3.0e-016</x2></dataPoint>
+        <dataPoint><x1>1927</x1><x2>9.0e-017</x2></dataPoint>
+        <dataPoint><x1>1897</x1><x2>9.0e-017</x2></dataPoint>
+        <dataPoint><x1>1907</x1><x2>2.0e-016</x2></dataPoint>
+        <dataPoint><x1>1848</x1><x2>1.0e-016</x2></dataPoint>
+        <dataPoint><x1>2063</x1><x2>2.5e-016</x2></dataPoint>
+        <dataPoint><x1>1981</x1><x2>1.6e-016</x2></dataPoint>
+        <dataPoint><x1>1826</x1><x2>1.0e-016</x2></dataPoint>
+        <dataPoint><x1>1960</x1><x2>1.0e-016</x2></dataPoint>
+        <dataPoint><x1>1819</x1><x2>3.2e-017</x2></dataPoint>
+        <dataPoint><x1>1851</x1><x2>3.0e-017</x2></dataPoint>
+        <dataPoint><x1>1891</x1><x2>1.1e-016</x2></dataPoint>
+        <dataPoint><x1>1810</x1><x2>8.0e-017</x2></dataPoint>
+        <dataPoint><x1>1679</x1><x2>5.0e-017</x2></dataPoint>
+        <dataPoint><x1>1948</x1><x2>1.5e-016</x2></dataPoint>
+        <dataPoint><x1>1974</x1><x2>1.1e-016</x2></dataPoint>
+        <dataPoint><x1>1963</x1><x2>1.3e-016</x2></dataPoint>
+        <dataPoint><x1>2002</x1><x2>1.4e-016</x2></dataPoint>
+        <dataPoint><x1>1881</x1><x2>8.0e-017</x2></dataPoint>
+        <dataPoint><x1>1844</x1><x2>9.0e-017</x2></dataPoint>
+        <dataPoint><x1>1698</x1><x2>1.5e-017</x2></dataPoint>
+        <dataPoint><x1>1838</x1><x2>4.2e-017</x2></dataPoint>
+        <dataPoint><x1>1819</x1><x2>2.6e-017</x2></dataPoint>
+        <dataPoint><x1>1785</x1><x2>2.0e-017</x2></dataPoint>
+        <dataPoint><x1>1662</x1><x2>1.6e-017</x2></dataPoint>
+        <dataPoint><x1>1704</x1><x2>1.5e-017</x2></dataPoint>
+        <dataPoint><x1>1950</x1><x2>9.0e-017</x2></dataPoint>
+        <dataPoint><x1>1822</x1><x2>4.0e-017</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, O ARAS</method>
+    <comment>Calculated data overwritten by original ones from Table 2.</comment>
+</kdetermination>

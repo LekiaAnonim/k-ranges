@@ -1,0 +1,55 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t20000001</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>T. Zhang, X. Lan, Y. Zhang, R. Wang, Y. Zhang, Z. Qiao, N. Li, Molecular Physics 117 (2019), 516-530</description>
+        <referenceDOI>10.1080/00268976.2018.1524939</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1, kR1</table>
+        <details>
+            <author>Tianlei Zhang and Xinguang Lan and Yuhang Zhang and Rui Wang and Yongqi Zhang and Zhangyu Qiao and Na Li</author>
+            <journal>Molecular Physics</journal>
+            <number>4</number>
+            <pages>516-530</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>Effect of (H2O)n (n = 1-3) clusters on H2O2 + HO = HO2 + H2O reaction in tropospheric conditions: competition between one-step and stepwise routes</title>
+            <volume>117</volume>
+            <year>2019</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+        <property name="pressure"                      label="p"  sourcetype="estimated"  units="atm"      ><value>1</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>240</x1><x2>1.44E-11</x2></dataPoint>
+        <dataPoint><x1>250</x1><x2>1.32E-11</x2></dataPoint>
+        <dataPoint><x1>278</x1><x2>1.07E-11</x2></dataPoint>
+        <dataPoint><x1>288</x1><x2>1.00E-11</x2></dataPoint>
+        <dataPoint><x1>298</x1><x2>9.42E-12</x2></dataPoint>
+        <dataPoint><x1>308</x1><x2>8.87E-12</x2></dataPoint>
+        <dataPoint><x1>325</x1><x2>8.04E-12</x2></dataPoint>
+        <dataPoint><x1>375</x1><x2>7.08E-12</x2></dataPoint>
+        <dataPoint><x1>425</x1><x2>5.13E-12</x2></dataPoint>
+    </dataGroup>
+    <method>canonical VTST</method>
+</kdetermination>

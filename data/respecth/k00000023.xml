@@ -1,0 +1,140 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000023</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Michael, J.V., Sutherland, J.W., Journal of Physical Chemistry, 1988, (92), 3853-3857., Table I.</description>
+        <referenceDOI>10.1021/j100324a035</referenceDOI>
+        <location>Main article</location>
+        <table>Table I.</table>
+        <figure>Fig. 2. (not used)</figure>
+        <details>
+            <author>J. V. Michael and J. W. Sutherland</author>
+            <journal>The Journal of Physical Chemistry</journal>
+            <month>jun</month>
+            <number>13</number>
+            <pages>3853--3857</pages>
+            <publisher>American Chemical Society ({ACS})</publisher>
+            <title>Rate constants for the reactions of hydrogen atom with water and hydroxyl with hydrogen by the flash photolysis-shock tube technique over the temperature range 1246-2297 K</title>
+            <volume>92</volume>
+            <year>1988</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H + H2O = OH + H2" order="2" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>H2O</reactant2>
+        <product1>OH</product1>
+        <product2>H2</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                 />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3_moecule-1_s-1" />
+
+        <dataPoint><x1>1403</x1> <x2>8.1e-014</x2></dataPoint>
+        <dataPoint><x1>1387</x1> <x2>6.6e-014</x2></dataPoint>
+        <dataPoint><x1>1476</x1><x2>1.74e-013</x2></dataPoint>
+        <dataPoint><x1>1434</x1><x2>1.11e-013</x2></dataPoint>
+        <dataPoint><x1>1483</x1><x2>1.89e-013</x2></dataPoint>
+        <dataPoint><x1>1493</x1><x2>1.77e-013</x2></dataPoint>
+        <dataPoint><x1>1468</x1><x2>1.96e-013</x2></dataPoint>
+        <dataPoint><x1>1560</x1><x2>3.36e-013</x2></dataPoint>
+        <dataPoint><x1>1564</x1><x2>2.41e-013</x2></dataPoint>
+        <dataPoint><x1>1599</x1><x2>3.52e-013</x2></dataPoint>
+        <dataPoint><x1>1366</x1> <x2>5.9e-014</x2></dataPoint>
+        <dataPoint><x1>1306</x1> <x2>6.1e-014</x2></dataPoint>
+        <dataPoint><x1>1284</x1> <x2>6.1e-014</x2></dataPoint>
+        <dataPoint><x1>1249</x1> <x2>4.4e-014</x2></dataPoint>
+        <dataPoint><x1>1252</x1> <x2>5.0e-014</x2></dataPoint>
+        <dataPoint><x1>1337</x1> <x2>8.5e-014</x2></dataPoint>
+        <dataPoint><x1>1383</x1><x2>1.29e-013</x2></dataPoint>
+        <dataPoint><x1>1428</x1><x2>1.42e-013</x2></dataPoint>
+        <dataPoint><x1>1491</x1><x2>1.45e-013</x2></dataPoint>
+        <dataPoint><x1>1420</x1><x2>1.53e-013</x2></dataPoint>
+        <dataPoint><x1>1606</x1><x2>5.13e-013</x2></dataPoint>
+        <dataPoint><x1>1493</x1><x2>2.65e-013</x2></dataPoint>
+        <dataPoint><x1>1617</x1><x2>4.32e-013</x2></dataPoint>
+        <dataPoint><x1>1559</x1><x2>1.97e-013</x2></dataPoint>
+        <dataPoint><x1>1700</x1><x2>4.43e-013</x2></dataPoint>
+        <dataPoint><x1>1467</x1><x2>1.95e-013</x2></dataPoint>
+        <dataPoint><x1>1356</x1> <x2>8.4e-014</x2></dataPoint>
+        <dataPoint><x1>1591</x1><x2>4.52e-013</x2></dataPoint>
+        <dataPoint><x1>1396</x1><x2>1.09e-013</x2></dataPoint>
+        <dataPoint><x1>1392</x1> <x2>9.4e-014</x2></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.30e-013</x2></dataPoint>
+        <dataPoint><x1>1399</x1><x2>1.06e-013</x2></dataPoint>
+        <dataPoint><x1>1534</x1><x2>2.83e-013</x2></dataPoint>
+        <dataPoint><x1>1474</x1><x2>1.42e-013</x2></dataPoint>
+        <dataPoint><x1>1531</x1><x2>2.26e-013</x2></dataPoint>
+        <dataPoint><x1>1544</x1><x2>3.83e-013</x2></dataPoint>
+        <dataPoint><x1>1492</x1><x2>2.36e-013</x2></dataPoint>
+        <dataPoint><x1>1471</x1><x2>1.88e-013</x2></dataPoint>
+        <dataPoint><x1>1610</x1><x2>3.90e-013</x2></dataPoint>
+        <dataPoint><x1>1605</x1><x2>4.59e-013</x2></dataPoint>
+        <dataPoint><x1>1425</x1><x2>1.42e-013</x2></dataPoint>
+        <dataPoint><x1>1325</x1> <x2>6.7e+014</x2></dataPoint>
+        <dataPoint><x1>1340</x1> <x2>7.8e+014</x2></dataPoint>
+        <dataPoint><x1>1369</x1><x2>1.13e+013</x2></dataPoint>
+        <dataPoint><x1>1417</x1><x2>1.40e+013</x2></dataPoint>
+        <dataPoint><x1>1429</x1><x2>1.08e-014</x2></dataPoint>
+        <dataPoint><x1>1333</x1><x2>1.08e-014</x2></dataPoint>
+        <dataPoint><x1>1246</x1> <x2>5.1e-014</x2></dataPoint>
+        <dataPoint><x1>1699</x1><x2>4.05e-013</x2></dataPoint>
+        <dataPoint><x1>1751</x1><x2>5.21e-013</x2></dataPoint>
+        <dataPoint><x1>1806</x1><x2>6.38e-013</x2></dataPoint>
+        <dataPoint><x1>1884</x1><x2>1.00e-012</x2></dataPoint>
+        <dataPoint><x1>2019</x1><x2>1.66e-012</x2></dataPoint>
+        <dataPoint><x1>1818</x1><x2>9.29e-011</x2></dataPoint>
+        <dataPoint><x1>1881</x1><x2>1.20e-012</x2></dataPoint>
+        <dataPoint><x1>1469</x1><x2>1.66e-013</x2></dataPoint>
+        <dataPoint><x1>1496</x1><x2>2.26e-013</x2></dataPoint>
+        <dataPoint><x1>1634</x1><x2>4.44e-013</x2></dataPoint>
+        <dataPoint><x1>1549</x1><x2>4.07e-013</x2></dataPoint>
+        <dataPoint><x1>1621</x1><x2>3.80e-013</x2></dataPoint>
+        <dataPoint><x1>1678</x1><x2>7.46e-013</x2></dataPoint>
+        <dataPoint><x1>1658</x1><x2>4.53e-013</x2></dataPoint>
+        <dataPoint><x1>1743</x1><x2>6.84e-013</x2></dataPoint>
+        <dataPoint><x1>1724</x1><x2>6.17e-013</x2></dataPoint>
+        <dataPoint><x1>1823</x1><x2>1.27e-012</x2></dataPoint>
+        <dataPoint><x1>1706</x1><x2>5.54e-013</x2></dataPoint>
+        <dataPoint><x1>1784</x1><x2>7.76e-013</x2></dataPoint>
+        <dataPoint><x1>1641</x1><x2>3.05e-013</x2></dataPoint>
+        <dataPoint><x1>1722</x1><x2>6.70e-013</x2></dataPoint>
+        <dataPoint><x1>1655</x1><x2>3.07e-013</x2></dataPoint>
+        <dataPoint><x1>1740</x1><x2>6.14e-013</x2></dataPoint>
+        <dataPoint><x1>1772</x1><x2>6.71e-013</x2></dataPoint>
+        <dataPoint><x1>1805</x1><x2>7.73e-013</x2></dataPoint>
+        <dataPoint><x1>1820</x1><x2>7.42e-013</x2></dataPoint>
+        <dataPoint><x1>2290</x1><x2>1.93e-012</x2></dataPoint>
+        <dataPoint><x1>1866</x1><x2>9.37e-013</x2></dataPoint>
+        <dataPoint><x1>1851</x1><x2>7.75e-013</x2></dataPoint>
+        <dataPoint><x1>1928</x1><x2>1.33e-012</x2></dataPoint>
+        <dataPoint><x1>1905</x1><x2>6.86e-013</x2></dataPoint>
+        <dataPoint><x1>2015</x1><x2>1.42e-012</x2></dataPoint>
+        <dataPoint><x1>1791</x1><x2>6.08e-013</x2></dataPoint>
+        <dataPoint><x1>1960</x1><x2>1.04e-012</x2></dataPoint>
+        <dataPoint><x1>1930</x1><x2>8.35e-013</x2></dataPoint>
+        <dataPoint><x1>1798</x1><x2>5.98e-013</x2></dataPoint>
+        <dataPoint><x1>1741</x1><x2>4.58e-013</x2></dataPoint>
+        <dataPoint><x1>2068</x1><x2>1.61e-012</x2></dataPoint>
+        <dataPoint><x1>1941</x1><x2>9.98e-013</x2></dataPoint>
+        <dataPoint><x1>2297</x1><x2>3.42e-012</x2></dataPoint>
+        <dataPoint><x1>1903</x1><x2>1.20e-012</x2></dataPoint>
+        <dataPoint><x1>1948</x1><x2>1.22e-012</x2></dataPoint>
+        <dataPoint><x1>1766</x1><x2>7.67e-013</x2></dataPoint>
+        <dataPoint><x1>1969</x1><x2>1.13e-012</x2></dataPoint>
+        <dataPoint><x1>2278</x1><x2>3.39e-012</x2></dataPoint>
+        <dataPoint><x1>1916</x1><x2>1.35e-012</x2></dataPoint>
+        <dataPoint><x1>1931</x1><x2>1.37e-012</x2></dataPoint>
+    </dataGroup>
+    <method>Flash photolysis, shock tube</method>
+    <comment>Ten data row was duplicated - correction done</comment>
+</kdetermination>

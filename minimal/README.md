@@ -205,6 +205,10 @@ it leaves out, with its reason, to `left_out_points.csv`.
 | `anchor_count` | the anchor temperatures, at equal steps in 1/T over the measured temperatures |
 | `allowed_factor` | the allowed range of a rate: from the lowest published value / factor to the highest x factor |
 | `fcent_margin`, `fcent_limits` | the allowed range of F_cent: from the lowest published value - margin to the highest + margin, inside the limits |
+| `rate_network` | when true, the allowed range of each anchor that direct or theory studies cover comes from the rate network (`minimal/rate_network.py`), widened to contain every published value |
+| `rate_network_file` | the input file of the rate network: the rules, the changes to the ReSpecTh studies and the studies that we add by hand |
+| `respecth_folder` | the folder of the ReSpecTh files of direct rate constants (k*.xml experiments, t*.xml theory); `data/respecth` has the 80 files on core keys (its README.md) |
+| `network_sigmas` | the allowed range of a covered anchor is the network value -+ this number of standard deviations |
 
 **simulation** (step 5 and every later simulation)
 
@@ -249,6 +253,7 @@ of OH* noisy.
 | `curvature_memory` | an earlier curvature counts with this factor in each new round |
 | `edge_margin` | the smallest margin of each measurement at the first radius, as a fraction of u; it becomes smaller with the radius |
 | `most_rounds` | the largest number of rounds of one walk |
+| `continue_walks` | when true, a walk that has its file continues when it stopped at its largest number of rounds and `most_rounds` is larger, or when its corner is short of a known point by more than 2 x `end_tolerance` of the allowed width (`walk_to_corners.continuation`) |
 
 **proven_range** (step 10)
 
@@ -476,6 +481,13 @@ what each addition changed.
   `problem.misses` for each point, and the corner). A walk that has its file does not run again, thus a job can
   continue after the time limit of the cluster. `problem.recording` keeps the simulations. The cluster job for the
   three mechanisms is `minimal/run_new_walk_mpi.slurm` with the job files `minimal/jobs/new_walk_*_mpi.yaml`.
+- Added (2026-12-18): a walk can continue (`continue_walks: true`). In the 40-round cluster run, 15 of 114 walks
+  stopped at 40 rounds, and 6 walks stopped at END_TOLERANCE short of a point that another walk found (0.003 to
+  0.118 of the allowed width). `walk_to_corners.continuation` selects these 21 walks. Each one begins at the
+  farthest known point on its side (the verified end of step 9) and can do `most_rounds` rounds in all.
+  `main.continued_walk` writes the walk file again with the simulations of both walks and the earlier corner. The
+  cluster job is `minimal/run_continue_walk_mpi.slurm` with the job files `minimal/jobs/continue_walk_*_mpi.yaml`
+  (100 rounds).
 
 **4. The walk is expensive.** Each new point of the walk needs the slopes: 2n simulations of the whole group with
 central differences.

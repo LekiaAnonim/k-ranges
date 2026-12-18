@@ -1,0 +1,54 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000021</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Presser, N., Gordon, R.J., Journal of Chemical Physics, 1985, (82), (3), 1291-1297.</description>
+        <referenceDOI>10.1063/1.448451</referenceDOI>
+        <location>Main article</location>
+        <table>Table I.</table>
+        <figure>Fig. 4. full square (not used)</figure>
+        <details>
+            <author>Presser, N., Gordon, R.J.</author>
+            <journal>J Chem Phys</journal>
+            <number>3</number>
+            <pages>1291--1297</pages>
+            <title>The kinetic isotope effect in the reaction of O(3P) with H$_{2}$, O$_{2}$, and HO</title>
+            <volume>82</volume>
+            <year>1985</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"  units="cm3_mol-1_s-1" />
+        <property name="uncertainty"       id="x3"   label="d_T"      sourcetype="reported"  units="K"              reference="temperature"    kind="absolute"  bound="plusminus" />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="reported"  units="cm3_mol-1_s-1"  reference="rate constant"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>296.6</x1><x2>6.18e+006</x2><x3>0.5</x3><x4>1.8e+005</x4></dataPoint>
+        <dataPoint><x1>318.0</x1><x2>1.16e+007</x2><x3>0.5</x3><x4>1.1e+006</x4></dataPoint>
+        <dataPoint><x1>335.0</x1><x2>2.21e+007</x2><x3>0.5</x3><x4>1.7e+006</x4></dataPoint>
+        <dataPoint><x1>350.2</x1><x2>3.50e+007</x2><x3>0.5</x3><x4>3.4e+006</x4></dataPoint>
+        <dataPoint><x1>370.2</x1><x2>6.45e+007</x2><x3>0.5</x3><x4>1.9e+006</x4></dataPoint>
+        <dataPoint><x1>395.7</x1><x2>1.32e+008</x2><x3>0.5</x3><x4>7.0e+006</x4></dataPoint>
+        <dataPoint><x1>422.3</x1><x2>2.33e+008</x2><x3>0.5</x3><x4>2.2e+007</x4></dataPoint>
+        <dataPoint><x1>446.8</x1><x2>4.58e+008</x2><x3>0.5</x3><x4>2.3e+007</x4></dataPoint>
+        <dataPoint><x1>471.1</x1><x2>6.99e+008</x2><x3>0.5</x3><x4>3.9e+007</x4></dataPoint>
+    </dataGroup>
+    <method>Flash photolysis resonance fluorescence O (FP-RF)</method>
+    <comment>Uncertainty data (x3, x4) recorded</comment>
+</kdetermination>

@@ -1,0 +1,56 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000027</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Ravishankara, A.R., Nicovich, J.M., Thompson, R.L., Tully, F.P., Journal of Physical Chemistry, 1981, (85), 2498-2503.</description>
+        <referenceDOI>10.1021/j150617a018</referenceDOI>
+        <location>Main article</location>
+        <table>Table I.</table>
+        <figure>Figure 4. full circle (not used)</figure>
+        <details>
+            <author>A. R. Ravishankara and J. M. Nicovich and R. L. Thompson and F. P. Tully</author>
+            <journal>The Journal of Physical Chemistry</journal>
+            <month>aug</month>
+            <number>17</number>
+            <pages>2498--2503</pages>
+            <publisher>American Chemical Society ({ACS})</publisher>
+            <title>Kinetic study of the reaction of hydroxyl with hydrogen and deuterium from 250 to 1050 K</title>
+            <volume>85</volume>
+            <year>1981</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="OH+H2=H+H2O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>H</product1>
+        <product2>H2O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"  units="cm3_molecule-1_s-1" />
+        <property name="uncertainty"       id="x3"   label="d_k_obs"  sourcetype="reported"  units="cm3_molecule-1_s-1"  reference="rate constant"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint> <x1>250</x1><x2>1.69e-015</x2><x3>1.4e-016</x3></dataPoint>
+        <dataPoint> <x1>265</x1><x2>2.67e-015</x2><x3>3.7e-016</x3></dataPoint>
+        <dataPoint> <x1>282</x1><x2>4.14e-015</x2><x3>3.0e-016</x3></dataPoint>
+        <dataPoint> <x1>295</x1><x2>5.64e-015</x2><x3>6.0e-016</x3></dataPoint>
+        <dataPoint> <x1>333</x1><x2>1.28e-014</x2><x3>5.0e-016</x3></dataPoint>
+        <dataPoint> <x1>356</x1><x2>1.83e-014</x2><x3>8.0e-016</x3></dataPoint>
+        <dataPoint> <x1>366</x1><x2>2.02e-014</x2><x3>2.1e-015</x3></dataPoint>
+        <dataPoint> <x1>396</x1><x2>3.32e-014</x2><x3>1.1e-015</x3></dataPoint>
+        <dataPoint> <x1>960</x1><x2>2.40e-012</x2><x3>2.5e-013</x3></dataPoint>
+        <dataPoint><x1>1050</x1><x2>3.20e-012</x2><x3>4.4e-013</x3></dataPoint>
+    </dataGroup>
+    <method>Flash photolysis resonance fluorescence (FP-RF)</method>
+    <comment>Calculated data overwritten by original ones from Table I, and uncertainty data (x3) also recorded</comment>
+</kdetermination>

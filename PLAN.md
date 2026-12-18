@@ -50,6 +50,8 @@ The group is the largest set of measurements that fit together (step 8a).
    Our rule is not an evaluated uncertainty. The k₀ values of Nagy are for N₂, not for Ar, thus we do not use them.
    The report gives the Nagy range next to each verified and proven range. It also says if our range is inside the
    Nagy range, narrower than it, or outside it. Four published values are outside the Nagy range (step 4 check).
+   The design "The allowed range from direct and theory k" (2026-12-18) replaces the rule with a network of the
+   direct and theory studies where they cover an anchor.
 4. **One solve for each mechanism.** A set of rates fits in mechanism m when every simulated ignition delay of the
    group of m (step 8a) is inside the uncertainty of its measurement: |ln τ_sim − ln τ_meas| ≤ ln(1 + 2σ). The feasible set of m is all the sets of
    rates that fit in m. The range of each rate constant in m is its lowest and its highest value in this set.
@@ -944,6 +946,14 @@ minutes on the laptop. The new walk went 7 to 9 times further than the old walk.
 costs about 15 000 simulations for GRI-Mech 3.0. Thus GRI-Mech 3.0 alone can need up to 20 million simulations
 (34 walks), and the run must be on the cluster.
 
+**Done, and the next run (2026-12-18).** The cluster ran the 40-round walks for the three mechanisms. 15 of 114 walks
+stopped at 40 rounds. 6 walks stopped because the trust square became smaller than END_TOLERANCE, but another walk
+found a point 0.003 to 0.118 of the allowed width further on their side. These 21 walks continue in the next cluster
+run (`minimal/run_continue_walk_mpi.slurm`). Each walk begins at the farthest known point on its side and can do 100
+rounds in all. The other 93 walks do not run again. If each walk does all its rounds, the run needs at most 4.2
+million (GRI-Mech 3.0), 15.1 million (Burke H2) and 6.8 million (Glarborg 2018) simulations. At the speed of the
+40-round jobs, this is at most about 4, 20 and 9 hours.
+
 ### The VCM check of the measurements that step 8.1 leaves out (after gate test 3)
 
 **Why.** Step 8.1 finds the largest group of measurements that fit at one point. This is a maximum feasible
@@ -1413,7 +1423,8 @@ between the mechanisms the data can settle. It is not a main result. The concept
 
 Code: `tradeoffs/combinations.py`, `tradeoffs/experiment_search.py`, `tradeoffs/two_models.py`, `figures/tradeoffs.py`,
 `figures/why_wide.py`, `figures/two_models.py`, `figures/where_to_measure.py`. Results:
-`results/tradeoffs/`. Mechanism: GRI-Mech 3.0, laptop run of steps 8.2 and 9, 17 active parameters, 429 measurements.
+`results/tradeoffs/`. Mechanism: GRI-Mech 3.0, cluster run of steps 8.2 and 9 (40 rounds per walk), 17 active parameters, 429
+measurements. The results of the laptop run (12 rounds) are in `results/minimal_new_walk_laptop12/`.
 
 #### What a trade-off is
 
@@ -1425,46 +1436,45 @@ Example: two points of F, the low and the high corner of row 35. Every measureme
 
 | Point | ln k12 (H + HO2 <=> OH + OH) | ln k35 (H + O2 <=> O + OH) |
 |---|---|---|
-| A | 31.375 | 24.860 |
-| B | 32.653 | 24.683 |
-| From A to B | k12 x 3.6 | k35 x 0.84 |
+| A (high corner) | 31.099 | 24.875 |
+| B (low corner) | 32.607 | 24.677 |
+| From A to B | k12 x 4.5 | k35 x 0.82 |
 
 The delays are more sensitive to k35 than to k12 (Naumann 2011, 1083 K: d ln tau / d ln k = -1.01 and -0.32). Thus
 a small decrease of k35 cancels a large increase of k12. A trade-off can have more than two parameters. From the low
-corner to the high corner of row 12, k12 increases by 3.0 and k6 (H + HO2 <=> H2 + O2) increases by 2.4. The two
+corner to the high corner of row 12, k12 increases by 5.8 and k6 (H + HO2 <=> H2 + O2) increases by 4.2. The two
 channels of H + HO2 increase together, and their effects on the delays almost cancel.
 
 #### What we found
 
 1. Every parameter is in a trade-off (`figures/why_wide.png`). When the other 16 parameters stay
-   at the start point, a parameter can move 0.00005 to 0.026 of its allowed width. A direct simulation puts each end
-   of these ranges on the edge of F (largest |miss| / u from 0.99994 to 1.00047). The verified ranges are 10 to 329
+   at the start point, a parameter can move 0.00005 to 0.021 of its allowed width. A direct simulation puts each end
+   of these ranges on the edge of F (largest |miss| / u from 0.9999 to 1.0005). The verified ranges are 14 to 407
    times wider.
 2. The data fix 8 combinations of parameters and leave 9 open (`figures/tradeoff_combinations.png`). The combinations
    come from the singular value decomposition of the scaled slopes at the start point,
-   A_ij = (d miss_i / d p_j) width_j / u_i. Along the fixed combinations, the 473 known points of F spread 0.007 to 0.066 of the allowed width. Along the
-   open combinations, they spread 0.22 to 0.85.
+   A_ij = (d miss_i / d p_j) width_j / u_i. Along the fixed combinations, the 786 known points of F spread 0.008 to
+   0.068 of the allowed width. Along the open combinations, they spread 0.26 to 1.17.
    - The most fixed combination is k0 of H + O2 (+M) <=> HO2 against k of H + O2 <=> O + OH: the competition of the
      second explosion limit.
    - The most open combination is the two channels of H + HO2 (rows 12 and 6), with rows 67 and 27.
 3. A search of 270 new delay conditions (1000 K to 1900 K, 1 atm to 80 atm, Ar or N2, u = 0.2) found conditions
-   where one new measurement makes 10 of the 17 ranges narrower (`figures/where_to_measure.png`). The test: the two
+   where one new measurement makes 12 of the 17 ranges narrower (`figures/where_to_measure.png`). The test: the two
    end points of a verified range predict two delays at the condition. When the gap between the two predictions is
    wider than the error bar of the new measurement (separation above 1), the measurement cannot agree with both. Thus
    at least one end point does not fit, and that end of the range is ruled out. Row 12 passes this test only at the
-   limit (separation 1.01), because k6 cancels k12 at every condition. A different type of measurement (for example
+   limit (separation 1.05), because k6 cancels k12 at every condition. A different type of measurement (for example
    the branching ratio of H + HO2) is necessary. One measurement at the best condition (1050 K, 30 atm, phi 1, N2)
-   makes 8 ranges narrower (`figures/where_to_measure_map.png`). In Ar, one measurement makes 1 range narrower at
-   most. `figures/two_models.png` shows
-   the two end points of row 6 at this condition. All the best conditions
-   are at 1000 K to 1050 K, with delays of 5 ms to 10 ms. At such delays the pressure rise of a shock tube is large,
+   makes 10 ranges narrower (`figures/where_to_measure_map.png`). In Ar, one measurement makes 1 range narrower at
+   most. `figures/two_models.png` shows the two end points of row 6 at this condition. All the best conditions that
+   pass the test are at 1050 K, with delays of 5 ms to 10 ms. At such delays the pressure rise of a shock tube is large,
    and our model has no pressure rise. Thus these conditions are not recommendations yet.
 
 #### Use in the results
 
 - A wide range does not mean poor data. The report gives the partners of each wide range.
 - When two mechanisms differ on a rate, the combinations tell if the data can settle this difference.
-- Burke and Glarborg get the same analysis after their laptop runs.
+- Burke and Glarborg get the same analysis with their cluster runs (40 rounds per walk).
 
 #### The strategy for trade-offs (decided 2026-12-17; step 1 done for GRI-Mech 3.0)
 
@@ -1502,20 +1512,21 @@ The workflow:
 4. Report which ranges became narrower, which trade-offs remain, and each disagreement between the direct data and
    the ignition data.
 
-Step 1, the result for GRI-Mech 3.0 (2026-12-17): `tradeoffs/partner_report.py`, report in
-`results/tradeoffs/GRI-Mech_3.0_partner_report.md`.
+Step 1, the result for GRI-Mech 3.0 (2026-12-18, cluster run with 40 rounds per walk): `tradeoffs/partner_report.py`,
+report in `results/tradeoffs/GRI-Mech_3.0_partner_report.md`.
 
-- 7 of the 17 ranges are wide (a factor of 1.5 or more on the quantity): rows 6 (6.3), 12 (3.6), 27 (2.7), 1 (2.2),
-  13 (2.1), 67 (1.7) and 34 (1.6).
-- Their own allowed bound holds 4 of their 14 ends: row 12 high, row 27 high, row 13 low and row 67 high.
-- The data hold the other 10 ends, with 3 to 17 measurements at the edge. At 9 of these 10 ends, other parameters are
-  at an allowed bound. All 10 points come from walks that used all 12 rounds, thus these ends can be farther.
-- Five allowed bounds occur again and again at the end points of all 17 ranges: row 0 high (18 times), row 67 high
-  (15), row 13 low (9), row 12 high (7) and row 27 high (3). Thus these bounds are partners of many ranges. Step 2
-  starts with them: H + H2O2 <=> H2 + HO2, H2O2 (+M) <=> OH + OH, the two channels of H + HO2, and H + O2 (+M) <=> HO2
+- 8 of the 17 ranges are wide (a factor of 1.5 or more on the quantity): rows 6 (9.6), 12 (5.8), 27 (3.4), 1 (2.5),
+  13 (2.1), 67 (1.8), 34 (1.7) and 38 (1.7).
+- Their own allowed bound holds 5 of their 16 ends: row 6 high, row 12 high, row 27 high, row 13 low and row 67 high.
+- The data hold the other 11 ends, with 13 to 18 measurements at the edge. At 10 of these 11 ends, other parameters
+  are at an allowed bound. 3 of these 11 ends (row 6 low, row 12 low and row 38 high) come from walks that used all
+  40 rounds, thus these ends can be farther.
+- Five allowed bounds occur again and again at the end points of all 17 ranges: row 67 high (20 times), row 0 high
+  (19), row 13 low (9), row 12 high (8) and row 27 high (4). Thus these bounds are partners of many ranges. Step 2
+  starts with them: H2O2 (+M) <=> OH + OH, H + H2O2 <=> H2 + HO2, the two channels of H + HO2, and H + O2 (+M) <=> HO2
   at high temperature.
-- The cancelled parts come from the slopes at the start point. Their sum over all parameters is 0.73 to 1.37. For a
-  narrow range (rows 33 and 36), the cancelled parts are large and not useful, because the change of p_k is small.
+- The cancelled parts come from the slopes at the start point. Their sum over all parameters is 0.40 to 1.16. The sum
+  is farthest from 1 for the narrowest range (row 33: 0.40), because the change of p_k is small there.
 
 #### Literature
 
@@ -1532,6 +1543,188 @@ MUM-PCE (Sheen and Wang 2011; Wang and Sheen 2015). The general mathematics is t
 - Gutenkunst RN, et al. PLoS Comput. Biol. 3 (2007) e189. doi:10.1371/journal.pcbi.0030189
 - Raue A, et al. Bioinformatics 25 (2009) 1923-1929. doi:10.1093/bioinformatics/btp358
 
+### The allowed range from direct and theory k: a rate network (design, 2026-12-18)
+
+**Why.** The allowed range of step 4 is our rule: ÷2 and ×2 about the published values. At 25 anchors, it is the
+union of the rule and Nagy (2015). The rule is not evidence.
+
+Many studies measure or calculate k directly, and these studies should set the allowed range. The ignition delays
+then make the range narrower inside it. The direct and theory values do not replace the rates of the mechanisms.
+They are also not extra constraints beside the ignition delays (your decision, 2026-12-18).
+
+Active Thermochemical Tables (ATcT; Ruscic et al., J. Phys. Chem. A 108 (2004) 9979) solve the same problem for
+enthalpies of formation: the studies are redundant, and some disagree. We use the four parts of ATcT:
+1. **A network.** The unknowns are the values that we want. Each study gives one determination: a relation between
+   unknowns with a stated 95 % uncertainty. Many determinations give the same unknown; this is the redundancy.
+2. **One solution for all unknowns.** Weighted least squares over the whole network gives each value and the full
+   covariance. Independent determinations that agree make the uncertainty smaller. Determinations that share a
+   source do not.
+3. **The worst offender.** After each solution, each determination has a normalised residual: its miss divided by
+   its uncertainty. When a residual is too large, the uncertainty of the worst determination becomes larger, and
+   the network gets a new solution. The loop stops when the network is consistent. The loop deletes nothing, and nobody
+   averages by hand. The report lists each determination that lost weight.
+4. **Provenance.** The report divides the variance of each value between the determinations. Thus the report
+   shows which studies set each allowed range.
+
+**The data that we have.** ReSpecTh v2.5 (`Prometheus/ReSpecTh/direct_xmls_v2.5`) has 443 files of direct k.
+- 80 files are on reactions of our cores. Most other files are on C and N chemistry.
+- 141 files are theory calculations. Only 9 of these are on our reactions, and none is in the temperatures of an
+  active parameter.
+- 24 of the 80 files give an "evaluated standard deviation" (relative) of the ELTE group. We must confirm its
+  definition before we use it.
+- The files have entry errors. In k00000018 (Sutherland 1986, H₂ + O), the 43 values at 504, 558, 643, 741 and 932 K
+  are about e¹³ too high. The point at 1365 K is 10 times its neighbours.
+
+The table gives the studies at 850–2700 K for the active parameters (comparison of 2026-12-18). Each study gives
+one median of ln(k_study / k_published) at the nearest anchor.
+
+| Rate | Studies near its anchors | Effect on the allowed range |
+|---|---|---|
+| H + O₂ ⇌ O + OH | 5 to 7 at each anchor | At 1437 K, the 7 medians are −0.06 to +0.15 about GRI-Mech 3.0. The allowed range is now −0.78 to +0.69. |
+| H₂ + O ⇌ H + OH, H₂ + OH ⇌ H + H₂O | 3 to 4 at 1000 K | narrower |
+| H + O₂ + M, k₀ in Ar and N₂ | 2 to 3 at each anchor; they disagree by up to 0.73 | the worst-offender loop decides |
+| HO₂ + OH ⇌ H₂O + O₂ | 5 at 1000 K, with the ELTE deviation | narrower (Burke H2 row 83 now has a verified width of 1.43) |
+| H + HO₂ (both channels), H + H₂O₂, HO₂ + O | none | no change without theory or more literature |
+| H₂O₂ + M | 6 files at their own pressure (954–1461 K), no low-pressure limit | needs a fall-off determination (part 2) |
+
+Thus the network helps most where the ranges are already narrow, and the widest ranges need theory.
+
+We know one consequence now. The verified range of GRI-Mech 3.0 for H + O₂ ⇌ O + OH at 1437 K is +0.26 to +0.29.
+This is outside the medians of all 7 studies. With a network range, the ignition group of GRI-Mech 3.0 can become
+smaller. This shows the conflict between the two kinds of data. It does not hide it.
+
+**The unknowns.** A rate is a key and a kind: ln k, ln k∞, or ln k₀ of one bath gas (ln k₀(Ar), ln k₀(N₂)). For
+each rate, the unknowns are ln k at the three anchors. Near the anchors, ln k(T) is the mean published shape plus
+one Arrhenius-form change through the anchors, as in step 4. Thus every value of a study is linear in the unknowns,
+and the solution is exact without simulation.
+
+A collider ratio ln(k₀(X)/k₀(Ar)) at 1437 K is the difference of two rates at that anchor.
+- An anchor gets a network value only when the values of one used block or more go across it. At the other anchors,
+  the rule of step 4 stays. The network does not extrapolate.
+- The network uses only the values inside the window: the anchor span, widened by half an anchor step in 1/T on each
+  side (868 to 4177 K). The form must hold only near the anchors.
+- A weak term at the mean published value (standard deviation 50 in ln k) makes the solution exist when the blocks
+  of a rate do not fix all three anchors. It moves a covered value by less than 0.01 standard deviations (check 2).
+
+**The determinations.** Each is one linear relation, in the direction of the key, in cm, mol and s:
+
+| Source | Relation |
+|---|---|
+| k of the key | ln k(T) = value |
+| k in the reverse direction | ln k(T) − ln Kc(T) = value. Kc is the mean of the three cores (ATcT ΔfH in each), as step 4 does for the reverse rows of Nagy. |
+| k₀ in the bath gas X | ln k₀(X)(T) = value |
+| a theory value | one of the relations above, with the uncertainty of the method |
+
+Part 2 adds three determinations: a ratio of channels, a sum of channels (total k), and k at the pressure of a
+measurement. The last one comes from k₀, k∞ and F_cent. The last two determinations are not linear. The solution then repeats the linear solution
+about the last point (Gauss-Newton). The 9 ReSpecTh files with k at their own pressure (H₂O₂ + M, H₂O + M) wait for
+part 2.
+
+**The rules for redundant data.**
+1. **One source is one block, with all its values.** The values of one source (DOI) for one key, kind and bath gas
+   are one block. Two ReSpecTh files of one paper are thus one block. The block covariance is
+   C = diag(σ_point²) + s sᵀ, with s = u_sys / 2 for each value. The shared term s sᵀ limits the weight of the block.
+   With more values, the information on the level of the block does not go past 1 / σ_sys². Thus 100 values of one
+   study do not count as 100 independent values.
+
+   The network uses all values of the block, at all their temperatures (your question, 2026-12-18). An earlier draft
+   took the own fit of each study at three temperatures. That step was not necessary, because the covariance does
+   the same job. It needs no extra fit and no choice of temperatures, and the network sees the full shape of each
+   study.
+2. **σ_point.** For an experiment, it is the scatter of the block about its own Arrhenius fit, or the reported ± of
+   the value (taken as one standard deviation) when this is larger. It is never smaller than 0.02. A theory value
+   has no scatter, thus its σ_point is 0.02, and its error is its systematic error.
+3. **u_sys (95 %).** From, in this order: the input file, the ELTE "evaluated standard deviation" (× 2), the rule of
+   the input file. The rules now: 0.262 (a factor of 1.3) for an experiment, and a barrier uncertainty of 1 kcal/mol
+   for theory, which gives u_sys(T) = ΔE / (R T): 0.50 at 1000 K, 0.35 at 1437 K. The report names the source of
+   u_sys of each block.
+4. **An evaluation is not a determination.** Nagy (2015) and Baulch (2005) evaluate the same primary studies.
+   Thus they do not go into the network, because their studies would count two times. The report gives the Nagy
+   range next to the network range.
+5. **A screen comes first.** A value that is more than ln 10 from all three mechanisms is a suspected entry error,
+   and it stays out. The input file can turn the screen off for a study. It can also leave out single values with a
+   note (leave_out_K), or a whole study (weight 0, as a blocked entry of ATcT).
+
+**The worst-offender loop.**
+1. Solve the network by weighted least squares with the covariance of each block.
+2. Calculate the test value of each block: q = rᵀ C⁻¹ r / χ²₉₅(n), with r its residuals and n its number of values.
+   q > 1 means that the block is outside its 95 % uncertainty.
+3. When the largest q is more than 1, multiply the uncertainty of that block by 1.02, and go to 1. The step 1.02 is
+   the step of ATcT itself. Its output for the adsorbate network is in ECC/Adsorbate_TN/output2.txt. There, 101
+   adjustments gave factors of 3.7 and 2.4, and 632 adjustments gave a factor of 920 to two determinations. This is
+   about 2 % for each adjustment.
+4. When every q is 1 or less, stop.
+A risk: when most studies of a rate share an error, the loop can take the weight from the correct study. Thus the
+report gives the factor of each block, and we examine each block that lost weight. ATcT also relies on this review.
+
+**The input.** Step 4 reads the ReSpecTh files in `data/respecth` (job key `respecth_folder`). This folder has copies of
+the 80 files of ReSpecTh v2.5 whose reaction is a core key (its README.md and files.csv). `data/rate_network.yaml` is
+the file that we write by hand:
+- `rules`: the rules of u_sys (item 3);
+- `respecth`: the changes to ReSpecTh studies, by file name (weight, leave_out_K, u_sys or barrier_kcal, screen,
+  note);
+- `studies`: the studies that ReSpecTh does not have, one entry for each source, key and kind, with the reaction as
+  written, the units, the bath gas of a k₀, u_sys or barrier_kcal, and the points [T, k].
+We add entries to this file when we find more literature and theory.
+
+**The output to step 4.** The job key `parameters.rate_network` turns the network on; its default is false. With
+false, parameters.csv is the same as before, byte for byte (test of 2026-12-18). With true, the allowed range at
+each covered anchor is the network value ± `network_sigmas` standard deviations (default 2). Step 4 makes it wider
+to contain every published value (your decision, 2026-12-18), and `low_from` and `high_from` are `network` or
+`published`.
+
+Steps 7 to 10 must then run again, because the allowed widths change the linear change of step 7.
+
+The table gets the columns network_value, network_sigma, network_low and network_high. The folder results/network/
+has these files:
+- blocks.csv: each block with the source of its u_sys and its factor;
+- values.csv: each anchor with its provenance;
+- left_out_values.csv and skipped_files.csv;
+- published_outside.csv: each published value outside its network range, in standard deviations.
+
+**The codes and their checks.**
+
+| Code | What it does | The check |
+|---|---|---|
+| `minimal/rate_studies.py` | Reads the ReSpecTh files and `data/rate_network.yaml`, converts each value to the key, the direction and the units, applies the screen and the window, and makes the blocks. | `checks/check_rate_network.py` 3 and 4: three files converted by hand agree within 1e-14 (k00000001, k00000003 in molecule units, and k00000023 in the reverse direction, with Kc from Cantera's forward and reverse rate constants). The screen leaves out the 43 values of k00000018 at 504, 558, 643, 741 and 932 K and the 6 entry errors of k00000023, and nothing else of these files. |
+| `minimal/rate_network.py` | Solves the network, runs the worst-offender loop and calculates the provenance. | Check 1: in a test network with one wrong block (1.0 in ln k, u_sys 0.2), the loop gives the wrong block the largest factor (2.12; all others 1.00), and each covered value is within 1.60 standard deviations of the true value. Check 2: the weak term (above). |
+| `minimal/parameter_space.py`, `minimal/main.py` (change) | Puts the network range into step 4 when `rate_network` is true. | Check 5: each allowed range contains the network range and the published values, and low_from and high_from are right. `checks/check_parameter_space.py` passes with the network on and off; it skips the rule tests at network anchors. |
+
+**The first result (2026-12-18, ReSpecTh only, network on in a test copy of the results).**
+- 71 ReSpecTh studies on core keys; 9 files skipped (k at their own pressure). 46 blocks with values on 11 rates.
+  Values out: 290 outside the window, 50 by the screen, 1 by the input file.
+- 621 adjustments of the worst offender. 17 blocks got a larger uncertainty. The largest factors: 30.7 (theory of
+  HO₂ + OH, 10.1039/D0CP04120C), 6.7 (theory of HO₂ + HO₂, 10.1021/jp209684s), 5.5 (OH + OH, 2 values of 1973),
+  3.0 (H₂ + O, 10.1016/0009-2614(95)00733-K).
+- 18 anchors have a network value. The allowed width of the active parameters changes as follows:
+
+| Rate, anchor | Allowed width before | Network ± 2σ | Allowed width after |
+|---|---|---|---|
+| H + O₂ ⇌ O + OH, 1000 / 1437 / 2554 K | 1.45 / 1.48 / 1.45 | 0.20 / 0.20 / 0.20 | 0.28 / 0.24 / 0.20 |
+| H₂ + O ⇌ H + OH, 1000 K | 1.89 | 0.27 | 0.77 |
+| H₂ + OH ⇌ H + H₂O, 1000 K | 1.40 | 0.22 | 0.22 |
+| HO₂ + OH ⇌ H₂O + O₂, 1000 K | 2.39 | 0.46 | 1.14 |
+| H + O₂ + M, k₀(Ar), 1437 K | 1.85 | 0.30 | 0.46 |
+| H + O₂ + M, k₀(N₂)/k₀(Ar) | 1.40 | 0.59 | 0.59 |
+
+- 23 published values are outside their network range. Examples: k₀(Ar) of H + O₂ + M at 1437 K in Burke H2 and
+  Glarborg 2018 (3.8 σ below) and GRI-Mech 3.0 (2.3 σ above); H₂ + O at 1000 K in Burke H2 and Glarborg 2018 (9.3 σ
+  below); HO₂ + HO₂ at 1437 K in Burke H2 and GRI-Mech 3.0 (13.6 σ above).
+- The verified ranges of the ignition delays (cluster run of 40 rounds) are not all inside the new allowed ranges.
+  H + O₂ ⇌ O + OH at 1437 K is outside in GRI-Mech 3.0 (27.237 to 27.264 against 26.884 to 27.126). It is also
+  outside in Glarborg 2018, and at 2554 K in Burke H2 and Glarborg 2018. The N₂/Ar ratio is outside in Burke H2 and Glarborg 2018, and
+  H₂ + OH at 1000 K is outside in Burke H2. Thus, with the network on, the groups of step 8 will change. This is
+  the conflict between the direct studies and the ignition delays. The network shows it; it does not hide it.
+
+**The decisions.**
+1. Decided (2026-12-18): the published values stay inside the allowed range; the report shows each one that is
+   outside its network range.
+2. Decided (2026-12-18): a block has all its values (rule 1).
+3. The level: ± 2σ now (job key `network_sigmas`). You can change it.
+4. Open: the theory and the literature for the rates without direct data (H + HO₂ both channels, H + H₂O₂, HO₂ + O,
+   H₂O₂ + M). This needs a literature search; the entries go into `data/rate_network.yaml`.
+5. Open: when to run steps 7 to 10 with the network on.
+
 ## What we leave out at the start
 
 - the joint fit (step 8c finds only the shared group, and each mechanism keeps its own point), the uncertainty
@@ -1542,7 +1735,8 @@ MUM-PCE (Sheen and Wang 2011; Wang and Sheen 2015). The general mathematics is t
 
 ## Later, when the first result is correct
 
-1. Evaluated uncertainties for the rates that Nagy (2015) does not give, and above 2500 K.
+1. Evaluated uncertainties for the rates that Nagy (2015) does not give, and above 2500 K. The rate network
+   ("The allowed range from direct and theory k", design 2026-12-18) gives them from the direct and theory studies.
 2. The full pool of mechanisms.
 3. The rapid-compression-machine points, when we have their volume histories.
 

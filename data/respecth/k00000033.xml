@@ -1,0 +1,81 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000033</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Hong, Z., Cook, R.D., Davidson, D.F., Hanson, R.K., Journal of Physical Chemistry A, 2010, (114), 5718-5727.</description>
+        <referenceDOI>10.1021/jp100204z</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1.</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Zekai Hong and Robert D. Cook and David F. Davidson and Ronald K. Hanson</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <month>may</month>
+            <number>18</number>
+            <pages>5718--5727</pages>
+            <publisher>American Chemical Society ({ACS})</publisher>
+            <title>A Shock Tube Study of {OH} $\mathplus$ H2O2$\rightarrow$ H2O $\mathplus$ {HO}2and H2O2$\mathplus$ M $\rightarrow$ 2OH $\mathplus$ M using Laser Absorption of H2O and {OH</title>
+            <volume>114</volume>
+            <year>2010</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2 + M = 2OH + M" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <product1>OH</product1>
+        <product2>OH</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"       sourcetype="reported"    units="K"             />
+        <property name="pressure"          id="x2"   label="p"       sourcetype="reported"    units="atm"           />
+        <property name="concentration"     id="x3"   label="[Ar]"    sourcetype="calculated"  units="mol/cm3"       >
+            <speciesLink preferredKey="Ar"    CAS="7440-37-1"  InChI="1S/Ar"               SMILES="[Ar]"  chemName="argon"             />
+        </property>
+        <property name="concentration"     id="x4"   label="[H2O]"   sourcetype="calculated"  units="mol/cm3"       >
+            <speciesLink preferredKey="H2O"   CAS="7732-18-5"  InChI="1S/H2O/h1H2"         SMILES="O"     chemName="water"             />
+        </property>
+        <property name="concentration"     id="x5"   label="[H2O2]"  sourcetype="calculated"  units="mol/cm3"       >
+            <speciesLink preferredKey="H2O2"  CAS="7722-84-1"  InChI="1S/H2O2/c1-2/h1-2H"  SMILES="OO"    chemName="hydrogen peroxide" />
+        </property>
+        <property name="rate coefficient"  id="x6"   label="k"       sourcetype="calculated"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>1221</x1><x2>1.921</x2><x3>1.9086e-005</x3><x4>3.4379e-008</x4><x5>5.4206e-008</x5><x6>5.752300e+003</x6></dataPoint>
+        <dataPoint><x1>1192</x1><x2>1.949</x2><x3>1.9856e-005</x3><x4>2.7180e-008</x4><x5>4.4158e-008</x5><x6>3.586900e+003</x6></dataPoint>
+        <dataPoint><x1>1160</x1><x2>2.008</x2><x3>2.1055e-005</x3><x4>1.0126e-008</x4><x5>3.1645e-008</x5><x6>2.067500e+003</x6></dataPoint>
+        <dataPoint><x1>1133</x1><x2>2.070</x2><x3>2.2219e-005</x3><x4>1.8748e-008</x4><x5>2.8746e-008</x5><x6>1.425000e+003</x6></dataPoint>
+        <dataPoint><x1>1106</x1><x2>2.126</x2><x3>2.3394e-005</x3><x4>2.4434e-008</x4><x5>8.8554e-009</x5><x6>9.136500e+002</x6></dataPoint>
+        <dataPoint><x1>1045</x1><x2>2.066</x2><x3>2.4025e-005</x3><x4>2.9757e-008</x4><x5>4.0238e-008</x5><x6>3.855100e+002</x6></dataPoint>
+        <dataPoint><x1>1039</x1><x2>2.192</x2><x3>2.5562e-005</x3><x4>5.6463e-008</x4><x5>9.3385e-008</x5><x6>2.828300e+002</x6></dataPoint>
+        <dataPoint><x1>1020</x1><x2>2.192</x2><x3>2.6071e-005</x3><x4>3.1900e-008</x4><x5>8.8001e-008</x5><x6>2.619100e+002</x6></dataPoint>
+        <dataPoint><x1>1089</x1><x2>2.239</x2><x3>2.4997e-005</x3><x4>1.8166e-008</x4><x5>4.2046e-008</x5><x6>7.266600e+002</x6></dataPoint>
+        <dataPoint><x1>1277</x1><x2>2.031</x2><x3>1.9334e-005</x3><x4>6.2802e-009</x4><x5>4.2643e-008</x5><x6>1.201800e+004</x6></dataPoint>
+        <dataPoint><x1>1052</x1><x2>1.966</x2><x3>2.2707e-005</x3><x4>1.8813e-008</x4><x5>5.0198e-008</x5><x6>3.871900e+002</x6></dataPoint>
+        <dataPoint><x1>1100</x1><x2>1.947</x2><x3>2.1486e-005</x3><x4>3.3177e-008</x4><x5>5.2721e-008</x5><x6>7.765700e+002</x6></dataPoint>
+        <dataPoint><x1>1128</x1><x2>1.884</x2><x3>2.0269e-005</x3><x4>2.1210e-008</x4><x5>6.5341e-008</x5><x6>1.262000e+003</x6></dataPoint>
+        <dataPoint><x1>1176</x1><x2>1.810</x2><x3>1.8678e-005</x3><x4>1.8533e-008</x4><x5>6.1075e-008</x5><x6>2.438500e+003</x6></dataPoint>
+        <dataPoint><x1>1233</x1><x2>1.746</x2><x3>1.7211e-005</x3><x4>8.8706e-009</x4><x5>3.8451e-008</x5><x6>5.349900e+003</x6></dataPoint>
+        <dataPoint><x1>1344</x1><x2>1.974</x2><x3>1.7838e-005</x3><x4>1.0883e-008</x4><x5>5.0765e-008</x5><x6>2.327000e+004</x6></dataPoint>
+        <dataPoint><x1>1277</x1><x2>2.020</x2><x3>1.9200e-005</x3><x4>2.0011e-008</x4><x5>5.8047e-008</x5><x6>1.079600e+004</x6></dataPoint>
+        <dataPoint><x1>1317</x1><x2>2.011</x2><x3>1.8537e-005</x3><x4>2.1699e-008</x4><x5>5.0785e-008</x5><x6>1.730700e+004</x6></dataPoint>
+        <dataPoint><x1>1374</x1><x2>1.945</x2><x3>1.7187e-005</x3><x4>1.8322e-008</x4><x5>4.6304e-008</x5><x6>3.105400e+004</x6></dataPoint>
+        <dataPoint><x1>1398</x1><x2>1.909</x2><x3>1.6579e-005</x3><x4>2.0536e-008</x4><x5>4.2271e-008</x5><x6>3.994100e+004</x6></dataPoint>
+        <dataPoint><x1>1424</x1><x2>1.868</x2><x3>1.5915e-005</x3><x4>2.1695e-008</x4><x5>5.0328e-008</x5><x6>4.796200e+004</x6></dataPoint>
+        <dataPoint><x1>1461</x1><x2>1.834</x2><x3>1.5235e-005</x3><x4>2.0592e-008</x4><x5>4.3403e-008</x5><x6>7.190400e+004</x6></dataPoint>
+        <dataPoint><x1>1134</x1><x2>1.874</x2><x3>2.0065e-005</x3><x4>1.6434e-008</x4><x5>5.8406e-008</x5><x6>1.389700e+003</x6></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.039</x2><x3>8.8149e-006</x3><x4>1.0219e-008</x4><x5>2.9815e-008</x5><x6>2.833600e+004</x6></dataPoint>
+        <dataPoint><x1>1313</x1><x2>1.057</x2><x3>9.7677e-006</x3><x4>1.1479e-008</x4><x5>3.1886e-008</x5><x6>9.516700e+003</x6></dataPoint>
+        <dataPoint><x1>1249</x1><x2>1.113</x2><x3>1.0806e-005</x3><x4>1.3228e-008</x4><x5>4.1334e-008</x5><x6>4.126900e+003</x6></dataPoint>
+        <dataPoint><x1>1190</x1><x2>1.152</x2><x3>1.1746e-005</x3><x4>9.2733e-009</x4><x5>4.3063e-008</x5><x6>2.005700e+003</x6></dataPoint>
+        <dataPoint><x1>1147</x1><x2>1.224</x2><x3>1.2954e-005</x3><x4>1.0079e-008</x4><x5>4.1058e-008</x5><x6>1.040400e+003</x6></dataPoint>
+    </dataGroup>
+    <method>shock tube,absorption spectroscopy</method>
+</kdetermination>

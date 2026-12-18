@@ -86,6 +86,8 @@ CURVATURE_MEMORY = float(job.setting("walk", "curvature_memory"))
 # the smallest margin at the first radius, as a fraction of u; it becomes smaller in proportion to the radius
 EDGE_MARGIN = float(job.setting("walk", "edge_margin"))
 MOST_ROUNDS = int(job.setting("walk", "most_rounds"))
+# when true, step 8.2 continues the earlier walks that can go further (main.continued_walk)
+CONTINUE_WALKS = bool(job.setting("walk", "continue_walks"))
 
 
 def group_problem(name, out):
@@ -164,15 +166,46 @@ def last_fitting_point(pool, problem, p, step):
     return p + inside * step, miss_inside, simulations
 
 
-def walk(pool, problem, start, start_miss, start_slopes, k, sign, report=None):
+def continuation(problem, k, sign, corner, rounds, reason, known):
+    """Return the row of known where an earlier walk of parameter k continues, and the reason, or None and the reason
+    when the walk does not continue. known has the points of F from the earlier walks (the start point and the
+    corners). The farthest known point on the side of the walk is the verified end of step 9. The walk continues from
+    this point in two conditions:
+      - the earlier walk stopped at its largest number of rounds, and MOST_ROUNDS is larger;
+      - the corner of the earlier walk is short of the farthest known point by more than 2 x END_TOLERANCE of the
+        allowed width. Then the earlier walk stopped at a local end, and another walk found a point further on.
+    The walk does not continue when the farthest known point is within END_TOLERANCE of the allowed width from the
+    allowed limit, because it cannot go further. sign 1 is the low side, and sign -1 is the high side."""
+    far = int(np.argmin(sign * known[:, k]))
+    limit = problem.low[k] if sign == 1 else problem.high[k]
+    to_limit = abs(known[far, k] - limit) / problem.width[k]
+    if to_limit <= END_TOLERANCE:
+        return None, "the farthest known point is at the allowed limit"
+    if reason == f"{rounds} rounds" and rounds < MOST_ROUNDS:
+        return far, f"the walk stopped at {rounds} rounds ({to_limit:.4f} of the allowed width to the limit)"
+    short = sign * (corner[k] - known[far, k]) / problem.width[k]
+    if short > 2 * END_TOLERANCE:
+        return far, f"its corner is {short:.4f} of the allowed width short of known point {far}"
+    return None, "no known point is further"
+
+
+def walk(pool, problem, start, start_miss, start_slopes, k, sign, report=None, done_rounds=0):
     """Walk from the start point to the corner of parameter k on one side. Return the corner, the misses of the group
     there, the rounds, the direct simulations and the reason for the stop. All walks start at the same point, thus the
     caller calculates the slopes there (start_slopes) one time, and the direct simulations of the walk do not
-    include them. When report is a function, the walk gives it one line of text for each round."""
+    include them. When start_slopes is None, the walk calculates the slopes in its first round and counts these
+    simulations. When report is a function, the walk gives it one line of text for each round.
+
+    A walk can also continue an earlier walk (continued_walk in main.py). Then start is a point of F from the earlier
+    walks, done_rounds is the number of rounds of the earlier walk, and the walk does at most MOST_ROUNDS - done_rounds
+    rounds. The rounds that the walk returns include done_rounds. The radius starts again at FIRST_RADIUS, and the
+    curvature starts again at zero."""
+    if done_rounds >= MOST_ROUNDS:
+        raise ValueError(f"the earlier walk did {done_rounds} rounds; most_rounds ({MOST_ROUNDS}) gives no more rounds")
     p, miss, S = start.copy(), start_miss, start_slopes
     radius, simulations = FIRST_RADIUS, 0
     curvature = np.zeros(len(miss))
-    for rounds in range(1, MOST_ROUNDS + 1):
+    for rounds in range(done_rounds + 1, MOST_ROUNDS + 1):
         if S is None:
             S = pr.central_slopes(pool, problem, p)
             simulations += 2 * S.size

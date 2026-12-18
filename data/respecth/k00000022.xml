@@ -1,0 +1,65 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000022</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Light, G.C., Matsumoto, J.H., International Journal of Chemical Kinetics, 1980, (12), (7), 451_468.</description>
+        <referenceDOI>10.1002/kin.550120703</referenceDOI>
+        <location>TO DO</location>
+        <table>TO DO</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Glenn C. Light and James H. Matsumoto</author>
+            <journal>International Journal of Chemical Kinetics</journal>
+            <month>jul</month>
+            <number>7</number>
+            <pages>451--468</pages>
+            <publisher>Wiley</publisher>
+            <title>Experimental measurement of the rate of the reaction o(3P) $\mathplus$ H2(v=0) = {OH}(v=0) $\mathplus$ H {atT}=298 K</title>
+            <volume>12</volume>
+            <year>1980</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"    units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="calculated"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>3.831241e+002</x1><x2>7.893862e+007</x2></dataPoint>
+        <dataPoint><x1>3.710135e+002</x1><x2>4.471051e+007</x2></dataPoint>
+        <dataPoint><x1>3.642151e+002</x1><x2>3.251681e+007</x2></dataPoint>
+        <dataPoint><x1>3.529827e+002</x1><x2>2.516885e+007</x2></dataPoint>
+        <dataPoint><x1>3.389084e+002</x1><x2>1.558627e+007</x2></dataPoint>
+        <dataPoint><x1>3.277700e+002</x1><x2>1.191404e+007</x2></dataPoint>
+        <dataPoint><x1>3.226931e+002</x1><x2>1.031738e+007</x2></dataPoint>
+        <dataPoint><x1>3.179974e+002</x1><x2>9.751548e+006</x2></dataPoint>
+        <dataPoint><x1>3.160456e+002</x1><x2>8.890779e+006</x2></dataPoint>
+        <dataPoint><x1>3.755981e+002</x1><x2>7.519751e+007</x2></dataPoint>
+        <dataPoint><x1>3.626631e+002</x1><x2>4.072521e+007</x2></dataPoint>
+        <dataPoint><x1>3.477426e+002</x1><x2>2.461999e+007</x2></dataPoint>
+        <dataPoint><x1>3.921461e+002</x1><x2>1.272032e+008</x2></dataPoint>
+        <dataPoint><x1>3.921276e+002</x1><x2>1.191729e+008</x2></dataPoint>
+        <dataPoint><x1>3.764536e+002</x1><x2>4.746587e+007</x2></dataPoint>
+        <dataPoint><x1>3.630489e+002</x1><x2>4.581473e+007</x2></dataPoint>
+        <dataPoint><x1>3.916193e+002</x1><x2>7.677930e+007</x2></dataPoint>
+        <dataPoint><x1>3.728908e+002</x1><x2>4.665538e+007</x2></dataPoint>
+        <dataPoint><x1>3.924185e+002</x1><x2>1.258315e+008</x2></dataPoint>
+        <dataPoint><x1>3.912975e+002</x1><x2>1.193321e+008</x2></dataPoint>
+        <dataPoint><x1>3.764635e+002</x1><x2>4.795930e+007</x2></dataPoint>
+        <dataPoint><x1>3.628645e+002</x1><x2>4.482027e+007</x2></dataPoint>
+    </dataGroup>
+</kdetermination>

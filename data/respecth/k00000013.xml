@@ -1,0 +1,138 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000013</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Getzinger, R.W., Schott,G.L., Journal of Chemical Physics, 1965, (43), (9), 3237-3247.</description>
+        <referenceDOI>10.1063/1.1697298</referenceDOI>
+        <location>Main article</location>
+        <table>Table III.</table>
+        <details>
+            <author>R. W. Getzinger and G. L. Schott</author>
+            <journal>The Journal of Chemical Physics</journal>
+            <month>nov</month>
+            <number>9</number>
+            <pages>3237--3247</pages>
+            <publisher>AIP} Publishing</publisher>
+            <title>Kinetic Studies of Hydroxyl Radicals in Shock Waves. V. Recombination via the H$\mathplus$O2$\mathplus$M$\rightarrow${HO}2$\mathplus$M Reaction in Lean Hydrogen{ extemdash}Oxygen Mixtures</title>
+            <volume>43</volume>
+            <year>1965</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LPH+O2+M=HO2+M" order="3" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="mol-2 cm6 s-1" />
+
+        <dataPoint><x1>1164</x1><x2>1.49e+015</x2></dataPoint>
+        <dataPoint><x1>1176</x1><x2>1.68e+015</x2></dataPoint>
+        <dataPoint><x1>1178</x1><x2>1.77e+015</x2></dataPoint>
+        <dataPoint><x1>1198</x1><x2>1.85e+015</x2></dataPoint>
+        <dataPoint><x1>1204</x1><x2>1.64e+015</x2></dataPoint>
+        <dataPoint><x1>1214</x1><x2>1.44e+015</x2></dataPoint>
+        <dataPoint><x1>1234</x1><x2>1.72e+015</x2></dataPoint>
+        <dataPoint><x1>1272</x1><x2>1.91e+015</x2></dataPoint>
+        <dataPoint><x1>1272</x1><x2>1.48e+015</x2></dataPoint>
+        <dataPoint><x1>1276</x1><x2>1.44e+015</x2></dataPoint>
+        <dataPoint><x1>1306</x1><x2>1.62e+015</x2></dataPoint>
+        <dataPoint><x1>1308</x1><x2>1.50e+015</x2></dataPoint>
+        <dataPoint><x1>1345</x1><x2>1.50e+015</x2></dataPoint>
+        <dataPoint><x1>1378</x1><x2>1.33e+015</x2></dataPoint>
+        <dataPoint><x1>1380</x1><x2>1.45e+015</x2></dataPoint>
+        <dataPoint><x1>1386</x1><x2>1.57e+015</x2></dataPoint>
+        <dataPoint><x1>1394</x1><x2>1.26e+015</x2></dataPoint>
+        <dataPoint><x1>1428</x1><x2>1.19e+015</x2></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.67e+015</x2></dataPoint>
+        <dataPoint><x1>1432</x1><x2>1.38e+015</x2></dataPoint>
+        <dataPoint><x1>1440</x1><x2>1.44e+015</x2></dataPoint>
+        <dataPoint><x1>1448</x1><x2>1.70e+015</x2></dataPoint>
+        <dataPoint><x1>1452</x1><x2>1.51e+015</x2></dataPoint>
+        <dataPoint><x1>1480</x1><x2>1.25e+015</x2></dataPoint>
+        <dataPoint><x1>1483</x1><x2>1.28e+015</x2></dataPoint>
+        <dataPoint><x1>1486</x1><x2>1.44e+015</x2></dataPoint>
+        <dataPoint><x1>1489</x1><x2>1.43e+015</x2></dataPoint>
+        <dataPoint><x1>1496</x1><x2>1.88e+015</x2></dataPoint>
+        <dataPoint><x1>1506</x1><x2>1.12e+015</x2></dataPoint>
+        <dataPoint><x1>1517</x1><x2>1.29e+015</x2></dataPoint>
+        <dataPoint><x1>1518</x1><x2>1.29e+015</x2></dataPoint>
+        <dataPoint><x1>1520</x1><x2>1.37e+015</x2></dataPoint>
+        <dataPoint><x1>1538</x1><x2>1.23e+015</x2></dataPoint>
+        <dataPoint><x1>1542</x1><x2>1.45e+015</x2></dataPoint>
+        <dataPoint><x1>1572</x1><x2>9.23e+014</x2></dataPoint>
+        <dataPoint><x1>1614</x1><x2>8.62e+014</x2></dataPoint>
+        <dataPoint><x1>1638</x1><x2>1.24e+015</x2></dataPoint>
+        <dataPoint><x1>1638</x1><x2>1.34e+015</x2></dataPoint>
+        <dataPoint><x1>1641</x1><x2>1.02e+015</x2></dataPoint>
+        <dataPoint><x1>1656</x1><x2>1.40e+015</x2></dataPoint>
+        <dataPoint><x1>1660</x1><x2>1.37e+015</x2></dataPoint>
+        <dataPoint><x1>1686</x1><x2>1.16e+015</x2></dataPoint>
+        <dataPoint><x1>1696</x1><x2>1.23e+015</x2></dataPoint>
+        <dataPoint><x1>1710</x1><x2>1.37e+014</x2></dataPoint>
+        <dataPoint><x1>1712</x1><x2>1.95e+015</x2></dataPoint>
+        <dataPoint><x1>1731</x1><x2>9.36e+014</x2></dataPoint>
+        <dataPoint><x1>1734</x1><x2>1.01e+015</x2></dataPoint>
+        <dataPoint><x1>1818</x1><x2>1.16e+015</x2></dataPoint>
+        <dataPoint><x1>1824</x1><x2>1.01e+015</x2></dataPoint>
+        <dataPoint><x1>1849</x1><x2>1.08e+015</x2></dataPoint>
+        <dataPoint><x1>1167</x1><x2>1.56e+015</x2></dataPoint>
+        <dataPoint><x1>1224</x1><x2>1.59e+015</x2></dataPoint>
+        <dataPoint><x1>1252</x1><x2>1.78e+015</x2></dataPoint>
+        <dataPoint><x1>1313</x1><x2>1.73e+015</x2></dataPoint>
+        <dataPoint><x1>1317</x1><x2>1.93e+015</x2></dataPoint>
+        <dataPoint><x1>1344</x1><x2>1.68e+015</x2></dataPoint>
+        <dataPoint><x1>1406</x1><x2>1.51e+015</x2></dataPoint>
+        <dataPoint><x1>1408</x1><x2>1.67e+015</x2></dataPoint>
+        <dataPoint><x1>1411</x1><x2>1.26e+015</x2></dataPoint>
+        <dataPoint><x1>1430</x1><x2>1.84e+015</x2></dataPoint>
+        <dataPoint><x1>1449</x1><x2>1.72e+015</x2></dataPoint>
+        <dataPoint><x1>1459</x1><x2>1.49e+015</x2></dataPoint>
+        <dataPoint><x1>1459</x1><x2>1.46e+015</x2></dataPoint>
+        <dataPoint><x1>1460</x1><x2>1.78e+015</x2></dataPoint>
+        <dataPoint><x1>1470</x1><x2>1.42e+015</x2></dataPoint>
+        <dataPoint><x1>1486</x1><x2>1.50e+015</x2></dataPoint>
+        <dataPoint><x1>1494</x1><x2>1.29e+015</x2></dataPoint>
+        <dataPoint><x1>1504</x1><x2>1.57e+015</x2></dataPoint>
+        <dataPoint><x1>1506</x1><x2>1.45e+015</x2></dataPoint>
+        <dataPoint><x1>1512</x1><x2>1.77e+015</x2></dataPoint>
+        <dataPoint><x1>1522</x1><x2>1.52e+015</x2></dataPoint>
+        <dataPoint><x1>1594</x1><x2>1.60e+015</x2></dataPoint>
+        <dataPoint><x1>1609</x1><x2>1.40e+015</x2></dataPoint>
+        <dataPoint><x1>1648</x1><x2>1.50e+015</x2></dataPoint>
+        <dataPoint><x1>1596</x1><x2>1.47e+015</x2></dataPoint>
+        <dataPoint><x1>1600</x1><x2>1.43e+015</x2></dataPoint>
+        <dataPoint><x1>1626</x1><x2>1.33e+015</x2></dataPoint>
+        <dataPoint><x1>1792</x1><x2>1.17e+015</x2></dataPoint>
+        <dataPoint><x1>1800</x1><x2>1.22e+015</x2></dataPoint>
+        <dataPoint><x1>1562</x1><x2>1.58e+015</x2></dataPoint>
+        <dataPoint><x1>1564</x1><x2>1.14e+015</x2></dataPoint>
+        <dataPoint><x1>1576</x1><x2>1.38e+015</x2></dataPoint>
+        <dataPoint><x1>1724</x1><x2>1.06e+015</x2></dataPoint>
+        <dataPoint><x1>1737</x1><x2>1.18e+015</x2></dataPoint>
+        <dataPoint><x1>1740</x1><x2>1.49e+015</x2></dataPoint>
+        <dataPoint><x1>1532</x1><x2>1.66e+015</x2></dataPoint>
+        <dataPoint><x1>1559</x1><x2>1.29e+015</x2></dataPoint>
+        <dataPoint><x1>1576</x1><x2>1.32e+015</x2></dataPoint>
+        <dataPoint><x1>1700</x1><x2>1.52e+015</x2></dataPoint>
+        <dataPoint><x1>1708</x1><x2>1.10e+015</x2></dataPoint>
+        <dataPoint><x1>1727</x1><x2>1.59e+015</x2></dataPoint>
+        <dataPoint><x1>1550</x1><x2>1.38e+015</x2></dataPoint>
+        <dataPoint><x1>1556</x1><x2>1.23e+015</x2></dataPoint>
+        <dataPoint><x1>1582</x1><x2>1.24e+015</x2></dataPoint>
+        <dataPoint><x1>1657</x1><x2>1.18e+015</x2></dataPoint>
+        <dataPoint><x1>1673</x1><x2>9.35e+014</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube</method>
+</kdetermination>

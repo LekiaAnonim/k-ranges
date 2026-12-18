@@ -1,0 +1,59 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t13000001</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>M. Monge-Palacios, S.M. Sarathy, Phys. Chem. Chem. Phys. 20 (2018), 4478-4489</description>
+        <referenceDOI>10.1039/C7CP05850K</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2</table>
+        <details>
+            <author>Monge-Palacios, M. and Sarathy, S. Mani</author>
+            <journal>Phys. Chem. Chem. Phys.</journal>
+            <number>21</number>
+            <pages>4478-4489</pages>
+            <publisher>The Royal Society of Chemistry</publisher>
+            <title>Ab initio and transition state theory study of the OH + HO2 = H2O + O2(3Sg-)/O2(1Dg) reactions: yield and role of O2(1Dg) in H2O2 decomposition and in combustion of H2</title>
+            <volume>20</volume>
+            <year>2018</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2 + OH = H2O + O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>200</x1><x2>1.34E-10</x2></dataPoint>
+        <dataPoint><x1>298</x1><x2>5.46E-11</x2></dataPoint>
+        <dataPoint><x1>400</x1><x2>3.25E-11</x2></dataPoint>
+        <dataPoint><x1>500</x1><x2>2.43E-11</x2></dataPoint>
+        <dataPoint><x1>600</x1><x2>2.06E-11</x2></dataPoint>
+        <dataPoint><x1>700</x1><x2>1.89E-11</x2></dataPoint>
+        <dataPoint><x1>800</x1><x2>1.83E-11</x2></dataPoint>
+        <dataPoint><x1>900</x1><x2>1.84E-11</x2></dataPoint>
+        <dataPoint><x1>1000</x1><x2>1.90E-11</x2></dataPoint>
+        <dataPoint><x1>1100</x1><x2>1.95E-11</x2></dataPoint>
+        <dataPoint><x1>1200</x1><x2>2.11E-11</x2></dataPoint>
+        <dataPoint><x1>1600</x1><x2>2.83E-11</x2></dataPoint>
+        <dataPoint><x1>2000</x1><x2>3.86E-11</x2></dataPoint>
+        <dataPoint><x1>2500</x1><x2>5.56E-11</x2></dataPoint>
+    </dataGroup>
+    <method>microcanonical VTST</method>
+</kdetermination>

@@ -1,0 +1,63 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000050</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Hong,Z., Davidson, D.F., Barbour, E.A., Hanson, R.K., Proceedings of the Combustion Institute 2011, (33), 309-316.</description>
+        <referenceDOI>10.1016/j.proci.2010.05.101</referenceDOI>
+        <location>Supplement</location>
+        <table>Table S1.</table>
+        <figure>Fig. 5. full circle (not used)</figure>
+        <details>
+            <author>Z. Hong and D.F. Davidson and E.A. Barbour and R.K. Hanson</author>
+            <journal>Proceedings of the Combustion Institute</journal>
+            <number>1</number>
+            <pages>309--316</pages>
+            <publisher>Elsevier {BV</publisher>
+            <title>A new shock tube study of the H$\mathplus$O2$\rightarrow${OH}$\mathplus$O reaction rate using tunable diode laser absorption of H2O near 2.5$\upmu$m</title>
+            <volume>33</volume>
+            <year>2011</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H+O2=OH+O" order="2" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>OH</product1>
+        <product2>O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="mol-1 cm3 s-1" />
+
+        <dataPoint><x1>1091</x1><x2>8.40e+010</x2></dataPoint>
+        <dataPoint><x1>1100</x1><x2>9.30e+010</x2></dataPoint>
+        <dataPoint><x1>1112</x1><x2>9.40e+010</x2></dataPoint>
+        <dataPoint><x1>1126</x1><x2>1.11e+011</x2></dataPoint>
+        <dataPoint><x1>1132</x1><x2>1.17e+011</x2></dataPoint>
+        <dataPoint><x1>1166</x1><x2>1.41e+011</x2></dataPoint>
+        <dataPoint><x1>1197</x1><x2>1.71e+011</x2></dataPoint>
+        <dataPoint><x1>1230</x1><x2>1.97e+011</x2></dataPoint>
+        <dataPoint><x1>1256</x1><x2>2.29e+011</x2></dataPoint>
+        <dataPoint><x1>1267</x1><x2>2.39e+011</x2></dataPoint>
+        <dataPoint><x1>1277</x1><x2>2.51e+011</x2></dataPoint>
+        <dataPoint><x1>1285</x1><x2>2.49e+011</x2></dataPoint>
+        <dataPoint><x1>1310</x1><x2>3.07e+011</x2></dataPoint>
+        <dataPoint><x1>1317</x1><x2>2.92e+011</x2></dataPoint>
+        <dataPoint><x1>1352</x1><x2>3.54e+011</x2></dataPoint>
+        <dataPoint><x1>1376</x1><x2>3.83e+011</x2></dataPoint>
+        <dataPoint><x1>1410</x1><x2>4.47e+011</x2></dataPoint>
+        <dataPoint><x1>1448</x1><x2>5.15e+011</x2></dataPoint>
+        <dataPoint><x1>1472</x1><x2>5.55e+011</x2></dataPoint>
+        <dataPoint><x1>1527</x1><x2>6.40e+011</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, H2O measurement</method>
+</kdetermination>

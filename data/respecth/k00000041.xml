@@ -1,0 +1,64 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000041</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>H. Hippler, H. Neunaber, J. Troe, The Journal of Chemical Physics 103 (1995), 3510-3516</description>
+        <referenceDOI>10.1063/1.470235</referenceDOI>
+        <location>Main article</location>
+        <table>TABLE I. k3</table>
+        <details>
+            <author>Hippler, H. and Neunaber, H. and Troe, J.</author>
+            <journal>The Journal of Chemical Physics</journal>
+            <number>9</number>
+            <pages>3510-3516</pages>
+            <title>Shock wave studies of the reactions HO+H2O2=H2O+HO2 and HO+HO2=H2O+O2 between 930 and 1680 K</title>
+            <volume>103</volume>
+            <year>1995</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2 + OH = H2O + O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.173</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"    units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"    units="cm3 mol-1 s-1" />
+        <property name="pressure"          id="x3"   label="P"      sourcetype="calculated"  units="atm"           />
+
+        <dataPoint><x1>1118</x1><x2>2.2E+013</x2><x3>0.57</x3></dataPoint>
+        <dataPoint><x1>1136</x1><x2>2.0E+013</x2><x3>0.55</x3></dataPoint>
+        <dataPoint><x1>1152</x1><x2>1.6E+013</x2><x3>0.53</x3></dataPoint>
+        <dataPoint><x1>1164</x1><x2>1.5E+013</x2><x3>0.51</x3></dataPoint>
+        <dataPoint><x1>1190</x1><x2>1.3E+013</x2><x3>0.51</x3></dataPoint>
+        <dataPoint><x1>1226</x1><x2>1.0E+013</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1246</x1><x2>1.1E+013</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1255</x1><x2>1.0E+013</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1278</x1><x2>1.1E+013</x2><x3>0.50</x3></dataPoint>
+        <dataPoint><x1>1296</x1><x2>1.2E+013</x2><x3>0.49</x3></dataPoint>
+        <dataPoint><x1>1362</x1><x2>1.6E+013</x2><x3>0.49</x3></dataPoint>
+        <dataPoint><x1>1384</x1><x2>1.3E+013</x2><x3>0.45</x3></dataPoint>
+        <dataPoint><x1>1420</x1><x2>2.6E+013</x2><x3>0.45</x3></dataPoint>
+        <dataPoint><x1>1473</x1><x2>2.5E+013</x2><x3>0.44</x3></dataPoint>
+        <dataPoint><x1>1502</x1><x2>2.8E+013</x2><x3>0.43</x3></dataPoint>
+        <dataPoint><x1>1566</x1><x2>4.9E+013</x2><x3>0.39</x3></dataPoint>
+    </dataGroup>
+    <method>shock tube, OH resonance absorption monitoring</method>
+    <comment>Pressure was calulated from the concentration values reported in TABLE I.: p = ([Ar] + [H2O2]) * RT</comment>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 27/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, pressure, sourcetypes are added. Significant figures of T and k are attuned to the reported values. Method description is extended.</comment>
+</kdetermination>

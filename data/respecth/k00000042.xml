@@ -1,0 +1,58 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000042</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>Z. Hong, S.S. Vasu, D.F. Davidson, R.K. Hanson, The Journal of Physical Chemistry A 114 (2010), 5520-5525</description>
+        <referenceDOI>10.1021/jp100739t</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 6.</figure>
+        <details>
+            <author>Hong, Zekai and Vasu, Subith S. and Davidson, David F. and Hanson, Ronald K.</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <number>17</number>
+            <pages>5520-5525</pages>
+            <title>Experimental Study of the Rate of OH + HO2 = H2O + O2 at High Temperatures Using the Reverse Reaction</title>
+            <volume>114</volume>
+            <year>2010</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O + O2 = HO2 + OH" order="2" bulkgas="Ar">
+        <reactant1>H2O</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+        <product2>OH</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.135</value></property>
+        <property name="uncertainty"                   label="d_k_obs"  sourcetype="reported"   units="unitless"  reference="rate coefficient"  kind="relative"  bound="plusminus" ><value>0.27</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>2118</x1><x2>3.00E+007</x2></dataPoint>
+        <dataPoint><x1>2071</x1><x2>1.84E+007</x2></dataPoint>
+        <dataPoint><x1>2019</x1><x2>1.29E+007</x2></dataPoint>
+        <dataPoint><x1>1939</x1><x2>5.76E+006</x2></dataPoint>
+        <dataPoint><x1>1916</x1><x2>4.56E+006</x2></dataPoint>
+        <dataPoint><x1>1881</x1><x2>3.04E+006</x2></dataPoint>
+        <dataPoint><x1>1799</x1><x2>1.43E+006</x2></dataPoint>
+        <dataPoint><x1>1765</x1><x2>9.70E+005</x2></dataPoint>
+        <dataPoint><x1>1699</x1><x2>3.89E+005</x2></dataPoint>
+        <dataPoint><x1>1659</x1><x2>2.67E+005</x2></dataPoint>
+        <dataPoint><x1>1592</x1><x2>1.13E+005</x2></dataPoint>
+    </dataGroup>
+    <method>shock tube, laser absorption of H2O and OH</method>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 27/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, uncertainty, sourcetypes are added. Significant figures of T and k are attuned to the reported values. Method description is extended.</comment>
+</kdetermination>

@@ -1,0 +1,42 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000065</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2022-01-24</lastModificationDate>
+    <bibliographyLink>
+        <description>W.C. Gardiner, W.G. Mallard, M. McFarland, K. Morinaga, J.H. Owen, W.T. Rawlins, T. Takeyama, B.F. Walker, Symposium (International) on Combustion 14 (1973), 61-75</description>
+        <referenceDOI>10.1016/S0082-0784(73)80009-8</referenceDOI>
+        <location>main article</location>
+        <table>Figure 5., asterisk</table>
+        <details>
+            <author>W.C. Gardiner and W.G. Mallard and M. McFarland and K. Morinaga and J.H. Owen and W.T. Rawlins and T. Takeyama and B.F. Walker</author>
+            <journal>Symposium (International) on Combustion</journal>
+            <number>1</number>
+            <pages>61-75</pages>
+            <title>Elementary reaction rates from post-induction-period profiles in shock-initiated combustion</title>
+            <volume>14</volume>
+            <year>1973</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="2OH = H2O + O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>2.026000e+003</x1><x2>9.499500e+012</x2></dataPoint>
+        <dataPoint><x1>1.515000e+003</x1><x2>5.271100e+012</x2></dataPoint>
+    </dataGroup>
+</kdetermination>

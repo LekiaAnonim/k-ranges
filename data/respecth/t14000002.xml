@@ -1,0 +1,49 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t14000002</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>M. Wen, X. Cao, Y. Zhang, M. Liang, T. Zhang, B. Muthiah, K. Zhou, S.K. Roy, M. Lily, International Journal of Quantum Chemistry 120 (2020), e26389</description>
+        <referenceDOI>10.1002/qua.26389</referenceDOI>
+        <location>Supplementary material</location>
+        <table>Table S5</table>
+        <details>
+            <author>Wen, Mingjie and Cao, Xiru and Zhang, Yongqi and Liang, Meng and Zhang, Tianlei and Muthiah, Balaganesh and Zhou, Ke and Roy, Soumendra K. and Lily, Makroni</author>
+            <journal>International Journal of Quantum Chemistry</journal>
+            <number>23</number>
+            <pages>e26389</pages>
+            <title>Effect of ammonia, ammonia-water, and sulfuric acid on the HO2 + HO2 = H2O2 + 3O2 reaction in troposphere: Competition between stepwise and one-step mechanisms</title>
+            <volume>120</volume>
+            <year>2020</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>290</x1><x2>1.59E-12</x2></dataPoint>
+        <dataPoint><x1>298</x1><x2>1.39E-12</x2></dataPoint>
+        <dataPoint><x1>300</x1><x2>1.34E-12</x2></dataPoint>
+        <dataPoint><x1>310</x1><x2>1.16E-12</x2></dataPoint>
+        <dataPoint><x1>320</x1><x2>1.02E-12</x2></dataPoint>
+    </dataGroup>
+    <method>CVT/SCT</method>
+</kdetermination>

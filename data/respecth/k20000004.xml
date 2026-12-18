@@ -1,0 +1,51 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k20000004</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>G.L. Vaghjiani, A.R. Ravishankara, N. Cohen, The Journal of Physical Chemistry 93 (1989), 7833-7837</description>
+        <referenceDOI>10.1021/j100360a021</referenceDOI>
+        <location>Main article</location>
+        <table>TABLE II. k1</table>
+        <details>
+            <author>Vaghjiani, Ghanshyam L. and Ravishankara, A. R. and Cohen, N.</author>
+            <journal>The Journal of Physical Chemistry</journal>
+            <number>23</number>
+            <pages>7833-7837</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>Reactions of hydroxyl and hydroxyl-d with hydrogen peroxide and hydrogen peroxide-d2</title>
+            <volume>93</volume>
+            <year>1989</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="various">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.100</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"  units="cm3 molecule-1 s-1" />
+        <property name="uncertainty"       id="x3"   label="d_k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1"  reference="rate coefficient"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>273</x1><x2>1.90E-12</x2><x3>0.12E-12</x3></dataPoint>
+        <dataPoint><x1>298</x1><x2>1.86E-12</x2><x3>0.18E-12</x3></dataPoint>
+        <dataPoint><x1>348</x1><x2>2.01E-12</x2><x3>0.20E-12</x3></dataPoint>
+        <dataPoint><x1>410</x1><x2>2.14E-12</x2><x3>0.40E-12</x3></dataPoint>
+    </dataGroup>
+    <method>laser photolysis OH generation, UV absortion monitoring of H2O2</method>
+    <comment>k1 was measured at pressures 50-550 Torr and in buffer gases He, N2, or SF6.</comment>
+</kdetermination>

@@ -1,0 +1,64 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000004</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Yang, H, Gardiner, W.C., Shin, K.S., Fujii, N., Chemical Physics Letters, 1994, (231), (4-6), 449-453.</description>
+        <referenceDOI>10.1016/0009-2614(94)01288-1</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2</table>
+        <figure>Fig. 2. (not used)</figure>
+        <details>
+            <author>H. Yang and W.C. Gardiner and K.S. Shin and N. Fujii</author>
+            <journal>Chemical Physics Letters</journal>
+            <month>dec</month>
+            <number>4-6</number>
+            <pages>449--453</pages>
+            <publisher>Elsevier {BV</publisher>
+            <title>Shock tube study of the rate coefficient of H $\mathplus$ O2 $\rightarrow$ {OH} $\mathplus$ O</title>
+            <volume>231</volume>
+            <year>1994</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H + O2 = OH + O" order="2" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>OH</product1>
+        <product2>O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="mol-1 cm3 s-1" />
+
+        <dataPoint><x1>1849</x1><x2>1.54e+012</x2></dataPoint>
+        <dataPoint><x1>1962</x1><x2>2.16e+012</x2></dataPoint>
+        <dataPoint><x1>2025</x1><x2>2.31e+012</x2></dataPoint>
+        <dataPoint><x1>2032</x1><x2>2.20e+012</x2></dataPoint>
+        <dataPoint><x1>2038</x1><x2>2.68e+012</x2></dataPoint>
+        <dataPoint><x1>2052</x1><x2>2.43e+012</x2></dataPoint>
+        <dataPoint><x1>2178</x1><x2>2.87e+012</x2></dataPoint>
+        <dataPoint><x1>2250</x1><x2>3.10e+012</x2></dataPoint>
+        <dataPoint><x1>2389</x1><x2>3.55e+012</x2></dataPoint>
+        <dataPoint><x1>2430</x1><x2>3.51e+012</x2></dataPoint>
+        <dataPoint><x1>2490</x1><x2>5.32e+012</x2></dataPoint>
+        <dataPoint><x1>2623</x1><x2>5.53e+012</x2></dataPoint>
+        <dataPoint><x1>2707</x1><x2>6.11e+012</x2></dataPoint>
+        <dataPoint><x1>2755</x1><x2>6.15e+012</x2></dataPoint>
+        <dataPoint><x1>2844</x1><x2>7.30e+012</x2></dataPoint>
+        <dataPoint><x1>2903</x1><x2>6.55e+012</x2></dataPoint>
+        <dataPoint><x1>2939</x1><x2>7.21e+012</x2></dataPoint>
+        <dataPoint><x1>3108</x1><x2>8.99e+012</x2></dataPoint>
+        <dataPoint><x1>3285</x1><x2>9.43e+012</x2></dataPoint>
+        <dataPoint><x1>3549</x1><x2>1.24e+013</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, OH absorption</method>
+</kdetermination>

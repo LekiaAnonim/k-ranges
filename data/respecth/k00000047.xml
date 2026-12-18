@@ -1,0 +1,53 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000047</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Kappel, Ch., Luther, K., Troe, J., Physical Chemistry Chemical Physics, (4), 4392-4398, 2002, Table 1.</description>
+        <referenceDOI>10.1039/B204364E</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1.</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Kappel, Ch and Luther, K and Troe, J</author>
+            <journal>Phys Chem Chem Phys</journal>
+            <pages>4392--4398</pages>
+            <title>Shock wave study of the unimolecular dissociation of H$_{2}$O$_{2}$ in its falloff range and of its secondary reactions</title>
+            <volume>4</volume>
+            <year>2002</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2 (+ M) = 2OH (+ M)" order="3" bulkgas="AR">
+        <reactant1>H2O2</reactant1>
+        <product1>OH</product1>
+        <product2>OH</product2>
+    </reaction>
+    <dataGroup id="dg1" label="k">
+        <property name="temperature"       id="x1"   label="T"       sourcetype="reported"    units="K"             />
+        <property name="concentration"     id="x2"   label="[Ar]"    sourcetype="reported"    units="mol/cm3"       >
+            <speciesLink preferredKey="Ar"    CAS="7440-37-1"  InChI="1S/Ar"               SMILES="[Ar]"  chemName="argon"             />
+        </property>
+        <property name="concentration"     id="x3"   label="[H2O2]"  sourcetype="reported"    units="mol/cm3"       >
+            <speciesLink preferredKey="H2O2"  CAS="7722-84-1"  InChI="1S/H2O2/c1-2/h1-2H"  SMILES="OO"    chemName="hydrogen peroxide" />
+        </property>
+        <property name="rate coefficient"  id="x4"   label="k"       sourcetype="calculated"  units="cm3 mol-1 s-1" />
+        <property name="pressure"          id="x5"   label="p"       sourcetype="reported"    units="atm"           />
+
+        <dataPoint> <x1>972</x1><x2>1.96e-004</x2><x3>1.49e-007</x3><x4>2.94e+002</x4><x5>1.564e+001</x5></dataPoint>
+        <dataPoint> <x1>984</x1><x2>1.82e-004</x2><x3>1.45e-007</x3><x4>4.55e+002</x4><x5>1.471e+001</x5></dataPoint>
+        <dataPoint><x1>1033</x1><x2>1.80e-004</x2><x3>1.15e-007</x3><x4>8.64e+002</x4><x5>1.527e+001</x5></dataPoint>
+        <dataPoint><x1>1082</x1><x2>1.67e-004</x2><x3>1.81e-007</x3><x4>2.45e+003</x4><x5>1.484e+001</x5></dataPoint>
+        <dataPoint><x1>1142</x1><x2>1.62e-004</x2><x3>1.65e-007</x3><x4>5.70e+003</x4><x5>1.520e+001</x5></dataPoint>
+        <dataPoint><x1>1172</x1><x2>1.53e-004</x2><x3>1.19e-007</x3><x4>6.64e+003</x4><x5>1.472e+001</x5></dataPoint>
+        <dataPoint><x1>1231</x1><x2>1.44e-004</x2><x3>1.36e-007</x3><x4>1.64e+004</x4><x5>1.455e+001</x5></dataPoint>
+    </dataGroup>
+</kdetermination>

@@ -1,0 +1,43 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000071</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>C. J. Halstead; D. R. Jenkins, Symposium (International) on Combustion 1969, 12, (1), 979-987.</description>
+        <referenceDOI>10.1016/S0082-0784(69)80476-5</referenceDOI>
+        <location>Main article</location>
+        <table>Table I.</table>
+        <details>
+            <author>Halstead, C J and Jenkins, D R</author>
+            <journal>Symp (Int) Combust</journal>
+            <number>1</number>
+            <pages>979--987</pages>
+            <title>Radical recombination in rich premixed hydrogen/oxygen flames</title>
+            <volume>12</volume>
+            <year>1969</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H + OH + M = H2O + M" order="3" bulkgas="He">
+        <reactant1>H</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm6 molecule-2 s-1" />
+
+        <dataPoint><x1>1800</x1><x2>1.75e-032</x2></dataPoint>
+        <dataPoint><x1>2000</x1><x2>2.18e-032</x2></dataPoint>
+    </dataGroup>
+    <method>laminar-flow flat-flmeburner, atomic absorption spectroscopy</method>
+    <comment>Calculated data overwritten by original ones from Table I.</comment>
+</kdetermination>

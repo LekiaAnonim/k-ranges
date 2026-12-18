@@ -1,0 +1,49 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000086</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>N. Kanno, K. Tonokura, M. Koshi, Journal of Geophysical Research: Atmospheres 111 (2006)</description>
+        <referenceDOI>10.1029/2005JD006805</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1, k3</table>
+        <details>
+            <author>Kanno, Nozomu and Tonokura, Kenichi and Koshi, Mitsuo</author>
+            <journal>Journal of Geophysical Research: Atmospheres</journal>
+            <number>D20312</number>
+            <title>Equilibrium constant of the HO2-H2O complex formation and kinetics of HO2 + HO2-H2O: Implications for tropospheric chemistry</title>
+            <volume>111</volume>
+            <year>2006</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.201</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"                  />
+        <property name="pressure"          id="x2"   label="p"        sourcetype="reported"  units="Torr"               />
+        <property name="rate coefficient"  id="x3"   label="k_obs"    sourcetype="reported"  units="cm3 molecule-1 s-1" />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1"  reference="rate coefficient"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>325</x1><x2>50</x2><x3>1.42E-12</x3><x4>5E-14</x4></dataPoint>
+        <dataPoint><x1>350</x1><x2>50</x2><x3>1.33E-12</x3><x4>8E-14</x4></dataPoint>
+    </dataGroup>
+    <method>pulsed laser photolysis/continuous wave two-tone frequency modulation (TTFM) absorption spectroscopy</method>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 22/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, uncertainty, sourcetypes are added. k values in (cm3 mol-1 s-1) are repleced with values in the reported unit (cm3 molecule-1 s-1).</comment>
+</kdetermination>

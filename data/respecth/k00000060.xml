@@ -1,0 +1,64 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000060</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Lam, K-Y., Davidson, D.F., Hanson, R.K., Journal of Chemical Kinetics, 2012, Table 2, sorted by T</description>
+        <referenceDOI>10.1002/kin.20771</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2.</table>
+        <figure>Figure 7. (not used)</figure>
+        <details>
+            <author>Lam, King-Yiu and Davidson, David F and Hanson, Ronald K</author>
+            <journal>Int J Chem Kinet</journal>
+            <number>6</number>
+            <pages>363--373</pages>
+            <title>A Shock Tube Study of H$_{2}$ + OH=H$_{2}$O + H Using OH Laser Absorption</title>
+            <volume>45</volume>
+            <year>2013</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="OH + H2 = H + H2O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>H</product1>
+        <product2>H2O</product2>
+    </reaction>
+    <dataGroup id="dg1" label="k">
+        <property name="temperature"       id="x1"   label="T"  sourcetype="reported"  units="K"             />
+        <property name="pressure"          id="x2"   label="p"  sourcetype="reported"  units="atm"           />
+        <property name="rate coefficient"  id="x3"   label="k"  sourcetype="reported"  units="cm3 mol-1 s-1" />
+
+        <dataPoint> <x1>902</x1><x2>1.49e+000</x2><x3>9.23e+011</x3></dataPoint>
+        <dataPoint> <x1>933</x1><x2>1.52e+000</x2><x3>1.03e+012</x3></dataPoint>
+        <dataPoint> <x1>972</x1><x2>1.46e+000</x2><x3>1.19e+012</x3></dataPoint>
+        <dataPoint> <x1>981</x1><x2>1.47e+000</x2><x3>1.25e+012</x3></dataPoint>
+        <dataPoint> <x1>984</x1><x2>1.34e+000</x2><x3>1.31e+012</x3></dataPoint>
+        <dataPoint><x1>1032</x1><x2>1.42e+000</x2><x3>1.40e+012</x3></dataPoint>
+        <dataPoint><x1>1053</x1><x2>1.36e+000</x2><x3>1.48e+012</x3></dataPoint>
+        <dataPoint><x1>1058</x1><x2>1.43e+000</x2><x3>1.56e+012</x3></dataPoint>
+        <dataPoint><x1>1098</x1><x2>1.35e+000</x2><x3>1.75e+012</x3></dataPoint>
+        <dataPoint><x1>1140</x1><x2>1.33e+000</x2><x3>1.96e+012</x3></dataPoint>
+        <dataPoint><x1>1152</x1><x2>1.24e+000</x2><x3>2.03e+012</x3></dataPoint>
+        <dataPoint><x1>1157</x1><x2>1.30e+000</x2><x3>2.05e+012</x3></dataPoint>
+        <dataPoint><x1>1189</x1><x2>1.32e+000</x2><x3>2.20e+012</x3></dataPoint>
+        <dataPoint><x1>1217</x1><x2>1.19e+000</x2><x3>2.33e+012</x3></dataPoint>
+        <dataPoint><x1>1225</x1><x2>1.25e+000</x2><x3>2.38e+012</x3></dataPoint>
+        <dataPoint><x1>1228</x1><x2>1.29e+000</x2><x3>2.45e+012</x3></dataPoint>
+        <dataPoint><x1>1279</x1><x2>1.23e+000</x2><x3>2.83e+012</x3></dataPoint>
+        <dataPoint><x1>1343</x1><x2>1.16e+000</x2><x3>3.12e+012</x3></dataPoint>
+        <dataPoint><x1>1405</x1><x2>1.18e+000</x2><x3>3.68e+012</x3></dataPoint>
+        <dataPoint><x1>1466</x1><x2>1.15e+000</x2><x3>4.10e+012</x3></dataPoint>
+        <dataPoint><x1>1518</x1><x2>1.15e+000</x2><x3>4.71e+012</x3></dataPoint>
+    </dataGroup>
+    <method>shock tube measurement, OH emission</method>
+</kdetermination>

@@ -1,0 +1,63 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000061</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>H. Hippler, J. Troe, J. Willner, The Journal of Chemical Physics 93 (1990), 1755-1760</description>
+        <referenceDOI>10.1063/1.459102</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 4, full square</figure>
+        <details>
+            <author>Hippler, H. and Troe, J. and Willner, J.</author>
+            <journal>The Journal of Chemical Physics</journal>
+            <number>3</number>
+            <pages>1755-1760</pages>
+            <title>Shock wave study of the reaction HO2+HO2=H2O2+O2: Confirmation of a rate constant minimum near 700 K</title>
+            <volume>93</volume>
+            <year>1990</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.252</value></property>
+        <property name="pressure"                      label="p"  sourcetype="reported"   units="bar"      ><value>1</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>0960.5</x1><x2>1.00E+12</x2></dataPoint>
+        <dataPoint><x1>0968.6</x1><x2>1.15E+12</x2></dataPoint>
+        <dataPoint><x1>0993.8</x1><x2>1.10E+12</x2></dataPoint>
+        <dataPoint><x1>1000.3</x1><x2>9.95E+11</x2></dataPoint>
+        <dataPoint><x1>1005.5</x1><x2>1.82E+12</x2></dataPoint>
+        <dataPoint><x1>1006.6</x1><x2>1.62E+12</x2></dataPoint>
+        <dataPoint><x1>1013.3</x1><x2>1.82E+12</x2></dataPoint>
+        <dataPoint><x1>1021.1</x1><x2>2.01E+12</x2></dataPoint>
+        <dataPoint><x1>1030.5</x1><x2>1.30E+12</x2></dataPoint>
+        <dataPoint><x1>1032.7</x1><x2>1.51E+12</x2></dataPoint>
+        <dataPoint><x1>1051.7</x1><x2>1.30E+12</x2></dataPoint>
+        <dataPoint><x1>1055.1</x1><x2>2.02E+12</x2></dataPoint>
+        <dataPoint><x1>1058.8</x1><x2>1.81E+12</x2></dataPoint>
+        <dataPoint><x1>1094.0</x1><x2>2.51E+12</x2></dataPoint>
+        <dataPoint><x1>1122.0</x1><x2>2.51E+12</x2></dataPoint>
+        <dataPoint><x1>1131.6</x1><x2>3.04E+12</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, OH absorption, from H2O2 thermal decomposition experiments</method>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 22/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, pressure, sourcetypes are added.</comment>
+</kdetermination>

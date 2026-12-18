@@ -48,14 +48,16 @@ DEFAULTS = {
             "executor": "process", "workers": "auto"},
     "measurements": {"temperature_K": [None, None], "pressure_atm": [None, None], "uncertainty_sigmas": 2.0,
                      "low_temperature_limit_K": 1000.0, "left_out": []},
-    "parameters": {"anchor_count": 3, "allowed_factor": 2.0, "fcent_margin": 0.2, "fcent_limits": [0.05, 1.0]},
+    "parameters": {"anchor_count": 3, "allowed_factor": 2.0, "fcent_margin": 0.2, "fcent_limits": [0.05, 1.0],
+                   "rate_network": False, "rate_network_file": "data/rate_network.yaml",
+                   "respecth_folder": "data/respecth", "network_sigmas": 2.0},
     "simulation": {"row": 0, "steps_per_delay": 500, "end_factor": 100.0, "ignition_fraction": 0.2,
                    "after_ignition": 3.0, "absolute_tolerance": 1e-20, "signal_drop": 0.01},
     "sensitivities": {"step_ln": 0.05, "step_fcent": 0.02, "active_limit": 0.1},
     "group": {"parameter_rows": None, "measurement_rows": None, "first_radius": 0.3,
               "smallest_radius": 0.01, "milp_seconds": 300},
     "walk": {"first_radius": 0.05, "end_tolerance": 1e-3, "curvature_memory": 0.5, "edge_margin": 0.01,
-             "most_rounds": 40},
+             "most_rounds": 40, "continue_walks": False},
     "proven_range": {"region_factor": 1.5, "samples_per_term": 3, "held_back_every": 5, "seed": 10},
 }
 SYSTEM_KEYS = {"name", "data", "bath_gases", "atct_ids"}

@@ -1,0 +1,57 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000085</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>D. Stone, D.M. Rowley, Phys. Chem. Chem. Phys. 7 (2005), 2156-2163</description>
+        <referenceDOI>10.1039/B502673C</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1</table>
+        <details>
+            <author>Stone, Daniel and Rowley, David M.</author>
+            <journal>Phys. Chem. Chem. Phys.</journal>
+            <pages>2156-2163</pages>
+            <publisher>The Royal Society of Chemistry</publisher>
+            <title>Kinetics of the gas phase HO2 self-reaction: Effects of temperature, pressure, water and methanol vapours</title>
+            <volume>7</volume>
+            <year>2005</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.238</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"                  />
+        <property name="pressure"          id="x2"   label="p"        sourcetype="reported"  units="Torr"               />
+        <property name="rate coefficient"  id="x3"   label="k_obs"    sourcetype="reported"  units="cm3 molecule-1 s-1" />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1"  reference="rate coefficient"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>236</x1><x2>760</x2><x3>1.10E-11</x3><x4>4.52E-12</x4></dataPoint>
+        <dataPoint><x1>245</x1><x2>760</x2><x3>7.50E-12</x3><x4>4.28E-12</x4></dataPoint>
+        <dataPoint><x1>254</x1><x2>760</x2><x3>7.25E-12</x3><x4>3.03E-12</x4></dataPoint>
+        <dataPoint><x1>263</x1><x2>760</x2><x3>6.43E-12</x3><x4>1.30E-12</x4></dataPoint>
+        <dataPoint><x1>274</x1><x2>760</x2><x3>3.99E-12</x3><x4>2.90E-13</x4></dataPoint>
+        <dataPoint><x1>278</x1><x2>760</x2><x3>3.80E-12</x3><x4>1.90E-13</x4></dataPoint>
+        <dataPoint><x1>287</x1><x2>760</x2><x3>3.00E-12</x3><x4>2.90E-13</x4></dataPoint>
+        <dataPoint><x1>296</x1><x2>760</x2><x3>2.86E-12</x3><x4>3.10E-13</x4></dataPoint>
+        <dataPoint><x1>309</x1><x2>760</x2><x3>2.68E-12</x3><x4>2.70E-13</x4></dataPoint>
+    </dataGroup>
+    <method>flash photolysis, time-resolved broadband UV absorption spectroscopy</method>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 22/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, uncertainty, sourcetypes are added. k values in (cm3 mol-1 s-1) are repleced with values in the reported unit (cm3 molecule-1 s-1).</comment>
+</kdetermination>

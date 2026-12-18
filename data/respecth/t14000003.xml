@@ -1,0 +1,52 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t14000003</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>T. Zhang, M. Wen, Y. Zhang, X. Lan, B. Long, R. Wang, X. Yu, C. Zhao, W. Wang, Phys. Chem. Chem. Phys. 21 (2019), 24042-24053</description>
+        <referenceDOI>10.1039/C9CP03530C</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2</table>
+        <details>
+            <author>Zhang, Tianlei and Wen, Mingjie and Zhang, Yongqi and Lan, Xinguang and Long, Bo and Wang, Rui and Yu, Xiaohu and Zhao, Caibin and Wang, Wenliang</author>
+            <journal>Phys. Chem. Chem. Phys.</journal>
+            <number>23</number>
+            <pages>24042-24053</pages>
+            <publisher>The Royal Society of Chemistry</publisher>
+            <title>Atmospheric chemistry of the self-reaction of HO2 radicals: stepwise mechanism versus one-step process in the presence of (H2O)n (n = 1-3) clusters</title>
+            <volume>21</volume>
+            <year>2019</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="N2">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>275.0</x1><x2>1.72E-11</x2></dataPoint>
+        <dataPoint><x1>280.0</x1><x2>1.33E-11</x2></dataPoint>
+        <dataPoint><x1>290.0</x1><x2>8.22E-12</x2></dataPoint>
+        <dataPoint><x1>298.15</x1><x2>5.70E-12</x2></dataPoint>
+        <dataPoint><x1>300.0</x1><x2>5.27E-12</x2></dataPoint>
+        <dataPoint><x1>310.0</x1><x2>3.49E-12</x2></dataPoint>
+        <dataPoint><x1>320.0</x1><x2>2.38E-12</x2></dataPoint>
+    </dataGroup>
+    <method>CVT/SCT</method>
+</kdetermination>

@@ -1,0 +1,82 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k20000003</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>H. Hippler, H. Neunaber, J. Troe, The Journal of Chemical Physics 103 (1995), 3510-3516</description>
+        <referenceDOI>10.1063/1.470235</referenceDOI>
+        <location>Main article</location>
+        <table>TABLE I. k2</table>
+        <details>
+            <author>Hippler, H. and Neunaber, H. and Troe, J.</author>
+            <journal>The Journal of Chemical Physics</journal>
+            <number>9</number>
+            <pages>3510-3516</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>Shock wave studies of the reactions HO+H2O2=H2O+HO2 and HO+HO2=H2O+O2 between 930 and 1680 K</title>
+            <volume>103</volume>
+            <year>1995</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.320</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"    units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"    units="cm3 mol-1 s-1" />
+        <property name="pressure"          id="x3"   label="p"      sourcetype="calculated"  units="atm"           />
+
+        <dataPoint><x1>931</x1><x2>1.6E+12</x2><x3>0.63</x3></dataPoint>
+        <dataPoint><x1>978</x1><x2>2.5E+12</x2><x3>0.18</x3></dataPoint>
+        <dataPoint><x1>979</x1><x2>2.0E+12</x2><x3>0.18</x3></dataPoint>
+        <dataPoint><x1>1012</x1><x2>4.0E+12</x2><x3>0.60</x3></dataPoint>
+        <dataPoint><x1>1015</x1><x2>4.0E+12</x2><x3>0.43</x3></dataPoint>
+        <dataPoint><x1>1025</x1><x2>4.0E+12</x2><x3>0.20</x3></dataPoint>
+        <dataPoint><x1>1030</x1><x2>3.2E+12</x2><x3>0.57</x3></dataPoint>
+        <dataPoint><x1>1078</x1><x2>5.0E+12</x2><x3>0.21</x3></dataPoint>
+        <dataPoint><x1>1091</x1><x2>5.0E+12</x2><x3>0.21</x3></dataPoint>
+        <dataPoint><x1>1110</x1><x2>6.3E+12</x2><x3>0.59</x3></dataPoint>
+        <dataPoint><x1>1118</x1><x2>6.3E+12</x2><x3>0.57</x3></dataPoint>
+        <dataPoint><x1>1136</x1><x2>7.9E+12</x2><x3>0.55</x3></dataPoint>
+        <dataPoint><x1>1152</x1><x2>6.0E+12</x2><x3>0.53</x3></dataPoint>
+        <dataPoint><x1>1164</x1><x2>7.0E+12</x2><x3>0.51</x3></dataPoint>
+        <dataPoint><x1>1190</x1><x2>7.5E+12</x2><x3>0.51</x3></dataPoint>
+        <dataPoint><x1>1226</x1><x2>8.3E+12</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1246</x1><x2>9.0E+12</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1255</x1><x2>9.7E+12</x2><x3>0.52</x3></dataPoint>
+        <dataPoint><x1>1278</x1><x2>1.0E+13</x2><x3>0.50</x3></dataPoint>
+        <dataPoint><x1>1296</x1><x2>1.6E+13</x2><x3>0.49</x3></dataPoint>
+        <dataPoint><x1>1362</x1><x2>2.2E+13</x2><x3>0.49</x3></dataPoint>
+        <dataPoint><x1>1384</x1><x2>2.5E+13</x2><x3>0.45</x3></dataPoint>
+        <dataPoint><x1>1420</x1><x2>3.9E+13</x2><x3>0.45</x3></dataPoint>
+        <dataPoint><x1>1426</x1><x2>2.7E+13</x2><x3>0.44</x3></dataPoint>
+        <dataPoint><x1>1447</x1><x2>2.6E+13</x2><x3>0.44</x3></dataPoint>
+        <dataPoint><x1>1455</x1><x2>3.2E+13</x2><x3>0.45</x3></dataPoint>
+        <dataPoint><x1>1462</x1><x2>1.0E+14</x2><x3>0.47</x3></dataPoint>
+        <dataPoint><x1>1473</x1><x2>6.3E+13</x2><x3>0.44</x3></dataPoint>
+        <dataPoint><x1>1481</x1><x2>6.3E+13</x2><x3>0.41</x3></dataPoint>
+        <dataPoint><x1>1488</x1><x2>1.3E+14</x2><x3>0.43</x3></dataPoint>
+        <dataPoint><x1>1494</x1><x2>8.6E+13</x2><x3>0.38</x3></dataPoint>
+        <dataPoint><x1>1502</x1><x2>7.3E+13</x2><x3>0.43</x3></dataPoint>
+        <dataPoint><x1>1527</x1><x2>1.3E+14</x2><x3>0.43</x3></dataPoint>
+        <dataPoint><x1>1566</x1><x2>2.0E+14</x2><x3>0.39</x3></dataPoint>
+        <dataPoint><x1>1678</x1><x2>2.0E+14</x2><x3>0.39</x3></dataPoint>
+    </dataGroup>
+    <method>shock tube, OH resonance absorption monitoring</method>
+    <comment>Pressure was calulated from the concentration values reported in TABLE I.: p = ([Ar] + [H2O2]) * RT</comment>
+</kdetermination>

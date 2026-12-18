@@ -1,0 +1,78 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000036</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>K. Natarjan, K., Roth, P., Combustion and Flame, 1987, (70), 267-279.</description>
+        <referenceDOI>10.1016/0010-2180(87)90108-8</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1.</table>
+        <figure>Fig. 4. (not used)</figure>
+        <details>
+            <author>Natarajan, K and Roth, P</author>
+            <journal>Combust Flame</journal>
+            <pages>267--279</pages>
+            <title>High Temperature Rate Coefficient for the Reaction of O(3P) with H$_{2}$ Obtained by the Resonance Absorption of O and H Atoms</title>
+            <volume>70</volume>
+            <year>1987</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1" label="k">
+        <property name="temperature"       id="x1"   label="T"  sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k"  sourcetype="reported"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>1713</x1> <x2>3.60e+012</x2></dataPoint>
+        <dataPoint><x1>1721</x1> <x2>3.50e+012</x2></dataPoint>
+        <dataPoint><x1>1728</x1> <x2>3.93e+012</x2></dataPoint>
+        <dataPoint><x1>1816</x1> <x2>4.46e+012</x2></dataPoint>
+        <dataPoint><x1>1825</x1> <x2>5.01e+012</x2></dataPoint>
+        <dataPoint><x1>1864</x1> <x2>5.50e+012</x2></dataPoint>
+        <dataPoint><x1>1909</x1> <x2>6.08e+012</x2></dataPoint>
+        <dataPoint><x1>1931</x1> <x2>5.82e+012</x2></dataPoint>
+        <dataPoint><x1>2014</x1> <x2>6.99e+012</x2></dataPoint>
+        <dataPoint><x1>2030</x1> <x2>7.23e+012</x2></dataPoint>
+        <dataPoint><x1>2157</x1> <x2>9.76e+012</x2></dataPoint>
+        <dataPoint><x1>2171</x1> <x2>9.52e+012</x2></dataPoint>
+        <dataPoint><x1>2196</x1><x2>1.102e+013</x2></dataPoint>
+        <dataPoint><x1>2232</x1><x2>1.120e+013</x2></dataPoint>
+        <dataPoint><x1>2237</x1><x2>1.078e+013</x2></dataPoint>
+        <dataPoint><x1>2252</x1><x2>1.108e+013</x2></dataPoint>
+        <dataPoint><x1>2285</x1><x2>1.295e+013</x2></dataPoint>
+        <dataPoint><x1>2370</x1><x2>1.361e+013</x2></dataPoint>
+        <dataPoint><x1>2509</x1><x2>1.710e+013</x2></dataPoint>
+        <dataPoint><x1>2533</x1><x2>1.776e+013</x2></dataPoint>
+        <dataPoint><x1>2556</x1><x2>1.933e+013</x2></dataPoint>
+        <dataPoint><x1>2567</x1><x2>1.867e+013</x2></dataPoint>
+        <dataPoint><x1>2608</x1><x2>2.186e+013</x2></dataPoint>
+        <dataPoint><x1>2673</x1><x2>2.294e+013</x2></dataPoint>
+        <dataPoint><x1>2719</x1><x2>2.451e+013</x2></dataPoint>
+        <dataPoint><x1>2723</x1><x2>2.463e+013</x2></dataPoint>
+        <dataPoint><x1>2771</x1><x2>2.638e+013</x2></dataPoint>
+        <dataPoint><x1>2806</x1><x2>2.897e+013</x2></dataPoint>
+        <dataPoint><x1>2990</x1><x2>3.180e+013</x2></dataPoint>
+        <dataPoint><x1>3053</x1><x2>3.613e+013</x2></dataPoint>
+        <dataPoint><x1>3165</x1><x2>3.716e+013</x2></dataPoint>
+        <dataPoint><x1>3188</x1><x2>4.239e+013</x2></dataPoint>
+        <dataPoint><x1>3235</x1><x2>4.697e+013</x2></dataPoint>
+        <dataPoint><x1>3247</x1><x2>4.306e+013</x2></dataPoint>
+        <dataPoint><x1>3342</x1><x2>5.034e+013</x2></dataPoint>
+        <dataPoint><x1>3460</x1><x2>5.131e+013</x2></dataPoint>
+        <dataPoint><x1>3532</x1><x2>5.829e+013</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, O ARAS</method>
+</kdetermination>

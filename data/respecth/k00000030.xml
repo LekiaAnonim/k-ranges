@@ -1,0 +1,104 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000030</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2022-01-24</lastModificationDate>
+    <bibliographyLink>
+        <description>A. Lifshitz, J.V. Michael, Proceedings of the Combustion Institute 23 (1991), 59-67</description>
+        <referenceDOI>10.1016/S0082-0784(06)80242-0</referenceDOI>
+        <location>main article</location>
+        <table>Table 1., 2.</table>
+        <details>
+            <author>Assa Lifshitz and J.V. Michael</author>
+            <journal>Proceedings of the Combustion Institute</journal>
+            <number>1</number>
+            <pages>59-67</pages>
+            <title>Rate constants for the reaction, O+H2O→OH+OH, over the temperature range, 1500–2400 K, by the flash photolysis-shock tube technique: A further consideration of the back reaction</title>
+            <volume>23</volume>
+            <year>1991</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2O = 2OH" order="2" bulkgas="He">
+        <reactant1>O</reactant1>
+        <reactant2>H2O</reactant2>
+        <product1>OH</product1>
+        <product2>OH</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>1.577000e+003</x1><x2>1.722300e+011</x2></dataPoint>
+        <dataPoint><x1>1.500000e+003</x1><x2>1.764400e+011</x2></dataPoint>
+        <dataPoint><x1>1.551000e+003</x1><x2>1.818600e+011</x2></dataPoint>
+        <dataPoint><x1>1.702000e+003</x1><x2>2.559400e+011</x2></dataPoint>
+        <dataPoint><x1>1.550000e+003</x1><x2>1.945100e+011</x2></dataPoint>
+        <dataPoint><x1>1.531000e+003</x1><x2>2.053500e+011</x2></dataPoint>
+        <dataPoint><x1>1.522000e+003</x1><x2>2.113700e+011</x2></dataPoint>
+        <dataPoint><x1>1.542000e+003</x1><x2>1.770500e+011</x2></dataPoint>
+        <dataPoint><x1>1.695000e+003</x1><x2>2.294400e+011</x2></dataPoint>
+        <dataPoint><x1>1.660000e+003</x1><x2>2.950800e+011</x2></dataPoint>
+        <dataPoint><x1>1.701000e+003</x1><x2>3.197700e+011</x2></dataPoint>
+        <dataPoint><x1>1.685000e+003</x1><x2>3.643300e+011</x2></dataPoint>
+        <dataPoint><x1>1.858000e+003</x1><x2>4.739300e+011</x2></dataPoint>
+        <dataPoint><x1>1.823000e+003</x1><x2>3.805900e+011</x2></dataPoint>
+        <dataPoint><x1>1.867000e+003</x1><x2>4.649000e+011</x2></dataPoint>
+        <dataPoint><x1>1.722000e+003</x1><x2>3.306100e+011</x2></dataPoint>
+        <dataPoint><x1>1.600000e+003</x1><x2>2.011300e+011</x2></dataPoint>
+        <dataPoint><x1>1.570000e+003</x1><x2>1.824700e+011</x2></dataPoint>
+        <dataPoint><x1>1.627000e+003</x1><x2>2.210100e+011</x2></dataPoint>
+        <dataPoint><x1>1.635000e+003</x1><x2>2.240200e+011</x2></dataPoint>
+        <dataPoint><x1>1.594000e+003</x1><x2>2.414800e+011</x2></dataPoint>
+        <dataPoint><x1>1.595000e+003</x1><x2>2.336500e+011</x2></dataPoint>
+        <dataPoint><x1>1.551000e+003</x1><x2>2.065500e+011</x2></dataPoint>
+        <dataPoint><x1>1.789000e+003</x1><x2>4.504500e+011</x2></dataPoint>
+        <dataPoint><x1>1.686000e+003</x1><x2>2.691800e+011</x2></dataPoint>
+        <dataPoint><x1>1.853000e+003</x1><x2>4.215400e+011</x2></dataPoint>
+        <dataPoint><x1>2.119000e+003</x1><x2>8.491000e+011</x2></dataPoint>
+        <dataPoint><x1>2.000000e+003</x1><x2>6.985500e+011</x2></dataPoint>
+        <dataPoint><x1>2.369000e+003</x1><x2>1.342900e+012</x2></dataPoint>
+        <dataPoint><x1>2.113000e+003</x1><x2>9.213700e+011</x2></dataPoint>
+        <dataPoint><x1>1.995000e+003</x1><x2>5.805200e+011</x2></dataPoint>
+        <dataPoint><x1>2.117000e+003</x1><x2>7.467300e+011</x2></dataPoint>
+        <dataPoint><x1>2.320000e+003</x1><x2>1.186300e+012</x2></dataPoint>
+        <dataPoint><x1>2.092000e+003</x1><x2>7.587700e+011</x2></dataPoint>
+        <dataPoint><x1>2.265000e+003</x1><x2>1.240500e+012</x2></dataPoint>
+        <dataPoint><x1>2.307000e+003</x1><x2>1.192400e+012</x2></dataPoint>
+        <dataPoint><x1>1.832000e+003</x1><x2>3.245900e+011</x2></dataPoint>
+        <dataPoint><x1>1.819000e+003</x1><x2>3.498800e+011</x2></dataPoint>
+        <dataPoint><x1>1.945000e+003</x1><x2>7.226400e+011</x2></dataPoint>
+        <dataPoint><x1>1.789000e+003</x1><x2>5.341500e+011</x2></dataPoint>
+        <dataPoint><x1>1.894000e+003</x1><x2>5.787100e+011</x2></dataPoint>
+        <dataPoint><x1>1.813000e+003</x1><x2>5.455900e+011</x2></dataPoint>
+        <dataPoint><x1>2.018000e+003</x1><x2>4.853700e+011</x2></dataPoint>
+        <dataPoint><x1>2.105000e+003</x1><x2>8.611500e+011</x2></dataPoint>
+        <dataPoint><x1>2.070000e+003</x1><x2>1.011700e+012</x2></dataPoint>
+        <dataPoint><x1>2.165000e+003</x1><x2>1.270600e+012</x2></dataPoint>
+        <dataPoint><x1>2.221000e+003</x1><x2>1.589800e+012</x2></dataPoint>
+        <dataPoint><x1>1.978000e+003</x1><x2>7.828600e+011</x2></dataPoint>
+        <dataPoint><x1>1.932000e+003</x1><x2>8.069500e+011</x2></dataPoint>
+        <dataPoint><x1>1.778000e+003</x1><x2>4.408100e+011</x2></dataPoint>
+        <dataPoint><x1>1.735000e+003</x1><x2>3.974500e+011</x2></dataPoint>
+        <dataPoint><x1>1.940000e+003</x1><x2>6.022000e+011</x2></dataPoint>
+        <dataPoint><x1>1.972000e+003</x1><x2>8.792100e+011</x2></dataPoint>
+        <dataPoint><x1>2.204000e+003</x1><x2>9.876100e+011</x2></dataPoint>
+        <dataPoint><x1>2.093000e+003</x1><x2>8.250100e+011</x2></dataPoint>
+        <dataPoint><x1>2.015000e+003</x1><x2>9.695400e+011</x2></dataPoint>
+        <dataPoint><x1>2.099000e+003</x1><x2>9.273900e+011</x2></dataPoint>
+        <dataPoint><x1>2.186000e+003</x1><x2>1.102000e+012</x2></dataPoint>
+        <dataPoint><x1>2.037000e+003</x1><x2>5.985900e+011</x2></dataPoint>
+        <dataPoint><x1>2.095000e+003</x1><x2>9.394300e+011</x2></dataPoint>
+        <dataPoint><x1>2.118000e+003</x1><x2>7.647900e+011</x2></dataPoint>
+        <dataPoint><x1>2.080000e+003</x1><x2>9.273900e+011</x2></dataPoint>
+        <dataPoint><x1>2.061000e+003</x1><x2>8.310400e+011</x2></dataPoint>
+        <dataPoint><x1>2.231000e+003</x1><x2>1.222500e+012</x2></dataPoint>
+    </dataGroup>
+</kdetermination>

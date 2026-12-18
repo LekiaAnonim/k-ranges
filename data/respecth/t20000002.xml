@@ -1,0 +1,49 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t20000002</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>B. Ginovska, D.M. Camaioni, M. Dupuis, The Journal of Chemical Physics 127 (2007), 084309</description>
+        <referenceDOI>10.1063/1.2755765</referenceDOI>
+        <location>Main article</location>
+        <table>TABLE VI. kA+kB with HR correction</table>
+        <details>
+            <author>Ginovska, Bojana and Camaioni, Donald M. and Dupuis, Michel</author>
+            <journal>The Journal of Chemical Physics</journal>
+            <number>8</number>
+            <pages>084309</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>Reaction pathways and excited states in H2O2+OH?HO2+H2O: A new ab initio investigation</title>
+            <volume>127</volume>
+            <year>2007</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>250</x1><x2>8.00E-13</x2></dataPoint>
+        <dataPoint><x1>298</x1><x2>9.80E-13</x2></dataPoint>
+        <dataPoint><x1>400</x1><x2>1.50E-12</x2></dataPoint>
+        <dataPoint><x1>500</x1><x2>2.17E-12</x2></dataPoint>
+    </dataGroup>
+    <method>CVT with RW hindered rotor treatment and SCT correction</method>
+</kdetermination>

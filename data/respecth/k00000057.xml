@@ -1,0 +1,49 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000057</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Yang, Chemical Physics Letters, 1993, p. 72, Fig. 3</description>
+        <referenceDOI>10.1016/0009-2614(93)85013-E</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 3. full circle</figure>
+        <details>
+            <author>Yang, H-X and Shin, K S and Gardiner, W</author>
+            <journal>Chem Phys Lett</journal>
+            <pages>69--74</pages>
+            <title>Rate coefficients for O + H$_{2}$=OH + H and O + D2=OD + D by kinetic laser absorption spectroscopy in shock waves</title>
+            <volume>207</volume>
+            <year>1993</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O+H2=OH+H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="mol-1 cm3 s-1" />
+
+        <dataPoint><x1>2.134923e+003</x1><x2>8.799340e+012</x2></dataPoint>
+        <dataPoint><x1>1.925999e+003</x1><x2>5.520520e+012</x2></dataPoint>
+        <dataPoint><x1>1.868509e+003</x1><x2>5.155610e+012</x2></dataPoint>
+        <dataPoint><x1>1.843423e+003</x1><x2>6.452380e+012</x2></dataPoint>
+        <dataPoint><x1>1.737897e+003</x1><x2>5.213030e+012</x2></dataPoint>
+        <dataPoint><x1>1.766572e+003</x1><x2>4.792920e+012</x2></dataPoint>
+        <dataPoint><x1>1.749108e+003</x1><x2>4.527310e+012</x2></dataPoint>
+        <dataPoint><x1>1.725998e+003</x1><x2>3.912370e+012</x2></dataPoint>
+        <dataPoint><x1>1.610397e+003</x1><x2>2.562600e+012</x2></dataPoint>
+    </dataGroup>
+    <method>laser absorption spectroscopy in shock waves</method>
+</kdetermination>

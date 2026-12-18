@@ -1,0 +1,50 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/t13000002</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>Y. Liu, H. Song, J. Li, Phys. Chem. Chem. Phys. 22 (2020), 23657-23664</description>
+        <referenceDOI>10.1039/D0CP04120C</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1</table>
+        <details>
+            <author>Liu, Yang and Song, Hongwei and Li, Jun</author>
+            <journal>Phys. Chem. Chem. Phys.</journal>
+            <number>21</number>
+            <pages>23657-23664</pages>
+            <publisher>The Royal Society of Chemistry</publisher>
+            <title>Kinetic study of the OH + HO2 = H2O + O2 reaction using ring polymer molecular dynamics and quantum dynamics</title>
+            <volume>22</volume>
+            <year>2020</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2 + OH = H2O + O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.384</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>300</x1><x2>1.76E-09</x2></dataPoint>
+        <dataPoint><x1>400</x1><x2>4.11E-10</x2></dataPoint>
+        <dataPoint><x1>500</x1><x2>2.43E-10</x2></dataPoint>
+        <dataPoint><x1>1000</x1><x2>1.27E-10</x2></dataPoint>
+        <dataPoint><x1>1300</x1><x2>1.74E-10</x2></dataPoint>
+    </dataGroup>
+    <method>QTST</method>
+</kdetermination>

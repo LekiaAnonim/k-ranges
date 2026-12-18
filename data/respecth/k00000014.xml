@@ -1,0 +1,50 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000014</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Getzinger, R.W., Blair, L.S., Combustion and Flame, 1969, (13), (3), 271-284.</description>
+        <referenceDOI>10.1016/0010-2180(69)90005-4</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2.</table>
+        <details>
+            <author>Getzinger, R W and Blair, L S</author>
+            <journal>Combust Flame</journal>
+            <number>3</number>
+            <pages>271--284</pages>
+            <title>Recombination in the hydrogen-oxygen reaction: A shock tube study with nitrogen and water vapour as third bodies</title>
+            <volume>13</volume>
+            <year>1969</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LPH+O2+M=HO2+M" order="3" bulkgas="N2">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="mol-2 cm6 s-1" />
+
+        <dataPoint><x1>1306</x1><x2>2.50e+015</x2></dataPoint>
+        <dataPoint><x1>1325</x1><x2>1.94e+015</x2></dataPoint>
+        <dataPoint><x1>1327</x1><x2>2.32e+015</x2></dataPoint>
+        <dataPoint><x1>1334</x1><x2>2.07e+015</x2></dataPoint>
+        <dataPoint><x1>1467</x1><x2>2.62e+015</x2></dataPoint>
+        <dataPoint><x1>1492</x1><x2>1.99e+015</x2></dataPoint>
+        <dataPoint><x1>1497</x1><x2>1.85e+015</x2></dataPoint>
+        <dataPoint><x1>1594</x1><x2>1.86e+015</x2></dataPoint>
+        <dataPoint><x1>1603</x1><x2>1.76e+015</x2></dataPoint>
+        <dataPoint><x1>1612</x1><x2>1.90e+015</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube</method>
+</kdetermination>

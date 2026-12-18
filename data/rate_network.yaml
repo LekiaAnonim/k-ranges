@@ -1,0 +1,36 @@
+# The input of the rate network (minimal/rate_network.py, step 4 with parameters.rate_network: true).
+# Add a study here when you find one that ReSpecTh does not have (literature or theory), and change a ReSpecTh study
+# when you read its paper. Each value goes into the network as ln k in the direction of the key, in cm, mol and s.
+# The uncertainties are 95 % half-widths in ln k (a factor of 1.3 is ln 1.3 = 0.262).
+
+rules:
+  # our rule for an experiment without a stated uncertainty (no u_sys here, no ELTE deviation in its file)
+  experiment_u_sys: 0.262
+  # our rule for a theory study without a stated barrier uncertainty: u_sys(T) = dE / (R T)
+  theory_barrier_kcal: 1.0
+
+# Changes to ReSpecTh studies, by file name. Keys: weight (0 leaves the study out), leave_out_K (values to leave out),
+# u_sys or barrier_kcal (the systematic uncertainty), u_from (where u_sys comes from), screen (false turns it off),
+# note (the reason).
+respecth:
+  k00000018:
+    leave_out_K: [1365]
+    note: "k = 1.57e-11 at 1365 K is 10 times its neighbours (1.90e-12 at 1307 K, 2.34e-12 at 1435 K); probably
+      1.57e-12. Check Sutherland 1986. The 43 values at 504, 558, 643, 741 and 932 K are about e^13 too high; the screen
+      leaves them out."
+
+# Studies that ReSpecTh does not have. One entry for each source, key and kind; the points are [T in K, k].
+# Example (not a real study):
+#  - id: Author2020_theory
+#    source: 10.xxxx/xxxxx
+#    class: theory                      # experiment or theory
+#    method: CCSD(T)/CBS, variational TST
+#    reaction: H + HO2 = H2 + O2        # as written; LP H + O2 + M = HO2 + M for a low-pressure limit
+#    bath: AR                           # only for a low-pressure limit
+#    units: cm3 molecule-1 s-1          # or cm3 mol-1 s-1, cm6 mol-2 s-1, s-1
+#    barrier_kcal: 0.5                  # theory; an experiment gives u_sys
+#    note: Table 3
+#    points:
+#      - [1000, 1.2e-11]
+#      - [1500, 1.5e-11]
+studies: []

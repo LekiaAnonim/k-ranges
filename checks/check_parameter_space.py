@@ -29,6 +29,9 @@ same anchor values (the mean of the own values), it gives the largest difference
 between the anchors, at GRID_POINTS temperatures at equal steps in 1/T over the measured temperatures.
 Run parameter_space.py first. This check writes results/parameters/check.csv, shapes.csv, check_other_kinds.csv and
 prior_positions.csv.
+With the rate network (parameters.rate_network: true), an anchor with a network value has the allowed range of the
+network, widened to contain every published value. Checks 3, 6 and the union of check 7 are for our rule, thus they
+skip these anchors; checks/check_rate_network.py checks them.
 usage (from k_ranges): python -m checks.check_parameter_space
 """
 import cantera as ct
@@ -85,6 +88,7 @@ def check_other_kinds(parameters, reactions):
         gas, by_key = space.load_core_with_atct(name), space.core_reactions_by_key(reactions, name)
         for _, row in others.dropna(subset=[name]).iterrows():
             own, low, high = row[name], row.allowed_low, row.allowed_high
+            from_network = "network_value" in row and pd.notna(row.network_value)
             if row.kind == "F_cent":
                 miss = abs(fcent_by_cantera(gas, by_key[row.key], own, row.anchor_K) - own)
                 limit, margin = SAME_LIMIT, min(own - low if low > space.FCENT_LIMITS[0] else np.inf,
@@ -95,6 +99,8 @@ def check_other_kinds(parameters, reactions):
                 ratio = (low_limit_k0(gas, by_key[row.key], row.key, collider, row.anchor_K)
                          / low_limit_k0(gas, by_key[row.key], row.key, "AR", row.anchor_K))
                 miss, limit, margin, needed = abs(np.log(ratio) - own), RATIO_LIMIT, min(own - low, high - own), np.log(2)
+                if from_network:
+                    margin = np.inf                  # the network range, not our rule (check_rate_network.py)
             rows.append({"mechanism": name, "key": row.key, "kind": row.kind, "anchor_K": row.anchor_K, "own": own,
                          "cantera_miss": miss, "passes": miss <= limit and margin >= needed - SAME_LIMIT, "margin": margin})
     check = pd.DataFrame(rows)
@@ -115,8 +121,9 @@ def check_other_kinds(parameters, reactions):
 def check_priors(parameters, reactions):
     """Do checks 7 to 9 for the Nagy 2015 ranges, and report the position of the own values in them."""
     worst_end, wrong_source = 0.0, 0
-    union_miss = max((parameters.allowed_low - parameters[["rule_low", "nagy_low"]].min(axis=1)).abs().max(),
-                     (parameters.allowed_high - parameters[["rule_high", "nagy_high"]].max(axis=1)).abs().max())
+    ruled = parameters[parameters.network_value.isna()] if "network_value" in parameters else parameters
+    union_miss = max((ruled.allowed_low - ruled[["rule_low", "nagy_low"]].min(axis=1)).abs().max(),
+                     (ruled.allowed_high - ruled[["rule_high", "nagy_high"]].max(axis=1)).abs().max())
     for (key, kind), row in nagy2015.TABLE_2.items():
         rate = parameters[(parameters.key == key) & (parameters.kind == kind)]
         t = rate["anchor_K"].to_numpy()
@@ -186,7 +193,9 @@ def main():
             file_miss = np.max(np.abs(space.published_ln_k(gas, by_key[key], key, kind, anchors) - own))
             point = random.uniform(rate["allowed_low"], rate["allowed_high"])
             through_miss = np.max(np.abs(own + space.ln_k_offset(anchors, point, own, anchors) - point))
-            margin = min(np.min(own - rate["allowed_low"]), np.min(rate["allowed_high"] - own))
+            ruled = rate["network_value"].isna().to_numpy() if "network_value" in rate else np.ones(len(rate), bool)
+            margin = min(np.min((own - rate["allowed_low"].to_numpy())[ruled], initial=np.inf),
+                         np.min((rate["allowed_high"].to_numpy() - own)[ruled], initial=np.inf))
             rows.append({"mechanism": name, "key": key, "kind": kind, "file_miss": file_miss,
                          "through_point_miss": through_miss, "smallest_margin": margin})
             common = rate[list(core.MECHANISMS)].mean(axis=1).to_numpy()

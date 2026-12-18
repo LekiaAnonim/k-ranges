@@ -1,0 +1,12 @@
+# Steps 8.2 and 9 again for one mechanism, on the cluster: the walks of the 40-round cluster run (commit 6507aca) that can go
+# further continue, up to 100 rounds in all (walk_to_corners.continuation). The other walks are read from their files.
+# Submit with minimal/run_continue_walk_mpi.slurm.
+base: hydrogen_mpi.yaml
+run:
+  from_step: 8.2
+  to_step: 9
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal_new_walk
+walk:
+  most_rounds: 100
+  continue_walks: true

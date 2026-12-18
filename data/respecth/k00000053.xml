@@ -1,0 +1,64 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000053</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>Z. Hong, K. Lam, R. Sur, S. Wang, D.F. Davidson, R.K. Hanson, Proceedings of the Combustion Institute 34 (2013), 565-571</description>
+        <referenceDOI>10.1016/j.proci.2012.06.108</referenceDOI>
+        <location>Supplementary Material</location>
+        <table>Table S-1.</table>
+        <details>
+            <author>Zekai Hong and King-Yiu Lam and Ritobrata Sur and Shengkai Wang and David F. Davidson and Ronald K. Hanson</author>
+            <journal>Proceedings of the Combustion Institute</journal>
+            <number>1</number>
+            <pages>565-571</pages>
+            <title>On the rate constants of OH+HO2 and HO2+HO2: A comprehensive study of H2O2 thermal decomposition using multi-species laser absorption</title>
+            <volume>34</volume>
+            <year>2013</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2+HO2=H2O2+O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>HO2</reactant2>
+        <product1>H2O2</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.240</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"             />
+        <property name="pressure"          id="x2"   label="P"      sourcetype="reported"  units="atm"           />
+        <property name="rate coefficient"  id="x3"   label="k_obs"  sourcetype="reported"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>1072</x1><x2>1.786</x2><x3>8.63E+011</x3></dataPoint>
+        <dataPoint><x1>1108</x1><x2>1.774</x2><x3>8.63E+011</x3></dataPoint>
+        <dataPoint><x1>1138</x1><x2>1.676</x2><x3>1.15E+012</x3></dataPoint>
+        <dataPoint><x1>1182</x1><x2>1.672</x2><x3>1.38E+012</x3></dataPoint>
+        <dataPoint><x1>1200</x1><x2>1.641</x2><x3>9.46E+011</x3></dataPoint>
+        <dataPoint><x1>1194</x1><x2>1.548</x2><x3>1.04E+012</x3></dataPoint>
+        <dataPoint><x1>1227</x1><x2>1.558</x2><x3>1.68E+012</x3></dataPoint>
+        <dataPoint><x1>1186</x1><x2>1.706</x2><x3>1.13E+012</x3></dataPoint>
+        <dataPoint><x1>1135</x1><x2>1.665</x2><x3>1.16E+012</x3></dataPoint>
+        <dataPoint><x1>1210</x1><x2>1.668</x2><x3>1.12E+012</x3></dataPoint>
+        <dataPoint><x1>1245</x1><x2>1.644</x2><x3>1.67E+012</x3></dataPoint>
+        <dataPoint><x1>1268</x1><x2>1.661</x2><x3>1.88E+012</x3></dataPoint>
+        <dataPoint><x1>1091</x1><x2>1.754</x2><x3>8.32E+011</x3></dataPoint>
+        <dataPoint><x1>1149</x1><x2>1.654</x2><x3>1.08E+012</x3></dataPoint>
+        <dataPoint><x1>1244</x1><x2>1.546</x2><x3>2.28E+012</x3></dataPoint>
+        <dataPoint><x1>1283</x1><x2>1.635</x2><x3>3.17E+012</x3></dataPoint>
+    </dataGroup>
+    <method>shock tube, reflected shock</method>
+    <comment>Reported: The overall fitting uncertainty in k4 (HO2+HO2) is estimated to be a factor of 1.67.</comment>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 22/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, sourcetypes are added.</comment>
+</kdetermination>

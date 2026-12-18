@@ -1,0 +1,40 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000078dir</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2022-01-24</lastModificationDate>
+    <bibliographyLink>
+        <description>A. Gay, N.H. Pratt, Proc. Int. Symp. Shock Tubes Waves 8 (1971), 39/1--13</description>
+        <location>main article</location>
+        <table>Figure 7., open circle</table>
+        <details>
+            <author>A. Gay and N.H. Pratt</author>
+            <journal>Proc. Int. Symp. Shock Tubes Waves</journal>
+            <pages>39/1--13</pages>
+            <title>Hydrogen-oxygen recombination measurements in a shock tube steady expansion</title>
+            <volume>8</volume>
+            <year>1971</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LP2H+M=H2+M" order="3" bulkgas="Ar">
+        <reactant1>H</reactant1>
+        <reactant2>H</reactant2>
+        <product1>H2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"  sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k"  sourcetype="digitized"  units="cm6 mol-2 s-1" />
+
+        <dataPoint><x1>1.878000e+003</x1><x2>3.760000e+014</x2></dataPoint>
+        <dataPoint><x1>2.487000e+003</x1><x2>3.280000e+014</x2></dataPoint>
+    </dataGroup>
+    <comment>shock tube steady expansion</comment>
+</kdetermination>

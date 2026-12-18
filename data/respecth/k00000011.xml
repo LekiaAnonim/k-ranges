@@ -1,0 +1,52 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000011</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2022-01-17</lastModificationDate>
+    <bibliographyLink>
+        <description>Ashman, P.J., Haynes, B.S., Proceedings of the Combustion Institute, 1998, (27), 185-191.</description>
+        <referenceDOI>10.1016/S0082-0784(98)80404-9</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 5., full square</figure>
+        <details>
+            <author>Peter J. Ashman and Brian S. Haynes</author>
+            <journal>Symposium (International) on Combustion</journal>
+            <month>jan</month>
+            <number>1</number>
+            <pages>185--191</pages>
+            <publisher>Elsevier {BV}</publisher>
+            <title>Rate coefficient of H$\mathplus$O2$\mathplus$M$\rightarrow${HO}2$\mathplus$M (M=H2O, N2, Ar, {CO}2)</title>
+            <volume>27</volume>
+            <year>1998</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="LP H + O2 + M = HO2 + M" order="3" bulkgas="N2">
+        <reactant1>H</reactant1>
+        <reactant2>O2</reactant2>
+        <product1>HO2</product1>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="mol-2 cm6 s-1" />
+
+        <dataPoint><x1>8.985614e+002</x1><x2>4.756856e+015</x2></dataPoint>
+        <dataPoint><x1>8.985049e+002</x1><x2>5.137715e+015</x2></dataPoint>
+        <dataPoint><x1>8.744240e+002</x1><x2>4.847301e+015</x2></dataPoint>
+        <dataPoint><x1>8.488892e+002</x1><x2>4.784979e+015</x2></dataPoint>
+        <dataPoint><x1>8.491559e+002</x1><x2>5.365127e+015</x2></dataPoint>
+        <dataPoint><x1>8.246811e+002</x1><x2>5.195173e+015</x2></dataPoint>
+        <dataPoint><x1>7.995842e+002</x1><x2>4.807397e+015</x2></dataPoint>
+        <dataPoint><x1>7.998144e+002</x1><x2>5.463991e+015</x2></dataPoint>
+        <dataPoint><x1>7.750736e+002</x1><x2>5.825323e+015</x2></dataPoint>
+        <dataPoint><x1>7.500863e+002</x1><x2>5.710840e+015</x2></dataPoint>
+    </dataGroup>
+    <method>Flow reactor, chemiluminescense, FTIR, GC</method>
+</kdetermination>

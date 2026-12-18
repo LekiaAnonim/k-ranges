@@ -8,7 +8,7 @@ its step. The step modules have the computation only. run.py runs the drivers fr
 | 1 | read_measurements | measurements.py | results/measurements.csv, results/left_out_points.csv |
 | 2 | cut_mechanisms | core.py | results/core/<mechanism>.yaml |
 | 3 | put_atct_enthalpies | thermo.py | results/thermo/atct.csv, changes.csv, <mechanism>.yaml |
-| 4 | write_parameter_space | parameter_space.py | results/parameters/parameters.csv, zero_rates.csv |
+| 4 | write_parameter_space | parameter_space.py; with rate_network: true also rate_studies.py, rate_network.py | results/parameters/parameters.csv, zero_rates.csv; results/network/ |
 | 5 | simulate_one_measurement | simulate.py | nothing; it prints one delay |
 | 6 | test_published_fit | fit_test.py | results/fit_test/<mechanism>.csv |
 | 7 | screen_sensitivities | sensitivities.py | results/sensitivities/<mechanism>.npz, <mechanism>_screening.csv |
@@ -34,6 +34,8 @@ from minimal import nagy2015
 from minimal import parameter_space as space
 from minimal import problem as pr
 from minimal import proven_range
+from minimal import rate_network
+from minimal import rate_studies
 from minimal import sensitivities as sens
 from minimal import simulate
 from minimal import thermo
@@ -115,6 +117,64 @@ def put_atct_enthalpies():
     print(changes.pivot(index="formula", columns="mechanism", values="shift_kJ_per_mol").round(3).to_string())
 
 
+def rate_network_of(gases, reactions, anchors, colliders):
+    """Part of step 4 when parameters.rate_network is true: read the direct and theory studies, make the blocks,
+    solve the rate network and write its files to results/network/. Return the network."""
+    space.NETWORK_OUT.mkdir(parents=True, exist_ok=True)
+    keys = sorted(reactions.key.unique())
+    rules, changes, own_studies = rate_studies.input_file(space.NETWORK_FILE, keys)
+    found, skipped = rate_studies.respecth_studies(space.RESPECTH_FOLDER, keys)
+    unknown = set(changes) - {s["file"] for s in found} - {f for f, _ in skipped}
+    if unknown:
+        raise ValueError(f"{space.NETWORK_FILE}: changes to ReSpecTh files that the network does not read: {unknown}")
+
+    def ln_k_in_key(key, direction, temperatures, ln_k):
+        return ln_k if direction == 1 else ln_k + space.mean_ln_kc(gases, key, temperatures)
+
+    published = lambda key, kind, temperatures: space.published_of_each(gases, key, kind, temperatures)
+    blocks = rate_studies.make_blocks(found + own_studies, changes, rules, colliders, ln_k_in_key, published,
+                                      space.network_window(anchors))
+    network = rate_network.solve(blocks, anchors, lambda key, kind, t: published(key, kind, t).mean(axis=0))
+
+    pd.DataFrame(skipped, columns=["file", "reason"]).to_csv(space.NETWORK_OUT / "skipped_files.csv", index=False)
+    pd.DataFrame([item for b in blocks for item in b.left_out], columns=["file", "temperature_K", "reason"]).to_csv(
+        space.NETWORK_OUT / "left_out_values.csv", index=False)
+    position = {id(b): i for i, b in enumerate(network.used)}
+    block_rows = []
+    for b in blocks:
+        i = position.get(id(b))
+        unknowns = network.index(b.key, b.kind)
+        block_rows.append({
+            "source": b.source, "key": b.key, "kind": b.kind, "class": b.study_class, "files": " ".join(b.files),
+            "method": b.method, "values": len(b.temperature),
+            "lowest_K": b.temperature.min() if len(b.temperature) else np.nan,
+            "highest_K": b.temperature.max() if len(b.temperature) else np.nan,
+            "u_sys_median": float(np.median(2 * b.systematic)) if len(b.systematic) else np.nan,
+            "u_sys_from": b.u_sys_from,
+            "point_sigma_median": float(np.median(b.point_sigma)) if len(b.point_sigma) else np.nan,
+            "uncertainty_factor": network.factor[i] if i is not None else np.nan,
+            "test": network.test[i] if i is not None else np.nan,
+            "largest_share": network.share[i][unknowns].max() if i is not None else np.nan,
+            "left_out_values": len(b.left_out)})
+    pd.DataFrame(block_rows).to_csv(space.NETWORK_OUT / "blocks.csv", index=False, float_format="%.6g")
+    value_rows = []
+    for r, (key, kind) in enumerate(network.rates):
+        for a, anchor in enumerate(anchors):
+            j = 3 * r + a
+            leader = int(np.argmax(network.share[:, j]))
+            value_rows.append({"key": key, "kind": kind, "anchor_K": anchor, "covered": network.covered[j],
+                               "value": network.value[j], "sigma": np.sqrt(network.covariance[j, j]),
+                               "weak_share": network.weak_share[j], "largest_source": network.used[leader].source,
+                               "largest_share": network.share[leader, j]})
+    pd.DataFrame(value_rows).to_csv(space.NETWORK_OUT / "values.csv", index=False, float_format="%.6g")
+    offenders = sum(network.factor > 1)
+    print(f"rate network: {len(found)} ReSpecTh studies and {len(own_studies)} studies of the input file on core keys, "
+          f"{len(skipped)} files skipped; {len(network.used)} blocks with values on {len(network.rates)} rates; "
+          f"{network.adjustments} adjustments of the worst offender, {offenders} blocks with a larger uncertainty "
+          f"(largest factor {network.factor.max():.2f})")
+    return network
+
+
 def write_parameter_space():
     """Step 4: the parameters of each mechanism at the anchor temperatures, and their allowed ranges."""
     space.OUT.mkdir(parents=True, exist_ok=True)
@@ -125,9 +185,11 @@ def write_parameter_space():
     reverse_nagy_keys = [key for (key, _), row in nagy2015.TABLE_2.items() if row[1] < 0]
 
     rows, zero_rates, ln_kc = [], [], {key: [] for key in reverse_nagy_keys}
+    gases = {}
     for name in core.MECHANISMS:
         gas = space.load_core_with_atct(name)
         by_key = space.core_reactions_by_key(reactions, name)
+        gases[name] = (gas, by_key)
         values, zero = space.published_values(gas, by_key, anchors, reference, other_colliders)
         rows += [(name, *row) for row in values]
         zero_rates += [(name, *rate) for rate in zero]
@@ -141,7 +203,18 @@ def write_parameter_space():
     table = (table.assign(is_ratio=table["kind"].map(space.is_collider_ratio))
              .sort_values(["key", "is_ratio", "kind", "anchor_K"]).drop(columns="is_ratio").reset_index(drop=True))
     space.add_allowed_ranges(table, {key: np.mean(values, axis=0) for key, values in ln_kc.items()})
-    table[space.COLUMNS].to_csv(space.OUT / "parameters.csv", index=False)
+    columns = list(space.COLUMNS)
+    if space.RATE_NETWORK:
+        network = rate_network_of(gases, reactions, anchors, [reference, *other_colliders])
+        outside = space.add_network_ranges(table, network, anchors, reference, space.NETWORK_SIGMAS)
+        columns += ["network_value", "network_sigma", "network_low", "network_high"]
+        pd.DataFrame(outside, columns=["mechanism", "key", "kind", "anchor_K", "published", "network_value",
+                                       "network_sigma"]).assign(
+            sigmas_from_network=lambda d: (d.published - d.network_value) / d.network_sigma).to_csv(
+            space.NETWORK_OUT / "published_outside.csv", index=False)
+        print(f"rate network: {table.network_value.notna().sum()} anchors covered; {len(outside)} published values "
+              f"outside their network range (results/network/published_outside.csv)")
+    table[columns].to_csv(space.OUT / "parameters.csv", index=False)
     pd.DataFrame(zero_rates, columns=["mechanism", "key", "kind"]).to_csv(space.OUT / "zero_rates.csv", index=False)
 
     print(f"anchors {', '.join(f'{t:.0f}' for t in anchors)} K; reference collider {reference}; "
@@ -156,7 +229,7 @@ def write_parameter_space():
               + "; ".join(f"{name} {part[name].notna().sum()}" for name in core.MECHANISMS))
     print(f"all: {len(table)} parameters; " + "; ".join(f"{name} {table[name].notna().sum()}" for name in core.MECHANISMS)
           + f"; a Nagy range at {(table.nagy != '').sum()} anchors, wider than the rule at "
-          + f"{((table.low_from == 'Nagy') | (table.high_from == 'Nagy')).sum()}")
+          + f"{((table.nagy_low < table.rule_low) | (table.nagy_high > table.rule_high)).sum()}")
 
 
 def simulate_one_measurement(name, row):
@@ -237,6 +310,52 @@ def find_largest_group(names, active_limit, out, parameter_rows=None, measuremen
                   f"after each kept round: {history}", flush=True)
 
 
+def known_points(problem, walks, start, start_miss):
+    """Return the known points of F and the misses of the group there: the start point (row 0) and the corner of each
+    walk file in the folder walks that fits the whole group. These are the points of the verified range of step 9."""
+    points, misses = [start], [start_miss]
+    for k in range(len(problem.rows)):
+        for side in ("low", "high"):
+            walk_file = walks / f"parameter_{k}_{side}.npz"
+            if walk_file.exists():
+                saved = np.load(walk_file)
+                if pr.fits(saved["corner_miss"], problem).all():
+                    points.append(saved["corner"])
+                    misses.append(saved["corner_miss"])
+    return np.array(points), np.array(misses)
+
+
+def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, report):
+    """Continue the earlier walk of the file walk_file (its arrays are saved) from the known point begin, and write
+    the file again. Return the corner, the misses there, the rounds and the direct simulations of both walks, and the
+    reason for the stop.
+
+    The new file has the simulations of both walks (the call numbers of the new walk come after those of the earlier
+    walk). It also keeps each earlier corner, its rounds and its reason (earlier_corners, earlier_rounds,
+    earlier_reasons) and each point where a continuation began (begin_points). The file is written under another name
+    first and then renamed, thus an interruption does not leave a broken file."""
+    n, m = len(problem.rows), len(problem.u)
+    with pr.recording() as record:
+        p, miss, rounds, simulations, reason = walk_to_corners.walk(
+            pool, problem, begin, begin_miss, None, k, sign, report=report, done_rounds=int(saved["rounds"]))
+    points, misses, calls = record.arrays(n, m)
+    if sign * (p[k] - begin[k]) > 0:
+        raise RuntimeError(f"parameter {k}: the continued walk went back from {begin[k]} to {p[k]}")
+    first_call = int(saved["call"].max()) + 1 if saved["call"].size else 0
+    record_of = {
+        "points": np.vstack([saved["points"], points]), "misses": np.vstack([saved["misses"], misses]),
+        "call": np.concatenate([saved["call"], calls + first_call]), "corner": p, "corner_miss": miss,
+        "rounds": rounds, "simulations": int(saved["simulations"]) + simulations, "reason": reason,
+        "earlier_corners": np.vstack([saved.get("earlier_corners", np.empty((0, n))), saved["corner"][None, :]]),
+        "earlier_rounds": np.append(saved.get("earlier_rounds", np.empty(0, dtype=int)), int(saved["rounds"])),
+        "earlier_reasons": np.append(saved.get("earlier_reasons", np.empty(0, dtype=str)), str(saved["reason"])),
+        "begin_points": np.vstack([saved.get("begin_points", np.empty((0, n))), begin[None, :]])}
+    partial = walk_file.with_name(walk_file.stem + "_partial.npz")
+    np.savez(partial, **record_of)
+    partial.replace(walk_file)
+    return p, miss, rounds, record_of["simulations"], reason
+
+
 def walk_to_all_corners(names, out):
     """Step 8, part 2: the low and the high corner of each active parameter, by a walk from the start point.
 
@@ -245,7 +364,16 @@ def walk_to_all_corners(names, out):
     the points and the misses of all simulations of the walk, the number of the call of problem.misses for each point,
     and the corner with the rounds and the reason for the stop. Each file is written when its walk ends. When the step
     runs again (for example after the time limit of the cluster), it reads the files that exist and does not walk
-    again. Thus the step can continue after an interruption."""
+    again. Thus the step can continue after an interruption.
+
+    With continue_walks: true in the walk section of the job, an earlier walk can also continue
+    (walk_to_corners.continuation): when it stopped at its largest number of rounds and most_rounds is now larger, or
+    when its corner is short of a known point of F. The known points are the start point and the corners of the walk
+    files when the step begins. A continued walk begins at the farthest known point on its side (the verified end of
+    step 9), and continued_walk writes its file again. The corner of a continued walk is at the farthest known point or
+    further, and its rounds are most_rounds or it stopped for another reason. Thus a job that runs again after an
+    interruption does not continue the walk a second time, unless another continued walk found a point further on
+    its side."""
     with fit_test.simulation_pool() as pool:
         for name in names:
             problem, start = walk_to_corners.group_problem(name, out)
@@ -272,18 +400,33 @@ def walk_to_all_corners(names, out):
             if not pr.fits(start_miss, problem).all():
                 raise RuntimeError(f"{name}: the group does not fit at the start point")
             start_simulations = 2 * start_slopes.size
+            if walk_to_corners.CONTINUE_WALKS:
+                known, known_miss = known_points(problem, walks, start, start_miss)
+                print(f"{name}: the walks can continue from {len(known)} known points of F (the start point and the "
+                      f"corners of the walk files)", flush=True)
             for k in range(len(problem.rows)):
                 for sign, side in ((1, "low"), (-1, "high")):
                     walk_file = walks / f"parameter_{k}_{side}.npz"
+                    def report(text, k=k, side=side):
+                        print(f"{name}:   parameter {k} {side}, {text}", flush=True)
                     if walk_file.exists():
-                        saved = np.load(walk_file)
+                        saved = dict(np.load(walk_file))
                         p, miss, rounds = saved["corner"], saved["corner_miss"], int(saved["rounds"])
                         simulations, reason = int(saved["simulations"]), str(saved["reason"])
                         print(f"{name}:  parameter {k} {side} corner {p[k]:.4f} comes from {walk_file.name}",
                               flush=True)
+                        if walk_to_corners.CONTINUE_WALKS:
+                            begin, why = walk_to_corners.continuation(problem, k, sign, p, rounds, reason, known)
+                            if begin is not None:
+                                print(f"{name}:  parameter {k} {side} continues from known point {begin} "
+                                      f"(p_k {known[begin, k]:.4f}) because {why}", flush=True)
+                                p, miss, rounds, simulations, reason = continued_walk(
+                                    pool, problem, walk_file, saved, known[begin], known_miss[begin], k, sign,
+                                    report)
+                                print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds in all, "
+                                      f"{simulations} direct simulations in all; the walk stops because {reason}",
+                                      flush=True)
                     else:
-                        def report(text, k=k, side=side):
-                            print(f"{name}:   parameter {k} {side}, {text}", flush=True)
                         with pr.recording() as record:
                             p, miss, rounds, simulations, reason = walk_to_corners.walk(
                                 pool, problem, start, start_miss, start_slopes, k, sign, report=report)

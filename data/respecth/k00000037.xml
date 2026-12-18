@@ -1,0 +1,52 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000037</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>K. Natarjan, K., Roth, P., Combustion and Flame, 1987, (70), 267-279.</description>
+        <referenceDOI>10.1016/0010-2180(87)90108-8</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2.</table>
+        <figure>Fig. 4. (not used)</figure>
+        <details>
+            <author>Natarajan, K and Roth, P</author>
+            <journal>Combust Flame</journal>
+            <pages>267--279</pages>
+            <title>High Temperature Rate Coefficient for the Reaction of O(3P) with H$_{2}$ Obtained by the Resonance Absorption of O and H Atoms</title>
+            <volume>70</volume>
+            <year>1987</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="O + H2 = OH + H" order="2" bulkgas="Ar">
+        <reactant1>O</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>OH</product1>
+        <product2>H</product2>
+    </reaction>
+    <dataGroup id="dg1" label="k">
+        <property name="temperature"       id="x1"   label="T"  sourcetype="reported"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k"  sourcetype="reported"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>2109</x1><x2>8.80e+012</x2></dataPoint>
+        <dataPoint><x1>2231</x1><x2>1.07e+013</x2></dataPoint>
+        <dataPoint><x1>2233</x1><x2>1.07e+013</x2></dataPoint>
+        <dataPoint><x1>2237</x1><x2>1.08e+013</x2></dataPoint>
+        <dataPoint><x1>2364</x1><x2>1.35e+013</x2></dataPoint>
+        <dataPoint><x1>2407</x1><x2>1.45e+013</x2></dataPoint>
+        <dataPoint><x1>2448</x1><x2>1.55e+013</x2></dataPoint>
+        <dataPoint><x1>2454</x1><x2>1.64e+013</x2></dataPoint>
+        <dataPoint><x1>2569</x1><x2>1.87e+013</x2></dataPoint>
+        <dataPoint><x1>2739</x1><x2>2.40e+013</x2></dataPoint>
+        <dataPoint><x1>2800</x1><x2>2.48e+013</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, H ARAS</method>
+</kdetermination>

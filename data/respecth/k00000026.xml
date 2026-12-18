@@ -1,0 +1,59 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000026</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Frank, Ber. Bunsenges. Phys. Chem. 1985, (89), 181-187.</description>
+        <referenceDOI>10.1002/bbpc.19850890218</referenceDOI>
+        <location>Main article</location>
+        <figure>Fig. 10, Curve II</figure>
+        <details>
+            <author>Frank, P and Just, Th</author>
+            <journal>Ber Bunsenges Phys Chem</journal>
+            <pages>181--187</pages>
+            <title>High temperature reaction rate for H + O$_{2}$=OH + O and OH + H$_{2}$=H$_{2}$O + H</title>
+            <volume>89</volume>
+            <year>1985</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="OH+H2=H+H2O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>H</product1>
+        <product2>H2O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>2.574135e+003</x1><x2>1.673100e+013</x2></dataPoint>
+        <dataPoint><x1>2.584033e+003</x1><x2>9.466300e+012</x2></dataPoint>
+        <dataPoint><x1>2.432315e+003</x1><x2>1.243400e+013</x2></dataPoint>
+        <dataPoint><x1>2.386248e+003</x1><x2>1.370400e+013</x2></dataPoint>
+        <dataPoint><x1>2.394665e+003</x1><x2>1.271200e+013</x2></dataPoint>
+        <dataPoint><x1>2.377646e+003</x1><x2>1.243900e+013</x2></dataPoint>
+        <dataPoint><x1>2.367228e+003</x1><x2>1.351500e+013</x2></dataPoint>
+        <dataPoint><x1>2.123774e+003</x1><x2>1.017700e+013</x2></dataPoint>
+        <dataPoint><x1>2.053215e+003</x1><x2>9.561600e+012</x2></dataPoint>
+        <dataPoint><x1>2.562893e+003</x1><x2>1.421700e+013</x2></dataPoint>
+        <dataPoint><x1>2.335357e+003</x1><x2>1.344100e+013</x2></dataPoint>
+        <dataPoint><x1>2.235501e+003</x1><x2>1.190200e+013</x2></dataPoint>
+        <dataPoint><x1>2.104940e+003</x1><x2>1.101600e+013</x2></dataPoint>
+        <dataPoint><x1>1.707647e+003</x1><x2>7.914100e+012</x2></dataPoint>
+        <dataPoint><x1>1.868342e+003</x1><x2>8.998500e+012</x2></dataPoint>
+        <dataPoint><x1>1.691744e+003</x1><x2>8.838900e+012</x2></dataPoint>
+        <dataPoint><x1>1.836709e+003</x1><x2>8.393100e+012</x2></dataPoint>
+        <dataPoint><x1>1.880831e+003</x1><x2>9.198100e+012</x2></dataPoint>
+        <dataPoint><x1>1.718349e+003</x1><x2>8.596700e+012</x2></dataPoint>
+    </dataGroup>
+    <method>Shock tube, H, O ARAS</method>
+</kdetermination>

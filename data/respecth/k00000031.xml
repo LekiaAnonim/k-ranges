@@ -1,0 +1,43 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000031</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2022-01-24</lastModificationDate>
+    <bibliographyLink>
+        <description>G. Wagner, R. Zellner, Berichte der Bunsengesellschaft für physikalische Chemie 85 (1981), 1122-1128</description>
+        <referenceDOI>10.1002/bbpc.19810851209</referenceDOI>
+        <location>main article</location>
+        <table>Figure 6.</table>
+        <details>
+            <author>Wagner, Günter and Zellner, Reinhard</author>
+            <journal>Berichte der Bunsengesellschaft für physikalische Chemie</journal>
+            <number>12</number>
+            <pages>1122-1128</pages>
+            <title>Temperature Dependence of the Reaction OH + OH → H2O + O</title>
+            <volume>85</volume>
+            <year>1981</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="2OH = H2O + O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="digitized"  units="K"             />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="digitized"  units="cm3_mol-1_s-1" />
+
+        <dataPoint><x1>5.887000e+002</x1><x2>1.293700e+012</x2></dataPoint>
+        <dataPoint><x1>3.531000e+002</x1><x2>9.201100e+011</x2></dataPoint>
+        <dataPoint><x1>2.544000e+002</x1><x2>7.270100e+011</x2></dataPoint>
+    </dataGroup>
+</kdetermination>

@@ -39,6 +39,7 @@ from minimal import core
 from minimal import thermo
 from minimal import nagy2015
 from minimal import job
+from minimal import rate_network
 
 OUT = core.RESULTS / "parameters"
 ANCHOR_COUNT = int(job.setting("parameters", "anchor_count"))
@@ -46,6 +47,12 @@ ALLOWED_FACTOR = float(job.setting("parameters", "allowed_factor"))   # lowest p
 FCENT_MARGIN = float(job.setting("parameters", "fcent_margin"))        # the rule for F_cent
 FCENT_LIMITS = tuple(float(v) for v in job.setting("parameters", "fcent_limits"))
 SI_TO_CM_MOL = 1000.0                      # 1 m3/kmol = 1000 cm3/mol
+# the rate network of the direct and theory studies (rate_network.py); off by default
+RATE_NETWORK = bool(job.setting("parameters", "rate_network"))
+NETWORK_FILE = job.path_of(job.setting("parameters", "rate_network_file"))
+RESPECTH_FOLDER = job.path_of(job.setting("parameters", "respecth_folder"))
+NETWORK_SIGMAS = float(job.setting("parameters", "network_sigmas"))
+NETWORK_OUT = core.RESULTS / "network"
 
 
 # --- the measurements: anchors and colliders -------------------------------------------------------------------
@@ -264,6 +271,71 @@ def add_allowed_ranges(table, mean_ln_kc):
     table["allowed_high"] = table[["rule_high", "nagy_high"]].max(axis=1)
     table["low_from"] = np.where(table["nagy_low"] < table["rule_low"], "Nagy", "rule")
     table["high_from"] = np.where(table["nagy_high"] > table["rule_high"], "Nagy", "rule")
+
+
+# --- the allowed ranges from the rate network --------------------------------------------------------------------------
+
+def network_window(anchors):
+    """Return the lowest and the highest temperature of a value in the rate network: the anchor span, widened by half
+    an anchor step in 1/T on each side."""
+    inverse = np.sort(1 / np.asarray(anchors, dtype=float))
+    half_step = (inverse[-1] - inverse[0]) / (len(inverse) - 1) / 2
+    return 1 / (inverse[-1] + half_step), 1 / (inverse[0] - half_step)
+
+
+def published_of_each(gases, key, kind, temperatures):
+    """Return the published ln k of a rate at the temperatures, one row for each mechanism that has it (an empty
+    array when none has it). gases maps each mechanism to (Cantera solution, core reactions by key)."""
+    rows = []
+    for gas, by_key in gases.values():
+        if key not in by_key:
+            continue
+        try:
+            values = published_ln_k(gas, by_key[key], key, kind, temperatures)
+        except StopIteration:                        # the bath gas of a study is not a species of this mechanism
+            continue
+        if values is not None:
+            rows.append(values)
+    return np.array(rows).reshape(len(rows), len(np.atleast_1d(temperatures)))
+
+
+def mean_ln_kc(gases, key, temperatures):
+    """Return the mean ln Kc of a key (forward, mol and cm) over the mechanisms that have it."""
+    return np.mean([ln_kc_of(gas, by_key[key], key, temperatures) for gas, by_key in gases.values()
+                    if key in by_key], axis=0)
+
+
+def add_network_ranges(table, network, anchors, reference, sigmas):
+    """Put the network value into the table at each covered anchor, and make the allowed range there the network
+    range (value -+ sigmas standard deviations), widened to contain every published value (your decision,
+    2026-12-18). low_from and high_from become 'network', or 'published' when a published value is outside the
+    network range on that side. The other rows keep the range of our rule and Nagy. Return the published values
+    outside their network range: (mechanism, key, kind, anchor_K, published, network value, standard deviation)."""
+    for column in ("network_value", "network_sigma", "network_low", "network_high"):
+        table[column] = np.nan
+    outside = []
+    for i, row in table.iterrows():
+        anchor_index = np.flatnonzero(np.isclose(anchors, row.anchor_K))
+        if row.kind == "F_cent" or not len(anchor_index):
+            continue
+        if is_collider_ratio(row.kind):
+            collider = row.kind[len("ln k0("):row.kind.index(")")]
+            found = rate_network.ratio_value(network, row.key, ln_k0_name(collider), ln_k0_name(reference),
+                                             anchor_index[0])
+        else:
+            found = rate_network.anchor_value(network, row.key, row.kind, anchor_index[0])
+        if found is None or not found[2]:
+            continue
+        value, sigma, _ = found
+        low, high = value - sigmas * sigma, value + sigmas * sigma
+        published = row[list(core.MECHANISMS)].dropna()
+        table.loc[i, ["network_value", "network_sigma", "network_low", "network_high"]] = value, sigma, low, high
+        table.loc[i, "allowed_low"], table.loc[i, "allowed_high"] = min(low, published.min()), max(high, published.max())
+        table.loc[i, "low_from"] = "network" if low <= published.min() else "published"
+        table.loc[i, "high_from"] = "network" if high >= published.max() else "published"
+        outside += [(name, row.key, row.kind, row.anchor_K, v, value, sigma) for name, v in published.items()
+                    if not low <= v <= high]
+    return outside
 
 
 # --- main --------------------------------------------------------------------------------------------------------------

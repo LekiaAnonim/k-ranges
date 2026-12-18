@@ -1,0 +1,63 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000024</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Oldenborg, R.C., Loge, G.W., Harradine, D.M., Winn, K.R., Journal of Physical Chemistry, 1992, (96), 8426-8430.</description>
+        <referenceDOI>10.1021/j100200a041</referenceDOI>
+        <location>Main article</location>
+        <table>Table I.</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Oldenborg, R C and Loge, G W and Harradine, D M and Winn, K R</author>
+            <journal>J Phys Chem</journal>
+            <pages>8426--8430</pages>
+            <title>Kinetic study of the hydrogel + hydrogen reaction from 800 to 1550 K</title>
+            <volume>96</volume>
+            <year>1992</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="OH+H2=H+H2O" order="2" bulkgas="Ar">
+        <reactant1>OH</reactant1>
+        <reactant2>H2</reactant2>
+        <product1>H</product1>
+        <product2>H2O</product2>
+    </reaction>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"  units="cm3_molecule-1_s-1" />
+        <property name="uncertainty"       id="x3"   label="d_k_obs"  sourcetype="reported"  units="cm3_molecule-1_s-1"  reference="rate constant"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint> <x1>809</x1><x2>1.068e-012</x2><x3>0.27e-013</x3></dataPoint>
+        <dataPoint> <x1>858</x1><x2>1.335e-012</x2><x3>0.58e-013</x3></dataPoint>
+        <dataPoint> <x1>908</x1><x2>1.640e-012</x2><x3>0.29e-013</x3></dataPoint>
+        <dataPoint> <x1>977</x1><x2>2.143e-012</x2><x3>1.07e-013</x3></dataPoint>
+        <dataPoint><x1>1011</x1><x2>2.326e-012</x2><x3>0.63e-013</x3></dataPoint>
+        <dataPoint><x1>1077</x1><x2>3.020e-012</x2><x3>0.66e-013</x3></dataPoint>
+        <dataPoint><x1>1080</x1><x2>3.055e-012</x2><x3>1.22e-013</x3></dataPoint>
+        <dataPoint><x1>1086</x1><x2>3.162e-012</x2><x3>0.82e-013</x3></dataPoint>
+        <dataPoint><x1>1111</x1><x2>3.131e-012</x2><x3>0.35e-013</x3></dataPoint>
+        <dataPoint><x1>1181</x1><x2>4.166e-012</x2><x3>1.55e-013</x3></dataPoint>
+        <dataPoint><x1>1212</x1><x2>4.080e-012</x2><x3>0.78e-013</x3></dataPoint>
+        <dataPoint><x1>1213</x1><x2>4.249e-012</x2><x3>2.44e-013</x3></dataPoint>
+        <dataPoint><x1>1281</x1><x2>5.159e-012</x2><x3>1.32e-013</x3></dataPoint>
+        <dataPoint><x1>1282</x1><x2>5.104e-012</x2><x3>1.66e-013</x3></dataPoint>
+        <dataPoint><x1>1312</x1><x2>4.952e-012</x2><x3>1.20e-013</x3></dataPoint>
+        <dataPoint><x1>1343</x1><x2>5.767e-012</x2><x3>1.02e-013</x3></dataPoint>
+        <dataPoint><x1>1397</x1><x2>6.487e-012</x2><x3>0.97e-013</x3></dataPoint>
+        <dataPoint><x1>1413</x1><x2>6.110e-012</x2><x3>1.48e-013</x3></dataPoint>
+        <dataPoint><x1>1513</x1><x2>7.261e-012</x2><x3>2.38e-013</x3></dataPoint>
+        <dataPoint><x1>1548</x1><x2>7.875e-012</x2><x3>6.08e-013</x3></dataPoint>
+    </dataGroup>
+    <method>Excimer laser photolysis</method>
+    <comment>Calculated data overwritten by original ones from Table I, and uncertainty data (x3) also recorded</comment>
+</kdetermination>

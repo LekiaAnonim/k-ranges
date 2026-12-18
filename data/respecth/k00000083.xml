@@ -1,0 +1,70 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000083</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>N.K. Srinivasan, M. Su, J.W. Sutherland, J.V. Michael, B. Ruscic, The Journal of Physical Chemistry A 110 (2006), 6602-6607</description>
+        <referenceDOI>10.1021/jp057461x</referenceDOI>
+        <location>Main article</location>
+        <table>Table 2</table>
+        <details>
+            <author>Srinivasan, Nanda K. and Su, Meng-Chih and Sutherland, James W. and Michael, Joe V. and Ruscic, Branko</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <number>21</number>
+            <pages>6602-6607</pages>
+            <title>Reflected Shock Tube Studies of High-Temperature Rate Constants for OH + NO2 = HO2 + NO and OH + HO2 = H2O + O2</title>
+            <volume>110</volume>
+            <year>2006</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="HO2 + OH = H2O + O2" order="2" bulkgas="Ar">
+        <reactant1>HO2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>O2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.435</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"      sourcetype="reported"  units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"  sourcetype="reported"  units="cm3 molecule-1 s-1" />
+
+        <dataPoint><x1>1237</x1><x2>9.00E-11</x2></dataPoint>
+        <dataPoint><x1>1242</x1><x2>4.00E-11</x2></dataPoint>
+        <dataPoint><x1>1254</x1><x2>6.20E-11</x2></dataPoint>
+        <dataPoint><x1>1299</x1><x2>6.00E-11</x2></dataPoint>
+        <dataPoint><x1>1300</x1><x2>1.25E-10</x2></dataPoint>
+        <dataPoint><x1>1340</x1><x2>4.00E-11</x2></dataPoint>
+        <dataPoint><x1>1357</x1><x2>8.00E-11</x2></dataPoint>
+        <dataPoint><x1>1393</x1><x2>4.00E-11</x2></dataPoint>
+        <dataPoint><x1>1407</x1><x2>7.50E-11</x2></dataPoint>
+        <dataPoint><x1>1416</x1><x2>9.00E-11</x2></dataPoint>
+        <dataPoint><x1>1418</x1><x2>9.00E-11</x2></dataPoint>
+        <dataPoint><x1>1421</x1><x2>4.00E-11</x2></dataPoint>
+        <dataPoint><x1>1423</x1><x2>9.30E-11</x2></dataPoint>
+        <dataPoint><x1>1435</x1><x2>3.01E-11</x2></dataPoint>
+        <dataPoint><x1>1449</x1><x2>3.31E-11</x2></dataPoint>
+        <dataPoint><x1>1461</x1><x2>6.00E-11</x2></dataPoint>
+        <dataPoint><x1>1462</x1><x2>3.80E-11</x2></dataPoint>
+        <dataPoint><x1>1473</x1><x2>5.30E-11</x2></dataPoint>
+        <dataPoint><x1>1482</x1><x2>9.50E-11</x2></dataPoint>
+        <dataPoint><x1>1486</x1><x2>1.00E-10</x2></dataPoint>
+        <dataPoint><x1>1502</x1><x2>8.00E-11</x2></dataPoint>
+        <dataPoint><x1>1511</x1><x2>6.00E-11</x2></dataPoint>
+        <dataPoint><x1>1533</x1><x2>4.70E-11</x2></dataPoint>
+        <dataPoint><x1>1554</x1><x2>8.50E-11</x2></dataPoint>
+    </dataGroup>
+    <method>shock tube, reflected shock wave, OH-radical electronic absorption detection</method>
+    <comment>Updated by M. Kovacs from RKD version 1.0 to 2.3 on 27/09/2022.</comment>
+    <comment>Updates: file info, detailed bibliographyLink, reactants and products, sourcetypes are added. Rate coefficients are replaced with the values in reported unit (cm3 molecule-1 s-1). Method description is extended.</comment>
+</kdetermination>

@@ -1,0 +1,55 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k20000002</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>0</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>5</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2024-08-07</firstPublicationDate>
+    <lastModificationDate>2024-08-07</lastModificationDate>
+    <bibliographyLink>
+        <description>E. Jimenez, T. Gierczak, H. Stark, J.B. Burkholder, A.R. Ravishankara, The Journal of Physical Chemistry A 108 (2004), 1139-1149</description>
+        <referenceDOI>10.1021/jp0363489</referenceDOI>
+        <location>Main article</location>
+        <table>TABLE 5, k4</table>
+        <details>
+            <author>Jimenez, Elena and Gierczak, Tomasz and Stark, Harald and Burkholder, James B. and Ravishankara, A. R.</author>
+            <journal>The Journal of Physical Chemistry A</journal>
+            <number>7</number>
+            <pages>1139-1149</pages>
+            <publisher>Taylor and Francis</publisher>
+            <title>Reaction of OH with HO2NO2 (Peroxynitric Acid): Rate Coefficients between 218 and 335 K and Product Yields at 298 K</title>
+            <volume>108</volume>
+            <year>2004</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2+OH=H2O+HO2" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <reactant2>OH</reactant2>
+        <product1>H2O</product1>
+        <product2>HO2</product2>
+    </reaction>
+    <commonProperties>
+        <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"  reference="rate coefficient"  kind="relative" ><value>0.105</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"       id="x1"   label="T"        sourcetype="reported"   units="K"                  />
+        <property name="rate coefficient"  id="x2"   label="k_obs"    sourcetype="reported"   units="cm3 molecule-1 s-1" />
+        <property name="pressure"          id="x3"   label="p"        sourcetype="estimated"  units="Torr"               />
+        <property name="uncertainty"       id="x4"   label="d_k_obs"  sourcetype="reported"   units="cm3 molecule-1 s-1"  reference="rate coefficient"  kind="absolute"  bound="plusminus" />
+
+        <dataPoint><x1>254</x1><x2>2.16E-12</x2><x3>15</x3><x4>4.8E-13</x4></dataPoint>
+        <dataPoint><x1>266</x1><x2>1.86E-12</x2><x3>15</x3><x4>1.0E-13</x4></dataPoint>
+        <dataPoint><x1>273</x1><x2>1.99E-12</x2><x3>15</x3><x4>1.0E-13</x4></dataPoint>
+        <dataPoint><x1>298</x1><x2>2.00E-12</x2><x3>15</x3><x4>8.0E-13</x4></dataPoint>
+        <dataPoint><x1>315</x1><x2>2.51E-12</x2><x3>15</x3><x4>1.0E-13</x4></dataPoint>
+        <dataPoint><x1>335</x1><x2>2.10E-12</x2><x3>15</x3><x4>2.6E-13</x4></dataPoint>
+        <dataPoint><x1>356</x1><x2>2.21E-12</x2><x3>15</x3><x4>3.8E-13</x4></dataPoint>
+    </dataGroup>
+    <method>flow cell, MS monitoring of H2O2</method>
+    <comment>Pressure range was 13-16 Torr.</comment>
+</kdetermination>

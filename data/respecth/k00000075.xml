@@ -1,0 +1,69 @@
+<kdetermination>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/k00000075</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <firstPublicationDate>2013-11-25</firstPublicationDate>
+    <lastModificationDate>2020-12-01</lastModificationDate>
+    <bibliographyLink>
+        <description>Z. Hong; D. F. Davidson; K.-Y. Lam; R. K. Hanson, Combustion and Flame 2012, 159, (10), 3007-3013.</description>
+        <referenceDOI>10.1016/j.combustflame.2012.04.009</referenceDOI>
+        <location>Main article</location>
+        <table>Table 1.</table>
+        <figure>TO DO</figure>
+        <details>
+            <author>Hong, Zekai and Davidson, David Frank and Lam, King-Yiu and Hanson, Ronald Kenneth</author>
+            <journal>Combust Flame</journal>
+            <number>10</number>
+            <pages>3007--3013</pages>
+            <title>A shock tube study of the rate constants of HO$_{2}$ and CH$_{3}$ reactions</title>
+            <volume>159</volume>
+            <year>2012</year>
+        </details>
+    </bibliographyLink>
+    <reaction preferredKey="H2O2(+M) = 2OH(+M)" order="2" bulkgas="Ar">
+        <reactant1>H2O2</reactant1>
+        <product1>OH</product1>
+        <product2>OH</product2>
+    </reaction>
+    <dataGroup id="dg1" label="k">
+        <property name="temperature"       id="x1"   label="T"       sourcetype="reported"    units="K"             />
+        <property name="pressure"          id="x2"   label="p"       sourcetype="reported"    units="atm"           />
+        <property name="composition"       id="x3"   label="[H2O2]"  sourcetype="reported"    units="mole fraction" >
+            <speciesLink preferredKey="H2O2"  CAS="7722-84-1"  InChI="1S/H2O2/c1-2/h1-2H"  SMILES="OO"    chemName="hydrogen peroxide" />
+        </property>
+        <property name="composition"       id="x4"   label="[CH4]"   sourcetype="reported"    units="mole fraction" >
+            <speciesLink preferredKey="CH4"   CAS="74-82-8"    InChI="1S/CH4/h1H4"         SMILES="C"     chemName="methane"           />
+        </property>
+        <property name="composition"       id="x5"   label="[Ar]"    sourcetype="calculated"  units="mole fraction" >
+            <speciesLink preferredKey="Ar"    CAS="7440-37-1"  InChI="1S/Ar"               SMILES="[Ar]"  chemName="argon"             />
+        </property>
+        <property name="rate coefficient"  id="x6"   label="k"       sourcetype="calculated"  units="cm3 mol-1 s-1" />
+
+        <dataPoint><x1>1139</x1><x2>3.679</x2><x3>1.200e-003</x3><x4>9.943e-003</x4><x5>9.88857e-001</x5><x6>3.01e+003</x6></dataPoint>
+        <dataPoint><x1>1103</x1><x2>3.556</x2><x3>1.240e-003</x3><x4>9.975e-003</x4><x5>9.88785e-001</x5><x6>1.66e+003</x6></dataPoint>
+        <dataPoint><x1>1121</x1><x2>3.494</x2><x3>1.400e-003</x3><x4>9.961e-003</x4><x5>9.88639e-001</x5><x6>2.17e+003</x6></dataPoint>
+        <dataPoint><x1>1159</x1><x2>3.517</x2><x3>1.540e-003</x3><x4>9.961e-003</x4><x5>9.88499e-001</x5><x6>3.88e+003</x6></dataPoint>
+        <dataPoint><x1>1072</x1><x2>3.584</x2><x3>1.432e-003</x3><x4>9.958e-003</x4><x5>9.88610e-001</x5><x6>1.00e+003</x6></dataPoint>
+        <dataPoint><x1>1054</x1><x2>3.622</x2><x3>0.655e-004</x3><x4>9.982e-003</x4><x5>9.89363e-001</x5><x6>8.21e+002</x6></dataPoint>
+        <dataPoint><x1>1062</x1><x2>3.629</x2><x3>1.260e-003</x3><x4>9.969e-003</x4><x5>9.88771e-001</x5><x6>8.54e+002</x6></dataPoint>
+        <dataPoint><x1>1127</x1><x2>3.449</x2><x3>1.440e-003</x3><x4>9.975e-003</x4><x5>9.88585e-001</x5><x6>2.04e+003</x6></dataPoint>
+        <dataPoint><x1>1150</x1><x2>3.356</x2><x3>1.420e-003</x3><x4>9.961e-003</x4><x5>9.88619e-001</x5><x6>3.00e+003</x6></dataPoint>
+        <dataPoint><x1>1249</x1><x2>3.259</x2><x3>1.560e-003</x3><x4>9.973e-003</x4><x5>9.88467e-001</x5><x6>1.21e+004</x6></dataPoint>
+        <dataPoint><x1>1210</x1><x2>3.256</x2><x3>1.887e-003</x3><x4>9.966e-003</x4><x5>9.88147e-001</x5><x6>7.28e+003</x6></dataPoint>
+        <dataPoint><x1>1200</x1><x2>3.379</x2><x3>1.878e-003</x3><x4>9.966e-003</x4><x5>9.88156e-001</x5><x6>6.45e+003</x6></dataPoint>
+        <dataPoint><x1>1149</x1><x2>3.464</x2><x3>1.490e-003</x3><x4>9.970e-003</x4><x5>9.88540e-001</x5><x6>3.29e+003</x6></dataPoint>
+        <dataPoint><x1>1132</x1><x2>3.543</x2><x3>1.820e-003</x3><x4>9.924e-003</x4><x5>9.88256e-001</x5><x6>2.61e+003</x6></dataPoint>
+        <dataPoint><x1>1087</x1><x2>3.631</x2><x3>1.290e-003</x3><x4>9.972e-003</x4><x5>9.88738e-001</x5><x6>1.08e+003</x6></dataPoint>
+        <dataPoint><x1>1095</x1><x2>3.628</x2><x3>1.590e-003</x3><x4>9.959e-003</x4><x5>9.88451e-001</x5><x6>1.54e+003</x6></dataPoint>
+        <dataPoint><x1>1076</x1><x2>3.687</x2><x3>1.661e-003</x3><x4>9.974e-003</x4><x5>9.88365e-001</x5><x6>1.21e+003</x6></dataPoint>
+        <dataPoint><x1>1072</x1><x2>3.772</x2><x3>1.580e-003</x3><x4>9.972e-003</x4><x5>9.88448e-001</x5><x6>1.05e+003</x6></dataPoint>
+    </dataGroup>
+    <method>shock tube</method>
+</kdetermination>

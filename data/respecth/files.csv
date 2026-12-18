@@ -1,0 +1,81 @@
+file,reaction,key,direction,term
+k00000001,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000002,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000003,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000004,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000005,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000006,LP H + O2 + M = HO2 + M,H + O2 <=> HO2,1,k0
+k00000007,LP H + O2 + M = HO2 + M,H + O2 <=> HO2,1,k0
+k00000008,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000009,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000010,LP H + O2 + M = HO2 + M,H + O2 <=> HO2,1,k0
+k00000011,LP H + O2 + M = HO2 + M,H + O2 <=> HO2,1,k0
+k00000012,H + O2 = OH + O,H + O2 <=> O + OH,1,k
+k00000013,LPH+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000014,LPH+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000015,LPH+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000016,LPH+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000017,LPH+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000018,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000019,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000020,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000021,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000022,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000023,H + H2O = OH + H2,H2 + OH <=> H + H2O,-1,k
+k00000024,OH+H2=H+H2O,H2 + OH <=> H + H2O,1,k
+k00000025,H + H2O = OH + H2,H2 + OH <=> H + H2O,-1,k
+k00000026,OH+H2=H+H2O,H2 + OH <=> H + H2O,1,k
+k00000027,OH+H2=H+H2O,H2 + OH <=> H + H2O,1,k
+k00000028,OH+H2=H+H2O,H2 + OH <=> H + H2O,1,k
+k00000029,O+H2O=2OH,OH + OH <=> H2O + O,-1,k
+k00000030,O + H2O = 2OH,OH + OH <=> H2O + O,-1,k
+k00000031,2OH = H2O + O,OH + OH <=> H2O + O,1,k
+k00000032,H2O2 + M = 2OH + M,H2O2 <=> OH + OH,1,k at pressure
+k00000033,H2O2 + M = 2OH + M,H2O2 <=> OH + OH,1,k at pressure
+k00000034,H2 + O2 = HO2 + H,H + HO2 <=> H2 + O2,-1,k
+k00000035,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000036,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000037,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000038,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000039,O + H2 = OH + H,H2 + O <=> H + OH,1,k
+k00000041,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+k00000042,H2O + O2 = HO2 + OH,HO2 + OH <=> H2O + O2,-1,k
+k00000045,H2O2 (+ M) = 2OH (+ M),H2O2 <=> OH + OH,1,k at pressure
+k00000046,H2O2 (+ M) = 2OH (+ M),H2O2 <=> OH + OH,1,k at pressure
+k00000047,H2O2 (+ M) = 2OH (+ M),H2O2 <=> OH + OH,1,k at pressure
+k00000050,H+O2=OH+O,H + O2 <=> O + OH,1,k
+k00000052,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+k00000053,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000057,O+H2=OH+H,H2 + O <=> H + OH,1,k
+k00000060,OH + H2 = H + H2O,H2 + OH <=> H + H2O,1,k
+k00000061,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000062,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000063,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000064,H2O2+H =H2+HO2,H + H2O2 <=> H2 + HO2,1,k
+k00000065,2OH = H2O + O,OH + OH <=> H2O + O,1,k
+k00000070,H + OH + M = H2O + M,H2O <=> H + OH,-1,k at pressure
+k00000071,H + OH + M = H2O + M,H2O <=> H + OH,-1,k at pressure
+k00000072,H + OH + M = H2O + M,H2O <=> H + OH,-1,k at pressure
+k00000075,H2O2(+M) = 2OH(+M),H2O2 <=> OH + OH,1,k at pressure
+k00000078,LP2H+M=H2+M,H2 <=> H + H,-1,k0
+k00000081,LP H+O2+M=HO2+M,H + O2 <=> HO2,1,k0
+k00000083,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+k00000085,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000086,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000087,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000088,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000089,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k00000090,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+k20000001,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
+k20000002,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
+k20000003,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
+k20000004,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
+t00000053,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+t13000001,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+t13000002,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+t13000003,HO2 + OH = H2O + O2,HO2 + OH <=> H2O + O2,1,k
+t14000002,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+t14000003,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+t14000004,HO2+HO2=H2O2+O2,HO2 + HO2 <=> H2O2 + O2,1,k
+t20000001,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
+t20000002,H2O2+OH=H2O+HO2,H2O2 + OH <=> H2O + HO2,1,k
