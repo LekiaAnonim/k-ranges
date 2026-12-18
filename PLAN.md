@@ -1448,10 +1448,14 @@ channels of H + HO2 increase together, and their effects on the delays almost ca
      second explosion limit.
    - The most open combination is the two channels of H + HO2 (rows 12 and 6), with rows 67 and 27.
 3. A search of 270 new delay conditions (1000 K to 1900 K, 1 atm to 80 atm, Ar or N2, u = 0.2) found conditions
-   that must cut 10 of the 17 single ranges (`figures/where_to_measure.png`). The test uses the two end points of each
-   verified range. Row 12 is cut only at the limit (separation 1.01), because k6 cancels k12 at every condition. A
-   different type of measurement (for example the branching ratio of H + HO2) is necessary. The best single condition
-   (1050 K, 30 atm, phi 1, N2) cuts 8 ranges. In Ar, a condition cuts 1 range at most. `figures/two_models.png` shows
+   where one new measurement makes 10 of the 17 ranges narrower (`figures/where_to_measure.png`). The test: the two
+   end points of a verified range predict two delays at the condition. When the gap between the two predictions is
+   wider than the error bar of the new measurement (separation above 1), the measurement cannot agree with both. Thus
+   at least one end point does not fit, and that end of the range is ruled out. Row 12 passes this test only at the
+   limit (separation 1.01), because k6 cancels k12 at every condition. A different type of measurement (for example
+   the branching ratio of H + HO2) is necessary. One measurement at the best condition (1050 K, 30 atm, phi 1, N2)
+   makes 8 ranges narrower (`figures/where_to_measure_map.png`). In Ar, one measurement makes 1 range narrower at
+   most. `figures/two_models.png` shows
    the two end points of row 6 at this condition. All the best conditions
    are at 1000 K to 1050 K, with delays of 5 ms to 10 ms. At such delays the pressure rise of a shock tube is large,
    and our model has no pressure rise. Thus these conditions are not recommendations yet.
