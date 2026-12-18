@@ -1,8 +1,8 @@
-description: GRI-Mech 3.0 core (ATcT enthalpies, OH* sub-model, three-body reactions split by collider) at end point 31 of the verified ranges (laptop run of steps 8.2 and 9). This point is the high end of parameter row 6, low end of parameter row 38. All 429 measurements of the group fit at this point in step 9 (largest |miss| / u 0.9971). Written by tradeoffs/export_end_points.py.
+description: GRI-Mech 3.0 core (ATcT enthalpies, OH* sub-model, three-body reactions split by collider) at end point 3 of the verified ranges (cluster run of steps 8.2 and 9 (40 rounds per walk)). This point is the low end of parameter row 1, high end of parameter row 27. All 429 measurements of the group fit at this point in step 9 (largest |miss| / u 0.9988). Written by tradeoffs/export_end_points.py.
 generator: YamlWriter
 cantera-version: 3.2.0
 git-commit: unknown
-date: Thu Dec 17 19:34:00 2026
+date: Fri Dec 18 13:49:24 2026
 phases:
   - name: ""
     thermo: ideal-gas
@@ -193,33 +193,30 @@ reactions:
     efficiencies: {AR: 0.0, C2H6: 3.0, CH4: 2.0, CO: 1.5, CO2: 2.0, H2: 0.0, H2O: 0.0,
     N2: 0.0, O2: 0.0}
   - equation: H2 + O <=> H + OH
-    rate-constant: {A: 1097.196145674606, b: 2.310420691140346, Ea: 3.231312085441753e+07}
+    rate-constant: {A: 3.574383739278571, b: 2.977454918398555, Ea: 2.183231822527224e+07}
   - equation: HO2 + O <=> O2 + OH
     rate-constant: {A: 2.0e+10, b: 0.0, Ea: 0.0}
   - equation: H2O2 + O <=> HO2 + OH
     rate-constant: {A: 9630.0, b: 2.0, Ea: 1.6736e+07}
   - equation: H + O2 + M <=> HO2 + M
-    rate-constant: {A: 3304.504087163721, b: 1.663941429503161, Ea: -2.463754649120604e+07}
+    rate-constant: {A: 4.062204440626446, b: 2.514592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {AR: 0.0, C2H6: 1.5, CO: 0.75, CO2: 1.5, H2: 0.0, H2O: 0.0, N2: 0.0,
     O2: 0.0}
   - equation: H + O2 + O2 <=> HO2 + O2
-    rate-constant: {A: 1.459907423784112e+04, b: 1.283941429503161,
-    Ea: -2.463754649120604e+07}
+    rate-constant: {A: 15.79783358245750, b: 2.134592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {O2: 1.0}
   - equation: H + O2 + H2O <=> HO2 + H2O
-    rate-constant: {A: 1.846041302075585e+04, b: 1.763941429503161,
-    Ea: -2.463754649120604e+07}
+    rate-constant: {A: 21.59361194596787, b: 2.614592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {H2O: 1.0}
   - equation: H + O2 + N2 <=> HO2 + N2
-    rate-constant: {A: 3.268601616901740e+04, b: 1.283941429503161,
-    Ea: -2.463754649120604e+07}
+    rate-constant: {A: 40.14755356553015, b: 2.134592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {N2: 1.0}
   - equation: H + O2 + AR <=> HO2 + AR
-    rate-constant: {A: 826.1260217909302, b: 1.723941429503161, Ea: -2.463754649120604e+07}
+    rate-constant: {A: 1.015551110156611, b: 2.574592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {AR: 1.0}
   - equation: H + O2 <=> O + OH
-    rate-constant: {A: 2.961157425163557e+22, b: -3.174888815508007,
-    Ea: 9.946742115030223e+07}
+    rate-constant: {A: 4.076076089510235e+23, b: -3.489316715264957,
+    Ea: 1.034138256914320e+08}
   - equation: 2 H + M <=> H2 + M
     rate-constant: {A: 1.0e+12, b: -1.0, Ea: 0.0}
     efficiencies: {AR: 0.0, C2H6: 3.0, CH4: 2.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0,
@@ -236,21 +233,21 @@ reactions:
   - equation: H + HO2 <=> H2O + O
     rate-constant: {A: 3.97e+09, b: 0.0, Ea: 2.807464e+06}
   - equation: H + HO2 <=> H2 + O2
-    rate-constant: {A: 0.1916915727435924, b: 3.049071961674842,
-    Ea: -4.344015614095948e+07}
+    rate-constant: {A: 1.729488538263434e+04, b: 1.720059475786952,
+    Ea: -2.255799299692526e+07}
   - equation: H + HO2 <=> 2 OH
-    rate-constant: {A: 1.021977975191392e-19, b: 8.082347366350451,
-    Ea: -1.135435700169490e+08}
+    rate-constant: {A: 3.794375721930133e-23, b: 9.017220859068114,
+    Ea: -1.255220758893387e+08}
   - equation: H + H2O2 <=> H2 + HO2
-    rate-constant: {A: 3.636048169174062e-63, b: 20.01420106950756,
-    Ea: -2.297526404785468e+08}
+    rate-constant: {A: 1.219593909225875e-72, b: 22.59329809074850,
+    Ea: -2.633372036498916e+08}
   - equation: H + H2O2 <=> H2O + OH
     rate-constant: {A: 1.0e+10, b: 0.0, Ea: 1.50624e+07}
   - equation: H2 + OH <=> H + H2O
     rate-constant: {A: 2.16e+05, b: 1.51, Ea: 1.435112e+07}
   - equation: 2 OH (+M) <=> H2O2 (+M)
     type: falloff
-    low-P-rate-constant: {A: 476.4503807004558, b: 1.697165381542176, Ea: -4.792086748265313e+07}
+    low-P-rate-constant: {A: 1.520513127573278, b: 2.366598493423646, Ea: -5.843936268474155e+07}
     high-P-rate-constant: {A: 7.4e+10, b: -0.37, Ea: 0.0}
     Troe: {A: 0.7346, T3: 94.0, T1: 1756.0, T2: 5182.0}
     efficiencies: {AR: 0.7, C2H6: 3.0, CH4: 2.0, CO: 1.5, CO2: 2.0, H2: 2.0, H2O: 6.0}
@@ -325,7 +322,7 @@ reactions:
     rate-constant: {A: 5.0e+11, b: -1.0, Ea: 0.0}
     efficiencies: {O2: 1.0}
   - equation: H + O2 + H2 <=> HO2 + H2
-    rate-constant: {A: 4393.164124652036, b: 1.663941429503161, Ea: -2.463754649120604e+07}
+    rate-constant: {A: 5.426626786884414, b: 2.514592612901546, Ea: -3.136385047998194e+07}
     efficiencies: {H2: 1.0}
   - equation: 2 H + AR <=> H2 + AR
     rate-constant: {A: 6.3e+11, b: -1.0, Ea: 0.0}

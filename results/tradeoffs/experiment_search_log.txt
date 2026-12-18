@@ -1,4 +1,4 @@
-20:22:48 part 1: 67 points of the alone ranges
+13:42:26 part 1: 67 points of the alone ranges
   row   0 low  end x 1.0: largest |miss| / u 1.0000
   row   0 low  end x 1.2: largest |miss| / u 1.0001
   row   0 high end x 1.0: largest |miss| / u 1.0000
@@ -18,7 +18,7 @@
   row  13 low  end x 1.0: largest |miss| / u 1.0000
   row  13 low  end x 1.2: largest |miss| / u 1.0000
   row  13 high end x 1.0: largest |miss| / u 1.0000
-  row  13 high end x 1.2: largest |miss| / u 1.0001
+  row  13 high end x 1.2: largest |miss| / u 1.0000
   row  25 low  end x 1.0: largest |miss| / u 1.0003
   row  25 low  end x 1.2: largest |miss| / u 1.0071
   row  25 high end x 1.0: largest |miss| / u 1.0000
@@ -66,46 +66,45 @@
   row  67 low  end x 1.0: largest |miss| / u 1.0000
   row  67 low  end x 1.2: largest |miss| / u 1.0001
   row  67 high end x 1.0: largest |miss| / u 1.0000
-20:33:17 part 2: 270 candidate conditions, first pass at the start point
-20:33:21   270 of 270 conditions give a delay; delays from 8.28e-07 s to 4.70e-02 s
-20:33:21   second pass at 53 points: the start point, 34 corners and 18 end points of 9 open directions
-20:37:11 part 3: 7 best conditions at 473 known points of F
-20:38:25 results
+13:45:55 part 2: 270 candidate conditions, first pass at the start point
+13:45:56   270 of 270 conditions give a delay; delays from 8.28e-07 s to 4.70e-02 s
+13:45:56   second pass at 53 points: the start point, 34 corners and 18 end points of 9 open directions
+13:47:18 part 3: 6 best conditions at 786 known points of F
+13:47:53 results
 row  best score (shock tube possible)  existing best (own u)  existing best (U_NEW)
-  0                             0.70                   0.33                   0.31
-  1                             1.02                   0.31                   0.47
-  6                             1.60                   0.55                   0.53
- 12                             0.77                   0.20                   0.34
- 13                             0.79                   0.62                   0.81
- 25                             1.43                   0.51                   0.47
- 26                             0.71                   0.69                   0.90
- 27                             1.22                   0.39                   0.51
- 31                             1.06                   0.90                   1.19
- 32                             1.12                   0.93                   1.23
+  0                             0.72                   0.23                   0.26
+  1                             1.34                   0.33                   0.51
+  6                             1.81                   0.45                   0.55
+ 12                             1.09                   0.67                   0.88
+ 13                             0.80                   0.60                   0.79
+ 25                             1.42                   0.53                   0.49
+ 26                             0.70                   0.72                   0.94
+ 27                             1.06                   0.64                   0.84
+ 31                             1.03                   0.94                   1.23
+ 32                             1.12                   0.94                   1.24
  33                             0.77                   0.54                   0.71
- 34                             0.66                   0.88                   1.16
- 35                             1.74                   0.54                   0.63
- 36                             1.25                   0.64                   0.84
- 37                             1.70                   0.75                   0.99
- 38                             1.47                   0.37                   0.33
- 67                             0.51                   0.39                   0.36
+ 34                             1.32                   0.93                   1.22
+ 35                             1.82                   0.74                   0.98
+ 36                             1.19                   0.63                   0.82
+ 37                             1.69                   0.58                   0.76
+ 38                             1.76                   0.42                   0.39
+ 67                             0.38                   0.39                   0.35
 
 open direction  best score  existing best (U_NEW)
-             8        1.12                   1.23
-             9        0.61                   0.54
-            10        0.62                   1.12
-            11        1.71                   0.85
-            12        1.60                   0.95
-            13        0.94                   0.40
-            14        1.59                   1.00
-            15        1.02                   0.41
-            16        1.64                   0.43
+             8        1.15                   1.24
+             9        0.58                   0.55
+            10        0.95                   1.16
+            11        1.81                   0.79
+            12        1.35                   1.22
+            13        1.54                   0.51
+            14        1.16                   0.52
+            15        0.93                   0.42
+            16        1.85                   0.56
 
 best conditions: remaining width of each target row (worst case / median) as a fraction of the known width
-  1000 K, 10 atm, phi 2, Ar, delay 6.26e-03 s: row 12: score 0.77, remaining 1.00 / 1.00; row 35: score 0.54, remaining 1.00 / 0.97
-  1100 K, 30 atm, phi 1, N2, delay 4.81e-03 s: row 12: score 0.75, remaining 1.00 / 0.75; row 35: score 1.55, remaining 0.78 / 0.72
-  1050 K, 30 atm, phi 1, N2, delay 9.93e-03 s: row 12: score 0.73, remaining 1.00 / 0.75; row 35: score 1.64, remaining 0.77 / 0.71
-  1100 K, 30 atm, phi 2, N2, delay 2.55e-03 s: row 12: score 0.69, remaining 1.00 / 0.78; row 35: score 1.47, remaining 0.80 / 0.73
-  1050 K, 10 atm, phi 2, N2, delay 5.10e-03 s: row 12: score 0.23, remaining 1.00 / 1.00; row 35: score 1.74, remaining 0.79 / 0.77
-  1050 K, 10 atm, phi 1, N2, delay 9.20e-03 s: row 12: score 0.31, remaining 1.00 / 1.00; row 35: score 1.69, remaining 0.86 / 0.77
-  1150 K, 80 atm, phi 1, N2, delay 1.61e-03 s: row 12: score 0.67, remaining 1.00 / 0.84; row 35: score 1.07, remaining 0.96 / 0.86
+  1100 K, 30 atm, phi 1, N2, delay 4.81e-03 s: row 12: score 1.09, remaining 1.00 / 0.67; row 35: score 1.66, remaining 0.77 / 0.70
+  1050 K, 30 atm, phi 1, N2, delay 9.93e-03 s: row 12: score 1.08, remaining 0.97 / 0.67; row 35: score 1.73, remaining 0.79 / 0.70
+  1100 K, 30 atm, phi 2, N2, delay 2.55e-03 s: row 12: score 1.00, remaining 1.00 / 0.70; row 35: score 1.56, remaining 0.81 / 0.71
+  1200 K, 30 atm, phi 2, N2, delay 5.30e-04 s: row 12: score 0.97, remaining 1.00 / 0.95; row 35: score 1.25, remaining 0.96 / 0.83
+  1050 K, 10 atm, phi 2, N2, delay 5.10e-03 s: row 12: score 0.51, remaining 1.00 / 1.00; row 35: score 1.82, remaining 0.81 / 0.77
+  1050 K, 10 atm, phi 1, N2, delay 9.20e-03 s: row 12: score 0.64, remaining 1.00 / 1.00; row 35: score 1.81, remaining 0.81 / 0.77

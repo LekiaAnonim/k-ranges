@@ -1,0 +1,56 @@
+row  verified  linear   ln linear / ln verified
+  0      1.42    1.40    0.96
+  1      2.47    2.52    1.02
+  6      9.61    6.79    0.85
+ 12      5.80    4.50    0.86
+ 13      2.14    2.20    1.03
+ 25      1.18    1.18    1.02
+ 26      1.20    1.23    1.12
+ 27      3.36    3.73    1.08
+ 31      1.21    1.20    0.95
+ 32      1.11    1.12    1.09
+ 33      1.06    1.07    1.16
+ 34      1.69    1.80    1.12
+ 35      1.22    1.22    1.01
+ 36      1.03    1.03    1.08
+ 37      1.49    1.55    1.09
+ 38      1.68    1.62    0.93
+ 67      1.84    1.95    1.10
+
+H + HO2 at 1000 K: channel fractions at the start point [0.184 0.816] (rows 6, 12); range when the total rate is measured: row 6 [4.04 4.38], row 12 [1.62 1.93] (bands (0.1, 0.2))
+
+ row  verified_factor  linear_factor  wide  low_end_at_own_limit  high_end_at_own_limit   band  itself_measured  best_partner_row  best_partner_measured best_pair_rows  best_pair_measured
+   6             9.61           6.79  True                 False                   True x/ 1.1             1.21                12                   4.39      12 and 13                3.53
+   6             9.61           6.79  True                 False                   True x/ 1.2             1.44                12                   4.72      12 and 13                3.96
+  12             5.80           4.50  True                 False                   True x/ 1.1             1.21                 6                   3.42       6 and 13                3.07
+  12             5.80           4.50  True                 False                   True x/ 1.2             1.44                 6                   3.53       6 and 27                3.45
+  27             3.36           3.73  True                 False                   True x/ 1.1             1.21                13                   2.63      12 and 13                2.61
+  27             3.36           3.73  True                 False                   True x/ 1.2             1.44                13                   2.78      12 and 13                2.76
+   1             2.47           2.52  True                 False                  False x/ 1.1             1.21                 6                   2.26       6 and 13                2.13
+   1             2.47           2.52  True                 False                  False x/ 1.2             1.44                 6                   2.29       6 and 13                2.18
+  13             2.14           2.20  True                  True                  False x/ 1.1             1.21                 6                   2.18       6 and 12                2.17
+  13             2.14           2.20  True                  True                  False x/ 1.2             1.38                 6                   2.18       6 and 12                2.18
+  67             1.84           1.95  True                 False                   True x/ 1.1             1.12                12                   1.77       0 and 12                1.64
+  67             1.84           1.95  True                 False                   True x/ 1.2             1.22                12                   1.81      12 and 27                1.80
+  34             1.69           1.80  True                 False                  False x/ 1.1             1.21                13                   1.70       1 and 13                1.65
+  34             1.69           1.80  True                 False                  False x/ 1.2             1.37                13                   1.72       1 and 13                1.69
+  38             1.68           1.62  True                 False                  False x/ 1.1             1.21                12                   1.52       6 and 12                1.41
+  38             1.68           1.62  True                 False                  False x/ 1.2             1.33                 6                   1.54       6 and 13                1.46
+  37             1.49           1.55 False                 False                  False x/ 1.1             1.21                27                   1.37      13 and 27                1.28
+  37             1.49           1.55 False                 False                  False x/ 1.2             1.43                27                   1.40      13 and 27                1.33
+   0             1.42           1.40 False                 False                   True x/ 1.1             1.21                12                   1.34       1 and 12                1.34
+   0             1.42           1.40 False                 False                   True x/ 1.2             1.38                12                   1.36      12 and 27                1.36
+  35             1.22           1.22 False                 False                  False x/ 1.1             1.18                 6                   1.16       6 and 38                1.13
+  35             1.22           1.22 False                 False                  False x/ 1.2             1.22                 6                   1.17       6 and 38                1.15
+  31             1.21           1.20 False                 False                  False x/ 1.1             1.14                38                   1.16      34 and 38                1.15
+  31             1.21           1.20 False                 False                  False x/ 1.2             1.20                38                   1.18      34 and 38                1.17
+  26             1.20           1.23 False                 False                  False x/ 1.1             1.15                13                   1.14      13 and 27                1.12
+  26             1.20           1.23 False                 False                  False x/ 1.2             1.23                13                   1.15      13 and 27                1.14
+  25             1.18           1.18 False                 False                  False x/ 1.1             1.18                 6                   1.15       6 and 38                1.13
+  25             1.18           1.18 False                 False                  False x/ 1.2             1.18                 6                   1.16       6 and 38                1.15
+  32             1.11           1.12 False                 False                  False x/ 1.1             1.12                13                   1.09       1 and 13                1.08
+  32             1.11           1.12 False                 False                  False x/ 1.2             1.12                13                   1.10       1 and 13                1.09
+  33             1.06           1.07 False                 False                  False x/ 1.1             1.07                13                   1.06      13 and 27                1.06
+  33             1.06           1.07 False                 False                  False x/ 1.2             1.07                13                   1.07      13 and 27                1.06
+  36             1.03           1.03 False                 False                  False x/ 1.1             1.03                13                   1.02      13 and 27                1.02
+  36             1.03           1.03 False                 False                  False x/ 1.2             1.03                13                   1.02      13 and 27                1.02

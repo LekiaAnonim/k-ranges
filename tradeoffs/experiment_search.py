@@ -46,7 +46,7 @@ from minimal import fit_test
 from minimal import problem as pr
 from tradeoffs import combinations
 
-WORKERS = 4                         # a part of the laptop, because the Glarborg run uses the other cores
+WORKERS = 8                         # 8 of the 10 cores of the laptop
 U_NEW = 0.2                         # 2 sigma in ln tau of a new measurement; our choice (group: 10 % below 0.18)
 TEMPERATURES_K = (1000, 1050, 1100, 1150, 1200, 1300, 1400, 1600, 1900)
 PRESSURES_ATM = (1, 3, 10, 30, 80)

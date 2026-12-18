@@ -1,6 +1,6 @@
 """Estimate how much a new direct measurement would narrow each wide verified range of GRI-Mech 3.0.
 
-A wide range is a verified range (laptop run of steps 8.2 and 9) where the high value is WIDE_FACTOR times the low
+A wide range is a verified range (the run in results/minimal_new_walk) where the high value is WIDE_FACTOR times the low
 value or more. A direct measurement (or a theory calculation) of one parameter gives that parameter a band: the
 value at the start point, times or divided by (1 + BAND). The question is: how wide is the range of a wide parameter
 when one parameter or two parameters must stay inside such a band?

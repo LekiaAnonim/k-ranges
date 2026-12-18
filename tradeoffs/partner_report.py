@@ -1,5 +1,5 @@
 """Report the partners of each verified range and what holds each end (step 1 of the strategy for trade-offs in
-PLAN.md), for the GRI-Mech 3.0 group of the laptop run. The script makes no simulation.
+PLAN.md), for the GRI-Mech 3.0 group of the run in results/minimal_new_walk. The script makes no simulation.
 
 The two end points. Step 9 gives each end of the verified range of parameter k as a real point of F: the start point
 or a corner of a walk that fits every measurement of the group. The low end point has the smallest p_k, and the high
@@ -21,8 +21,8 @@ What holds an end. At each end point, the report gives:
 - if p_k is at its allowed limit (within BOUND_FRACTION of the allowed width): then the allowed bound holds the end;
 - the other parameters at an allowed limit: their bounds can hold the end together with the data;
 - the measurements at the edge of their uncertainty (|miss| / u >= EDGE): the data hold the end;
-- the reason why the walk that found the point stopped. "12 rounds" means that the walk used all its rounds; the true
-  end of F can be farther. "the trust square is smaller than END_TOLERANCE" means that the walk could not move
+- the reason why the walk that found the point stopped. "N rounds" (N is most_rounds of the job file of the run)
+  means that the walk used all its rounds; the true end of F can be farther. "the trust square is smaller than END_TOLERANCE" means that the walk could not move
   farther.
 
 Times at an end point: for each parameter j, the number of range ends (of the other parameters) where p_j is at its
@@ -99,6 +99,8 @@ def main():
     saved = np.load(combinations.NEW_WALK / f"{stem}_verified_points.npz")
     points, misses = saved["point"], saved["miss"]
     corner_file = np.load(combinations.NEW_WALK / f"{stem}_corners.npz")
+    rounds, run = combinations.walk_run()
+    all_rounds_reason = f"{rounds} rounds"
     weights = 1 / u ** 2
     n = len(rows)
 
@@ -137,7 +139,7 @@ def main():
                          "sources": sources, "walk": walk, "reason": reason})
             column = 0 if side == "low" else 1
             holders[k, column], edge_counts[k, column] = holder, count
-            all_rounds[k, column] = reason == "12 rounds"
+            all_rounds[k, column] = reason == all_rounds_reason
             for j in range(n):
                 if j == k:
                     continue
@@ -181,19 +183,19 @@ def main():
     table = pd.DataFrame(records).sort_values("factor", ascending=False)
     table.to_csv(combinations.OUT / f"{stem}_partner_report.csv", index=False, float_format="%.5g")
     order = list(table.index)
-    rounds_limit = int(np.sum(corner_file["reason"] == "12 rounds"))
+    rounds_limit = int(np.sum(corner_file["reason"] == all_rounds_reason))
     summary = ["| Row | Parameter | Factor | Low end held by | High end held by | Main partners |", "|---|---|---|---|---|---|"]
     for k in order:
         r = records[k]
         main = "; ".join(p.split(":")[0] + " (" + p.split("cancels ")[1] + ")" for p in r["partners"].split("; ")[:3]) \
             if r["partners"] else "none"
-        flag = lambda side: r[f"{side}_end_holder"] + (" (walk used all rounds)" if r[f"{side}_end_walk_stop"] == "12 rounds"
+        flag = lambda side: r[f"{side}_end_holder"] + (" (walk used all rounds)" if r[f"{side}_end_walk_stop"] == all_rounds_reason
                                                       and r[f"{side}_end_holder"] != "its own allowed bound" else "")
         summary.append(f"| {r['row']} | {r['parameter']} | {r['factor']:.2f} | {flag('low')} | {flag('high')} | {main} |")
     header = [f"# Partners and end holders of the verified ranges: {problem.name}", "",
-              "Made by tradeoffs/partner_report.py from the laptop run of steps 8.2 and 9 (12 rounds), without new "
+              f"Made by tradeoffs/partner_report.py from the {run}, without new "
               "simulations. Read the module docstring for the definitions.", "",
-              f"{rounds_limit} of the {len(corner_file['reason'])} walks used all 12 rounds. When such a walk gives an "
+              f"{rounds_limit} of the {len(corner_file['reason'])} walks used all {rounds} rounds. When such a walk gives an "
               "end that is not at an allowed bound, the true end of F can be farther.", "",
               f"A range is wide when its factor is at least {WIDE_FACTOR}. The factor is exp(verified high - verified "
               "low) on the quantity (k, k0 or the ratio of k0).", "", "## Summary", ""] + summary + ["", "## Each range", ""]

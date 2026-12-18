@@ -128,7 +128,7 @@ def draw_ranges(data):
     n = len(rows)
     key_mm, legend_mm, title_mm = 116, 14, 10
     top_mm = key_mm + legend_mm + title_mm
-    height_mm = top_mm + BAR_MM * n + 26
+    height_mm = top_mm + BAR_MM * n + 34
     fig = plt.figure(figsize=(WIDTH_MM * MM, height_mm * MM))
 
     def axes_at(left_mm, top_of_axes_mm, width_mm, tall_mm):
@@ -171,7 +171,6 @@ def draw_ranges(data):
                   ha="left", fontsize=12)
         axis.plot(existing[j], position, "o", color=EXISTING, ms=9, mec="white", mew=1.0, zorder=3)
     axis.axvline(1.0, color="black", lw=2.5, ls="--", zorder=1)
-    axis.text(1.52, n - 4.5, "one end\nruled out", fontsize=13, fontweight="bold", ha="center", va="center")
     axis.set_xlim(0, 2.0)
     assert np.nanmax(separation) < 2.0 and existing.max() < 2.0
     axis.set_ylim(-0.6, n - 0.4)
@@ -181,7 +180,7 @@ def draw_ranges(data):
     axis.tick_params(axis="x", which="both", top=False)
     axis.set_xticks([0, 0.5, 1, 1.5, 2])
     axis.set_xticklabels(["0", "", "1", "", "2"])
-    axis.set_xlabel("separation")
+    axis.set_xlabel("separation\n(above 1: one end ruled out)")
     axis.text(1.04, n - 0.45, "best new condition", transform=axis.get_yaxis_transform(), fontsize=13,
               fontweight="bold", va="bottom", ha="left")
     finish(fig, "where_to_measure")

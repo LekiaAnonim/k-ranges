@@ -34,6 +34,7 @@ Run: python -m tradeoffs.combinations   (from k_ranges; no simulation)
 """
 import numpy as np
 import pandas as pd
+import yaml
 
 from checks.check_feasible_set_convex import known_points
 from minimal import job, walk_to_corners
@@ -43,6 +44,15 @@ MECHANISM = "GRI-Mech 3.0"
 NEW_WALK = job.RESULTS / "minimal_new_walk"
 OUT = job.RESULTS / "tradeoffs"
 LISTED_MEMBERS = 4                 # the csv lists this many members of each direction, the largest first
+
+
+def walk_run():
+    """Return the largest number of rounds of a walk and a short description of the run whose results are in NEW_WALK.
+    Both come from the job file that the run saved next to its results (executor mpi: the cluster)."""
+    settings = yaml.safe_load((NEW_WALK / "job.yaml").read_text())
+    rounds = int(settings["walk"]["most_rounds"])
+    place = "cluster" if settings["executor"] == "mpi" else "laptop"
+    return rounds, f"{place} run of steps 8.2 and 9 ({rounds} rounds per walk)"
 
 
 def alone_range(r0, a, lowest, highest):

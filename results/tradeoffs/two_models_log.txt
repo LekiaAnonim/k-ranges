@@ -1,17 +1,17 @@
-row 6: largest separation 1.693 at 1050 K, 30 atm, phi 1, N2; low end point 26, high end point 31
+row 6: largest separation 1.809 at 1050 K, 30 atm, phi 1, N2; low end point 5, high end point 6
 check at 1050 K: |ln tau - experiment_search| = 0.00e+00, 0.00e+00, 0.00e+00
-     950 K  start  38.199 ms  low end  32.525 ms  high end  46.102 ms  separation 0.87
-     975 K  start  27.337 ms  low end  22.410 ms  high end  36.518 ms  separation 1.22
-    1000 K  start  19.621 ms  low end  15.582 ms  high end  28.157 ms  separation 1.48
-    1025 K  start  14.019 ms  low end  10.892 ms  high end  20.947 ms  separation 1.63
-    1050 K  start   9.926 ms  low end   7.635 ms  high end  15.027 ms  separation 1.69
-    1075 K  start   6.952 ms  low end   5.357 ms  high end  10.432 ms  separation 1.67
-    1100 K  start   4.813 ms  low end   3.757 ms  high end   7.038 ms  separation 1.57
-    1125 K  start   3.292 ms  low end   2.628 ms  high end   4.633 ms  separation 1.42
-    1150 K  start   2.221 ms  low end   1.829 ms  high end   2.981 ms  separation 1.22
-    1175 K  start   1.471 ms  low end   1.262 ms  high end   1.869 ms  separation 0.98
-    1200 K  start   0.945 ms  low end   0.856 ms  high end   1.130 ms  separation 0.69
-    1225 K  start   0.578 ms  low end   0.561 ms  high end   0.650 ms  separation 0.37
-    1250 K  start   0.335 ms  low end   0.346 ms  high end   0.358 ms  separation 0.09
-    1275 K  start   0.187 ms  low end   0.198 ms  high end   0.192 ms  separation 0.08
-    1300 K  start   0.103 ms  low end   0.108 ms  high end   0.102 ms  separation 0.15
+     950 K  start  38.199 ms  low end  32.988 ms  high end  49.054 ms  separation 0.99
+     975 K  start  27.337 ms  low end  22.356 ms  high end  37.903 ms  separation 1.32
+    1000 K  start  19.621 ms  low end  15.295 ms  high end  28.700 ms  separation 1.57
+    1025 K  start  14.019 ms  low end  10.538 ms  high end  21.108 ms  separation 1.74
+    1050 K  start   9.926 ms  low end   7.299 ms  high end  15.047 ms  separation 1.81
+    1075 K  start   6.952 ms  low end   5.076 ms  high end  10.413 ms  separation 1.80
+    1100 K  start   4.813 ms  low end   3.538 ms  high end   7.019 ms  separation 1.71
+    1125 K  start   3.292 ms  low end   2.468 ms  high end   4.622 ms  separation 1.57
+    1150 K  start   2.221 ms  low end   1.716 ms  high end   2.979 ms  separation 1.38
+    1175 K  start   1.471 ms  low end   1.184 ms  high end   1.873 ms  separation 1.15
+    1200 K  start   0.945 ms  low end   0.799 ms  high end   1.139 ms  separation 0.89
+    1225 K  start   0.578 ms  low end   0.515 ms  high end   0.661 ms  separation 0.63
+    1250 K  start   0.335 ms  low end   0.311 ms  high end   0.367 ms  separation 0.41
+    1275 K  start   0.187 ms  low end   0.179 ms  high end   0.198 ms  separation 0.26
+    1300 K  start   0.103 ms  low end   0.100 ms  high end   0.107 ms  separation 0.15

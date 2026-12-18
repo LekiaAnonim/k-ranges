@@ -67,6 +67,7 @@ def standard_troe(published, change, species_names):
 
 def main():
     problem, _, _, _, _, _ = combinations.load()
+    _, run = combinations.walk_run()
     name, rows = problem.name, [int(r) for r in problem.rows]
     parameters = pd.read_csv(space.OUT / "parameters.csv")
     verified = pd.read_csv(combinations.NEW_WALK / f"{problem.stem}_verified.csv")
@@ -99,7 +100,7 @@ def main():
         path = out / f"point_{index:02d}_{label}.yaml"
         gas.update_user_header({"description": (
             f"GRI-Mech 3.0 core (ATcT enthalpies, OH* sub-model, three-body reactions split by collider) at end "
-            f"point {index} of the verified ranges (laptop run of steps 8.2 and 9). This point is the "
+            f"point {index} of the verified ranges ({run}). This point is the "
             + ", ".join(f"{side} end of parameter row {row}" for side, row in ends[index])
             + f". All {len(problem.u)} measurements of the group fit at this point in step 9 (largest |miss| / u "
             f"{np.nanmax(np.abs(misses[index]) / problem.u):.4f}). Written by tradeoffs/export_end_points.py.")})

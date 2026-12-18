@@ -65,7 +65,7 @@ const entries = data.entries;
 const wide = entries.filter((e) => e.wide);
 const intro = [
   heading(`Trade-offs between the ${data.parameters} active parameters of ${data.mechanism}`, HeadingLevel.TITLE),
-  para(`Laptop run of steps 8.2 and 9 (12 rounds per walk), ${data.measurements} ignition delay measurements of the ` +
+  para(`${data.run.charAt(0).toUpperCase()}${data.run.slice(1)}, ${data.measurements} ignition delay measurements of the ` +
        `H2/O2 group. Made by tradeoffs/tradeoff_document.py; every number comes from the result files.`,
        { italics: true, size: 20 }),
   heading("1. What this document gives", HeadingLevel.HEADING_1),
@@ -82,8 +82,9 @@ const intro = [
   table([2400, PORTRAIT_WIDTH - 2400], ["Word", "Meaning"], [
     ["Verified range", "The lowest and the highest value of the parameter at points where all " +
       `${data.measurements} measurements fit within their uncertainty (2σ). The walks found these points. The true ` +
-      "range can be wider (the walks stopped after 12 rounds)."],
-    ["Range factor (×)", "High value / low value of a range. ×6.28 means that the high value is 6.28 times the low value."],
+      `range can be wider (a walk stops after ${data.rounds} rounds at most).`],
+    ["Range factor (×)", `High value / low value of a range. ×${data.example.factor.toFixed(2)} (row ${data.example.row}) ` +
+      `means that the high value is ${data.example.factor.toFixed(2)} times the low value.`],
     ["End point", "The full set of 17 parameter values where the parameter has its lowest (low end) or highest (high end) value."],
     ["Allowed limit", "The limit that we set before the walks: the wider of (lowest published value ÷ 2, highest × 2) " +
       "and the evaluated uncertainty of Nagy et al. 2015, where it exists. No walk can go past it."],
@@ -183,11 +184,13 @@ const use = [
     data.at_limits.map((a) => ({ values: [String(a.row), name(a.row), String(a.count), a.where.join("; ")] })),
     { size: 16 }),
   heading("5.6 Limits of these numbers", HeadingLevel.HEADING_2),
-  bullet("The verified ranges are inner bounds: the walks stopped after 12 rounds, and the true range can be wider."),
+  bullet(`The verified ranges are inner bounds: ${data.walks_all_rounds} of the ${data.ends_total} range ends come ` +
+         `from walks that used all ${data.rounds} rounds, and the true range can be wider.`),
   bullet("The effects use the slopes at the start point. They are approximate, and a sum over the partners is not " +
          "exactly −100 %."),
-  bullet("The 'range if measured' values use a linear model of the misses at the start point. Its ranges are 0.97 " +
-         "to 1.38 times the verified ranges in ln. A measured value is centred at the start point; a real " +
+  bullet("The 'range if measured' values use a linear model of the misses at the start point. Its ranges are " +
+         `${data.linear_ratio[0].toFixed(2)} to ${data.linear_ratio[1].toFixed(2)} times the verified ranges in ln.` +
+         " A measured value is centred at the start point; a real " +
          "measurement can have a different centre."),
   heading("6. Each parameter", HeadingLevel.HEADING_1),
 ];

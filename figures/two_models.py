@@ -105,7 +105,7 @@ def main():
     axis.set_xticks(np.log10(ticks))
     axis.set_xticklabels([f"{t:g}" for t in ticks])
     axis.set_xticks([], minor=True)
-    axis.set_xlim(np.log10(0.25), np.log10(14))
+    axis.set_xlim(np.log10(0.25), np.log10(22))
     axis.set_ylim(-0.6, len(shown) - 0.4)
     axis.set_xlabel("high end / low end", labelpad=2)
     title(axis, f"(b) the {len(shown)} parameters that differ by more than {CHANGE_SHOWN:.0%}")

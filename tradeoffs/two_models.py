@@ -27,7 +27,7 @@ from tradeoffs import combinations, experiment_search
 
 ROW = 6                                           # the widest verified range of GRI-Mech 3.0
 TEMPERATURES_K = np.arange(950.0, 1301.0, 25.0)
-WORKERS = 2                                       # a small part of the laptop, because the Burke run uses the rest
+WORKERS = 8                                       # 8 of the 10 cores of the laptop
 STEM = "GRI-Mech_3.0"
 
 

@@ -42,6 +42,7 @@ def value_text(ln_value, units):
 def main():
     out = combinations.OUT
     problem, start, slopes, _, _, _ = combinations.load()
+    rounds, run = combinations.walk_run()
     rows = [int(r) for r in problem.rows]
     n = len(rows)
     parameters = pd.read_csv(space.OUT / "parameters.csv").loc[rows]
@@ -122,7 +123,13 @@ def main():
                       for b in matrix_order] for a in matrix_order]
     at_limits = sorted(((r, len(at_limit_list[r])) for r in rows if at_limit_list[r]), key=lambda x: -x[1])
 
-    w6, w27, w12, w0 = by_row[6], by_row[27], by_row[12], by_row[0]
+    w6, w27, w12 = by_row[6], by_row[27], by_row[12]
+    most_at_limit = by_row[at_limits[0][0]]
+    low_from, high_from = most_at_limit["allowed_from"]
+    limit_source = low_from if low_from == high_from else f"{low_from} at the low side, {high_from} at the high side"
+    strongest = np.array([max(abs(effect[k, j]) for k in range(n) if k != j) for j in range(n)])   # per partner
+    strong_narrow = [j for j in np.argsort(-strongest) if not by_row[rows[j]]["wide"]][:3]
+    linear_ratio = np.log(narrowing["now"]) / np.log(narrowing["verified"])     # linear range / verified range, in ln
     band_text = f"×/÷ {1 + bands[wide_band]:.1f}"
     use = {
         "theorist": [
@@ -154,11 +161,14 @@ def main():
             "rate constant, check its main partners: their old values may only compensate for the old value.",
             f"An end at our allowed limit depends on our choice of limit, not on the data. Report it as such. "
             f"Row {at_limits[0][0]} ({names[at_limits[0][0]]}) is at its allowed limit at {at_limits[0][1]} range "
-            f"ends of other parameters, thus its limit (the {w0['allowed_from'][1]} at the high side) affects many "
-            f"other ranges.",
-            "A narrow range does not mean that a parameter is unimportant. H + O2 → O + OH and the k0 of H + O2 (+M) "
-            "at 1000 and 1437 K have narrow ranges, but their small changes carry the largest effects in the "
-            "partner table."]}
+            f"ends of other parameters, thus its allowed limits ({limit_source}) affect many other ranges.",
+            f"A narrow range does not mean that a parameter is unimportant. Rows "
+            + ", ".join(f"{rows[j]} ({names[rows[j]]}, ×{by_row[rows[j]]['factor']:.2f})" for j in strong_narrow[:-1])
+            + f" and {rows[strong_narrow[-1]]} ({names[rows[strong_narrow[-1]]]}, "
+            f"×{by_row[rows[strong_narrow[-1]]]['factor']:.2f}) have narrow ranges. But in the partner table, the "
+            f"small change of each one between the two end points of another range has an effect of "
+            f"{100 * strongest[strong_narrow].min():.0f} % to {100 * strongest[strong_narrow].max():.0f} % of the "
+            f"effect of that range parameter."]}
 
     data = {"mechanism": "GRI-Mech 3.0", "measurements": int(len(problem.u)), "parameters": n,
             "band": band_text, "bands": bands, "partner_effect": PARTNER_EFFECT, "listed_effect": LISTED_EFFECT,
@@ -166,7 +176,11 @@ def main():
             "effect_matrix": effect_matrix, "impact_matrix": impact_matrix,
             "at_limits": [{"row": r, "count": c, "where": at_limit_list[r]} for r, c in at_limits],
             "h_ho2": h_ho2, "use": use,
-            "walks_all_rounds": int(sum((report[f"{s}_end_walk_stop"] == "12 rounds").sum() for s in ("low", "high"))),
+            "walks_all_rounds": int(sum((report[f"{s}_end_walk_stop"] == f"{rounds} rounds").sum()
+                                        for s in ("low", "high"))),
+            "run": run, "rounds": rounds,
+            "linear_ratio": [float(linear_ratio.min()), float(linear_ratio.max())],
+            "example": {"row": int(rows[order[0]]), "factor": float(by_row[rows[order[0]]]["factor"])},
             "ends_total": 2 * n}
     json_path = out / f"{STEM}_tradeoffs.json"
     json_path.write_text(json.dumps(data, indent=1, ensure_ascii=False))
