@@ -1,0 +1,25 @@
+point_01_low0_high12_high67.yaml: largest |miss| / u 0.9953; check of 4 measurements, largest |ln tau difference| 1.45e-07
+point_02_high0.yaml: largest |miss| / u 0.9963; check of 4 measurements, largest |ln tau difference| 1.90e-07
+point_03_low1.yaml: largest |miss| / u 0.9903; check of 4 measurements, largest |ln tau difference| 2.95e-06
+point_04_high1_low13.yaml: largest |miss| / u 0.9955; check of 4 measurements, largest |ln tau difference| 6.44e-06
+point_10_high13.yaml: largest |miss| / u 0.9992; check of 4 measurements, largest |ln tau difference| 2.88e-05
+point_11_low25.yaml: largest |miss| / u 0.9960; check of 4 measurements, largest |ln tau difference| 2.41e-05
+point_12_high25_high35.yaml: largest |miss| / u 0.9975; check of 4 measurements, largest |ln tau difference| 3.69e-06
+point_13_low26.yaml: largest |miss| / u 0.9952; check of 4 measurements, largest |ln tau difference| 9.48e-07
+point_14_high26_high27.yaml: largest |miss| / u 0.9989; check of 4 measurements, largest |ln tau difference| 3.54e-05
+point_17_low31_high38.yaml: largest |miss| / u 0.9955; check of 4 measurements, largest |ln tau difference| 3.53e-07
+point_18_high31.yaml: largest |miss| / u 1.0000; check of 4 measurements, largest |ln tau difference| 3.67e-08
+point_19_low32.yaml: largest |miss| / u 0.9977; check of 4 measurements, largest |ln tau difference| 8.83e-06
+point_20_high32.yaml: largest |miss| / u 0.9951; check of 4 measurements, largest |ln tau difference| 1.77e-06
+point_21_low33.yaml: largest |miss| / u 0.9973; check of 4 measurements, largest |ln tau difference| 6.17e-06
+point_22_high33.yaml: largest |miss| / u 0.9963; check of 4 measurements, largest |ln tau difference| 1.08e-06
+point_23_low34.yaml: largest |miss| / u 0.9966; check of 4 measurements, largest |ln tau difference| 1.60e-05
+point_24_high34.yaml: largest |miss| / u 0.9983; check of 4 measurements, largest |ln tau difference| 1.37e-04
+point_25_low35.yaml: largest |miss| / u 0.9975; check of 4 measurements, largest |ln tau difference| 9.66e-07
+point_26_low6_low12.yaml: largest |miss| / u 0.9959; check of 4 measurements, largest |ln tau difference| 6.79e-08
+point_27_low36.yaml: largest |miss| / u 0.9977; check of 4 measurements, largest |ln tau difference| 1.19e-06
+point_29_low27_high36_low37.yaml: largest |miss| / u 0.9967; check of 4 measurements, largest |ln tau difference| 1.32e-07
+point_30_high37.yaml: largest |miss| / u 0.9981; check of 4 measurements, largest |ln tau difference| 3.19e-06
+point_31_high6_low38.yaml: largest |miss| / u 0.9971; check of 4 measurements, largest |ln tau difference| 5.83e-08
+point_33_low67.yaml: largest |miss| / u 0.9914; check of 4 measurements, largest |ln tau difference| 3.80e-07
+24 files in /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/tradeoffs/GRI-Mech_3.0_end_points

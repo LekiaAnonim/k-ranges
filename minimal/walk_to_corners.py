@@ -112,7 +112,7 @@ def corner_step(problem, miss, S, p, k, sign, radius, margin):
     excess_at_p = np.maximum(np.abs(miss) - band, 0.0)
     half = radius * problem.width
     lowest, highest = np.maximum(problem.low - p, -half), np.minimum(problem.high - p, half)
-    # p_k never moves away from its corner
+    # a step never moves p_k back: in the low walk p_k goes down or stays, in the high walk p_k goes up or stays
     if sign == 1:
         highest[k] = 0.0
     else:
@@ -123,12 +123,28 @@ def corner_step(problem, miss, S, p, k, sign, radius, margin):
     b_ub = np.concatenate([band - miss, band + miss])
     excess_weights = np.concatenate([np.zeros(n), 1 / problem.u])
     total_at_p = float(excess_weights[n:] @ excess_at_p)
+    first = None
     if total_at_p > 0:
-        smallest = solved(excess_weights, A_ub, b_ub, bounds).fun
+        first = solved(excess_weights, A_ub, b_ub, bounds)
+        smallest = first.fun
         # the second program keeps the total excess of the first; the small addition is for the tolerance of HiGHS
         A_ub = np.vstack([A_ub, excess_weights])
         b_ub = np.append(b_ub, smallest + 1e-6 * (1 + smallest))
-    x = solved(np.concatenate([sign * np.eye(n)[k], np.zeros(m)]), A_ub, b_ub, bounds).x
+    objective = np.concatenate([sign * np.eye(n)[k], np.zeros(m)])
+    try:
+        x = solved(objective, A_ub, b_ub, bounds).x
+    except RuntimeError:
+        if first is None:
+            raise
+        # HiGHS can find the second program infeasible when the bound on the total excess is nearer to the optimum
+        # of the first program than its tolerances (Burke H2, parameter 2 high, round 11). The solution of the first
+        # program satisfies every constraint of the second, thus the second program is not empty. A bound 100 times
+        # looser is tried first; if HiGHS still fails, the step is the solution of the first program.
+        b_ub[-1] = smallest + 1e-4 * (1 + smallest)
+        try:
+            x = solved(objective, A_ub, b_ub, bounds).x
+        except RuntimeError:
+            x = first.x
     return x[:n], total_at_p, float(excess_weights @ x)
 
 

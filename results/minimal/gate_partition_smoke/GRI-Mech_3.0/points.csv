@@ -1,0 +1,2 @@
+round,piece,parameter_row,side,bound,fits,largest_miss_in_u,epsilon_grown,largest_error_in_u
+0,116,1,low,27.579404758953221,False,6.6005670026875034,0,5.8196480057982747

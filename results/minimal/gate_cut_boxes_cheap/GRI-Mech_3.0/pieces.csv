@@ -1,0 +1,5 @@
+round,piece,parent,made_in_round,cut_row,fitted,samples,faces_passed,epsilon_over_u_largest,volume_over_outer
+0,3,-1,0,-1,False,1524,0,,0.16666666666666666
+0,4,-1,0,-1,False,3279,0,,0.33333333333333331
+0,5,-1,0,-1,False,1914,0,,0.16666666666666666
+0,6,-1,0,-1,False,4269,0,,0.33333333333333331

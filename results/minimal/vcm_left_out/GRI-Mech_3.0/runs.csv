@@ -1,0 +1,3 @@
+run,allowed_bounds_can_change,sum_at_start,sum_at_end,measurement_sum,parameter_sum,out_that_fit_at_end,group_fits_at_end,rounds,simulations,reason,seconds
+1,False,272.08832886067711,270.34872074975738,270.34872074975738,0,4,True,20,234000,20 rounds,2320.5856647500768
+2,True,270.34872074975738,269.6214659324055,269.44451043759722,0.17695549480826642,4,True,20,234000,20 rounds,2235.5837679589167

@@ -1,0 +1,2 @@
+mechanism,round,samples_in_box,new_samples,simulations_so_far,failed_simulations_in_box,epsilon_over_u_median,epsilon_over_u_90,epsilon_over_u_largest,solves_not_optimal,known_points_outside_next_box,known_sources_outside,seconds
+GRI-Mech 3.0,0,642,642,278421,0,1.2995097580938713,6.8512080438070457,37.074395439902858,0,0,,6010.0441452921368

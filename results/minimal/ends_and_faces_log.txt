@@ -1,0 +1,36 @@
+Burke H2: check 5 simulates 252 points x 434 measurements
+Burke H2: the face-point test simulates 32 points x 434 measurements
+Glarborg 2018: check 5 simulates 224 points x 431 measurements
+Glarborg 2018: the face-point test simulates 24 points x 431 measurements
+GRI-Mech 3.0: check 5 simulates 226 points x 429 measurements
+GRI-Mech 3.0: the face-point test simulates 27 points x 429 measurements
+
+Check 5: the control (the end point again) differs from step 9 by at most 8.98e-04 u
+                                sum  count
+mechanism     direction beyond            
+Burke H2      parameter 0.0010    0     35
+                        0.0025    0     35
+                        0.0100    0     35
+              walk      0.0010    1     35
+                        0.0025    0     35
+                        0.0100    0     35
+GRI-Mech 3.0  parameter 0.0010    6     32
+                        0.0025    5     32
+                        0.0100    1     32
+              walk      0.0010    0     32
+                        0.0025    1     32
+                        0.0100    0     32
+Glarborg 2018 parameter 0.0010    0     31
+                        0.0025    0     31
+                        0.0100    0     31
+              walk      0.0010    0     31
+                        0.0025    0     31
+                        0.0100    0     31
+
+Face-point test:
+              group_fits       quadratics_fit      
+                     sum count            sum count
+mechanism                                          
+Burke H2               0    32              0    32
+GRI-Mech 3.0           7    27             19    27
+Glarborg 2018          0    24             11    24

@@ -1,0 +1,4 @@
+mechanism,round,ends_open,pieces_worked,pieces_fitted,pieces_staying,pieces_removed,removed_volume_over_allowed,new_fitting_points,removed_pieces_with_fitting_points,simulations_so_far,seconds
+GRI-Mech 3.0,0,29,1,1,72,1,4.0613527896638209e-06,0,0,18640,337.57878733286634
+GRI-Mech 3.0,1,29,2,3,73,1,4.0613527896638209e-06,0,0,98840,3771.133132457966
+GRI-Mech 3.0,2,29,3,5,75,1,4.0613527896638209e-06,0,0,255608,3997.195286042057

@@ -1,0 +1,897 @@
+piece,parameter_row,side,variant,measurements_changed,status,passed
+123,12,low,epsilon 0 above 0.5,2,optimal_inaccurate,False
+123,12,low,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,12,low,epsilon 0 above 0.1,22,optimal,False
+123,12,low,epsilon 0 above 0.05,52,optimal_inaccurate,False
+123,12,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+123,12,low,epsilon x 0.5,429,optimal_inaccurate,False
+123,12,low,epsilon x 0.25,429,optimal_inaccurate,False
+123,12,low,epsilon x 0.1,429,optimal,False
+123,13,high,epsilon 0 above 0.5,2,optimal,False
+123,13,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,13,high,epsilon 0 above 0.1,22,optimal,False
+123,13,high,epsilon 0 above 0.05,52,optimal,False
+123,13,high,epsilon 0 above 0.0,429,optimal,False
+123,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+123,13,high,epsilon x 0.25,429,optimal,False
+123,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+123,25,low,epsilon 0 above 0.5,2,optimal_inaccurate,False
+123,25,low,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,25,low,epsilon 0 above 0.1,22,optimal,False
+123,25,low,epsilon 0 above 0.05,52,optimal_inaccurate,False
+123,25,low,epsilon 0 above 0.0,429,optimal,False
+123,25,low,epsilon x 0.5,429,optimal_inaccurate,False
+123,25,low,epsilon x 0.25,429,optimal,False
+123,25,low,epsilon x 0.1,429,optimal,False
+123,26,high,epsilon 0 above 0.5,2,optimal,False
+123,26,high,epsilon 0 above 0.2,11,optimal,False
+123,26,high,epsilon 0 above 0.1,22,optimal,False
+123,26,high,epsilon 0 above 0.05,52,optimal_inaccurate,False
+123,26,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+123,26,high,epsilon x 0.5,429,optimal,False
+123,26,high,epsilon x 0.25,429,optimal,False
+123,26,high,epsilon x 0.1,429,optimal_inaccurate,False
+123,27,low,epsilon 0 above 0.5,2,optimal,False
+123,27,low,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,27,low,epsilon 0 above 0.1,22,optimal_inaccurate,False
+123,27,low,epsilon 0 above 0.05,52,optimal,False
+123,27,low,epsilon 0 above 0.0,429,infeasible,True
+123,27,low,epsilon x 0.5,429,optimal,False
+123,27,low,epsilon x 0.25,429,optimal,False
+123,27,low,epsilon x 0.1,429,optimal,False
+123,31,low,epsilon 0 above 0.5,2,optimal,False
+123,31,low,epsilon 0 above 0.2,11,optimal,False
+123,31,low,epsilon 0 above 0.1,22,optimal,False
+123,31,low,epsilon 0 above 0.05,52,optimal,False
+123,31,low,epsilon 0 above 0.0,429,optimal,False
+123,31,low,epsilon x 0.5,429,optimal,False
+123,31,low,epsilon x 0.25,429,optimal,False
+123,31,low,epsilon x 0.1,429,optimal,False
+123,31,high,epsilon 0 above 0.5,2,optimal_inaccurate,False
+123,31,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,31,high,epsilon 0 above 0.1,22,infeasible,True
+123,31,high,epsilon 0 above 0.05,52,infeasible,True
+123,31,high,epsilon 0 above 0.0,429,infeasible,True
+123,31,high,epsilon x 0.5,429,optimal_inaccurate,False
+123,31,high,epsilon x 0.25,429,optimal,False
+123,31,high,epsilon x 0.1,429,infeasible,True
+123,32,low,epsilon 0 above 0.5,2,optimal,False
+123,32,low,epsilon 0 above 0.2,11,optimal,False
+123,32,low,epsilon 0 above 0.1,22,optimal_inaccurate,False
+123,32,low,epsilon 0 above 0.05,52,optimal,False
+123,32,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+123,32,low,epsilon x 0.5,429,optimal,False
+123,32,low,epsilon x 0.25,429,optimal,False
+123,32,low,epsilon x 0.1,429,optimal_inaccurate,False
+123,32,high,epsilon 0 above 0.5,2,optimal,False
+123,32,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,32,high,epsilon 0 above 0.1,22,optimal,False
+123,32,high,epsilon 0 above 0.05,52,infeasible,True
+123,32,high,epsilon 0 above 0.0,429,infeasible,True
+123,32,high,epsilon x 0.5,429,infeasible,True
+123,32,high,epsilon x 0.25,429,infeasible,True
+123,32,high,epsilon x 0.1,429,infeasible,True
+123,33,low,epsilon 0 above 0.5,2,optimal_inaccurate,False
+123,33,low,epsilon 0 above 0.2,11,optimal,False
+123,33,low,epsilon 0 above 0.1,22,optimal,False
+123,33,low,epsilon 0 above 0.05,52,optimal,False
+123,33,low,epsilon 0 above 0.0,429,optimal,False
+123,33,low,epsilon x 0.5,429,optimal_inaccurate,False
+123,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+123,33,low,epsilon x 0.1,429,optimal,False
+123,33,high,epsilon 0 above 0.5,2,optimal_inaccurate,False
+123,33,high,epsilon 0 above 0.2,11,optimal,False
+123,33,high,epsilon 0 above 0.1,22,optimal,False
+123,33,high,epsilon 0 above 0.05,52,optimal,False
+123,33,high,epsilon 0 above 0.0,429,infeasible,True
+123,33,high,epsilon x 0.5,429,optimal,False
+123,33,high,epsilon x 0.25,429,optimal,False
+123,33,high,epsilon x 0.1,429,optimal,False
+123,34,high,epsilon 0 above 0.5,2,optimal,False
+123,34,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+123,34,high,epsilon 0 above 0.1,22,optimal,False
+123,34,high,epsilon 0 above 0.05,52,infeasible,True
+123,34,high,epsilon 0 above 0.0,429,infeasible,True
+123,34,high,epsilon x 0.5,429,optimal,False
+123,34,high,epsilon x 0.25,429,optimal,False
+123,34,high,epsilon x 0.1,429,infeasible,True
+123,37,low,epsilon 0 above 0.5,2,optimal,False
+123,37,low,epsilon 0 above 0.2,11,optimal,False
+123,37,low,epsilon 0 above 0.1,22,optimal,False
+123,37,low,epsilon 0 above 0.05,52,optimal,False
+123,37,low,epsilon 0 above 0.0,429,infeasible,True
+123,37,low,epsilon x 0.5,429,optimal,False
+123,37,low,epsilon x 0.25,429,optimal,False
+123,37,low,epsilon x 0.1,429,infeasible,True
+124,12,low,epsilon 0 above 0.5,13,optimal,False
+124,12,low,epsilon 0 above 0.2,35,optimal,False
+124,12,low,epsilon 0 above 0.1,51,infeasible,True
+124,12,low,epsilon 0 above 0.05,65,infeasible,True
+124,12,low,epsilon 0 above 0.0,429,infeasible,True
+124,12,low,epsilon x 0.5,429,optimal_inaccurate,False
+124,12,low,epsilon x 0.25,429,optimal,False
+124,12,low,epsilon x 0.1,429,infeasible,True
+124,13,high,epsilon 0 above 0.5,13,optimal,False
+124,13,high,epsilon 0 above 0.2,35,optimal_inaccurate,False
+124,13,high,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,13,high,epsilon 0 above 0.05,65,optimal,False
+124,13,high,epsilon 0 above 0.0,429,optimal,False
+124,13,high,epsilon x 0.5,429,optimal,False
+124,13,high,epsilon x 0.25,429,optimal_inaccurate,False
+124,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+124,25,low,epsilon 0 above 0.5,13,optimal,False
+124,25,low,epsilon 0 above 0.2,35,optimal_inaccurate,False
+124,25,low,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,25,low,epsilon 0 above 0.05,65,optimal_inaccurate,False
+124,25,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+124,25,low,epsilon x 0.5,429,optimal,False
+124,25,low,epsilon x 0.25,429,optimal_inaccurate,False
+124,25,low,epsilon x 0.1,429,optimal_inaccurate,False
+124,25,high,epsilon 0 above 0.5,13,infeasible,True
+124,25,high,epsilon 0 above 0.2,35,infeasible,True
+124,25,high,epsilon 0 above 0.1,51,infeasible,True
+124,25,high,epsilon 0 above 0.05,65,infeasible,True
+124,25,high,epsilon 0 above 0.0,429,infeasible,True
+124,25,high,epsilon x 0.5,429,infeasible,True
+124,25,high,epsilon x 0.25,429,infeasible,True
+124,25,high,epsilon x 0.1,429,infeasible,True
+124,26,high,epsilon 0 above 0.5,13,optimal_inaccurate,False
+124,26,high,epsilon 0 above 0.2,35,optimal,False
+124,26,high,epsilon 0 above 0.1,51,optimal,False
+124,26,high,epsilon 0 above 0.05,65,optimal_inaccurate,False
+124,26,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+124,26,high,epsilon x 0.5,429,optimal,False
+124,26,high,epsilon x 0.25,429,optimal,False
+124,26,high,epsilon x 0.1,429,optimal_inaccurate,False
+124,31,low,epsilon 0 above 0.5,13,optimal,False
+124,31,low,epsilon 0 above 0.2,35,optimal,False
+124,31,low,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,31,low,epsilon 0 above 0.05,65,optimal_inaccurate,False
+124,31,low,epsilon 0 above 0.0,429,optimal,False
+124,31,low,epsilon x 0.5,429,optimal_inaccurate,False
+124,31,low,epsilon x 0.25,429,optimal,False
+124,31,low,epsilon x 0.1,429,optimal,False
+124,31,high,epsilon 0 above 0.5,13,optimal,False
+124,31,high,epsilon 0 above 0.2,35,optimal,False
+124,31,high,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,31,high,epsilon 0 above 0.05,65,optimal,False
+124,31,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+124,31,high,epsilon x 0.5,429,optimal,False
+124,31,high,epsilon x 0.25,429,optimal,False
+124,31,high,epsilon x 0.1,429,optimal_inaccurate,False
+124,32,low,epsilon 0 above 0.5,13,optimal_inaccurate,False
+124,32,low,epsilon 0 above 0.2,35,optimal_inaccurate,False
+124,32,low,epsilon 0 above 0.1,51,optimal,False
+124,32,low,epsilon 0 above 0.05,65,optimal_inaccurate,False
+124,32,low,epsilon 0 above 0.0,429,optimal,False
+124,32,low,epsilon x 0.5,429,optimal,False
+124,32,low,epsilon x 0.25,429,optimal,False
+124,32,low,epsilon x 0.1,429,optimal,False
+124,32,high,epsilon 0 above 0.5,13,optimal,False
+124,32,high,epsilon 0 above 0.2,35,optimal,False
+124,32,high,epsilon 0 above 0.1,51,infeasible,True
+124,32,high,epsilon 0 above 0.05,65,infeasible,True
+124,32,high,epsilon 0 above 0.0,429,infeasible,True
+124,32,high,epsilon x 0.5,429,infeasible,True
+124,32,high,epsilon x 0.25,429,infeasible,True
+124,32,high,epsilon x 0.1,429,infeasible,True
+124,33,low,epsilon 0 above 0.5,13,optimal,False
+124,33,low,epsilon 0 above 0.2,35,optimal_inaccurate,False
+124,33,low,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,33,low,epsilon 0 above 0.05,65,optimal,False
+124,33,low,epsilon 0 above 0.0,429,infeasible,True
+124,33,low,epsilon x 0.5,429,optimal_inaccurate,False
+124,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+124,33,low,epsilon x 0.1,429,optimal_inaccurate,False
+124,33,high,epsilon 0 above 0.5,13,optimal_inaccurate,False
+124,33,high,epsilon 0 above 0.2,35,optimal,False
+124,33,high,epsilon 0 above 0.1,51,optimal,False
+124,33,high,epsilon 0 above 0.05,65,optimal,False
+124,33,high,epsilon 0 above 0.0,429,infeasible,True
+124,33,high,epsilon x 0.5,429,optimal,False
+124,33,high,epsilon x 0.25,429,optimal,False
+124,33,high,epsilon x 0.1,429,optimal,False
+124,34,high,epsilon 0 above 0.5,13,optimal_inaccurate,False
+124,34,high,epsilon 0 above 0.2,35,infeasible,True
+124,34,high,epsilon 0 above 0.1,51,infeasible,True
+124,34,high,epsilon 0 above 0.05,65,infeasible,True
+124,34,high,epsilon 0 above 0.0,429,infeasible,True
+124,34,high,epsilon x 0.5,429,optimal,False
+124,34,high,epsilon x 0.25,429,infeasible,True
+124,34,high,epsilon x 0.1,429,infeasible,True
+124,35,low,epsilon 0 above 0.5,13,optimal_inaccurate,False
+124,35,low,epsilon 0 above 0.2,35,optimal,False
+124,35,low,epsilon 0 above 0.1,51,optimal_inaccurate,False
+124,35,low,epsilon 0 above 0.05,65,optimal,False
+124,35,low,epsilon 0 above 0.0,429,infeasible,True
+124,35,low,epsilon x 0.5,429,optimal,False
+124,35,low,epsilon x 0.25,429,optimal,False
+124,35,low,epsilon x 0.1,429,optimal_inaccurate,False
+124,36,low,epsilon 0 above 0.5,13,optimal,False
+124,36,low,epsilon 0 above 0.2,35,optimal,False
+124,36,low,epsilon 0 above 0.1,51,optimal,False
+124,36,low,epsilon 0 above 0.05,65,optimal,False
+124,36,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+124,36,low,epsilon x 0.5,429,optimal,False
+124,36,low,epsilon x 0.25,429,optimal_inaccurate,False
+124,36,low,epsilon x 0.1,429,optimal_inaccurate,False
+124,38,low,epsilon 0 above 0.5,13,optimal,False
+124,38,low,epsilon 0 above 0.2,35,infeasible,True
+124,38,low,epsilon 0 above 0.1,51,infeasible,True
+124,38,low,epsilon 0 above 0.05,65,infeasible,True
+124,38,low,epsilon 0 above 0.0,429,infeasible,True
+124,38,low,epsilon x 0.5,429,infeasible,True
+124,38,low,epsilon x 0.25,429,infeasible,True
+124,38,low,epsilon x 0.1,429,infeasible,True
+125,0,low,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,0,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,0,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,0,low,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,0,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,0,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,0,low,epsilon x 0.25,429,optimal,False
+125,0,low,epsilon x 0.1,429,optimal_inaccurate,False
+125,13,high,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,13,high,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,13,high,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,13,high,epsilon 0 above 0.05,88,optimal,False
+125,13,high,epsilon 0 above 0.0,429,optimal,False
+125,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,13,high,epsilon x 0.25,429,optimal_inaccurate,False
+125,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+125,25,low,epsilon 0 above 0.5,12,optimal,False
+125,25,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,25,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,25,low,epsilon 0 above 0.05,88,optimal,False
+125,25,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,25,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,25,low,epsilon x 0.25,429,optimal,False
+125,25,low,epsilon x 0.1,429,optimal,False
+125,26,high,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,26,high,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,26,high,epsilon 0 above 0.1,53,optimal,False
+125,26,high,epsilon 0 above 0.05,88,optimal,False
+125,26,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,26,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,26,high,epsilon x 0.25,429,optimal,False
+125,26,high,epsilon x 0.1,429,optimal,False
+125,27,low,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,27,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,27,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,27,low,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,27,low,epsilon 0 above 0.0,429,optimal,False
+125,27,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,27,low,epsilon x 0.25,429,optimal_inaccurate,False
+125,27,low,epsilon x 0.1,429,optimal,False
+125,31,low,epsilon 0 above 0.5,12,optimal,False
+125,31,low,epsilon 0 above 0.2,33,optimal,False
+125,31,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,31,low,epsilon 0 above 0.05,88,optimal,False
+125,31,low,epsilon 0 above 0.0,429,optimal,False
+125,31,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,31,low,epsilon x 0.25,429,optimal,False
+125,31,low,epsilon x 0.1,429,optimal,False
+125,31,high,epsilon 0 above 0.5,12,optimal,False
+125,31,high,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,31,high,epsilon 0 above 0.1,53,optimal,False
+125,31,high,epsilon 0 above 0.05,88,optimal,False
+125,31,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,31,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,31,high,epsilon x 0.25,429,optimal,False
+125,31,high,epsilon x 0.1,429,optimal_inaccurate,False
+125,32,low,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,32,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,32,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,32,low,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,32,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,32,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,32,low,epsilon x 0.25,429,optimal,False
+125,32,low,epsilon x 0.1,429,optimal,False
+125,32,high,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,32,high,epsilon 0 above 0.2,33,optimal,False
+125,32,high,epsilon 0 above 0.1,53,infeasible,True
+125,32,high,epsilon 0 above 0.05,88,infeasible,True
+125,32,high,epsilon 0 above 0.0,429,infeasible,True
+125,32,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,32,high,epsilon x 0.25,429,infeasible,True
+125,32,high,epsilon x 0.1,429,infeasible,True
+125,33,low,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,33,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,33,low,epsilon 0 above 0.1,53,optimal,False
+125,33,low,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,33,low,epsilon 0 above 0.0,429,optimal,False
+125,33,low,epsilon x 0.5,429,optimal,False
+125,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+125,33,low,epsilon x 0.1,429,optimal,False
+125,33,high,epsilon 0 above 0.5,12,optimal,False
+125,33,high,epsilon 0 above 0.2,33,optimal,False
+125,33,high,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,33,high,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,33,high,epsilon 0 above 0.0,429,optimal,False
+125,33,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,33,high,epsilon x 0.25,429,optimal,False
+125,33,high,epsilon x 0.1,429,optimal,False
+125,34,high,epsilon 0 above 0.5,12,optimal_inaccurate,False
+125,34,high,epsilon 0 above 0.2,33,infeasible,True
+125,34,high,epsilon 0 above 0.1,53,infeasible,True
+125,34,high,epsilon 0 above 0.05,88,infeasible,True
+125,34,high,epsilon 0 above 0.0,429,infeasible,True
+125,34,high,epsilon x 0.5,429,optimal_inaccurate,False
+125,34,high,epsilon x 0.25,429,infeasible,True
+125,34,high,epsilon x 0.1,429,infeasible,True
+125,35,low,epsilon 0 above 0.5,12,optimal,False
+125,35,low,epsilon 0 above 0.2,33,optimal_inaccurate,False
+125,35,low,epsilon 0 above 0.1,53,optimal,False
+125,35,low,epsilon 0 above 0.05,88,optimal_inaccurate,False
+125,35,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,35,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,35,low,epsilon x 0.25,429,optimal_inaccurate,False
+125,35,low,epsilon x 0.1,429,optimal,False
+125,36,low,epsilon 0 above 0.5,12,optimal,False
+125,36,low,epsilon 0 above 0.2,33,optimal,False
+125,36,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,36,low,epsilon 0 above 0.05,88,optimal,False
+125,36,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+125,36,low,epsilon x 0.5,429,optimal_inaccurate,False
+125,36,low,epsilon x 0.25,429,optimal,False
+125,36,low,epsilon x 0.1,429,optimal_inaccurate,False
+125,37,low,epsilon 0 above 0.5,12,optimal,False
+125,37,low,epsilon 0 above 0.2,33,optimal,False
+125,37,low,epsilon 0 above 0.1,53,optimal,False
+125,37,low,epsilon 0 above 0.05,88,optimal,False
+125,37,low,epsilon 0 above 0.0,429,optimal,False
+125,37,low,epsilon x 0.5,429,optimal,False
+125,37,low,epsilon x 0.25,429,optimal_inaccurate,False
+125,37,low,epsilon x 0.1,429,optimal,False
+125,38,low,epsilon 0 above 0.5,12,optimal,False
+125,38,low,epsilon 0 above 0.2,33,optimal,False
+125,38,low,epsilon 0 above 0.1,53,optimal_inaccurate,False
+125,38,low,epsilon 0 above 0.05,88,optimal,False
+125,38,low,epsilon 0 above 0.0,429,optimal,False
+125,38,low,epsilon x 0.5,429,optimal,False
+125,38,low,epsilon x 0.25,429,optimal_inaccurate,False
+125,38,low,epsilon x 0.1,429,optimal,False
+126,0,low,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,0,low,epsilon 0 above 0.2,13,optimal,False
+126,0,low,epsilon 0 above 0.1,37,optimal,False
+126,0,low,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,0,low,epsilon 0 above 0.0,429,optimal,False
+126,0,low,epsilon x 0.5,429,optimal_inaccurate,False
+126,0,low,epsilon x 0.25,429,optimal_inaccurate,False
+126,0,low,epsilon x 0.1,429,optimal_inaccurate,False
+126,13,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,13,high,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,13,high,epsilon 0 above 0.1,37,optimal,False
+126,13,high,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,13,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+126,13,high,epsilon x 0.25,429,optimal,False
+126,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+126,25,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,25,high,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,25,high,epsilon 0 above 0.1,37,infeasible,True
+126,25,high,epsilon 0 above 0.05,73,infeasible,True
+126,25,high,epsilon 0 above 0.0,429,infeasible,True
+126,25,high,epsilon x 0.5,429,infeasible,True
+126,25,high,epsilon x 0.25,429,infeasible,True
+126,25,high,epsilon x 0.1,429,infeasible,True
+126,26,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,26,high,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,26,high,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,26,high,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,26,high,epsilon 0 above 0.0,429,optimal,False
+126,26,high,epsilon x 0.5,429,optimal_inaccurate,False
+126,26,high,epsilon x 0.25,429,optimal_inaccurate,False
+126,26,high,epsilon x 0.1,429,optimal_inaccurate,False
+126,27,low,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,27,low,epsilon 0 above 0.2,13,optimal,False
+126,27,low,epsilon 0 above 0.1,37,optimal,False
+126,27,low,epsilon 0 above 0.05,73,optimal,False
+126,27,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,27,low,epsilon x 0.5,429,optimal_inaccurate,False
+126,27,low,epsilon x 0.25,429,optimal_inaccurate,False
+126,27,low,epsilon x 0.1,429,optimal_inaccurate,False
+126,31,low,epsilon 0 above 0.5,0,optimal,False
+126,31,low,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,31,low,epsilon 0 above 0.1,37,optimal,False
+126,31,low,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,31,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,31,low,epsilon x 0.5,429,optimal,False
+126,31,low,epsilon x 0.25,429,optimal,False
+126,31,low,epsilon x 0.1,429,optimal,False
+126,31,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,31,high,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,31,high,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,31,high,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,31,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,31,high,epsilon x 0.5,429,optimal_inaccurate,False
+126,31,high,epsilon x 0.25,429,optimal_inaccurate,False
+126,31,high,epsilon x 0.1,429,optimal_inaccurate,False
+126,32,low,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,32,low,epsilon 0 above 0.2,13,optimal,False
+126,32,low,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,32,low,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,32,low,epsilon 0 above 0.0,429,optimal,False
+126,32,low,epsilon x 0.5,429,optimal,False
+126,32,low,epsilon x 0.25,429,optimal,False
+126,32,low,epsilon x 0.1,429,optimal,False
+126,32,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,32,high,epsilon 0 above 0.2,13,optimal,False
+126,32,high,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,32,high,epsilon 0 above 0.05,73,infeasible,True
+126,32,high,epsilon 0 above 0.0,429,infeasible,True
+126,32,high,epsilon x 0.5,429,infeasible,True
+126,32,high,epsilon x 0.25,429,infeasible,True
+126,32,high,epsilon x 0.1,429,infeasible,True
+126,33,low,epsilon 0 above 0.5,0,optimal,False
+126,33,low,epsilon 0 above 0.2,13,optimal,False
+126,33,low,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,33,low,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,33,low,epsilon 0 above 0.0,429,optimal,False
+126,33,low,epsilon x 0.5,429,optimal,False
+126,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+126,33,low,epsilon x 0.1,429,optimal,False
+126,33,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,33,high,epsilon 0 above 0.2,13,optimal,False
+126,33,high,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,33,high,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,33,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,33,high,epsilon x 0.5,429,optimal,False
+126,33,high,epsilon x 0.25,429,optimal_inaccurate,False
+126,33,high,epsilon x 0.1,429,optimal,False
+126,34,high,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,34,high,epsilon 0 above 0.2,13,infeasible,True
+126,34,high,epsilon 0 above 0.1,37,infeasible,True
+126,34,high,epsilon 0 above 0.05,73,infeasible,True
+126,34,high,epsilon 0 above 0.0,429,infeasible,True
+126,34,high,epsilon x 0.5,429,infeasible,True
+126,34,high,epsilon x 0.25,429,infeasible,True
+126,34,high,epsilon x 0.1,429,infeasible,True
+126,36,low,epsilon 0 above 0.5,0,optimal_inaccurate,False
+126,36,low,epsilon 0 above 0.2,13,optimal,False
+126,36,low,epsilon 0 above 0.1,37,optimal,False
+126,36,low,epsilon 0 above 0.05,73,optimal,False
+126,36,low,epsilon 0 above 0.0,429,optimal,False
+126,36,low,epsilon x 0.5,429,optimal,False
+126,36,low,epsilon x 0.25,429,optimal,False
+126,36,low,epsilon x 0.1,429,optimal,False
+126,37,low,epsilon 0 above 0.5,0,optimal,False
+126,37,low,epsilon 0 above 0.2,13,optimal,False
+126,37,low,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,37,low,epsilon 0 above 0.05,73,optimal_inaccurate,False
+126,37,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+126,37,low,epsilon x 0.5,429,optimal_inaccurate,False
+126,37,low,epsilon x 0.25,429,optimal_inaccurate,False
+126,37,low,epsilon x 0.1,429,optimal,False
+126,38,low,epsilon 0 above 0.5,0,optimal,False
+126,38,low,epsilon 0 above 0.2,13,optimal_inaccurate,False
+126,38,low,epsilon 0 above 0.1,37,optimal_inaccurate,False
+126,38,low,epsilon 0 above 0.05,73,optimal,False
+126,38,low,epsilon 0 above 0.0,429,optimal,False
+126,38,low,epsilon x 0.5,429,optimal,False
+126,38,low,epsilon x 0.25,429,optimal,False
+126,38,low,epsilon x 0.1,429,optimal_inaccurate,False
+127,12,low,epsilon 0 above 0.5,2,optimal,False
+127,12,low,epsilon 0 above 0.2,11,optimal,False
+127,12,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,12,low,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,12,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,12,low,epsilon x 0.5,429,optimal_inaccurate,False
+127,12,low,epsilon x 0.25,429,optimal,False
+127,12,low,epsilon x 0.1,429,optimal,False
+127,13,high,epsilon 0 above 0.5,2,optimal_inaccurate,False
+127,13,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+127,13,high,epsilon 0 above 0.1,21,optimal,False
+127,13,high,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,13,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+127,13,high,epsilon x 0.25,429,optimal_inaccurate,False
+127,13,high,epsilon x 0.1,429,optimal,False
+127,25,high,epsilon 0 above 0.5,2,optimal,False
+127,25,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+127,25,high,epsilon 0 above 0.1,21,optimal,False
+127,25,high,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,25,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,25,high,epsilon x 0.5,429,optimal_inaccurate,False
+127,25,high,epsilon x 0.25,429,optimal,False
+127,25,high,epsilon x 0.1,429,optimal_inaccurate,False
+127,26,high,epsilon 0 above 0.5,2,optimal_inaccurate,False
+127,26,high,epsilon 0 above 0.2,11,optimal,False
+127,26,high,epsilon 0 above 0.1,21,optimal,False
+127,26,high,epsilon 0 above 0.05,50,optimal,False
+127,26,high,epsilon 0 above 0.0,429,optimal,False
+127,26,high,epsilon x 0.5,429,optimal_inaccurate,False
+127,26,high,epsilon x 0.25,429,optimal_inaccurate,False
+127,26,high,epsilon x 0.1,429,optimal,False
+127,27,low,epsilon 0 above 0.5,2,optimal,False
+127,27,low,epsilon 0 above 0.2,11,optimal_inaccurate,False
+127,27,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,27,low,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,27,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,27,low,epsilon x 0.5,429,optimal_inaccurate,False
+127,27,low,epsilon x 0.25,429,optimal,False
+127,27,low,epsilon x 0.1,429,optimal,False
+127,31,low,epsilon 0 above 0.5,2,optimal,False
+127,31,low,epsilon 0 above 0.2,11,optimal,False
+127,31,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,31,low,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,31,low,epsilon 0 above 0.0,429,optimal,False
+127,31,low,epsilon x 0.5,429,optimal_inaccurate,False
+127,31,low,epsilon x 0.25,429,optimal,False
+127,31,low,epsilon x 0.1,429,optimal,False
+127,31,high,epsilon 0 above 0.5,2,optimal,False
+127,31,high,epsilon 0 above 0.2,11,optimal,False
+127,31,high,epsilon 0 above 0.1,21,optimal,False
+127,31,high,epsilon 0 above 0.05,50,optimal,False
+127,31,high,epsilon 0 above 0.0,429,optimal,False
+127,31,high,epsilon x 0.5,429,optimal,False
+127,31,high,epsilon x 0.25,429,optimal_inaccurate,False
+127,31,high,epsilon x 0.1,429,optimal_inaccurate,False
+127,32,low,epsilon 0 above 0.5,2,optimal,False
+127,32,low,epsilon 0 above 0.2,11,optimal,False
+127,32,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,32,low,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,32,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,32,low,epsilon x 0.5,429,optimal_inaccurate,False
+127,32,low,epsilon x 0.25,429,optimal_inaccurate,False
+127,32,low,epsilon x 0.1,429,optimal,False
+127,32,high,epsilon 0 above 0.5,2,optimal,False
+127,32,high,epsilon 0 above 0.2,11,optimal,False
+127,32,high,epsilon 0 above 0.1,21,optimal,False
+127,32,high,epsilon 0 above 0.05,50,infeasible,True
+127,32,high,epsilon 0 above 0.0,429,infeasible,True
+127,32,high,epsilon x 0.5,429,infeasible,True
+127,32,high,epsilon x 0.25,429,infeasible,True
+127,32,high,epsilon x 0.1,429,infeasible,True
+127,33,low,epsilon 0 above 0.5,2,optimal,False
+127,33,low,epsilon 0 above 0.2,11,optimal,False
+127,33,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,33,low,epsilon 0 above 0.05,50,optimal,False
+127,33,low,epsilon 0 above 0.0,429,optimal,False
+127,33,low,epsilon x 0.5,429,optimal_inaccurate,False
+127,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+127,33,low,epsilon x 0.1,429,optimal_inaccurate,False
+127,33,high,epsilon 0 above 0.5,2,optimal_inaccurate,False
+127,33,high,epsilon 0 above 0.2,11,optimal_inaccurate,False
+127,33,high,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,33,high,epsilon 0 above 0.05,50,optimal_inaccurate,False
+127,33,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,33,high,epsilon x 0.5,429,optimal,False
+127,33,high,epsilon x 0.25,429,optimal,False
+127,33,high,epsilon x 0.1,429,optimal_inaccurate,False
+127,34,high,epsilon 0 above 0.5,2,optimal,False
+127,34,high,epsilon 0 above 0.2,11,infeasible,True
+127,34,high,epsilon 0 above 0.1,21,infeasible,True
+127,34,high,epsilon 0 above 0.05,50,infeasible,True
+127,34,high,epsilon 0 above 0.0,429,infeasible,True
+127,34,high,epsilon x 0.5,429,infeasible,True
+127,34,high,epsilon x 0.25,429,infeasible,True
+127,34,high,epsilon x 0.1,429,infeasible,True
+127,36,low,epsilon 0 above 0.5,2,optimal,False
+127,36,low,epsilon 0 above 0.2,11,optimal,False
+127,36,low,epsilon 0 above 0.1,21,optimal_inaccurate,False
+127,36,low,epsilon 0 above 0.05,50,optimal,False
+127,36,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+127,36,low,epsilon x 0.5,429,optimal,False
+127,36,low,epsilon x 0.25,429,optimal_inaccurate,False
+127,36,low,epsilon x 0.1,429,optimal,False
+127,37,low,epsilon 0 above 0.5,2,optimal_inaccurate,False
+127,37,low,epsilon 0 above 0.2,11,optimal_inaccurate,False
+127,37,low,epsilon 0 above 0.1,21,optimal,False
+127,37,low,epsilon 0 above 0.05,50,optimal,False
+127,37,low,epsilon 0 above 0.0,429,optimal,False
+127,37,low,epsilon x 0.5,429,optimal,False
+127,37,low,epsilon x 0.25,429,optimal_inaccurate,False
+127,37,low,epsilon x 0.1,429,optimal,False
+128,12,low,epsilon 0 above 0.5,13,optimal_inaccurate,False
+128,12,low,epsilon 0 above 0.2,31,optimal,False
+128,12,low,epsilon 0 above 0.1,46,optimal,False
+128,12,low,epsilon 0 above 0.05,53,optimal,False
+128,12,low,epsilon 0 above 0.0,429,infeasible,True
+128,12,low,epsilon x 0.5,429,optimal_inaccurate,False
+128,12,low,epsilon x 0.25,429,optimal,False
+128,12,low,epsilon x 0.1,429,infeasible,True
+128,13,high,epsilon 0 above 0.5,13,optimal,False
+128,13,high,epsilon 0 above 0.2,31,optimal,False
+128,13,high,epsilon 0 above 0.1,46,optimal,False
+128,13,high,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,13,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+128,13,high,epsilon x 0.5,429,optimal,False
+128,13,high,epsilon x 0.25,429,optimal,False
+128,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+128,25,low,epsilon 0 above 0.5,13,infeasible,True
+128,25,low,epsilon 0 above 0.2,31,infeasible,True
+128,25,low,epsilon 0 above 0.1,46,infeasible,True
+128,25,low,epsilon 0 above 0.05,53,infeasible,True
+128,25,low,epsilon 0 above 0.0,429,infeasible,True
+128,25,low,epsilon x 0.5,429,infeasible,True
+128,25,low,epsilon x 0.25,429,infeasible,True
+128,25,low,epsilon x 0.1,429,infeasible,True
+128,25,high,epsilon 0 above 0.5,13,optimal_inaccurate,False
+128,25,high,epsilon 0 above 0.2,31,infeasible,True
+128,25,high,epsilon 0 above 0.1,46,infeasible,True
+128,25,high,epsilon 0 above 0.05,53,infeasible,True
+128,25,high,epsilon 0 above 0.0,429,infeasible,True
+128,25,high,epsilon x 0.5,429,optimal_inaccurate,False
+128,25,high,epsilon x 0.25,429,optimal_inaccurate,False
+128,25,high,epsilon x 0.1,429,optimal_inaccurate,False
+128,26,high,epsilon 0 above 0.5,13,optimal_inaccurate,False
+128,26,high,epsilon 0 above 0.2,31,optimal,False
+128,26,high,epsilon 0 above 0.1,46,optimal,False
+128,26,high,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,26,high,epsilon 0 above 0.0,429,optimal,False
+128,26,high,epsilon x 0.5,429,optimal_inaccurate,False
+128,26,high,epsilon x 0.25,429,optimal,False
+128,26,high,epsilon x 0.1,429,optimal,False
+128,31,low,epsilon 0 above 0.5,13,optimal_inaccurate,False
+128,31,low,epsilon 0 above 0.2,31,optimal,False
+128,31,low,epsilon 0 above 0.1,46,infeasible,True
+128,31,low,epsilon 0 above 0.05,53,infeasible,True
+128,31,low,epsilon 0 above 0.0,429,infeasible,True
+128,31,low,epsilon x 0.5,429,optimal,False
+128,31,low,epsilon x 0.25,429,optimal_inaccurate,False
+128,31,low,epsilon x 0.1,429,optimal,False
+128,31,high,epsilon 0 above 0.5,13,optimal,False
+128,31,high,epsilon 0 above 0.2,31,optimal_inaccurate,False
+128,31,high,epsilon 0 above 0.1,46,optimal,False
+128,31,high,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,31,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+128,31,high,epsilon x 0.5,429,optimal_inaccurate,False
+128,31,high,epsilon x 0.25,429,optimal_inaccurate,False
+128,31,high,epsilon x 0.1,429,optimal,False
+128,32,low,epsilon 0 above 0.5,13,optimal_inaccurate,False
+128,32,low,epsilon 0 above 0.2,31,optimal,False
+128,32,low,epsilon 0 above 0.1,46,optimal,False
+128,32,low,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,32,low,epsilon 0 above 0.0,429,infeasible,True
+128,32,low,epsilon x 0.5,429,optimal_inaccurate,False
+128,32,low,epsilon x 0.25,429,infeasible,True
+128,32,low,epsilon x 0.1,429,infeasible,True
+128,32,high,epsilon 0 above 0.5,13,optimal,False
+128,32,high,epsilon 0 above 0.2,31,optimal_inaccurate,False
+128,32,high,epsilon 0 above 0.1,46,infeasible,True
+128,32,high,epsilon 0 above 0.05,53,infeasible,True
+128,32,high,epsilon 0 above 0.0,429,infeasible,True
+128,32,high,epsilon x 0.5,429,infeasible,True
+128,32,high,epsilon x 0.25,429,infeasible,True
+128,32,high,epsilon x 0.1,429,infeasible,True
+128,33,low,epsilon 0 above 0.5,13,optimal,False
+128,33,low,epsilon 0 above 0.2,31,optimal,False
+128,33,low,epsilon 0 above 0.1,46,optimal_inaccurate,False
+128,33,low,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,33,low,epsilon 0 above 0.0,429,optimal,False
+128,33,low,epsilon x 0.5,429,optimal,False
+128,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+128,33,low,epsilon x 0.1,429,optimal_inaccurate,False
+128,33,high,epsilon 0 above 0.5,13,optimal,False
+128,33,high,epsilon 0 above 0.2,31,optimal,False
+128,33,high,epsilon 0 above 0.1,46,optimal,False
+128,33,high,epsilon 0 above 0.05,53,optimal_inaccurate,False
+128,33,high,epsilon 0 above 0.0,429,optimal,False
+128,33,high,epsilon x 0.5,429,optimal_inaccurate,False
+128,33,high,epsilon x 0.25,429,optimal_inaccurate,False
+128,33,high,epsilon x 0.1,429,optimal_inaccurate,False
+128,36,low,epsilon 0 above 0.5,13,optimal,False
+128,36,low,epsilon 0 above 0.2,31,optimal_inaccurate,False
+128,36,low,epsilon 0 above 0.1,46,optimal,False
+128,36,low,epsilon 0 above 0.05,53,optimal,False
+128,36,low,epsilon 0 above 0.0,429,optimal,False
+128,36,low,epsilon x 0.5,429,optimal,False
+128,36,low,epsilon x 0.25,429,optimal,False
+128,36,low,epsilon x 0.1,429,optimal_inaccurate,False
+129,0,low,epsilon 0 above 0.5,5,optimal,False
+129,0,low,epsilon 0 above 0.2,20,infeasible,True
+129,0,low,epsilon 0 above 0.1,42,infeasible,True
+129,0,low,epsilon 0 above 0.05,87,infeasible,True
+129,0,low,epsilon 0 above 0.0,429,infeasible,True
+129,0,low,epsilon x 0.5,429,infeasible,True
+129,0,low,epsilon x 0.25,429,infeasible,True
+129,0,low,epsilon x 0.1,429,infeasible,True
+129,13,high,epsilon 0 above 0.5,5,optimal,False
+129,13,high,epsilon 0 above 0.2,20,optimal_inaccurate,False
+129,13,high,epsilon 0 above 0.1,42,optimal_inaccurate,False
+129,13,high,epsilon 0 above 0.05,87,optimal,False
+129,13,high,epsilon 0 above 0.0,429,optimal,False
+129,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+129,13,high,epsilon x 0.25,429,optimal,False
+129,13,high,epsilon x 0.1,429,optimal_inaccurate,False
+129,26,high,epsilon 0 above 0.5,5,optimal,False
+129,26,high,epsilon 0 above 0.2,20,optimal_inaccurate,False
+129,26,high,epsilon 0 above 0.1,42,optimal_inaccurate,False
+129,26,high,epsilon 0 above 0.05,87,optimal,False
+129,26,high,epsilon 0 above 0.0,429,optimal,False
+129,26,high,epsilon x 0.5,429,optimal,False
+129,26,high,epsilon x 0.25,429,optimal_inaccurate,False
+129,26,high,epsilon x 0.1,429,optimal,False
+129,27,low,epsilon 0 above 0.5,5,optimal_inaccurate,False
+129,27,low,epsilon 0 above 0.2,20,optimal,False
+129,27,low,epsilon 0 above 0.1,42,optimal_inaccurate,False
+129,27,low,epsilon 0 above 0.05,87,optimal,False
+129,27,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+129,27,low,epsilon x 0.5,429,optimal_inaccurate,False
+129,27,low,epsilon x 0.25,429,optimal_inaccurate,False
+129,27,low,epsilon x 0.1,429,optimal_inaccurate,False
+129,31,high,epsilon 0 above 0.5,5,optimal_inaccurate,False
+129,31,high,epsilon 0 above 0.2,20,optimal,False
+129,31,high,epsilon 0 above 0.1,42,optimal,False
+129,31,high,epsilon 0 above 0.05,87,optimal_inaccurate,False
+129,31,high,epsilon 0 above 0.0,429,optimal,False
+129,31,high,epsilon x 0.5,429,optimal,False
+129,31,high,epsilon x 0.25,429,optimal_inaccurate,False
+129,31,high,epsilon x 0.1,429,optimal,False
+129,32,low,epsilon 0 above 0.5,5,optimal,False
+129,32,low,epsilon 0 above 0.2,20,optimal_inaccurate,False
+129,32,low,epsilon 0 above 0.1,42,optimal,False
+129,32,low,epsilon 0 above 0.05,87,infeasible,True
+129,32,low,epsilon 0 above 0.0,429,infeasible,True
+129,32,low,epsilon x 0.5,429,optimal,False
+129,32,low,epsilon x 0.25,429,infeasible,True
+129,32,low,epsilon x 0.1,429,infeasible,True
+129,32,high,epsilon 0 above 0.5,5,optimal,False
+129,32,high,epsilon 0 above 0.2,20,infeasible,True
+129,32,high,epsilon 0 above 0.1,42,infeasible,True
+129,32,high,epsilon 0 above 0.05,87,infeasible,True
+129,32,high,epsilon 0 above 0.0,429,infeasible,True
+129,32,high,epsilon x 0.5,429,infeasible,True
+129,32,high,epsilon x 0.25,429,infeasible,True
+129,32,high,epsilon x 0.1,429,infeasible,True
+129,33,low,epsilon 0 above 0.5,5,optimal,False
+129,33,low,epsilon 0 above 0.2,20,infeasible,True
+129,33,low,epsilon 0 above 0.1,42,infeasible,True
+129,33,low,epsilon 0 above 0.05,87,infeasible,True
+129,33,low,epsilon 0 above 0.0,429,infeasible,True
+129,33,low,epsilon x 0.5,429,infeasible,True
+129,33,low,epsilon x 0.25,429,infeasible,True
+129,33,low,epsilon x 0.1,429,infeasible,True
+129,33,high,epsilon 0 above 0.5,5,optimal_inaccurate,False
+129,33,high,epsilon 0 above 0.2,20,optimal_inaccurate,False
+129,33,high,epsilon 0 above 0.1,42,infeasible,True
+129,33,high,epsilon 0 above 0.05,87,infeasible,True
+129,33,high,epsilon 0 above 0.0,429,infeasible,True
+129,33,high,epsilon x 0.5,429,optimal,False
+129,33,high,epsilon x 0.25,429,infeasible,True
+129,33,high,epsilon x 0.1,429,infeasible,True
+129,36,low,epsilon 0 above 0.5,5,optimal,False
+129,36,low,epsilon 0 above 0.2,20,optimal,False
+129,36,low,epsilon 0 above 0.1,42,optimal,False
+129,36,low,epsilon 0 above 0.05,87,optimal,False
+129,36,low,epsilon 0 above 0.0,429,optimal,False
+129,36,low,epsilon x 0.5,429,optimal,False
+129,36,low,epsilon x 0.25,429,optimal_inaccurate,False
+129,36,low,epsilon x 0.1,429,optimal_inaccurate,False
+129,37,low,epsilon 0 above 0.5,5,optimal_inaccurate,False
+129,37,low,epsilon 0 above 0.2,20,optimal,False
+129,37,low,epsilon 0 above 0.1,42,optimal,False
+129,37,low,epsilon 0 above 0.05,87,optimal_inaccurate,False
+129,37,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+129,37,low,epsilon x 0.5,429,optimal,False
+129,37,low,epsilon x 0.25,429,optimal,False
+129,37,low,epsilon x 0.1,429,optimal,False
+129,38,low,epsilon 0 above 0.5,5,optimal_inaccurate,False
+129,38,low,epsilon 0 above 0.2,20,optimal,False
+129,38,low,epsilon 0 above 0.1,42,infeasible,True
+129,38,low,epsilon 0 above 0.05,87,infeasible,True
+129,38,low,epsilon 0 above 0.0,429,infeasible,True
+129,38,low,epsilon x 0.5,429,infeasible,True
+129,38,low,epsilon x 0.25,429,infeasible,True
+129,38,low,epsilon x 0.1,429,infeasible,True
+130,0,low,epsilon 0 above 0.5,1,optimal,False
+130,0,low,epsilon 0 above 0.2,10,optimal,False
+130,0,low,epsilon 0 above 0.1,26,optimal,False
+130,0,low,epsilon 0 above 0.05,66,infeasible,True
+130,0,low,epsilon 0 above 0.0,429,infeasible,True
+130,0,low,epsilon x 0.5,429,infeasible,True
+130,0,low,epsilon x 0.25,429,infeasible,True
+130,0,low,epsilon x 0.1,429,infeasible,True
+130,13,high,epsilon 0 above 0.5,1,optimal,False
+130,13,high,epsilon 0 above 0.2,10,optimal_inaccurate,False
+130,13,high,epsilon 0 above 0.1,26,optimal,False
+130,13,high,epsilon 0 above 0.05,66,optimal,False
+130,13,high,epsilon 0 above 0.0,429,optimal,False
+130,13,high,epsilon x 0.5,429,optimal,False
+130,13,high,epsilon x 0.25,429,optimal_inaccurate,False
+130,13,high,epsilon x 0.1,429,optimal,False
+130,25,high,epsilon 0 above 0.5,1,optimal_inaccurate,False
+130,25,high,epsilon 0 above 0.2,10,optimal,False
+130,25,high,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,25,high,epsilon 0 above 0.05,66,optimal_inaccurate,False
+130,25,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+130,25,high,epsilon x 0.5,429,optimal_inaccurate,False
+130,25,high,epsilon x 0.25,429,optimal_inaccurate,False
+130,25,high,epsilon x 0.1,429,optimal,False
+130,26,high,epsilon 0 above 0.5,1,optimal,False
+130,26,high,epsilon 0 above 0.2,10,optimal,False
+130,26,high,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,26,high,epsilon 0 above 0.05,66,optimal_inaccurate,False
+130,26,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+130,26,high,epsilon x 0.5,429,optimal,False
+130,26,high,epsilon x 0.25,429,optimal,False
+130,26,high,epsilon x 0.1,429,optimal_inaccurate,False
+130,27,low,epsilon 0 above 0.5,1,optimal,False
+130,27,low,epsilon 0 above 0.2,10,optimal,False
+130,27,low,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,27,low,epsilon 0 above 0.05,66,optimal_inaccurate,False
+130,27,low,epsilon 0 above 0.0,429,optimal,False
+130,27,low,epsilon x 0.5,429,optimal,False
+130,27,low,epsilon x 0.25,429,optimal_inaccurate,False
+130,27,low,epsilon x 0.1,429,optimal,False
+130,31,low,epsilon 0 above 0.5,1,optimal,False
+130,31,low,epsilon 0 above 0.2,10,optimal,False
+130,31,low,epsilon 0 above 0.1,26,optimal,False
+130,31,low,epsilon 0 above 0.05,66,optimal,False
+130,31,low,epsilon 0 above 0.0,429,optimal,False
+130,31,low,epsilon x 0.5,429,optimal_inaccurate,False
+130,31,low,epsilon x 0.25,429,optimal,False
+130,31,low,epsilon x 0.1,429,optimal_inaccurate,False
+130,31,high,epsilon 0 above 0.5,1,optimal_inaccurate,False
+130,31,high,epsilon 0 above 0.2,10,optimal,False
+130,31,high,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,31,high,epsilon 0 above 0.05,66,optimal_inaccurate,False
+130,31,high,epsilon 0 above 0.0,429,optimal,False
+130,31,high,epsilon x 0.5,429,optimal_inaccurate,False
+130,31,high,epsilon x 0.25,429,optimal,False
+130,31,high,epsilon x 0.1,429,optimal,False
+130,32,low,epsilon 0 above 0.5,1,optimal,False
+130,32,low,epsilon 0 above 0.2,10,optimal,False
+130,32,low,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,32,low,epsilon 0 above 0.05,66,optimal,False
+130,32,low,epsilon 0 above 0.0,429,optimal,False
+130,32,low,epsilon x 0.5,429,optimal_inaccurate,False
+130,32,low,epsilon x 0.25,429,optimal,False
+130,32,low,epsilon x 0.1,429,optimal,False
+130,32,high,epsilon 0 above 0.5,1,optimal_inaccurate,False
+130,32,high,epsilon 0 above 0.2,10,optimal_inaccurate,False
+130,32,high,epsilon 0 above 0.1,26,optimal,False
+130,32,high,epsilon 0 above 0.05,66,infeasible,True
+130,32,high,epsilon 0 above 0.0,429,infeasible,True
+130,32,high,epsilon x 0.5,429,infeasible,True
+130,32,high,epsilon x 0.25,429,infeasible,True
+130,32,high,epsilon x 0.1,429,infeasible,True
+130,33,low,epsilon 0 above 0.5,1,optimal,False
+130,33,low,epsilon 0 above 0.2,10,optimal,False
+130,33,low,epsilon 0 above 0.1,26,optimal,False
+130,33,low,epsilon 0 above 0.05,66,optimal,False
+130,33,low,epsilon 0 above 0.0,429,optimal,False
+130,33,low,epsilon x 0.5,429,optimal_inaccurate,False
+130,33,low,epsilon x 0.25,429,optimal,False
+130,33,low,epsilon x 0.1,429,optimal,False
+130,33,high,epsilon 0 above 0.5,1,optimal,False
+130,33,high,epsilon 0 above 0.2,10,optimal,False
+130,33,high,epsilon 0 above 0.1,26,optimal,False
+130,33,high,epsilon 0 above 0.05,66,optimal,False
+130,33,high,epsilon 0 above 0.0,429,optimal,False
+130,33,high,epsilon x 0.5,429,optimal_inaccurate,False
+130,33,high,epsilon x 0.25,429,optimal,False
+130,33,high,epsilon x 0.1,429,optimal_inaccurate,False
+130,34,high,epsilon 0 above 0.5,1,optimal,False
+130,34,high,epsilon 0 above 0.2,10,infeasible,True
+130,34,high,epsilon 0 above 0.1,26,infeasible,True
+130,34,high,epsilon 0 above 0.05,66,infeasible,True
+130,34,high,epsilon 0 above 0.0,429,infeasible,True
+130,34,high,epsilon x 0.5,429,infeasible,True
+130,34,high,epsilon x 0.25,429,infeasible,True
+130,34,high,epsilon x 0.1,429,infeasible,True
+130,36,low,epsilon 0 above 0.5,1,optimal_inaccurate,False
+130,36,low,epsilon 0 above 0.2,10,optimal_inaccurate,False
+130,36,low,epsilon 0 above 0.1,26,optimal,False
+130,36,low,epsilon 0 above 0.05,66,optimal,False
+130,36,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+130,36,low,epsilon x 0.5,429,optimal_inaccurate,False
+130,36,low,epsilon x 0.25,429,optimal,False
+130,36,low,epsilon x 0.1,429,optimal_inaccurate,False
+130,37,low,epsilon 0 above 0.5,1,optimal,False
+130,37,low,epsilon 0 above 0.2,10,optimal_inaccurate,False
+130,37,low,epsilon 0 above 0.1,26,optimal_inaccurate,False
+130,37,low,epsilon 0 above 0.05,66,optimal,False
+130,37,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+130,37,low,epsilon x 0.5,429,optimal,False
+130,37,low,epsilon x 0.25,429,optimal_inaccurate,False
+130,37,low,epsilon x 0.1,429,optimal,False
+130,38,low,epsilon 0 above 0.5,1,optimal,False
+130,38,low,epsilon 0 above 0.2,10,optimal_inaccurate,False
+130,38,low,epsilon 0 above 0.1,26,optimal,False
+130,38,low,epsilon 0 above 0.05,66,infeasible,True
+130,38,low,epsilon 0 above 0.0,429,infeasible,True
+130,38,low,epsilon x 0.5,429,infeasible,True
+130,38,low,epsilon x 0.25,429,infeasible,True
+130,38,low,epsilon x 0.1,429,infeasible,True

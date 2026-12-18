@@ -1,0 +1,6 @@
+samples from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_cheap/GRI-Mech_3.0/samples.npz: 11441
+fitting points from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_margin/GRI-Mech_3.0/fitting.npz: 80
+GRI-Mech 3.0: 80 known fitting points simulated again: 72 fit, 8 fit within the noise (largest miss 1.000045 u)
+4 pieces from gate_cut_boxes_margin, 4 of them with a new part
+GRI-Mech 3.0, round 0: 2488 new samples in 4 pieces x 429 measurements
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,24 @@
+GRI-Mech 3.0: 72 pieces stay, 1 removed, 36390 samples, 80 fitting points; 642 samples for each quadratic
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/fit_test.py:137: RuntimeWarning: divide by zero encountered in log
+  result[k, position[r["row"]]] = np.log(r["simulated_s"])
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_global_search.py:147: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  program.solve(solver=cp.CLARABEL, **options)
+  piece 116: 429 measurements, 283 new samples, epsilon / u median 0.965 largest 56.66, optimal
+mechanism                             GRI-Mech 3.0
+round                                            0
+ends_open                                        2
+pieces_worked                                    1
+pieces_fitted                                    1
+pieces_staying                                  72
+pieces_removed                                   1
+removed_volume_over_allowed               0.000004
+new_fitting_points                               0
+removed_pieces_with_fitting_points               0
+simulations_so_far                            9202
+seconds                                 257.663407
+parameter_row   0    1    6    12   13   25   26   27   31   32   33   34   35   36   37   38   67
+side                                                                                              
+high           NaN  0.0  0.0  NaN  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  NaN
+low            0.0  0.0  0.0  0.0  NaN  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+The test stops: 1 rounds.

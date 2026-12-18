@@ -1,0 +1,38 @@
+piece 123: 13 of 24 faces fail (82 s)
+piece 124: 15 of 24 faces fail (91 s)
+piece 125: 16 of 22 faces fail (89 s)
+piece 126: 15 of 22 faces fail (145 s)
+piece 127: 14 of 24 faces fail (76 s)
+piece 128: 12 of 24 faces fail (96 s)
+piece 129: 12 of 22 faces fail (167 s)
+piece 130: 15 of 22 faces fail (194 s)
+
+112 faces fail with all measurements and the full epsilon
+                      faces  passed  changed_median
+variant                                            
+epsilon 0 above 0.5     112       2             2.0
+epsilon 0 above 0.2     112      12            13.0
+epsilon 0 above 0.1     112      21            37.0
+epsilon 0 above 0.05    112      29            66.0
+epsilon 0 above 0.0     112      37           429.0
+epsilon x 0.5           112      19           429.0
+epsilon x 0.25          112      25           429.0
+epsilon x 0.1           112      30           429.0
+faces that fail also with epsilon = 0 for all measurements: 75
+measurements to sample for a face that can pass: median 50, largest 429; 429 different measurements in all
+                count   T_low  T_high  p_bar_low  p_bar_high
+source                                                      
+Bhaskaran_1973      8  1077.0  1258.0        2.5         2.5
+Cheng_1984        108  1004.0  1427.0        1.4         2.9
+Cohen_1986         17  1005.0  1583.0        0.3         1.5
+Fujimoto_1967       3  1015.0  1023.0        2.5         2.5
+Herzler_2009       35  1002.0  1456.0        0.9        16.6
+Naumann_2011       89  1002.0  1954.0        0.7        18.1
+Pang_2009           9  1000.0  1118.0        3.0         3.7
+Petersen_1996      62  1189.0  1930.0       33.4        88.2
+Petersen_2003      25  1009.0  1511.0        1.0         1.0
+Schott_1958         6  1086.0  1670.0        0.8         1.8
+Skinner_1965        4  1004.0  1075.0        5.1         5.1
+Slack_1977         12  1004.0  1184.0        2.0         2.0
+Wang_2003          39  1030.0  1331.0        4.1         9.6
+Zhang_2012         12  1012.1  1267.4        5.0        20.0

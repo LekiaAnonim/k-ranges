@@ -1,0 +1,84 @@
+samples from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_cheap_no_margin/GRI-Mech_3.0/samples.npz: 16080
+fitting points from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_cheap_no_margin/GRI-Mech_3.0/fitting.npz: 80
+GRI-Mech 3.0: 80 known fitting points simulated again: 72 fit, 8 fit within the noise (largest miss 1.000045 u)
+4 pieces from gate_cut_boxes_margin, 4 of them with a new part
+mechanism                                GRI-Mech 3.0
+round                                               0
+pieces                                             13
+pieces_tested                                       4
+new_samples                                         0
+cheap_samples                                       0
+cheap_simulations                                   0
+measurements_refit                                  0
+new_quadratics_kept                                 0
+simulations_so_far                              54912
+faces_passed                                       40
+faces_failed                                       48
+face_points_fit                                     0
+face_points_near                                    7
+face_points_do_not_fit                             41
+cuts                                                4
+growths                                             5
+new_part_pieces                                     5
+epsilon_over_u_median                        0.013098
+epsilon_over_u_90                            0.599826
+epsilon_over_u_largest                       4.371903
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                    453.193175
+
+GRI-Mech 3.0, round 1: 1927 new samples in 5 pieces x 429 measurements
+GRI-Mech 3.0, round 1: 0 new samples in 8 halves of cheap cuts (0 simulations)
+mechanism                                GRI-Mech 3.0
+round                                               1
+pieces                                             28
+pieces_tested                                      13
+new_samples                                      1927
+cheap_samples                                       0
+cheap_simulations                                   0
+measurements_refit                                744
+new_quadratics_kept                               619
+simulations_so_far                             924924
+faces_passed                                       60
+faces_failed                                      101
+face_points_fit                                     0
+face_points_near                                    3
+face_points_do_not_fit                             98
+cuts                                               13
+growths                                             2
+new_part_pieces                                     2
+epsilon_over_u_median                        0.012718
+epsilon_over_u_90                            0.539974
+epsilon_over_u_largest                       6.008231
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                   8712.842159
+
+GRI-Mech 3.0, round 2: 780 new samples in 2 pieces x 429 measurements
+GRI-Mech 3.0, round 2: 3827 new samples in 26 halves of cheap cuts (366011 simulations)
+mechanism                                GRI-Mech 3.0
+round                                               2
+pieces                                             52
+pieces_tested                                      28
+new_samples                                       780
+cheap_samples                                    3827
+cheap_simulations                              366011
+measurements_refit                               2160
+new_quadratics_kept                              1432
+simulations_so_far                            1679180
+faces_passed                                       67
+faces_failed                                      125
+face_points_fit                                     0
+face_points_near                                    0
+face_points_do_not_fit                            125
+cuts                                               24
+growths                                             0
+new_part_pieces                                     0
+epsilon_over_u_median                        0.013473
+epsilon_over_u_90                            0.409866
+epsilon_over_u_largest                       6.638798
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                   7408.583667
+
+The test stops: 3 rounds.

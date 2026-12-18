@@ -1,0 +1,571 @@
+job /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_glarborg_laptop.yaml:
+job_file: /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_glarborg_laptop.yaml
+started_utc: '2026-12-17 00:59:13'
+executor: process
+simulation_workers: 8
+steps:
+- '8.2'
+- '9'
+run:
+  from_step: '8.2'
+  to_step: '9'
+  selected_mechanisms:
+  - Glarborg 2018
+  results: results
+  out: minimal_new_walk
+  executor: process
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 3
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  edge_margin: 0.01
+  most_rounds: 12
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+system:
+  name: hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 8, part 2: the walk to the corners (00:59:13 UTC)
+Glarborg 2018: 19 active parameters, 431 measurements in the group
+Glarborg 2018:   parameter 0 low, round 1: step 0.05000 of the width (p_k -0.04617), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 28.9417, largest |miss| / u 0.9995, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 0 low, round 2: step 0.02500 of the width (p_k -0.00572), total excess 0.0149 -> 0.0000 in the linear model, fits; p_k = 28.9259, largest |miss| / u 0.9956, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 0 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0718 -> 0.0187 in the linear model, fits; p_k = 28.9259, largest |miss| / u 0.9954, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 0 low, round 4: step 0.02178 of the width (p_k -0.00160), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 28.9214, largest |miss| / u 0.9951, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 0 low, round 5: no step to test, radius 0.05000
+Glarborg 2018:   parameter 0 low, round 6: no step to test, radius 0.02500
+Glarborg 2018:   parameter 0 low, round 7: step 0.01250 of the width (p_k -0.00167), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9168, largest |miss| / u 0.9977, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 0 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0298 -> 0.0078 in the linear model, fits; p_k = 28.9168, largest |miss| / u 0.9974, radius 0.01250, 87062 simulations
+Glarborg 2018:   parameter 0 low, round 9: no step to test, radius 0.01250
+Glarborg 2018:   parameter 0 low, round 10: step 0.00625 of the width (p_k -0.00124), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9134, largest |miss| / u 0.9989, radius 0.01250, 103871 simulations
+Glarborg 2018:   parameter 0 low, round 11: step 0.01250 of the width (p_k -0.00000), total excess 0.0138 -> 0.0017 in the linear model, fits; p_k = 28.9134, largest |miss| / u 0.9988, radius 0.00625, 120680 simulations
+Glarborg 2018:   parameter 0 low, round 12: step 0.00625 of the width (p_k -0.00062), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9117, largest |miss| / u 0.9988, radius 0.00313, 137489 simulations
+Glarborg 2018:  parameter 0 low corner 28.9117: 12 rounds, 137489 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 0 high, round 1: step 0.05000 of the width (p_k +0.00000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 29.0613, largest |miss| / u 0.9998, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 0 high, round 2: step 0.02500 of the width (p_k +0.00000), total excess 0.0140 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 29.0613, largest |miss| / u 0.9971, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 0 high, round 3: no step to test, radius 0.01250
+Glarborg 2018:   parameter 0 high, round 4: no step to test, radius 0.00625
+Glarborg 2018:   parameter 0 high, round 5: no step to test, radius 0.00313
+Glarborg 2018:   parameter 0 high, round 6: no step to test, radius 0.00156
+Glarborg 2018:  parameter 0 high corner 29.0613: 6 rounds, 38359 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 1 low, round 1: step 0.05000 of the width (p_k -0.03430), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 28.0338, largest |miss| / u 0.9994, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 1 low, round 2: step 0.02500 of the width (p_k -0.01424), total excess 0.0044 -> 0.0000 in the linear model, fits; p_k = 27.9944, largest |miss| / u 0.9962, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 1 low, round 3: step 0.05000 of the width (p_k -0.00058), total excess 0.0595 -> 0.0000 in the linear model, fits; p_k = 27.9928, largest |miss| / u 0.9989, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 1 low, round 4: step 0.02500 of the width (p_k -0.01203), total excess 0.0046 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 27.9606, largest |miss| / u 0.9980, radius 0.01250, 55599 simulations
+Glarborg 2018:   parameter 1 low, round 5: step 0.01250 of the width (p_k -0.00539), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 27.9457, largest |miss| / u 0.9984, radius 0.02500, 72408 simulations
+Glarborg 2018:   parameter 1 low, round 6: step 0.02500 of the width (p_k -0.00000), total excess 0.0312 -> 0.0025 in the linear model, fits; p_k = 27.9457, largest |miss| / u 0.9972, radius 0.01250, 89217 simulations
+Glarborg 2018:   parameter 1 low, round 7: step 0.01250 of the width (p_k -0.00383), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.9351, largest |miss| / u 0.9978, radius 0.02500, 106026 simulations
+Glarborg 2018:   parameter 1 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0310 -> 0.0068 in the linear model, fits; p_k = 27.9351, largest |miss| / u 0.9971, radius 0.01250, 122835 simulations
+Glarborg 2018:   parameter 1 low, round 9: step 0.01250 of the width (p_k -0.00209), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.9293, largest |miss| / u 0.9977, radius 0.02500, 139644 simulations
+Glarborg 2018:   parameter 1 low, round 10: step 0.02500 of the width (p_k -0.00000), total excess 0.0358 -> 0.0114 in the linear model, fits; p_k = 27.9293, largest |miss| / u 0.9987, radius 0.01250, 156453 simulations
+Glarborg 2018:   parameter 1 low, round 11: step 0.01250 of the width (p_k -0.00118), total excess 0.0012 -> 0.0000 in the linear model, fits; p_k = 27.9261, largest |miss| / u 0.9977, radius 0.02500, 173262 simulations
+Glarborg 2018:   parameter 1 low, round 12: step 0.02500 of the width (p_k -0.00000), total excess 0.0392 -> 0.0124 in the linear model, fits; p_k = 27.9261, largest |miss| / u 0.9988, radius 0.01250, 190071 simulations
+Glarborg 2018:  parameter 1 low corner 27.9261: 12 rounds, 190071 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 1 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 28.2637, largest |miss| / u 0.9939, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 1 high, round 2: step 0.07195 of the width (p_k +0.00000), total excess 0.1238 -> 0.0129 in the linear model, fits; p_k = 28.2637, largest |miss| / u 0.9862, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 1 high, round 3: step 0.05000 of the width (p_k +0.01436), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.3034, largest |miss| / u 0.9931, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 1 high, round 4: step 0.02697 of the width (p_k +0.00000), total excess 0.1663 -> 0.1168 in the linear model, fits; p_k = 28.3034, largest |miss| / u 0.9943, radius 0.05000, 50858 simulations
+Glarborg 2018:   parameter 1 high, round 5: step 0.02338 of the width (p_k +0.00000), total excess 0.0084 -> 0.0007 in the linear model, fits; p_k = 28.3034, largest |miss| / u 0.9907, radius 0.02500, 67667 simulations
+Glarborg 2018:   parameter 1 high, round 6: step 0.02249 of the width (p_k +0.00709), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.3230, largest |miss| / u 0.9957, radius 0.05000, 84476 simulations
+Glarborg 2018:   parameter 1 high, round 7: no step to test, radius 0.05000
+Glarborg 2018:   parameter 1 high, round 8: no step to test, radius 0.02500
+Glarborg 2018:   parameter 1 high, round 9: step 0.01250 of the width (p_k +0.00324), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.3319, largest |miss| / u 0.9978, radius 0.02500, 101285 simulations
+Glarborg 2018:   parameter 1 high, round 10: step 0.00408 of the width (p_k +0.00000), total excess 0.0378 -> 0.0303 in the linear model, fits; p_k = 28.3319, largest |miss| / u 0.9978, radius 0.01250, 118094 simulations
+Glarborg 2018:   parameter 1 high, round 11: step 0.00291 of the width (p_k +0.00004), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 28.3321, largest |miss| / u 0.9975, radius 0.00625, 134903 simulations
+Glarborg 2018:   parameter 1 high, round 12: step 0.00625 of the width (p_k +0.00159), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.3365, largest |miss| / u 0.9988, radius 0.01250, 151712 simulations
+Glarborg 2018:  parameter 1 high corner 28.3365: 12 rounds, 151712 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 2 low, round 1: step 0.05000 of the width (p_k -0.00000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 30.8186, largest |miss| / u 0.9976, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 2 low, round 2: step 0.02500 of the width (p_k +0.00000), total excess 0.0028 -> 0.0000 in the linear model, fits; p_k = 30.8186, largest |miss| / u 0.9998, radius 0.01250, 19826 simulations
+Glarborg 2018:   parameter 2 low, round 3: step 0.01250 of the width (p_k +0.00000), total excess 0.0023 -> 0.0000 in the linear model, fits; p_k = 30.8186, largest |miss| / u 0.9985, radius 0.00625, 36635 simulations
+Glarborg 2018:   parameter 2 low, round 4: no step to test, radius 0.00625
+Glarborg 2018:   parameter 2 low, round 5: no step to test, radius 0.00313
+Glarborg 2018:   parameter 2 low, round 6: no step to test, radius 0.00156
+Glarborg 2018:  parameter 2 low corner 30.8186: 6 rounds, 53013 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 2 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 30.9096, largest |miss| / u 0.9996, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 2 high, round 2: step 0.02500 of the width (p_k +0.02500), total excess 0.0046 -> 0.0000 in the linear model, fits; p_k = 30.9558, largest |miss| / u 0.9959, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 2 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0445 -> 0.0000 in the linear model, rejected, 0.83 of the step kept; p_k = 31.0324, largest |miss| / u 1.0000, radius 0.02500, 39221 simulations
+Glarborg 2018:   parameter 2 high, round 4: step 0.02500 of the width (p_k +0.02500), total excess 0.0050 -> 0.0000 in the linear model, rejected, 0.41 of the step kept; p_k = 31.0511, largest |miss| / u 1.0000, radius 0.01250, 58185 simulations
+Glarborg 2018:   parameter 2 high, round 5: step 0.01250 of the width (p_k +0.01250), total excess 0.0025 -> 0.0000 in the linear model, fits; p_k = 31.0742, largest |miss| / u 0.9998, radius 0.02500, 74994 simulations
+Glarborg 2018:   parameter 2 high, round 6: step 0.02500 of the width (p_k +0.02500), total excess 0.0440 -> 0.0000 in the linear model, fits; p_k = 31.1205, largest |miss| / u 0.9958, radius 0.05000, 91803 simulations
+Glarborg 2018:   parameter 2 high, round 7: step 0.05000 of the width (p_k +0.05000), total excess 0.0728 -> 0.0000 in the linear model, rejected, 0.69 of the step kept; p_k = 31.1840, largest |miss| / u 0.9999, radius 0.02500, 111198 simulations
+Glarborg 2018:   parameter 2 high, round 8: step 0.02500 of the width (p_k +0.02500), total excess 0.0081 -> 0.0000 in the linear model, fits; p_k = 31.2302, largest |miss| / u 0.9960, radius 0.05000, 128007 simulations
+Glarborg 2018:   parameter 2 high, round 9: step 0.05000 of the width (p_k +0.01943), total excess 0.0730 -> 0.0000 in the linear model, rejected, 0.52 of the step kept; p_k = 31.2488, largest |miss| / u 0.9996, radius 0.02500, 147402 simulations
+Glarborg 2018:   parameter 2 high, round 10: step 0.02500 of the width (p_k +0.02500), total excess 0.0075 -> 0.0000 in the linear model, fits; p_k = 31.2950, largest |miss| / u 0.9954, radius 0.05000, 164211 simulations
+Glarborg 2018:   parameter 2 high, round 11: step 0.05000 of the width (p_k +0.00000), total excess 0.0793 -> 0.0036 in the linear model, rejected, 0.59 of the step kept; p_k = 31.2950, largest |miss| / u 0.9997, radius 0.02500, 183606 simulations
+Glarborg 2018:   parameter 2 high, round 12: step 0.02500 of the width (p_k +0.02500), total excess 0.0078 -> 0.0000 in the linear model, rejected, 0.91 of the step kept; p_k = 31.3369, largest |miss| / u 1.0000, radius 0.01250, 202570 simulations
+Glarborg 2018:  parameter 2 high corner 31.3369: 12 rounds, 202570 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 3 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 32.6276, largest |miss| / u 0.9906, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 3 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.1399 -> 0.0227 in the linear model, fits; p_k = 32.6276, largest |miss| / u 0.9982, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 3 low, round 3: step 0.05000 of the width (p_k -0.05000), total excess 0.0089 -> 0.0000 in the linear model, fits; p_k = 32.5262, largest |miss| / u 0.9924, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 3 low, round 4: step 0.05519 of the width (p_k -0.00000), total excess 0.1479 -> 0.0962 in the linear model, fits; p_k = 32.5262, largest |miss| / u 0.9925, radius 0.05000, 50858 simulations
+Glarborg 2018:   parameter 3 low, round 5: step 0.05000 of the width (p_k -0.01778), total excess 0.0033 -> 0.0000 in the linear model, fits; p_k = 32.4902, largest |miss| / u 0.9906, radius 0.10000, 67667 simulations
+Glarborg 2018:   parameter 3 low, round 6: no step to test, radius 0.10000
+Glarborg 2018:   parameter 3 low, round 7: step 0.00582 of the width (p_k -0.00000), total excess 0.0024 -> 0.0001 in the linear model, fits; p_k = 32.4902, largest |miss| / u 0.9901, radius 0.02500, 84476 simulations
+Glarborg 2018:   parameter 3 low, round 8: step 0.02500 of the width (p_k -0.02500), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 32.4395, largest |miss| / u 0.9969, radius 0.05000, 101285 simulations
+Glarborg 2018:   parameter 3 low, round 9: step 0.04166 of the width (p_k -0.00000), total excess 0.0723 -> 0.0141 in the linear model, fits; p_k = 32.4395, largest |miss| / u 0.9953, radius 0.02500, 118094 simulations
+Glarborg 2018:   parameter 3 low, round 10: step 0.02500 of the width (p_k -0.02178), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 32.3954, largest |miss| / u 0.9952, radius 0.05000, 134903 simulations
+Glarborg 2018:   parameter 3 low, round 11: step 0.02500 of the width (p_k -0.00000), total excess 0.0797 -> 0.0776 in the linear model, fits; p_k = 32.3954, largest |miss| / u 0.9954, radius 0.02500, 151712 simulations
+Glarborg 2018:   parameter 3 low, round 12: step 0.02500 of the width (p_k -0.00000), total excess 0.0009 -> 0.0001 in the linear model, fits; p_k = 32.3954, largest |miss| / u 0.9952, radius 0.01250, 168521 simulations
+Glarborg 2018:  parameter 3 low corner 32.3954: 12 rounds, 168521 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 3 high, round 1: step 0.05000 of the width (p_k +0.03574), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 32.7991, largest |miss| / u 0.9988, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 3 high, round 2: step 0.02500 of the width (p_k +0.00112), total excess 0.0038 -> 0.0000 in the linear model, fits; p_k = 32.8013, largest |miss| / u 0.9955, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 3 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0332 -> 0.0000 in the linear model, fits; p_k = 32.8013, largest |miss| / u 0.9933, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 3 high, round 4: no step to test, radius 0.02500
+Glarborg 2018:   parameter 3 high, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 3 high, round 6: no step to test, radius 0.00625
+Glarborg 2018:   parameter 3 high, round 7: no step to test, radius 0.00313
+Glarborg 2018:   parameter 3 high, round 8: no step to test, radius 0.00156
+Glarborg 2018:  parameter 3 high corner 32.8013: 8 rounds, 53013 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 4 low, round 1: step 0.04796 of the width (p_k +0.00000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 0.3000, largest |miss| / u 0.9973, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 4 low, round 2: step 0.02500 of the width (p_k +0.00000), total excess 0.0095 -> 0.0000 in the linear model, rejected, 0.84 of the step kept; p_k = 0.3000, largest |miss| / u 0.9996, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 4 low, round 3: step 0.01250 of the width (p_k +0.00000), total excess 0.0021 -> 0.0000 in the linear model, fits; p_k = 0.3000, largest |miss| / u 0.9980, radius 0.00625, 38790 simulations
+Glarborg 2018:   parameter 4 low, round 4: no step to test, radius 0.00625
+Glarborg 2018:   parameter 4 low, round 5: no step to test, radius 0.00313
+Glarborg 2018:   parameter 4 low, round 6: no step to test, radius 0.00156
+Glarborg 2018:  parameter 4 low corner 0.3000: 6 rounds, 55168 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 4 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 0.3194, largest |miss| / u 0.9995, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 4 high, round 2: step 0.02500 of the width (p_k +0.02500), total excess 0.0045 -> 0.0000 in the linear model, fits; p_k = 0.3294, largest |miss| / u 0.9958, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 4 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0478 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 0.3484, largest |miss| / u 0.9998, radius 0.02500, 39221 simulations
+Glarborg 2018:   parameter 4 high, round 4: step 0.02500 of the width (p_k +0.02500), total excess 0.0048 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 0.3581, largest |miss| / u 0.9952, radius 0.01250, 58185 simulations
+Glarborg 2018:   parameter 4 high, round 5: step 0.01250 of the width (p_k +0.01250), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.3631, largest |miss| / u 0.9977, radius 0.02500, 74994 simulations
+Glarborg 2018:   parameter 4 high, round 6: step 0.02500 of the width (p_k +0.02500), total excess 0.0237 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 0.3728, largest |miss| / u 0.9952, radius 0.01250, 93958 simulations
+Glarborg 2018:   parameter 4 high, round 7: step 0.01250 of the width (p_k +0.01250), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.3778, largest |miss| / u 0.9976, radius 0.02500, 110767 simulations
+Glarborg 2018:   parameter 4 high, round 8: step 0.02500 of the width (p_k +0.02500), total excess 0.0304 -> 0.0000 in the linear model, fits; p_k = 0.3878, largest |miss| / u 0.9954, radius 0.05000, 127576 simulations
+Glarborg 2018:   parameter 4 high, round 9: step 0.05000 of the width (p_k +0.05000), total excess 0.0746 -> 0.0000 in the linear model, fits; p_k = 0.4078, largest |miss| / u 0.9922, radius 0.10000, 144385 simulations
+Glarborg 2018:   parameter 4 high, round 10: step 0.05606 of the width (p_k +0.00000), total excess 0.2175 -> 0.0335 in the linear model, fits; p_k = 0.4078, largest |miss| / u 0.9903, radius 0.05000, 161194 simulations
+Glarborg 2018:   parameter 4 high, round 11: step 0.05000 of the width (p_k +0.05000), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 0.4278, largest |miss| / u 0.9959, radius 0.10000, 178003 simulations
+Glarborg 2018:   parameter 4 high, round 12: step 0.06052 of the width (p_k +0.00000), total excess 0.1433 -> 0.0307 in the linear model, fits; p_k = 0.4278, largest |miss| / u 0.9903, radius 0.05000, 194812 simulations
+Glarborg 2018:  parameter 4 high corner 0.4278: 12 rounds, 194812 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 5 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 0.6798, largest |miss| / u 0.9987, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 5 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0037 -> 0.0000 in the linear model, fits; p_k = 0.6698, largest |miss| / u 0.9955, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 5 low, round 3: step 0.05000 of the width (p_k -0.05000), total excess 0.0578 -> 0.0000 in the linear model, fits; p_k = 0.6498, largest |miss| / u 0.9937, radius 0.10000, 36635 simulations
+Glarborg 2018:   parameter 5 low, round 4: step 0.10000 of the width (p_k -0.00001), total excess 0.1464 -> 0.0170 in the linear model, fits; p_k = 0.6498, largest |miss| / u 0.9865, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 5 low, round 5: step 0.05000 of the width (p_k -0.05000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.6298, largest |miss| / u 0.9931, radius 0.10000, 70253 simulations
+Glarborg 2018:   parameter 5 low, round 6: step 0.10000 of the width (p_k -0.00000), total excess 0.1738 -> 0.0258 in the linear model, rejected, 0.66 of the step kept; p_k = 0.6298, largest |miss| / u 0.9999, radius 0.05000, 90079 simulations
+Glarborg 2018:   parameter 5 low, round 7: step 0.05000 of the width (p_k -0.05000), total excess 0.0100 -> 0.0000 in the linear model, fits; p_k = 0.6098, largest |miss| / u 0.9944, radius 0.10000, 106888 simulations
+Glarborg 2018:   parameter 5 low, round 8: step 0.10000 of the width (p_k -0.00000), total excess 0.1476 -> 0.0321 in the linear model, fits; p_k = 0.6098, largest |miss| / u 0.9889, radius 0.05000, 123697 simulations
+Glarborg 2018:   parameter 5 low, round 9: step 0.05000 of the width (p_k -0.05000), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.86 of the step kept; p_k = 0.5926, largest |miss| / u 0.9995, radius 0.02500, 143092 simulations
+Glarborg 2018:   parameter 5 low, round 10: step 0.02500 of the width (p_k -0.02500), total excess 0.0045 -> 0.0000 in the linear model, fits; p_k = 0.5826, largest |miss| / u 0.9973, radius 0.05000, 159901 simulations
+Glarborg 2018:   parameter 5 low, round 11: step 0.05000 of the width (p_k -0.05000), total excess 0.0705 -> 0.0000 in the linear model, fits; p_k = 0.5626, largest |miss| / u 0.9988, radius 0.10000, 176710 simulations
+Glarborg 2018:   parameter 5 low, round 12: step 0.10000 of the width (p_k -0.00000), total excess 0.2665 -> 0.1452 in the linear model, fits; p_k = 0.5626, largest |miss| / u 0.9968, radius 0.05000, 193519 simulations
+Glarborg 2018:  parameter 5 low corner 0.5626: 12 rounds, 193519 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 5 high, round 1: step 0.05000 of the width (p_k +0.00129), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 0.7000, largest |miss| / u 0.9964, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 5 high, round 2: step 0.08050 of the width (p_k +0.00000), total excess 0.1815 -> 0.0047 in the linear model, fits; p_k = 0.7000, largest |miss| / u 0.9983, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 5 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0135 -> 0.0000 in the linear model, rejected, 0.70 of the step kept; p_k = 0.7000, largest |miss| / u 0.9999, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 5 high, round 4: step 0.02500 of the width (p_k +0.00000), total excess 0.0049 -> 0.0000 in the linear model, fits; p_k = 0.7000, largest |miss| / u 0.9951, radius 0.01250, 53444 simulations
+Glarborg 2018:   parameter 5 high, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 5 high, round 6: no step to test, radius 0.00625
+Glarborg 2018:   parameter 5 high, round 7: no step to test, radius 0.00313
+Glarborg 2018:   parameter 5 high, round 8: no step to test, radius 0.00156
+Glarborg 2018:  parameter 5 high corner 0.7000: 8 rounds, 69822 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 6 low, round 1: step 0.05000 of the width (p_k -0.03118), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 35.6605, largest |miss| / u 0.9982, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 6 low, round 2: step 0.02500 of the width (p_k -0.02476), total excess 0.0032 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 35.6235, largest |miss| / u 0.9998, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 6 low, round 3: step 0.01250 of the width (p_k -0.00837), total excess 0.0023 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 35.6110, largest |miss| / u 0.9982, radius 0.00625, 40514 simulations
+Glarborg 2018:   parameter 6 low, round 4: step 0.00625 of the width (p_k -0.00388), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.63 of the step kept; p_k = 35.6071, largest |miss| / u 0.9996, radius 0.00313, 58616 simulations
+Glarborg 2018:   parameter 6 low, round 5: step 0.00313 of the width (p_k -0.00224), total excess 0.0003 -> 0.0000 in the linear model, rejected, 0.50 of the step kept; p_k = 35.6053, largest |miss| / u 0.9999, radius 0.00156, 76287 simulations
+Glarborg 2018:   parameter 6 low, round 6: step 0.00156 of the width (p_k -0.00134), total excess 0.0002 -> 0.0000 in the linear model, rejected, 0.50 of the step kept; p_k = 35.6043, largest |miss| / u 1.0000, radius 0.00078, 93527 simulations
+Glarborg 2018:  parameter 6 low corner 35.6043: 6 rounds, 93527 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 6 high, round 1: step 0.05000 of the width (p_k +0.02301), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 35.7430, largest |miss| / u 0.9975, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 6 high, round 2: step 0.02500 of the width (p_k +0.00780), total excess 0.0056 -> 0.0000 in the linear model, fits; p_k = 35.7554, largest |miss| / u 0.9960, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 6 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0691 -> 0.0085 in the linear model, fits; p_k = 35.7554, largest |miss| / u 0.9947, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 6 high, round 4: step 0.02500 of the width (p_k +0.00314), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 35.7604, largest |miss| / u 0.9962, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 6 high, round 5: step 0.05000 of the width (p_k +0.00000), total excess 0.0588 -> 0.0142 in the linear model, fits; p_k = 35.7604, largest |miss| / u 0.9953, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 6 high, round 6: step 0.02500 of the width (p_k +0.00094), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 35.7619, largest |miss| / u 0.9959, radius 0.01250, 87062 simulations
+Glarborg 2018:   parameter 6 high, round 7: step 0.01250 of the width (p_k +0.00383), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 35.7680, largest |miss| / u 0.9978, radius 0.02500, 103871 simulations
+Glarborg 2018:   parameter 6 high, round 8: step 0.02500 of the width (p_k +0.00000), total excess 0.0256 -> 0.0066 in the linear model, fits; p_k = 35.7680, largest |miss| / u 0.9978, radius 0.01250, 120680 simulations
+Glarborg 2018:   parameter 6 high, round 9: step 0.01250 of the width (p_k +0.00045), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 35.7687, largest |miss| / u 0.9980, radius 0.00625, 137489 simulations
+Glarborg 2018:   parameter 6 high, round 10: step 0.00625 of the width (p_k +0.00200), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 35.7719, largest |miss| / u 0.9992, radius 0.01250, 154298 simulations
+Glarborg 2018:   parameter 6 high, round 11: step 0.01250 of the width (p_k +0.00000), total excess 0.0130 -> 0.0029 in the linear model, fits; p_k = 35.7719, largest |miss| / u 0.9991, radius 0.00625, 171107 simulations
+Glarborg 2018:   parameter 6 high, round 12: step 0.00625 of the width (p_k +0.00031), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 35.7724, largest |miss| / u 0.9989, radius 0.00313, 187916 simulations
+Glarborg 2018:  parameter 6 high corner 35.7724: 12 rounds, 187916 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 7 low, round 1: step 0.05000 of the width (p_k -0.01292), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 34.9133, largest |miss| / u 0.9933, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 7 low, round 2: step 0.04955 of the width (p_k -0.00000), total excess 0.1278 -> 0.0356 in the linear model, fits; p_k = 34.9133, largest |miss| / u 0.9917, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 7 low, round 3: step 0.05000 of the width (p_k -0.00622), total excess 0.0017 -> 0.0000 in the linear model, fits; p_k = 34.9018, largest |miss| / u 0.9902, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 7 low, round 4: no step to test, radius 0.10000
+Glarborg 2018:   parameter 7 low, round 5: step 0.02240 of the width (p_k -0.00002), total excess 0.0008 -> 0.0000 in the linear model, fits; p_k = 34.9018, largest |miss| / u 0.9901, radius 0.02500, 50858 simulations
+Glarborg 2018:   parameter 7 low, round 6: step 0.02500 of the width (p_k -0.00643), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 34.8899, largest |miss| / u 0.9954, radius 0.05000, 67667 simulations
+Glarborg 2018:   parameter 7 low, round 7: step 0.02833 of the width (p_k -0.00000), total excess 0.0647 -> 0.0570 in the linear model, fits; p_k = 34.8899, largest |miss| / u 0.9952, radius 0.02500, 84476 simulations
+Glarborg 2018:   parameter 7 low, round 8: step 0.01433 of the width (p_k -0.00010), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 34.8897, largest |miss| / u 0.9951, radius 0.01250, 101285 simulations
+Glarborg 2018:   parameter 7 low, round 9: step 0.01250 of the width (p_k -0.00324), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 34.8838, largest |miss| / u 0.9976, radius 0.02500, 118094 simulations
+Glarborg 2018:   parameter 7 low, round 10: step 0.01483 of the width (p_k -0.00000), total excess 0.0325 -> 0.0273 in the linear model, fits; p_k = 34.8838, largest |miss| / u 0.9976, radius 0.01250, 134903 simulations
+Glarborg 2018:   parameter 7 low, round 11: step 0.00753 of the width (p_k -0.00007), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 34.8836, largest |miss| / u 0.9976, radius 0.00625, 151712 simulations
+Glarborg 2018:   parameter 7 low, round 12: step 0.00625 of the width (p_k -0.00163), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 34.8806, largest |miss| / u 0.9988, radius 0.01250, 168521 simulations
+Glarborg 2018:  parameter 7 low corner 34.8806: 12 rounds, 168521 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 7 high, round 1: step 0.05000 of the width (p_k +0.02395), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 34.9814, largest |miss| / u 0.9939, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 7 high, round 2: step 0.08785 of the width (p_k +0.00000), total excess 0.2275 -> 0.0150 in the linear model, rejected, 0.66 of the step kept; p_k = 34.9814, largest |miss| / u 0.9998, radius 0.05000, 20257 simulations
+Glarborg 2018:   parameter 7 high, round 3: step 0.05000 of the width (p_k +0.01311), total excess 0.0098 -> 0.0000 in the linear model, fits; p_k = 35.0056, largest |miss| / u 0.9941, radius 0.10000, 37066 simulations
+Glarborg 2018:   parameter 7 high, round 4: step 0.02361 of the width (p_k +0.00000), total excess 0.1883 -> 0.0553 in the linear model, fits; p_k = 35.0056, largest |miss| / u 0.9941, radius 0.05000, 53875 simulations
+Glarborg 2018:   parameter 7 high, round 5: step 0.05000 of the width (p_k +0.00793), total excess 0.0375 -> 0.0000 in the linear model, fits; p_k = 35.0202, largest |miss| / u 0.9932, radius 0.10000, 70684 simulations
+Glarborg 2018:   parameter 7 high, round 6: step 0.02568 of the width (p_k +0.00000), total excess 0.2371 -> 0.1766 in the linear model, fits; p_k = 35.0202, largest |miss| / u 0.9932, radius 0.05000, 87493 simulations
+Glarborg 2018:   parameter 7 high, round 7: step 0.05000 of the width (p_k +0.00509), total excess 0.0049 -> 0.0000 in the linear model, fits; p_k = 35.0296, largest |miss| / u 0.9937, radius 0.10000, 104302 simulations
+Glarborg 2018:   parameter 7 high, round 8: step 0.03294 of the width (p_k +0.00000), total excess 0.1709 -> 0.1353 in the linear model, fits; p_k = 35.0296, largest |miss| / u 0.9941, radius 0.05000, 121111 simulations
+Glarborg 2018:   parameter 7 high, round 9: step 0.05000 of the width (p_k +0.00401), total excess 0.0133 -> 0.0000 in the linear model, fits; p_k = 35.0370, largest |miss| / u 0.9941, radius 0.10000, 137920 simulations
+Glarborg 2018:   parameter 7 high, round 10: step 0.03250 of the width (p_k +0.00000), total excess 0.1904 -> 0.1371 in the linear model, fits; p_k = 35.0370, largest |miss| / u 0.9943, radius 0.05000, 154729 simulations
+Glarborg 2018:   parameter 7 high, round 11: step 0.05000 of the width (p_k +0.00361), total excess 0.0120 -> 0.0000 in the linear model, fits; p_k = 35.0437, largest |miss| / u 0.9947, radius 0.10000, 171538 simulations
+Glarborg 2018:   parameter 7 high, round 12: step 0.03024 of the width (p_k +0.00000), total excess 0.1683 -> 0.1392 in the linear model, fits; p_k = 35.0437, largest |miss| / u 0.9949, radius 0.05000, 188347 simulations
+Glarborg 2018:  parameter 7 high corner 35.0437: 12 rounds, 188347 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 8 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 33.7354, largest |miss| / u 0.9995, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 8 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0045 -> 0.0000 in the linear model, fits; p_k = 33.6780, largest |miss| / u 0.9992, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 8 low, round 3: step 0.05000 of the width (p_k -0.05000), total excess 0.0677 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 33.5651, largest |miss| / u 0.9980, radius 0.02500, 39221 simulations
+Glarborg 2018:   parameter 8 low, round 4: step 0.02500 of the width (p_k -0.02500), total excess 0.0033 -> 0.0000 in the linear model, fits; p_k = 33.5077, largest |miss| / u 0.9960, radius 0.05000, 56030 simulations
+Glarborg 2018:   parameter 8 low, round 5: step 0.05000 of the width (p_k -0.05000), total excess 0.0653 -> 0.0000 in the linear model, rejected, 0.72 of the step kept; p_k = 33.4252, largest |miss| / u 0.9997, radius 0.02500, 75425 simulations
+Glarborg 2018:   parameter 8 low, round 6: step 0.02500 of the width (p_k -0.02500), total excess 0.0047 -> 0.0000 in the linear model, fits; p_k = 33.3678, largest |miss| / u 0.9955, radius 0.05000, 92234 simulations
+Glarborg 2018:   parameter 8 low, round 7: step 0.05000 of the width (p_k -0.04575), total excess 0.0620 -> 0.0000 in the linear model, fits; p_k = 33.2628, largest |miss| / u 0.9934, radius 0.10000, 109043 simulations
+Glarborg 2018:   parameter 8 low, round 8: step 0.10000 of the width (p_k -0.00000), total excess 0.1389 -> 0.0359 in the linear model, rejected, 0.53 of the step kept; p_k = 33.2628, largest |miss| / u 0.9999, radius 0.05000, 128869 simulations
+Glarborg 2018:   parameter 8 low, round 9: step 0.05000 of the width (p_k -0.02234), total excess 0.0138 -> 0.0000 in the linear model, fits; p_k = 33.2115, largest |miss| / u 0.9968, radius 0.10000, 145678 simulations
+Glarborg 2018:   parameter 8 low, round 10: step 0.07632 of the width (p_k +0.00000), total excess 0.2376 -> 0.1043 in the linear model, fits; p_k = 33.2115, largest |miss| / u 0.9947, radius 0.05000, 162487 simulations
+Glarborg 2018:   parameter 8 low, round 11: step 0.05000 of the width (p_k +0.00000), total excess 0.0132 -> 0.0000 in the linear model, fits; p_k = 33.2115, largest |miss| / u 0.9917, radius 0.02500, 179296 simulations
+Glarborg 2018:   parameter 8 low, round 12: no step to test, radius 0.02500
+Glarborg 2018:  parameter 8 low corner 33.2115: 12 rounds, 195674 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 8 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 33.9613, largest |miss| / u 0.9924, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 8 high, round 2: step 0.09664 of the width (p_k +0.00006), total excess 0.3352 -> 0.0058 in the linear model, fits; p_k = 33.9615, largest |miss| / u 0.9863, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 8 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 34.0744, largest |miss| / u 0.9963, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 8 high, round 4: step 0.02500 of the width (p_k +0.02500), total excess 0.0013 -> 0.0000 in the linear model, rejected, 0.91 of the step kept; p_k = 34.1264, largest |miss| / u 0.9985, radius 0.01250, 55599 simulations
+Glarborg 2018:   parameter 8 high, round 5: step 0.01250 of the width (p_k +0.01250), total excess 0.0033 -> 0.0000 in the linear model, rejected, 0.63 of the step kept; p_k = 34.1443, largest |miss| / u 0.9998, radius 0.00625, 74132 simulations
+Glarborg 2018:   parameter 8 high, round 6: step 0.00625 of the width (p_k +0.00625), total excess 0.0014 -> 0.0000 in the linear model, rejected, 0.63 of the step kept; p_k = 34.1533, largest |miss| / u 1.0000, radius 0.00313, 92234 simulations
+Glarborg 2018:   parameter 8 high, round 7: step 0.00313 of the width (p_k +0.00313), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 34.1533, largest |miss| / u 1.0000, radius 0.00156, 109905 simulations
+Glarborg 2018:   parameter 8 high, round 8: step 0.00156 of the width (p_k +0.00156), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 34.1569, largest |miss| / u 0.9997, radius 0.00313, 110336 simulations
+Glarborg 2018:   parameter 8 high, round 9: step 0.00313 of the width (p_k +0.00313), total excess 0.0028 -> 0.0000 in the linear model, fits; p_k = 34.1641, largest |miss| / u 0.9998, radius 0.00625, 127145 simulations
+Glarborg 2018:   parameter 8 high, round 10: step 0.00625 of the width (p_k +0.00625), total excess 0.0117 -> 0.0000 in the linear model, fits; p_k = 34.1784, largest |miss| / u 0.9988, radius 0.01250, 143954 simulations
+Glarborg 2018:   parameter 8 high, round 11: step 0.01250 of the width (p_k +0.01250), total excess 0.0213 -> 0.0000 in the linear model, fits; p_k = 34.2071, largest |miss| / u 0.9976, radius 0.02500, 160763 simulations
+Glarborg 2018:   parameter 8 high, round 12: step 0.02500 of the width (p_k +0.02500), total excess 0.0300 -> 0.0000 in the linear model, fits; p_k = 34.2645, largest |miss| / u 0.9964, radius 0.05000, 177572 simulations
+Glarborg 2018:  parameter 8 high corner 34.2645: 12 rounds, 177572 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 9 low, round 1: step 0.05000 of the width (p_k -0.04028), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.89 of the step kept; p_k = 1.3176, largest |miss| / u 0.9993, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 9 low, round 2: step 0.02500 of the width (p_k -0.01120), total excess 0.0057 -> 0.0000 in the linear model, fits; p_k = 1.3005, largest |miss| / u 0.9974, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 9 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0988 -> 0.0063 in the linear model, fits; p_k = 1.3005, largest |miss| / u 0.9925, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 9 low, round 4: step 0.02500 of the width (p_k -0.00404), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 1.2943, largest |miss| / u 0.9956, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 9 low, round 5: step 0.04390 of the width (p_k -0.00000), total excess 0.0630 -> 0.0349 in the linear model, fits; p_k = 1.2943, largest |miss| / u 0.9957, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 9 low, round 6: step 0.01764 of the width (p_k -0.00057), total excess 0.0014 -> 0.0000 in the linear model, fits; p_k = 1.2934, largest |miss| / u 0.9951, radius 0.01250, 87062 simulations
+Glarborg 2018:   parameter 9 low, round 7: step 0.01088 of the width (p_k -0.00205), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 1.2903, largest |miss| / u 0.9975, radius 0.02500, 103871 simulations
+Glarborg 2018:   parameter 9 low, round 8: no step to test, radius 0.02500
+Glarborg 2018:   parameter 9 low, round 9: no step to test, radius 0.01250
+Glarborg 2018:   parameter 9 low, round 10: step 0.00534 of the width (p_k -0.00103), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 1.2887, largest |miss| / u 0.9988, radius 0.01250, 120680 simulations
+Glarborg 2018:   parameter 9 low, round 11: no step to test, radius 0.01250
+Glarborg 2018:   parameter 9 low, round 12: no step to test, radius 0.00625
+Glarborg 2018:  parameter 9 low corner 1.2887: 12 rounds, 137058 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 9 high, round 1: step 0.05000 of the width (p_k +0.00693), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 1.3826, largest |miss| / u 0.9990, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 9 high, round 2: step 0.02500 of the width (p_k +0.00948), total excess 0.0040 -> 0.0000 in the linear model, rejected, 0.88 of the step kept; p_k = 1.3953, largest |miss| / u 0.9999, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 9 high, round 3: step 0.01250 of the width (p_k +0.00484), total excess 0.0024 -> 0.0000 in the linear model, fits; p_k = 1.4027, largest |miss| / u 0.9989, radius 0.02500, 38790 simulations
+Glarborg 2018:   parameter 9 high, round 4: step 0.02500 of the width (p_k +0.00000), total excess 0.0354 -> 0.0186 in the linear model, rejected, 0.50 of the step kept; p_k = 1.4027, largest |miss| / u 0.9999, radius 0.01250, 57754 simulations
+Glarborg 2018:   parameter 9 high, round 5: step 0.01250 of the width (p_k +0.00018), total excess 0.0041 -> 0.0000 in the linear model, rejected, 0.44 of the step kept; p_k = 1.4028, largest |miss| / u 0.9999, radius 0.00625, 76287 simulations
+Glarborg 2018:   parameter 9 high, round 6: step 0.00625 of the width (p_k +0.00166), total excess 0.0012 -> 0.0000 in the linear model, rejected, 0.25 of the step kept; p_k = 1.4034, largest |miss| / u 1.0000, radius 0.00313, 94389 simulations
+Glarborg 2018:   parameter 9 high, round 7: step 0.00313 of the width (p_k +0.00196), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.25 of the step kept; p_k = 1.4042, largest |miss| / u 1.0000, radius 0.00156, 112060 simulations
+Glarborg 2018:   parameter 9 high, round 8: step 0.00156 of the width (p_k +0.00156), total excess 0.0003 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 1.4042, largest |miss| / u 1.0000, radius 0.00078, 129300 simulations
+Glarborg 2018:  parameter 9 high corner 1.4042: 8 rounds, 129300 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 10 low, round 1: step 0.05000 of the width (p_k -0.01755), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 3.3860, largest |miss| / u 0.9972, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 10 low, round 2: step 0.02500 of the width (p_k -0.00398), total excess 0.0081 -> 0.0000 in the linear model, fits; p_k = 3.3804, largest |miss| / u 0.9970, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 10 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0513 -> 0.0044 in the linear model, fits; p_k = 3.3804, largest |miss| / u 0.9969, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 10 low, round 4: step 0.02500 of the width (p_k -0.00177), total excess 0.0019 -> 0.0000 in the linear model, fits; p_k = 3.3779, largest |miss| / u 0.9969, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 10 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.0722 -> 0.0309 in the linear model, rejected, 0.45 of the step kept; p_k = 3.3779, largest |miss| / u 0.9998, radius 0.02500, 72839 simulations
+Glarborg 2018:   parameter 10 low, round 6: step 0.02500 of the width (p_k -0.00020), total excess 0.0067 -> 0.0000 in the linear model, fits; p_k = 3.3776, largest |miss| / u 0.9958, radius 0.01250, 89648 simulations
+Glarborg 2018:   parameter 10 low, round 7: step 0.01250 of the width (p_k -0.00166), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.3753, largest |miss| / u 0.9975, radius 0.02500, 106457 simulations
+Glarborg 2018:   parameter 10 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0337 -> 0.0165 in the linear model, rejected, 0.72 of the step kept; p_k = 3.3753, largest |miss| / u 0.9999, radius 0.01250, 125421 simulations
+Glarborg 2018:   parameter 10 low, round 9: step 0.01250 of the width (p_k -0.00010), total excess 0.0024 -> 0.0000 in the linear model, fits; p_k = 3.3751, largest |miss| / u 0.9981, radius 0.00625, 142230 simulations
+Glarborg 2018:   parameter 10 low, round 10: no step to test, radius 0.00625
+Glarborg 2018:   parameter 10 low, round 11: step 0.00313 of the width (p_k -0.00116), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.3735, largest |miss| / u 0.9994, radius 0.00625, 159039 simulations
+Glarborg 2018:   parameter 10 low, round 12: step 0.00625 of the width (p_k -0.00000), total excess 0.0064 -> 0.0016 in the linear model, fits; p_k = 3.3735, largest |miss| / u 0.9994, radius 0.00313, 175848 simulations
+Glarborg 2018:  parameter 10 low corner 3.3735: 12 rounds, 175848 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 10 high, round 1: step 0.05000 of the width (p_k +0.00938), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 3.4230, largest |miss| / u 0.9969, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 10 high, round 2: step 0.08789 of the width (p_k +0.00000), total excess 0.1589 -> 0.0806 in the linear model, fits; p_k = 3.4230, largest |miss| / u 0.9952, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 10 high, round 3: step 0.03234 of the width (p_k +0.00132), total excess 0.0084 -> 0.0000 in the linear model, fits; p_k = 3.4249, largest |miss| / u 0.9914, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 10 high, round 4: no step to test, radius 0.10000
+Glarborg 2018:   parameter 10 high, round 5: step 0.00103 of the width (p_k +0.00001), total excess 0.0030 -> 0.0000 in the linear model, fits; p_k = 3.4249, largest |miss| / u 0.9900, radius 0.02500, 50858 simulations
+Glarborg 2018:   parameter 10 high, round 6: step 0.02500 of the width (p_k +0.00000), total excess 0.0837 -> 0.0429 in the linear model, fits; p_k = 3.4249, largest |miss| / u 0.9953, radius 0.01250, 67667 simulations
+Glarborg 2018:   parameter 10 high, round 7: step 0.01250 of the width (p_k +0.00543), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.4326, largest |miss| / u 0.9987, radius 0.02500, 84476 simulations
+Glarborg 2018:   parameter 10 high, round 8: step 0.01968 of the width (p_k +0.00000), total excess 0.0371 -> 0.0027 in the linear model, fits; p_k = 3.4326, largest |miss| / u 0.9975, radius 0.01250, 101285 simulations
+Glarborg 2018:   parameter 10 high, round 9: step 0.01250 of the width (p_k +0.00165), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.4349, largest |miss| / u 0.9980, radius 0.02500, 118094 simulations
+Glarborg 2018:   parameter 10 high, round 10: step 0.01312 of the width (p_k +0.00000), total excess 0.0374 -> 0.0341 in the linear model, fits; p_k = 3.4349, largest |miss| / u 0.9980, radius 0.01250, 134903 simulations
+Glarborg 2018:   parameter 10 high, round 11: step 0.00134 of the width (p_k +0.00003), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 3.4350, largest |miss| / u 0.9975, radius 0.00625, 151712 simulations
+Glarborg 2018:   parameter 10 high, round 12: step 0.00625 of the width (p_k +0.00101), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.4364, largest |miss| / u 0.9989, radius 0.01250, 168521 simulations
+Glarborg 2018:  parameter 10 high corner 3.4364: 12 rounds, 168521 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 11 low, round 1: step 0.05000 of the width (p_k -0.00667), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.91 of the step kept; p_k = 0.6039, largest |miss| / u 0.9986, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 11 low, round 2: step 0.02500 of the width (p_k -0.00320), total excess 0.0061 -> 0.0000 in the linear model, fits; p_k = 0.5994, largest |miss| / u 0.9967, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 11 low, round 3: step 0.01557 of the width (p_k -0.00000), total excess 0.0795 -> 0.0621 in the linear model, fits; p_k = 0.5994, largest |miss| / u 0.9954, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 11 low, round 4: step 0.01601 of the width (p_k -0.00005), total excess 0.0009 -> 0.0000 in the linear model, fits; p_k = 0.5994, largest |miss| / u 0.9951, radius 0.01250, 53444 simulations
+Glarborg 2018:   parameter 11 low, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 11 low, round 6: step 0.00625 of the width (p_k -0.00128), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.5976, largest |miss| / u 0.9993, radius 0.01250, 70253 simulations
+Glarborg 2018:   parameter 11 low, round 7: step 0.01205 of the width (p_k -0.00000), total excess 0.0146 -> 0.0052 in the linear model, fits; p_k = 0.5976, largest |miss| / u 0.9988, radius 0.00625, 87062 simulations
+Glarborg 2018:   parameter 11 low, round 8: step 0.00501 of the width (p_k -0.00020), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.5973, largest |miss| / u 0.9988, radius 0.00313, 103871 simulations
+Glarborg 2018:   parameter 11 low, round 9: no step to test, radius 0.00313
+Glarborg 2018:   parameter 11 low, round 10: no step to test, radius 0.00156
+Glarborg 2018:  parameter 11 low corner 0.5973: 10 rounds, 120249 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 11 high, round 1: step 0.05000 of the width (p_k +0.02758), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 0.6493, largest |miss| / u 0.9969, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 11 high, round 2: step 0.02500 of the width (p_k +0.00359), total excess 0.0081 -> 0.0000 in the linear model, fits; p_k = 0.6543, largest |miss| / u 0.9992, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 11 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.1196 -> 0.0258 in the linear model, rejected, 0.98 of the step kept; p_k = 0.6543, largest |miss| / u 0.9999, radius 0.02500, 39221 simulations
+Glarborg 2018:   parameter 11 high, round 4: step 0.02500 of the width (p_k +0.00179), total excess 0.0066 -> 0.0000 in the linear model, fits; p_k = 0.6568, largest |miss| / u 0.9977, radius 0.05000, 56030 simulations
+Glarborg 2018:   parameter 11 high, round 5: step 0.05000 of the width (p_k +0.00000), total excess 0.0834 -> 0.0327 in the linear model, fits; p_k = 0.6568, largest |miss| / u 0.9960, radius 0.02500, 72839 simulations
+Glarborg 2018:   parameter 11 high, round 6: step 0.02500 of the width (p_k +0.00076), total excess 0.0020 -> 0.0000 in the linear model, fits; p_k = 0.6578, largest |miss| / u 0.9998, radius 0.01250, 89648 simulations
+Glarborg 2018:   parameter 11 high, round 7: step 0.01250 of the width (p_k +0.00140), total excess 0.0023 -> 0.0000 in the linear model, rejected, 0.44 of the step kept; p_k = 0.6587, largest |miss| / u 1.0000, radius 0.00625, 108181 simulations
+Glarborg 2018:   parameter 11 high, round 8: step 0.00625 of the width (p_k +0.00103), total excess 0.0012 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 0.6587, largest |miss| / u 1.0000, radius 0.00313, 126283 simulations
+Glarborg 2018:   parameter 11 high, round 9: step 0.00313 of the width (p_k +0.00092), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 0.6587, largest |miss| / u 1.0000, radius 0.00156, 127576 simulations
+Glarborg 2018:   parameter 11 high, round 10: step 0.00156 of the width (p_k +0.00075), total excess 0.0003 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 0.6587, largest |miss| / u 1.0000, radius 0.00078, 128438 simulations
+Glarborg 2018:  parameter 11 high corner 0.6587: 10 rounds, 128438 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 12 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = -0.0448, largest |miss| / u 0.9960, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 12 low, round 2: step 0.06925 of the width (p_k -0.00000), total excess 0.3104 -> 0.0086 in the linear model, fits; p_k = -0.0448, largest |miss| / u 0.9955, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 12 low, round 3: step 0.05000 of the width (p_k -0.02961), total excess 0.0077 -> 0.0000 in the linear model, fits; p_k = -0.0870, largest |miss| / u 0.9930, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 12 low, round 4: no step to test, radius 0.10000
+Glarborg 2018:   parameter 12 low, round 5: step 0.00824 of the width (p_k -0.00144), total excess 0.0045 -> 0.0000 in the linear model, fits; p_k = -0.0891, largest |miss| / u 0.9901, radius 0.10000, 50858 simulations
+Glarborg 2018:   parameter 12 low, round 6: no step to test, radius 0.10000
+Glarborg 2018:   parameter 12 low, round 7: no step to test, radius 0.05000
+Glarborg 2018:   parameter 12 low, round 8: step 0.02500 of the width (p_k -0.01266), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = -0.1071, largest |miss| / u 0.9953, radius 0.05000, 67667 simulations
+Glarborg 2018:   parameter 12 low, round 9: step 0.01285 of the width (p_k -0.00000), total excess 0.0699 -> 0.0510 in the linear model, fits; p_k = -0.1071, largest |miss| / u 0.9955, radius 0.02500, 84476 simulations
+Glarborg 2018:   parameter 12 low, round 10: step 0.02500 of the width (p_k -0.00315), total excess 0.0008 -> 0.0000 in the linear model, fits; p_k = -0.1116, largest |miss| / u 0.9956, radius 0.05000, 101285 simulations
+Glarborg 2018:   parameter 12 low, round 11: no step to test, radius 0.05000
+Glarborg 2018:   parameter 12 low, round 12: step 0.00795 of the width (p_k -0.00082), total excess 0.0019 -> 0.0000 in the linear model, fits; p_k = -0.1128, largest |miss| / u 0.9951, radius 0.01250, 118094 simulations
+Glarborg 2018:  parameter 12 low corner -0.1128: 12 rounds, 118094 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 12 high, round 1: step 0.05000 of the width (p_k +0.03661), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 0.0788, largest |miss| / u 0.9995, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 12 high, round 2: step 0.05411 of the width (p_k +0.00000), total excess 0.1704 -> 0.1161 in the linear model, rejected, 0.37 of the step kept; p_k = 0.0788, largest |miss| / u 1.0000, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 12 high, round 3: step 0.02735 of the width (p_k +0.00101), total excess 0.0141 -> 0.0000 in the linear model, fits; p_k = 0.0802, largest |miss| / u 0.9902, radius 0.10000, 36635 simulations
+Glarborg 2018:   parameter 12 high, round 4: no step to test, radius 0.10000
+Glarborg 2018:   parameter 12 high, round 5: no step to test, radius 0.05000
+Glarborg 2018:   parameter 12 high, round 6: step 0.02500 of the width (p_k +0.00928), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.0935, largest |miss| / u 0.9964, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 12 high, round 7: step 0.02394 of the width (p_k +0.00000), total excess 0.0677 -> 0.0536 in the linear model, fits; p_k = 0.0935, largest |miss| / u 0.9954, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 12 high, round 8: step 0.01432 of the width (p_k +0.00066), total excess 0.0012 -> 0.0000 in the linear model, fits; p_k = 0.0944, largest |miss| / u 0.9952, radius 0.01250, 87062 simulations
+Glarborg 2018:   parameter 12 high, round 9: step 0.01250 of the width (p_k +0.00420), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.1004, largest |miss| / u 0.9976, radius 0.02500, 103871 simulations
+Glarborg 2018:   parameter 12 high, round 10: step 0.01250 of the width (p_k +0.00000), total excess 0.0334 -> 0.0236 in the linear model, fits; p_k = 0.1004, largest |miss| / u 0.9978, radius 0.01250, 120680 simulations
+Glarborg 2018:   parameter 12 high, round 11: step 0.01250 of the width (p_k +0.00039), total excess 0.0011 -> 0.0000 in the linear model, fits; p_k = 0.1010, largest |miss| / u 0.9977, radius 0.00625, 137489 simulations
+Glarborg 2018:   parameter 12 high, round 12: step 0.00625 of the width (p_k +0.00180), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.1035, largest |miss| / u 0.9988, radius 0.01250, 154298 simulations
+Glarborg 2018:  parameter 12 high corner 0.1035: 12 rounds, 154298 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 13 low, round 1: step 0.05000 of the width (p_k -0.01530), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 24.7877, largest |miss| / u 0.9928, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 13 low, round 2: step 0.08303 of the width (p_k -0.00649), total excess 0.1572 -> 0.0045 in the linear model, rejected, 0.77 of the step kept; p_k = 24.7804, largest |miss| / u 1.0000, radius 0.05000, 20257 simulations
+Glarborg 2018:   parameter 13 low, round 3: step 0.05000 of the width (p_k -0.01246), total excess 0.0101 -> 0.0000 in the linear model, fits; p_k = 24.7623, largest |miss| / u 0.9950, radius 0.10000, 37066 simulations
+Glarborg 2018:   parameter 13 low, round 4: step 0.04652 of the width (p_k -0.00000), total excess 0.1482 -> 0.0580 in the linear model, fits; p_k = 24.7623, largest |miss| / u 0.9907, radius 0.05000, 53875 simulations
+Glarborg 2018:   parameter 13 low, round 5: step 0.04441 of the width (p_k -0.00270), total excess 0.0007 -> 0.0000 in the linear model, rejected, 0.77 of the step kept; p_k = 24.7593, largest |miss| / u 0.9987, radius 0.02500, 73270 simulations
+Glarborg 2018:   parameter 13 low, round 6: step 0.02500 of the width (p_k -0.00456), total excess 0.0094 -> 0.0000 in the linear model, rejected, 0.59 of the step kept; p_k = 24.7554, largest |miss| / u 1.0000, radius 0.01250, 92234 simulations
+Glarborg 2018:   parameter 13 low, round 7: step 0.01250 of the width (p_k -0.00362), total excess 0.0041 -> 0.0000 in the linear model, rejected, 0.56 of the step kept; p_k = 24.7524, largest |miss| / u 0.9999, radius 0.00625, 110767 simulations
+Glarborg 2018:   parameter 13 low, round 8: step 0.00625 of the width (p_k -0.00246), total excess 0.0013 -> 0.0000 in the linear model, rejected, 0.25 of the step kept; p_k = 24.7515, largest |miss| / u 1.0000, radius 0.00313, 128869 simulations
+Glarborg 2018:   parameter 13 low, round 9: step 0.00313 of the width (p_k -0.00223), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 24.7483, largest |miss| / u 1.0000, radius 0.00625, 145678 simulations
+Glarborg 2018:   parameter 13 low, round 10: step 0.00625 of the width (p_k -0.00000), total excess 0.0090 -> 0.0016 in the linear model, fits; p_k = 24.7483, largest |miss| / u 0.9994, radius 0.00313, 162487 simulations
+Glarborg 2018:   parameter 13 low, round 11: no step to test, radius 0.00313
+Glarborg 2018:   parameter 13 low, round 12: no step to test, radius 0.00156
+Glarborg 2018:  parameter 13 low corner 24.7483: 12 rounds, 178865 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 13 high, round 1: step 0.05000 of the width (p_k +0.00298), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 24.8140, largest |miss| / u 0.9986, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 13 high, round 2: step 0.02500 of the width (p_k +0.00737), total excess 0.0036 -> 0.0000 in the linear model, fits; p_k = 24.8247, largest |miss| / u 0.9978, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 13 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0721 -> 0.0197 in the linear model, fits; p_k = 24.8247, largest |miss| / u 0.9955, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 13 high, round 4: step 0.02500 of the width (p_k +0.00018), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 24.8249, largest |miss| / u 0.9964, radius 0.01250, 53444 simulations
+Glarborg 2018:   parameter 13 high, round 5: step 0.01250 of the width (p_k +0.00364), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8302, largest |miss| / u 0.9980, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 13 high, round 6: step 0.01368 of the width (p_k +0.00000), total excess 0.0316 -> 0.0069 in the linear model, fits; p_k = 24.8302, largest |miss| / u 0.9974, radius 0.01250, 87062 simulations
+Glarborg 2018:   parameter 13 high, round 7: no step to test, radius 0.01250
+Glarborg 2018:   parameter 13 high, round 8: step 0.00625 of the width (p_k +0.00201), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8331, largest |miss| / u 0.9989, radius 0.01250, 103871 simulations
+Glarborg 2018:   parameter 13 high, round 9: step 0.00975 of the width (p_k +0.00000), total excess 0.0153 -> 0.0031 in the linear model, fits; p_k = 24.8331, largest |miss| / u 0.9987, radius 0.00625, 120680 simulations
+Glarborg 2018:   parameter 13 high, round 10: no step to test, radius 0.00625
+Glarborg 2018:   parameter 13 high, round 11: step 0.00313 of the width (p_k +0.00102), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8346, largest |miss| / u 0.9996, radius 0.00625, 137489 simulations
+Glarborg 2018:   parameter 13 high, round 12: step 0.00483 of the width (p_k +0.00000), total excess 0.0073 -> 0.0013 in the linear model, fits; p_k = 24.8346, largest |miss| / u 0.9994, radius 0.00313, 154298 simulations
+Glarborg 2018:  parameter 13 high corner 24.8346: 12 rounds, 154298 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 14 low, round 1: step 0.05000 of the width (p_k -0.00784), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 27.1439, largest |miss| / u 0.9925, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 14 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.1340 -> 0.0081 in the linear model, fits; p_k = 27.1439, largest |miss| / u 0.9886, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 14 low, round 3: step 0.05000 of the width (p_k -0.00411), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.1378, largest |miss| / u 0.9975, radius 0.10000, 34049 simulations
+Glarborg 2018:   parameter 14 low, round 4: step 0.10000 of the width (p_k -0.00000), total excess 0.1507 -> 0.0400 in the linear model, fits; p_k = 27.1378, largest |miss| / u 0.9901, radius 0.05000, 50858 simulations
+Glarborg 2018:   parameter 14 low, round 5: step 0.03274 of the width (p_k -0.00037), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 27.1373, largest |miss| / u 0.9903, radius 0.02500, 67667 simulations
+Glarborg 2018:   parameter 14 low, round 6: step 0.02500 of the width (p_k -0.00366), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.1319, largest |miss| / u 0.9953, radius 0.05000, 84476 simulations
+Glarborg 2018:   parameter 14 low, round 7: step 0.05000 of the width (p_k -0.00000), total excess 0.0603 -> 0.0453 in the linear model, fits; p_k = 27.1319, largest |miss| / u 0.9951, radius 0.02500, 101285 simulations
+Glarborg 2018:   parameter 14 low, round 8: step 0.02500 of the width (p_k -0.00005), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 27.1318, largest |miss| / u 0.9954, radius 0.01250, 118094 simulations
+Glarborg 2018:   parameter 14 low, round 9: step 0.01250 of the width (p_k -0.00146), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.1297, largest |miss| / u 0.9975, radius 0.02500, 134903 simulations
+Glarborg 2018:   parameter 14 low, round 10: step 0.02500 of the width (p_k -0.00000), total excess 0.0299 -> 0.0233 in the linear model, fits; p_k = 27.1297, largest |miss| / u 0.9975, radius 0.01250, 151712 simulations
+Glarborg 2018:   parameter 14 low, round 11: step 0.01250 of the width (p_k -0.00008), total excess 0.0001 -> 0.0000 in the linear model, fits; p_k = 27.1295, largest |miss| / u 0.9977, radius 0.00625, 168521 simulations
+Glarborg 2018:   parameter 14 low, round 12: no step to test, radius 0.00625
+Glarborg 2018:  parameter 14 low corner 27.1295: 12 rounds, 184899 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 14 high, round 1: step 0.05000 of the width (p_k +0.00051), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 27.1562, largest |miss| / u 0.9922, radius 0.02500, 431 simulations
+Glarborg 2018:   parameter 14 high, round 2: step 0.02500 of the width (p_k +0.00491), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 27.1632, largest |miss| / u 0.9953, radius 0.01250, 19395 simulations
+Glarborg 2018:   parameter 14 high, round 3: step 0.01250 of the width (p_k +0.00127), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.1651, largest |miss| / u 0.9979, radius 0.02500, 36204 simulations
+Glarborg 2018:   parameter 14 high, round 4: step 0.02500 of the width (p_k +0.00000), total excess 0.0326 -> 0.0041 in the linear model, fits; p_k = 27.1651, largest |miss| / u 0.9975, radius 0.01250, 53013 simulations
+Glarborg 2018:   parameter 14 high, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 14 high, round 6: no step to test, radius 0.00625
+Glarborg 2018:   parameter 14 high, round 7: no step to test, radius 0.00313
+Glarborg 2018:   parameter 14 high, round 8: no step to test, radius 0.00156
+Glarborg 2018:  parameter 14 high corner 27.1651: 8 rounds, 69391 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 15 low, round 1: step 0.05000 of the width (p_k -0.00330), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 28.5032, largest |miss| / u 0.9910, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 15 low, round 2: step 0.08574 of the width (p_k +0.00000), total excess 0.1268 -> 0.0043 in the linear model, rejected, 0.98 of the step kept; p_k = 28.5032, largest |miss| / u 0.9992, radius 0.05000, 20257 simulations
+Glarborg 2018:   parameter 15 low, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0127 -> 0.0000 in the linear model, fits; p_k = 28.5032, largest |miss| / u 0.9935, radius 0.02500, 37066 simulations
+Glarborg 2018:   parameter 15 low, round 4: no step to test, radius 0.02500
+Glarborg 2018:   parameter 15 low, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 15 low, round 6: no step to test, radius 0.00625
+Glarborg 2018:   parameter 15 low, round 7: no step to test, radius 0.00313
+Glarborg 2018:   parameter 15 low, round 8: no step to test, radius 0.00156
+Glarborg 2018:  parameter 15 low corner 28.5032: 8 rounds, 53444 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 15 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 28.5784, largest |miss| / u 0.9994, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 15 high, round 2: step 0.02500 of the width (p_k +0.01215), total excess 0.0044 -> 0.0000 in the linear model, rejected, 0.91 of the step kept; p_k = 28.5944, largest |miss| / u 0.9957, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 15 high, round 3: step 0.01250 of the width (p_k +0.00393), total excess 0.0015 -> 0.0000 in the linear model, fits; p_k = 28.6001, largest |miss| / u 0.9982, radius 0.02500, 38790 simulations
+Glarborg 2018:   parameter 15 high, round 4: step 0.02500 of the width (p_k +0.00000), total excess 0.0451 -> 0.0066 in the linear model, fits; p_k = 28.6001, largest |miss| / u 0.9978, radius 0.01250, 55599 simulations
+Glarborg 2018:   parameter 15 high, round 5: step 0.01250 of the width (p_k +0.00040), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 28.6007, largest |miss| / u 0.9979, radius 0.00625, 72408 simulations
+Glarborg 2018:   parameter 15 high, round 6: step 0.00625 of the width (p_k +0.00124), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.6025, largest |miss| / u 0.9990, radius 0.01250, 89217 simulations
+Glarborg 2018:   parameter 15 high, round 7: step 0.01250 of the width (p_k +0.00000), total excess 0.0168 -> 0.0080 in the linear model, fits; p_k = 28.6025, largest |miss| / u 0.9989, radius 0.00625, 106026 simulations
+Glarborg 2018:   parameter 15 high, round 8: step 0.00625 of the width (p_k +0.00005), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 28.6026, largest |miss| / u 0.9988, radius 0.00313, 122835 simulations
+Glarborg 2018:   parameter 15 high, round 9: no step to test, radius 0.00313
+Glarborg 2018:   parameter 15 high, round 10: no step to test, radius 0.00156
+Glarborg 2018:  parameter 15 high corner 28.6026: 10 rounds, 139213 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 16 low, round 1: step 0.05000 of the width (p_k -0.00000), total excess 0.0547 -> 0.0087 in the linear model, fits; p_k = 26.5647, largest |miss| / u 0.9986, radius 0.02500, 431 simulations
+Glarborg 2018:   parameter 16 low, round 2: step 0.02500 of the width (p_k -0.00191), total excess 0.0036 -> 0.0000 in the linear model, fits; p_k = 26.5610, largest |miss| / u 0.9956, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 16 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0630 -> 0.0144 in the linear model, fits; p_k = 26.5610, largest |miss| / u 0.9953, radius 0.02500, 34049 simulations
+Glarborg 2018:   parameter 16 low, round 4: step 0.02500 of the width (p_k -0.00106), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 26.5590, largest |miss| / u 0.9963, radius 0.05000, 50858 simulations
+Glarborg 2018:   parameter 16 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.0595 -> 0.0151 in the linear model, rejected, 0.84 of the step kept; p_k = 26.5590, largest |miss| / u 0.9999, radius 0.02500, 70253 simulations
+Glarborg 2018:   parameter 16 low, round 6: step 0.02500 of the width (p_k -0.00118), total excess 0.0051 -> 0.0000 in the linear model, fits; p_k = 26.5568, largest |miss| / u 0.9991, radius 0.05000, 87062 simulations
+Glarborg 2018:   parameter 16 low, round 7: step 0.05000 of the width (p_k -0.00000), total excess 0.0694 -> 0.0141 in the linear model, fits; p_k = 26.5568, largest |miss| / u 0.9956, radius 0.02500, 103871 simulations
+Glarborg 2018:   parameter 16 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 26.5568, largest |miss| / u 0.9964, radius 0.01250, 120680 simulations
+Glarborg 2018:   parameter 16 low, round 9: step 0.01250 of the width (p_k -0.01250), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 26.5332, largest |miss| / u 0.9985, radius 0.02500, 137489 simulations
+Glarborg 2018:   parameter 16 low, round 10: step 0.02500 of the width (p_k -0.00000), total excess 0.0311 -> 0.0059 in the linear model, fits; p_k = 26.5332, largest |miss| / u 0.9975, radius 0.01250, 154298 simulations
+Glarborg 2018:   parameter 16 low, round 11: step 0.01250 of the width (p_k -0.00197), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 26.5295, largest |miss| / u 0.9987, radius 0.02500, 171107 simulations
+Glarborg 2018:   parameter 16 low, round 12: step 0.02500 of the width (p_k -0.00000), total excess 0.0304 -> 0.0071 in the linear model, fits; p_k = 26.5295, largest |miss| / u 0.9994, radius 0.01250, 187916 simulations
+Glarborg 2018:  parameter 16 low corner 26.5295: 12 rounds, 187916 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 16 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 26.6561, largest |miss| / u 0.9988, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 16 high, round 2: step 0.02500 of the width (p_k +0.02500), total excess 0.0038 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 26.7018, largest |miss| / u 0.9957, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 16 high, round 3: step 0.01250 of the width (p_k +0.01250), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 26.7255, largest |miss| / u 0.9976, radius 0.02500, 38790 simulations
+Glarborg 2018:   parameter 16 high, round 4: step 0.02500 of the width (p_k +0.01699), total excess 0.0278 -> 0.0000 in the linear model, rejected, 0.72 of the step kept; p_k = 26.7485, largest |miss| / u 1.0000, radius 0.01250, 57754 simulations
+Glarborg 2018:   parameter 16 high, round 5: step 0.01250 of the width (p_k +0.00478), total excess 0.0025 -> 0.0000 in the linear model, fits; p_k = 26.7575, largest |miss| / u 0.9976, radius 0.02500, 74563 simulations
+Glarborg 2018:   parameter 16 high, round 6: step 0.02500 of the width (p_k +0.00000), total excess 0.0243 -> 0.0000 in the linear model, fits; p_k = 26.7575, largest |miss| / u 0.9964, radius 0.01250, 91372 simulations
+Glarborg 2018:   parameter 16 high, round 7: no step to test, radius 0.01250
+Glarborg 2018:   parameter 16 high, round 8: no step to test, radius 0.00625
+Glarborg 2018:   parameter 16 high, round 9: no step to test, radius 0.00313
+Glarborg 2018:   parameter 16 high, round 10: no step to test, radius 0.00156
+Glarborg 2018:  parameter 16 high corner 26.7575: 10 rounds, 107750 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 17 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 17.0537, largest |miss| / u 0.9995, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 17 low, round 2: step 0.02500 of the width (p_k -0.02119), total excess 0.0045 -> 0.0000 in the linear model, rejected, 0.34 of the step kept; p_k = 17.0378, largest |miss| / u 0.9999, radius 0.01250, 21981 simulations
+Glarborg 2018:   parameter 17 low, round 3: step 0.01250 of the width (p_k -0.01250), total excess 0.0024 -> 0.0000 in the linear model, fits; p_k = 17.0105, largest |miss| / u 0.9983, radius 0.02500, 38790 simulations
+Glarborg 2018:   parameter 17 low, round 4: step 0.02500 of the width (p_k -0.00701), total excess 0.0252 -> 0.0000 in the linear model, rejected, 0.38 of the step kept; p_k = 17.0048, largest |miss| / u 0.9999, radius 0.01250, 57754 simulations
+Glarborg 2018:   parameter 17 low, round 5: step 0.01250 of the width (p_k -0.00502), total excess 0.0030 -> 0.0000 in the linear model, rejected, 0.44 of the step kept; p_k = 17.0000, largest |miss| / u 0.9999, radius 0.00625, 76287 simulations
+Glarborg 2018:   parameter 17 low, round 6: step 0.00625 of the width (p_k -0.00341), total excess 0.0012 -> 0.0000 in the linear model, rejected, 0.38 of the step kept; p_k = 16.9972, largest |miss| / u 1.0000, radius 0.00313, 94389 simulations
+Glarborg 2018:   parameter 17 low, round 7: step 0.00313 of the width (p_k -0.00228), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.75 of the step kept; p_k = 16.9934, largest |miss| / u 1.0000, radius 0.00156, 112060 simulations
+Glarborg 2018:   parameter 17 low, round 8: step 0.00156 of the width (p_k -0.00104), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 16.9912, largest |miss| / u 1.0000, radius 0.00313, 128869 simulations
+Glarborg 2018:   parameter 17 low, round 9: step 0.00313 of the width (p_k -0.00086), total excess 0.0041 -> 0.0000 in the linear model, fits; p_k = 16.9893, largest |miss| / u 0.9996, radius 0.00156, 145678 simulations
+Glarborg 2018:   parameter 17 low, round 10: no step to test, radius 0.00156
+Glarborg 2018:  parameter 17 low corner 16.9893: 10 rounds, 162056 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 17 high, round 1: step 0.05000 of the width (p_k +0.03859), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 17.2435, largest |miss| / u 0.9965, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 17 high, round 2: step 0.08046 of the width (p_k +0.00000), total excess 0.1848 -> 0.0050 in the linear model, fits; p_k = 17.2435, largest |miss| / u 0.9986, radius 0.05000, 17240 simulations
+Glarborg 2018:   parameter 17 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0144 -> 0.0000 in the linear model, rejected, 0.81 of the step kept; p_k = 17.2435, largest |miss| / u 1.0000, radius 0.02500, 36635 simulations
+Glarborg 2018:   parameter 17 high, round 4: step 0.02500 of the width (p_k +0.00000), total excess 0.0050 -> 0.0000 in the linear model, fits; p_k = 17.2435, largest |miss| / u 0.9974, radius 0.01250, 53444 simulations
+Glarborg 2018:   parameter 17 high, round 5: no step to test, radius 0.01250
+Glarborg 2018:   parameter 17 high, round 6: no step to test, radius 0.00625
+Glarborg 2018:   parameter 17 high, round 7: no step to test, radius 0.00313
+Glarborg 2018:   parameter 17 high, round 8: no step to test, radius 0.00156
+Glarborg 2018:  parameter 17 high corner 17.2435: 8 rounds, 69822 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Glarborg 2018:   parameter 18 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0547 -> 0.0000 in the linear model, fits; p_k = 31.1955, largest |miss| / u 0.9964, radius 0.10000, 431 simulations
+Glarborg 2018:   parameter 18 low, round 2: step 0.08050 of the width (p_k -0.00167), total excess 0.1814 -> 0.0050 in the linear model, fits; p_k = 31.1919, largest |miss| / u 0.9984, radius 0.20000, 17240 simulations
+Glarborg 2018:   parameter 18 low, round 3: no step to test, radius 0.20000
+Glarborg 2018:   parameter 18 low, round 4: step 0.01502 of the width (p_k -0.00293), total excess 0.0842 -> 0.0046 in the linear model, fits; p_k = 31.1857, largest |miss| / u 0.9846, radius 0.20000, 34049 simulations
+Glarborg 2018:   parameter 18 low, round 5: no step to test, radius 0.20000
+Glarborg 2018:   parameter 18 low, round 6: step 0.04872 of the width (p_k -0.04872), total excess 0.0236 -> 0.0047 in the linear model, fits; p_k = 31.0823, largest |miss| / u 0.9848, radius 0.20000, 50858 simulations
+Glarborg 2018:   parameter 18 low, round 7: no step to test, radius 0.20000
+Glarborg 2018:   parameter 18 low, round 8: step 0.01346 of the width (p_k -0.00464), total excess 0.0051 -> 0.0048 in the linear model, fits; p_k = 31.0725, largest |miss| / u 0.9847, radius 0.20000, 67667 simulations
+Glarborg 2018:   parameter 18 low, round 9: no step to test, radius 0.20000
+Glarborg 2018:   parameter 18 low, round 10: step 0.01346 of the width (p_k -0.00339), total excess 0.0446 -> 0.0182 in the linear model, fits; p_k = 31.0652, largest |miss| / u 0.9848, radius 0.20000, 84476 simulations
+Glarborg 2018:   parameter 18 low, round 11: no step to test, radius 0.20000
+Glarborg 2018:   parameter 18 low, round 12: step 0.00175 of the width (p_k -0.00000), total excess 0.0251 -> 0.0080 in the linear model, fits; p_k = 31.0652, largest |miss| / u 0.9847, radius 0.05000, 101285 simulations
+Glarborg 2018:  parameter 18 low corner 31.0652: 12 rounds, 101285 direct simulations; the walk stops because 12 rounds
+Glarborg 2018:   parameter 18 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0547 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 31.4044, largest |miss| / u 0.9995, radius 0.02500, 3017 simulations
+Glarborg 2018:   parameter 18 high, round 2: step 0.02500 of the width (p_k +0.02500), total excess 0.0045 -> 0.0000 in the linear model, fits; p_k = 31.4574, largest |miss| / u 0.9987, radius 0.05000, 19826 simulations
+Glarborg 2018:   parameter 18 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0588 -> 0.0000 in the linear model, fits; p_k = 31.5635, largest |miss| / u 0.9969, radius 0.10000, 36635 simulations
+Glarborg 2018:   parameter 18 high, round 4: step 0.10000 of the width (p_k +0.00003), total excess 0.1599 -> 0.0053 in the linear model, fits; p_k = 31.5636, largest |miss| / u 0.9853, radius 0.05000, 53444 simulations
+Glarborg 2018:   parameter 18 high, round 5: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 31.6697, largest |miss| / u 0.9972, radius 0.10000, 70253 simulations
+Glarborg 2018:   parameter 18 high, round 6: step 0.09407 of the width (p_k +0.00000), total excess 0.3348 -> 0.0363 in the linear model, rejected, 0.86 of the step kept; p_k = 31.6697, largest |miss| / u 1.0000, radius 0.05000, 90079 simulations
+Glarborg 2018:   parameter 18 high, round 7: step 0.05000 of the width (p_k +0.05000), total excess 0.0113 -> 0.0000 in the linear model, rejected, 0.78 of the step kept; p_k = 31.7526, largest |miss| / u 1.0000, radius 0.02500, 109474 simulations
+Glarborg 2018:   parameter 18 high, round 8: step 0.02500 of the width (p_k +0.02500), total excess 0.0050 -> 0.0000 in the linear model, fits; p_k = 31.8057, largest |miss| / u 0.9957, radius 0.05000, 126283 simulations
+Glarborg 2018:   parameter 18 high, round 9: step 0.05000 of the width (p_k +0.00000), total excess 0.0538 -> 0.0002 in the linear model, fits; p_k = 31.8057, largest |miss| / u 0.9994, radius 0.02500, 143092 simulations
+Glarborg 2018:   parameter 18 high, round 10: step 0.02500 of the width (p_k +0.02500), total excess 0.0052 -> 0.0000 in the linear model, fits; p_k = 31.8587, largest |miss| / u 0.9950, radius 0.05000, 159901 simulations
+Glarborg 2018:   parameter 18 high, round 11: step 0.05000 of the width (p_k +0.00000), total excess 0.1016 -> 0.0124 in the linear model, rejected, 0.42 of the step kept; p_k = 31.8587, largest |miss| / u 0.9997, radius 0.02500, 179296 simulations
+Glarborg 2018:   parameter 18 high, round 12: step 0.02500 of the width (p_k +0.01662), total excess 0.0091 -> 0.0000 in the linear model, fits; p_k = 31.8940, largest |miss| / u 0.9988, radius 0.05000, 196105 simulations
+Glarborg 2018:  parameter 18 high corner 31.8940: 12 rounds, 196105 direct simulations; the walk stops because 12 rounds
+Glarborg 2018: 38 corners in 62988 s with 5272854 direct simulations (16378 for the slopes at the start point)
+=== step 8, part 2: the walk to the corners: ended in 62989 s
+=== step 9: the verified range (20:48:02 UTC)
+Glarborg 2018: 39 of 39 points fit the whole group in direct simulation
+             kind                   key  verified_low  verified_high
+             ln k H + H2O2 <=> H2 + HO2       28.9117        29.0613
+             ln k H + H2O2 <=> H2 + HO2       27.9261        28.3365
+             ln k   H + HO2 <=> OH + OH       30.8186        31.3625
+             ln k   H + HO2 <=> OH + OH       32.3954        32.8013
+           F_cent        H + O2 <=> HO2        0.3000         0.4278
+           F_cent        H + O2 <=> HO2        0.5543         0.7000
+        ln k0(Ar)        H + O2 <=> HO2       35.5673        35.7724
+        ln k0(Ar)        H + O2 <=> HO2       34.8806        35.0515
+        ln k0(Ar)        H + O2 <=> HO2       33.2115        34.4150
+ ln k0(H2)/k0(Ar)        H + O2 <=> HO2        1.2887         1.4042
+ln k0(H2O)/k0(Ar)        H + O2 <=> HO2        3.3735         3.4364
+ ln k0(N2)/k0(Ar)        H + O2 <=> HO2        0.5973         0.6587
+ ln k0(O2)/k0(Ar)        H + O2 <=> HO2       -0.1128         0.1035
+             ln k     H + O2 <=> O + OH       24.7483        24.8346
+             ln k     H + O2 <=> O + OH       27.1295        27.1651
+             ln k     H + O2 <=> O + OH       28.5032        28.6026
+             ln k     H2 + O <=> H + OH       26.5197        26.7575
+        ln k0(Ar)      H2O2 <=> OH + OH       16.9893        17.2435
+             ln k   HO2 + O <=> O2 + OH       30.8758        31.8940
+=== step 9: the verified range: ended in 206 s
+=== done (2026-12-17 20:51:28 UTC)

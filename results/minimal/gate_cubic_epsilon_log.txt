@@ -1,0 +1,46 @@
+piece 20: 663 samples, 55 measurements above 0.2
+piece 21: 685 samples, 62 measurements above 0.2
+piece 22: 905 samples, 68 measurements above 0.2
+piece 23: 642 samples, 66 measurements above 0.2
+piece 24: 652 samples, 68 measurements above 0.2
+piece 25: 774 samples, 65 measurements above 0.2
+piece 26: 1759 samples, 80 measurements above 0.2
+piece 27: 656 samples, 67 measurements above 0.2
+piece 28: 645 samples, 44 measurements above 0.2
+piece 29: 712 samples, 60 measurements above 0.2
+piece 30: 978 samples, 88 measurements above 0.2
+piece 31: 642 samples, 74 measurements above 0.2
+piece 32: 1137 samples, 49 measurements above 0.2
+piece 33: 901 samples, 77 measurements above 0.2
+piece 34: 2676 samples, 61 measurements above 0.2
+piece 35: 656 samples, 66 measurements above 0.2
+piece 36: 642 samples, 65 measurements above 0.2
+piece 37: 642 samples, 60 measurements above 0.2
+piece 38: 642 samples, 91 measurements above 0.2
+piece 39: 642 samples, 83 measurements above 0.2
+piece 40: 642 samples, 71 measurements above 0.2
+piece 41: 642 samples, 74 measurements above 0.2
+piece 42: 642 samples, 94 measurements above 0.2
+piece 43: 642 samples, 86 measurements above 0.2
+piece 44: 642 samples, 115 measurements above 0.2
+piece 45: 642 samples, 104 measurements above 0.2
+piece 46: 642 samples, 106 measurements above 0.2
+piece 47: 642 samples, 125 measurements above 0.2
+
+2124 pieces x measurements with epsilon / u above 0.2 with the quadratic (130 different measurements)
+                            terms  samples_median  epsilon_over_u_median  epsilon_over_u_largest  over_quadratic_median  at_most_half  at_most_tenth
+shape                                                                                                                                               
+quadratic                     171           524.0                  0.515                   6.639                  1.000         0.000            0.0
+quadratic + w_j^3             188           524.0                  0.497                   6.443                  0.963         0.001            0.0
+quadratic + cubic in top 4    191           524.0                  0.398                   5.597                  0.776         0.124            0.0
+quadratic + cubic in top 6    227           524.0                  0.371                   6.187                  0.685         0.218            0.0
+quadratic + cubic in top 8    291           524.0                  0.359                   5.854                  0.651         0.270            0.0
+
+the 6 OH* peak delays (rows (258, 262, 371, 393, 394, 400)):
+                            terms  samples_median  epsilon_over_u_median  epsilon_over_u_largest  over_quadratic_median  at_most_half  at_most_tenth
+shape                                                                                                                                               
+quadratic                     171           524.0                  1.023                   6.639                  1.000         0.000            0.0
+quadratic + w_j^3             188           524.0                  0.951                   6.443                  0.957         0.000            0.0
+quadratic + cubic in top 4    191           524.0                  0.790                   5.597                  0.779         0.127            0.0
+quadratic + cubic in top 6    227           524.0                  0.690                   6.187                  0.712         0.187            0.0
+quadratic + cubic in top 8    291           524.0                  0.764                   5.854                  0.677         0.187            0.0

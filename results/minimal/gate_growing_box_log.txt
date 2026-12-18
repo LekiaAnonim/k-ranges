@@ -1,0 +1,58 @@
+GRI-Mech 3.0: 7 of 7 face points fit again in direct simulation
+GRI-Mech 3.0: known fitting points simulated again: 35 fit, 8 fit within the noise (largest miss 1.000045 u)
+GRI-Mech 3.0, round 0: 129 new samples x 429 measurements
+mechanism                                GRI-Mech 3.0
+round                                               0
+samples_in_box                                    642
+new_samples                                       129
+simulations_so_far                              88803
+failed_simulations_in_box                           0
+epsilon_over_u_median                        0.000595
+epsilon_over_u_90                            0.034668
+epsilon_over_u_largest                       0.696003
+faces_tested                                       32
+faces_failed                                       28
+faces_fits                                          0
+faces_quadratics_wrong                             26
+faces_relaxation_loose                              2
+fitting_points                                     43
+fitting_points_excluded_by_quadratics               0
+seconds                                    616.690335
+
+mechanism                                GRI-Mech 3.0
+round                                               1
+samples_in_box                                    667
+new_samples                                         0
+simulations_so_far                             100815
+failed_simulations_in_box                           0
+epsilon_over_u_median                        0.000597
+epsilon_over_u_90                            0.034421
+epsilon_over_u_largest                       0.722252
+faces_tested                                       32
+faces_failed                                       28
+faces_fits                                          0
+faces_quadratics_wrong                             26
+faces_relaxation_loose                              2
+fitting_points                                     43
+fitting_points_excluded_by_quadratics               0
+seconds                                    143.983608
+
+mechanism                                GRI-Mech 3.0
+round                                               2
+samples_in_box                                    692
+new_samples                                         0
+simulations_so_far                             112827
+failed_simulations_in_box                           0
+epsilon_over_u_median                        0.000597
+epsilon_over_u_90                            0.034616
+epsilon_over_u_largest                        0.72993
+faces_tested                                       32
+faces_failed                                       28
+faces_fits                                          0
+faces_quadratics_wrong                             25
+faces_relaxation_loose                              3
+fitting_points                                     43
+fitting_points_excluded_by_quadratics               0
+seconds                                    148.599561
+
+The test stops: the same faces failed in 3 rounds with no growth.

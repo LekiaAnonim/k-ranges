@@ -1,0 +1,2 @@
+mechanism,round,pieces_tested,new_slabs,removed_now,staying,removed_total,removed_volume_over_allowed,pieces,new_fitting_points,fitting_points_outside_outer_box,removed_pieces_with_fitting_points,relaxation_solver_errors,bounds_from_piece_limits,simulations_so_far,seconds
+GRI-Mech 3.0,0,21,21,1,20,1,4.0613527896638209e-06,93,0,0,0,0,0,960040,22028.280603915919

@@ -1,0 +1,20 @@
+GRI-Mech 3.0: 7 of 7 face points fit again in direct simulation
+GRI-Mech 3.0, round 0: 0 samples stay, 642 new samples x 429 measurements
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/fit_test.py:137: RuntimeWarning: divide by zero encountered in log
+  result[k, position[r["row"]]] = np.log(r["simulated_s"])
+mechanism                        GRI-Mech 3.0
+round                                       0
+samples_in_box                            642
+new_samples                               642
+simulations_so_far                     278421
+failed_simulations_in_box                   0
+epsilon_over_u_median                 1.29951
+epsilon_over_u_90                    6.851208
+epsilon_over_u_largest              37.074395
+solves_not_optimal                          0
+known_points_outside_next_box               0
+known_sources_outside                        
+seconds                           6010.044145
+next box / allowed width: median 1.000, largest 1.000; next box / verified width: median 11.44, largest 29.72
+
+GRI-Mech 3.0, round 1: 80 samples stay, 562 new samples x 429 measurements

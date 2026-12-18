@@ -1,0 +1,325 @@
+job /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_gri_laptop.yaml:
+job_file: /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_gri_laptop.yaml
+started_utc: '2026-12-16 12:05:26'
+executor: process
+simulation_workers: 8
+steps:
+- '8.2'
+- '9'
+run:
+  from_step: '8.2'
+  to_step: '9'
+  selected_mechanisms:
+  - GRI-Mech 3.0
+  results: results
+  out: minimal_new_walk
+  executor: process
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 3
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  edge_margin: 0.01
+  most_rounds: 12
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+system:
+  name: hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 8, part 2: the walk to the corners (12:05:26 UTC)
+GRI-Mech 3.0: 17 active parameters, 429 measurements in the group
+GRI-Mech 3.0: the misses and the slopes at the start point come from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal_new_walk/GRI-Mech_3.0_walks/start.npz
+GRI-Mech 3.0:  parameter 0 low corner 28.7174 comes from parameter_0_low.npz
+GRI-Mech 3.0:  parameter 0 high corner 29.0613 comes from parameter_0_high.npz
+GRI-Mech 3.0:  parameter 1 low corner 27.6921 comes from parameter_1_low.npz
+GRI-Mech 3.0:  parameter 1 high corner 28.4925 comes from parameter_1_high.npz
+GRI-Mech 3.0:  parameter 2 low corner 29.9711 comes from parameter_2_low.npz
+GRI-Mech 3.0:  parameter 2 high corner 31.5368 comes from parameter_2_high.npz
+GRI-Mech 3.0:  parameter 3 low corner 31.5789 comes from parameter_3_low.npz
+GRI-Mech 3.0:  parameter 3 high corner 32.6674 comes from parameter_3_high.npz
+GRI-Mech 3.0:  parameter 4 low corner 30.7747 comes from parameter_4_low.npz
+GRI-Mech 3.0:  parameter 4 high corner 31.5258 comes from parameter_4_high.npz
+GRI-Mech 3.0:  parameter 5 low corner 35.3342 comes from parameter_5_low.npz
+GRI-Mech 3.0:  parameter 5 high corner 35.4769 comes from parameter_5_high.npz
+GRI-Mech 3.0:  parameter 6 low corner 35.0373 comes from parameter_6_low.npz
+GRI-Mech 3.0:  parameter 6 high corner 35.2021 comes from parameter_6_high.npz
+GRI-Mech 3.0:   parameter 7 low, round 1: step 0.05000 of the width (p_k -0.00001), total excess 0.0451 -> 0.0007 in the linear model, fits; p_k = 35.0001, largest |miss| / u 0.9985, radius 0.02500, 429 simulations
+GRI-Mech 3.0:   parameter 7 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0067 -> 0.0000 in the linear model, fits; p_k = 34.9427, largest |miss| / u 0.9960, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 7 low, round 3: step 0.05000 of the width (p_k -0.00279), total excess 0.0659 -> 0.0000 in the linear model, fits; p_k = 34.9363, largest |miss| / u 0.9931, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 7 low, round 4: step 0.10000 of the width (p_k -0.00000), total excess 0.2272 -> 0.0324 in the linear model, fits; p_k = 34.9363, largest |miss| / u 0.9917, radius 0.05000, 45474 simulations
+GRI-Mech 3.0:   parameter 7 low, round 5: step 0.05000 of the width (p_k -0.05000), total excess 0.0019 -> 0.0000 in the linear model, fits; p_k = 34.8215, largest |miss| / u 0.9937, radius 0.10000, 60489 simulations
+GRI-Mech 3.0:   parameter 7 low, round 6: step 0.06181 of the width (p_k -0.00000), total excess 0.1512 -> 0.0375 in the linear model, fits; p_k = 34.8215, largest |miss| / u 0.9910, radius 0.05000, 75504 simulations
+GRI-Mech 3.0:   parameter 7 low, round 7: step 0.05000 of the width (p_k -0.02842), total excess 0.0014 -> 0.0000 in the linear model, fits; p_k = 34.7563, largest |miss| / u 0.9921, radius 0.10000, 90519 simulations
+GRI-Mech 3.0:   parameter 7 low, round 8: step 0.04047 of the width (p_k -0.00000), total excess 0.1421 -> 0.1053 in the linear model, fits; p_k = 34.7563, largest |miss| / u 0.9917, radius 0.05000, 105534 simulations
+GRI-Mech 3.0:   parameter 7 low, round 9: step 0.03479 of the width (p_k -0.00328), total excess 0.0020 -> 0.0000 in the linear model, fits; p_k = 34.7488, largest |miss| / u 0.9910, radius 0.10000, 120549 simulations
+GRI-Mech 3.0:   parameter 7 low, round 10: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 7 low, round 11: no step to test, radius 0.05000
+GRI-Mech 3.0:   parameter 7 low, round 12: step 0.02500 of the width (p_k -0.02500), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 34.6914, largest |miss| / u 0.9962, radius 0.05000, 135564 simulations
+GRI-Mech 3.0:  parameter 7 low corner 34.6914: 12 rounds, 135564 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 7 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 35.1149, largest |miss| / u 0.9970, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 7 high, round 2: step 0.10000 of the width (p_k +0.00002), total excess 0.1414 -> 0.0178 in the linear model, fits; p_k = 35.1149, largest |miss| / u 0.9921, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 7 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0021 -> 0.0000 in the linear model, fits; p_k = 35.2297, largest |miss| / u 0.9953, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 7 high, round 4: step 0.10000 of the width (p_k +0.00001), total excess 0.1303 -> 0.0179 in the linear model, rejected, 0.91 of the step kept; p_k = 35.2297, largest |miss| / u 0.9999, radius 0.05000, 48477 simulations
+GRI-Mech 3.0:   parameter 7 high, round 5: step 0.05000 of the width (p_k +0.05000), total excess 0.0116 -> 0.0000 in the linear model, fits; p_k = 35.3445, largest |miss| / u 0.9985, radius 0.10000, 63492 simulations
+GRI-Mech 3.0:   parameter 7 high, round 6: step 0.05720 of the width (p_k +0.00001), total excess 0.1224 -> 0.0223 in the linear model, fits; p_k = 35.3445, largest |miss| / u 0.9877, radius 0.05000, 78507 simulations
+GRI-Mech 3.0:   parameter 7 high, round 7: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 35.4592, largest |miss| / u 0.9944, radius 0.10000, 93522 simulations
+GRI-Mech 3.0:   parameter 7 high, round 8: step 0.04940 of the width (p_k +0.00000), total excess 0.1519 -> 0.0322 in the linear model, fits; p_k = 35.4592, largest |miss| / u 0.9901, radius 0.05000, 108537 simulations
+GRI-Mech 3.0:   parameter 7 high, round 9: step 0.05000 of the width (p_k +0.02067), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 35.5067, largest |miss| / u 0.9981, radius 0.10000, 123552 simulations
+GRI-Mech 3.0:   parameter 7 high, round 10: step 0.08177 of the width (p_k +0.00000), total excess 0.1988 -> 0.0458 in the linear model, fits; p_k = 35.5067, largest |miss| / u 0.9967, radius 0.05000, 138567 simulations
+GRI-Mech 3.0:   parameter 7 high, round 11: step 0.05000 of the width (p_k +0.00000), total excess 0.0110 -> 0.0000 in the linear model, fits; p_k = 35.5067, largest |miss| / u 0.9947, radius 0.02500, 153582 simulations
+GRI-Mech 3.0:   parameter 7 high, round 12: no step to test, radius 0.02500
+GRI-Mech 3.0:  parameter 7 high corner 35.5067: 12 rounds, 168168 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 8 low, round 1: step 0.05000 of the width (p_k -0.04183), total excess 0.0451 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 1.1803, largest |miss| / u 0.9992, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 8 low, round 2: step 0.02500 of the width (p_k -0.01853), total excess 0.0042 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 1.1529, largest |miss| / u 0.9990, radius 0.01250, 20163 simulations
+GRI-Mech 3.0:   parameter 8 low, round 3: step 0.01250 of the width (p_k -0.00713), total excess 0.0015 -> 0.0000 in the linear model, fits; p_k = 1.1419, largest |miss| / u 0.9989, radius 0.02500, 35178 simulations
+GRI-Mech 3.0:   parameter 8 low, round 4: step 0.02500 of the width (p_k -0.00107), total excess 0.0276 -> 0.0000 in the linear model, fits; p_k = 1.1403, largest |miss| / u 0.9964, radius 0.05000, 50193 simulations
+GRI-Mech 3.0:   parameter 8 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.0602 -> 0.0046 in the linear model, fits; p_k = 1.1403, largest |miss| / u 0.9946, radius 0.02500, 65208 simulations
+GRI-Mech 3.0:   parameter 8 low, round 6: step 0.02500 of the width (p_k -0.01141), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 1.1228, largest |miss| / u 0.9966, radius 0.05000, 80223 simulations
+GRI-Mech 3.0:   parameter 8 low, round 7: step 0.05000 of the width (p_k -0.00000), total excess 0.0547 -> 0.0053 in the linear model, rejected, 0.97 of the step kept; p_k = 1.1228, largest |miss| / u 0.9950, radius 0.02500, 97812 simulations
+GRI-Mech 3.0:   parameter 8 low, round 8: step 0.02500 of the width (p_k -0.01068), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 1.1065, largest |miss| / u 0.9984, radius 0.05000, 112827 simulations
+GRI-Mech 3.0:   parameter 8 low, round 9: step 0.05000 of the width (p_k -0.00000), total excess 0.0846 -> 0.0207 in the linear model, fits; p_k = 1.1065, largest |miss| / u 0.9951, radius 0.02500, 127842 simulations
+GRI-Mech 3.0:   parameter 8 low, round 10: step 0.02500 of the width (p_k -0.00506), total excess 0.0001 -> 0.0000 in the linear model, fits; p_k = 1.0988, largest |miss| / u 0.9956, radius 0.05000, 142857 simulations
+GRI-Mech 3.0:   parameter 8 low, round 11: step 0.04683 of the width (p_k -0.00000), total excess 0.0674 -> 0.0351 in the linear model, fits; p_k = 1.0988, largest |miss| / u 0.9965, radius 0.02500, 157872 simulations
+GRI-Mech 3.0:   parameter 8 low, round 12: step 0.02500 of the width (p_k -0.00164), total excess 0.0019 -> 0.0000 in the linear model, fits; p_k = 1.0963, largest |miss| / u 0.9955, radius 0.05000, 172887 simulations
+GRI-Mech 3.0:  parameter 8 low corner 1.0963: 12 rounds, 172887 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 8 high, round 1: step 0.05000 of the width (p_k +0.01367), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 1.2632, largest |miss| / u 0.9979, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 8 high, round 2: step 0.09147 of the width (p_k +0.00000), total excess 0.1789 -> 0.1146 in the linear model, fits; p_k = 1.2632, largest |miss| / u 0.9952, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 8 high, round 3: step 0.05000 of the width (p_k +0.00148), total excess 0.0080 -> 0.0000 in the linear model, fits; p_k = 1.2655, largest |miss| / u 0.9926, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 8 high, round 4: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 8 high, round 5: step 0.03844 of the width (p_k +0.00001), total excess 0.0089 -> 0.0000 in the linear model, fits; p_k = 1.2655, largest |miss| / u 0.9910, radius 0.02500, 45474 simulations
+GRI-Mech 3.0:   parameter 8 high, round 6: step 0.02500 of the width (p_k +0.00437), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 1.2720, largest |miss| / u 1.0000, radius 0.01250, 62634 simulations
+GRI-Mech 3.0:   parameter 8 high, round 7: step 0.01250 of the width (p_k +0.00194), total excess 0.0025 -> 0.0000 in the linear model, rejected, 0.06 of the step kept; p_k = 1.2722, largest |miss| / u 1.0000, radius 0.00625, 79365 simulations
+GRI-Mech 3.0:   parameter 8 high, round 8: step 0.00625 of the width (p_k +0.00236), total excess 0.0012 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 1.2722, largest |miss| / u 1.0000, radius 0.00313, 95667 simulations
+GRI-Mech 3.0:   parameter 8 high, round 9: step 0.00313 of the width (p_k +0.00224), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 1.2722, largest |miss| / u 1.0000, radius 0.00156, 96954 simulations
+GRI-Mech 3.0:   parameter 8 high, round 10: step 0.00156 of the width (p_k +0.00156), total excess 0.0003 -> 0.0000 in the linear model, rejected, 0.00 of the step kept; p_k = 1.2722, largest |miss| / u 1.0000, radius 0.00078, 97812 simulations
+GRI-Mech 3.0:  parameter 8 high corner 1.2722: 10 rounds, 97812 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:   parameter 9 low, round 1: step 0.05000 of the width (p_k -0.01283), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 3.3599, largest |miss| / u 0.9955, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 9 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.3218 -> 0.0279 in the linear model, fits; p_k = 3.3599, largest |miss| / u 0.9901, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 9 low, round 3: step 0.05000 of the width (p_k -0.00711), total excess 0.0001 -> 0.0000 in the linear model, fits; p_k = 3.3498, largest |miss| / u 0.9919, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 9 low, round 4: step 0.10000 of the width (p_k -0.00000), total excess 0.1572 -> 0.0692 in the linear model, fits; p_k = 3.3498, largest |miss| / u 0.9914, radius 0.05000, 45474 simulations
+GRI-Mech 3.0:   parameter 9 low, round 5: step 0.03985 of the width (p_k -0.00205), total excess 0.0016 -> 0.0000 in the linear model, fits; p_k = 3.3469, largest |miss| / u 0.9923, radius 0.10000, 60489 simulations
+GRI-Mech 3.0:   parameter 9 low, round 6: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 9 low, round 7: no step to test, radius 0.05000
+GRI-Mech 3.0:   parameter 9 low, round 8: step 0.02500 of the width (p_k -0.00483), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.3401, largest |miss| / u 0.9978, radius 0.05000, 75504 simulations
+GRI-Mech 3.0:   parameter 9 low, round 9: step 0.05000 of the width (p_k -0.00000), total excess 0.0776 -> 0.0196 in the linear model, fits; p_k = 3.3401, largest |miss| / u 0.9951, radius 0.02500, 90519 simulations
+GRI-Mech 3.0:   parameter 9 low, round 10: step 0.02500 of the width (p_k -0.00100), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 3.3387, largest |miss| / u 0.9968, radius 0.01250, 105534 simulations
+GRI-Mech 3.0:   parameter 9 low, round 11: step 0.01250 of the width (p_k -0.00214), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.3356, largest |miss| / u 0.9984, radius 0.02500, 120549 simulations
+GRI-Mech 3.0:   parameter 9 low, round 12: step 0.00705 of the width (p_k -0.00000), total excess 0.0280 -> 0.0206 in the linear model, fits; p_k = 3.3356, largest |miss| / u 0.9977, radius 0.01250, 135564 simulations
+GRI-Mech 3.0:  parameter 9 low corner 3.3356: 12 rounds, 135564 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 9 high, round 1: step 0.05000 of the width (p_k +0.01220), total excess 0.0451 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 3.3945, largest |miss| / u 0.9964, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 9 high, round 2: step 0.02500 of the width (p_k +0.00680), total excess 0.0023 -> 0.0000 in the linear model, fits; p_k = 3.4041, largest |miss| / u 0.9967, radius 0.05000, 18018 simulations
+GRI-Mech 3.0:   parameter 9 high, round 3: step 0.05000 of the width (p_k +0.00325), total excess 0.0651 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 3.4086, largest |miss| / u 0.9996, radius 0.02500, 35607 simulations
+GRI-Mech 3.0:   parameter 9 high, round 4: step 0.02500 of the width (p_k +0.00442), total excess 0.0086 -> 0.0000 in the linear model, fits; p_k = 3.4148, largest |miss| / u 0.9979, radius 0.05000, 50622 simulations
+GRI-Mech 3.0:   parameter 9 high, round 5: step 0.05000 of the width (p_k +0.00065), total excess 0.0589 -> 0.0000 in the linear model, fits; p_k = 3.4158, largest |miss| / u 0.9985, radius 0.02500, 65637 simulations
+GRI-Mech 3.0:   parameter 9 high, round 6: step 0.02500 of the width (p_k +0.00427), total excess 0.0044 -> 0.0000 in the linear model, fits; p_k = 3.4218, largest |miss| / u 0.9970, radius 0.05000, 80652 simulations
+GRI-Mech 3.0:   parameter 9 high, round 7: step 0.05000 of the width (p_k +0.00000), total excess 0.0672 -> 0.0040 in the linear model, fits; p_k = 3.4218, largest |miss| / u 0.9955, radius 0.02500, 95667 simulations
+GRI-Mech 3.0:   parameter 9 high, round 8: step 0.02500 of the width (p_k +0.00397), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 3.4274, largest |miss| / u 0.9959, radius 0.05000, 110682 simulations
+GRI-Mech 3.0:   parameter 9 high, round 9: step 0.04099 of the width (p_k +0.00000), total excess 0.0638 -> 0.0079 in the linear model, fits; p_k = 3.4274, largest |miss| / u 0.9944, radius 0.02500, 125697 simulations
+GRI-Mech 3.0:   parameter 9 high, round 10: step 0.02500 of the width (p_k +0.00252), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 3.4310, largest |miss| / u 0.9965, radius 0.05000, 140712 simulations
+GRI-Mech 3.0:   parameter 9 high, round 11: no step to test, radius 0.05000
+GRI-Mech 3.0:   parameter 9 high, round 12: step 0.00895 of the width (p_k +0.00023), total excess 0.0056 -> 0.0000 in the linear model, fits; p_k = 3.4313, largest |miss| / u 0.9951, radius 0.01250, 155727 simulations
+GRI-Mech 3.0:  parameter 9 high corner 3.4313: 12 rounds, 155727 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 10 low, round 1: step 0.05000 of the width (p_k -0.00621), total excess 0.0451 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 0.4703, largest |miss| / u 0.9984, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 10 low, round 2: step 0.02500 of the width (p_k -0.00250), total excess 0.0034 -> 0.0000 in the linear model, rejected, 0.91 of the step kept; p_k = 0.4672, largest |miss| / u 0.9999, radius 0.01250, 20163 simulations
+GRI-Mech 3.0:   parameter 10 low, round 3: step 0.01250 of the width (p_k -0.00120), total excess 0.0028 -> 0.0000 in the linear model, fits; p_k = 0.4655, largest |miss| / u 0.9991, radius 0.02500, 35178 simulations
+GRI-Mech 3.0:   parameter 10 low, round 4: step 0.02500 of the width (p_k -0.00025), total excess 0.0337 -> 0.0000 in the linear model, fits; p_k = 0.4651, largest |miss| / u 0.9957, radius 0.01250, 50193 simulations
+GRI-Mech 3.0:   parameter 10 low, round 5: step 0.01250 of the width (p_k -0.00113), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 0.4635, largest |miss| / u 0.9986, radius 0.02500, 65208 simulations
+GRI-Mech 3.0:   parameter 10 low, round 6: step 0.02500 of the width (p_k -0.00000), total excess 0.0297 -> 0.0037 in the linear model, fits; p_k = 0.4635, largest |miss| / u 0.9973, radius 0.01250, 80223 simulations
+GRI-Mech 3.0:   parameter 10 low, round 7: no step to test, radius 0.01250
+GRI-Mech 3.0:   parameter 10 low, round 8: no step to test, radius 0.00625
+GRI-Mech 3.0:   parameter 10 low, round 9: no step to test, radius 0.00313
+GRI-Mech 3.0:   parameter 10 low, round 10: no step to test, radius 0.00156
+GRI-Mech 3.0:  parameter 10 low corner 0.4635: 10 rounds, 94809 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:   parameter 10 high, round 1: step 0.05000 of the width (p_k +0.02580), total excess 0.0451 -> 0.0000 in the linear model, rejected, 0.95 of the step kept; p_k = 0.5134, largest |miss| / u 0.9962, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 10 high, round 2: step 0.02500 of the width (p_k +0.00211), total excess 0.0075 -> 0.0000 in the linear model, fits; p_k = 0.5163, largest |miss| / u 0.9970, radius 0.05000, 18018 simulations
+GRI-Mech 3.0:   parameter 10 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0810 -> 0.0065 in the linear model, fits; p_k = 0.5163, largest |miss| / u 0.9997, radius 0.02500, 33033 simulations
+GRI-Mech 3.0:   parameter 10 high, round 4: step 0.02500 of the width (p_k +0.00152), total excess 0.0047 -> 0.0000 in the linear model, fits; p_k = 0.5185, largest |miss| / u 0.9970, radius 0.05000, 48048 simulations
+GRI-Mech 3.0:   parameter 10 high, round 5: step 0.05000 of the width (p_k +0.00000), total excess 0.0692 -> 0.0219 in the linear model, fits; p_k = 0.5185, largest |miss| / u 0.9953, radius 0.02500, 63063 simulations
+GRI-Mech 3.0:   parameter 10 high, round 6: step 0.02500 of the width (p_k +0.00083), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 0.5196, largest |miss| / u 0.9963, radius 0.01250, 78078 simulations
+GRI-Mech 3.0:   parameter 10 high, round 7: no step to test, radius 0.01250
+GRI-Mech 3.0:   parameter 10 high, round 8: no step to test, radius 0.00625
+GRI-Mech 3.0:   parameter 10 high, round 9: no step to test, radius 0.00313
+GRI-Mech 3.0:   parameter 10 high, round 10: no step to test, radius 0.00156
+GRI-Mech 3.0:  parameter 10 high corner 0.5196: 10 rounds, 92664 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:   parameter 11 low, round 1: step 0.05000 of the width (p_k -0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = -0.4448, largest |miss| / u 0.9976, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 11 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.2380 -> 0.0239 in the linear model, fits; p_k = -0.4448, largest |miss| / u 0.9900, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 11 low, round 3: step 0.05000 of the width (p_k -0.02707), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = -0.4834, largest |miss| / u 0.9982, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 11 low, round 4: step 0.06295 of the width (p_k -0.00000), total excess 0.2059 -> 0.1283 in the linear model, fits; p_k = -0.4834, largest |miss| / u 0.9927, radius 0.05000, 45474 simulations
+GRI-Mech 3.0:   parameter 11 low, round 5: step 0.05000 of the width (p_k -0.00647), total excess 0.0029 -> 0.0000 in the linear model, fits; p_k = -0.4926, largest |miss| / u 0.9914, radius 0.10000, 60489 simulations
+GRI-Mech 3.0:   parameter 11 low, round 6: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 11 low, round 7: step 0.05000 of the width (p_k -0.00121), total excess 0.0043 -> 0.0000 in the linear model, fits; p_k = -0.4944, largest |miss| / u 0.9943, radius 0.10000, 75504 simulations
+GRI-Mech 3.0:   parameter 11 low, round 8: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 11 low, round 9: step 0.05000 of the width (p_k -0.00065), total excess 0.0072 -> 0.0000 in the linear model, fits; p_k = -0.4953, largest |miss| / u 0.9942, radius 0.02500, 90519 simulations
+GRI-Mech 3.0:   parameter 11 low, round 10: step 0.02500 of the width (p_k -0.00695), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = -0.5052, largest |miss| / u 0.9955, radius 0.05000, 105534 simulations
+GRI-Mech 3.0:   parameter 11 low, round 11: step 0.01944 of the width (p_k -0.00000), total excess 0.0779 -> 0.0704 in the linear model, fits; p_k = -0.5052, largest |miss| / u 0.9968, radius 0.02500, 120549 simulations
+GRI-Mech 3.0:   parameter 11 low, round 12: step 0.02500 of the width (p_k -0.00015), total excess 0.0028 -> 0.0000 in the linear model, fits; p_k = -0.5054, largest |miss| / u 0.9966, radius 0.01250, 135564 simulations
+GRI-Mech 3.0:  parameter 11 low corner -0.5054: 12 rounds, 135564 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 11 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = -0.3021, largest |miss| / u 0.9970, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 11 high, round 2: step 0.10000 of the width (p_k +0.00007), total excess 0.1414 -> 0.0182 in the linear model, fits; p_k = -0.3020, largest |miss| / u 0.9925, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 11 high, round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0025 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = -0.2329, largest |miss| / u 0.9979, radius 0.02500, 33033 simulations
+GRI-Mech 3.0:   parameter 11 high, round 4: step 0.02500 of the width (p_k +0.02500), total excess 0.0029 -> 0.0000 in the linear model, fits; p_k = -0.1972, largest |miss| / u 0.9978, radius 0.05000, 48048 simulations
+GRI-Mech 3.0:   parameter 11 high, round 5: step 0.05000 of the width (p_k +0.05000), total excess 0.0597 -> 0.0000 in the linear model, fits; p_k = -0.1259, largest |miss| / u 0.9931, radius 0.10000, 63063 simulations
+GRI-Mech 3.0:   parameter 11 high, round 6: step 0.04433 of the width (p_k +0.03326), total excess 0.1494 -> 0.0115 in the linear model, fits; p_k = -0.0784, largest |miss| / u 0.9900, radius 0.20000, 78078 simulations
+GRI-Mech 3.0:   parameter 11 high, round 7: no step to test, radius 0.20000
+GRI-Mech 3.0:   parameter 11 high, round 8: step 0.02018 of the width (p_k +0.00692), total excess 0.0158 -> 0.0109 in the linear model, fits; p_k = -0.0685, largest |miss| / u 0.9900, radius 0.20000, 93093 simulations
+GRI-Mech 3.0:   parameter 11 high, round 9: no step to test, radius 0.20000
+GRI-Mech 3.0:   parameter 11 high, round 10: no step to test, radius 0.10000
+GRI-Mech 3.0:   parameter 11 high, round 11: step 0.03767 of the width (p_k +0.02901), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = -0.0278, largest |miss| / u 0.9959, radius 0.02500, 110682 simulations
+GRI-Mech 3.0:   parameter 11 high, round 12: step 0.02500 of the width (p_k +0.01416), total excess 0.0010 -> 0.0000 in the linear model, fits; p_k = -0.0076, largest |miss| / u 0.9983, radius 0.05000, 125697 simulations
+GRI-Mech 3.0:  parameter 11 high corner -0.0076: 12 rounds, 125697 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 12 low, round 1: step 0.05000 of the width (p_k -0.01076), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 24.7688, largest |miss| / u 0.9967, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 12 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.1358 -> 0.0192 in the linear model, rejected, 0.66 of the step kept; p_k = 24.7688, largest |miss| / u 0.9999, radius 0.05000, 18447 simulations
+GRI-Mech 3.0:   parameter 12 low, round 3: step 0.05000 of the width (p_k -0.01879), total excess 0.0099 -> 0.0000 in the linear model, rejected, 0.94 of the step kept; p_k = 24.7433, largest |miss| / u 0.9999, radius 0.02500, 36036 simulations
+GRI-Mech 3.0:   parameter 12 low, round 4: step 0.02500 of the width (p_k -0.01814), total excess 0.0050 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 24.7178, largest |miss| / u 0.9973, radius 0.01250, 53196 simulations
+GRI-Mech 3.0:   parameter 12 low, round 5: step 0.01250 of the width (p_k -0.00733), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.7072, largest |miss| / u 0.9984, radius 0.02500, 68211 simulations
+GRI-Mech 3.0:   parameter 12 low, round 6: step 0.02500 of the width (p_k -0.00000), total excess 0.0264 -> 0.0008 in the linear model, fits; p_k = 24.7072, largest |miss| / u 0.9977, radius 0.01250, 83226 simulations
+GRI-Mech 3.0:   parameter 12 low, round 7: step 0.01250 of the width (p_k -0.00679), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 24.6973, largest |miss| / u 0.9979, radius 0.02500, 98241 simulations
+GRI-Mech 3.0:   parameter 12 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0254 -> 0.0008 in the linear model, fits; p_k = 24.6973, largest |miss| / u 0.9980, radius 0.01250, 113256 simulations
+GRI-Mech 3.0:   parameter 12 low, round 9: step 0.01250 of the width (p_k -0.00630), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 24.6882, largest |miss| / u 0.9991, radius 0.02500, 128271 simulations
+GRI-Mech 3.0:   parameter 12 low, round 10: step 0.02500 of the width (p_k -0.00000), total excess 0.0324 -> 0.0026 in the linear model, fits; p_k = 24.6882, largest |miss| / u 0.9975, radius 0.01250, 143286 simulations
+GRI-Mech 3.0:   parameter 12 low, round 11: step 0.01250 of the width (p_k -0.00367), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.6829, largest |miss| / u 0.9989, radius 0.02500, 158301 simulations
+GRI-Mech 3.0:   parameter 12 low, round 12: step 0.02500 of the width (p_k -0.00000), total excess 0.0319 -> 0.0075 in the linear model, fits; p_k = 24.6829, largest |miss| / u 0.9975, radius 0.01250, 173316 simulations
+GRI-Mech 3.0:  parameter 12 low corner 24.6829: 12 rounds, 173316 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 12 high, round 1: step 0.05000 of the width (p_k +0.01982), total excess 0.0451 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 24.8127, largest |miss| / u 0.9968, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 12 high, round 2: step 0.02500 of the width (p_k +0.00949), total excess 0.0034 -> 0.0000 in the linear model, fits; p_k = 24.8265, largest |miss| / u 0.9959, radius 0.05000, 18018 simulations
+GRI-Mech 3.0:   parameter 12 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0530 -> 0.0015 in the linear model, fits; p_k = 24.8265, largest |miss| / u 0.9928, radius 0.02500, 33033 simulations
+GRI-Mech 3.0:   parameter 12 high, round 4: step 0.02500 of the width (p_k +0.00670), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8362, largest |miss| / u 0.9964, radius 0.05000, 48048 simulations
+GRI-Mech 3.0:   parameter 12 high, round 5: step 0.05000 of the width (p_k +0.00000), total excess 0.0612 -> 0.0025 in the linear model, fits; p_k = 24.8362, largest |miss| / u 0.9932, radius 0.02500, 63063 simulations
+GRI-Mech 3.0:   parameter 12 high, round 6: step 0.02500 of the width (p_k +0.00598), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8449, largest |miss| / u 0.9956, radius 0.05000, 78078 simulations
+GRI-Mech 3.0:   parameter 12 high, round 7: step 0.05000 of the width (p_k +0.00000), total excess 0.0600 -> 0.0060 in the linear model, fits; p_k = 24.8449, largest |miss| / u 0.9948, radius 0.02500, 93093 simulations
+GRI-Mech 3.0:   parameter 12 high, round 8: step 0.02500 of the width (p_k +0.00428), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8511, largest |miss| / u 0.9957, radius 0.05000, 108108 simulations
+GRI-Mech 3.0:   parameter 12 high, round 9: step 0.05000 of the width (p_k +0.00000), total excess 0.0559 -> 0.0075 in the linear model, fits; p_k = 24.8511, largest |miss| / u 0.9948, radius 0.02500, 123123 simulations
+GRI-Mech 3.0:   parameter 12 high, round 10: step 0.02500 of the width (p_k +0.00440), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8575, largest |miss| / u 0.9959, radius 0.05000, 138138 simulations
+GRI-Mech 3.0:   parameter 12 high, round 11: step 0.05000 of the width (p_k +0.00000), total excess 0.0640 -> 0.0228 in the linear model, fits; p_k = 24.8575, largest |miss| / u 0.9950, radius 0.02500, 153153 simulations
+GRI-Mech 3.0:   parameter 12 high, round 12: step 0.02500 of the width (p_k +0.00189), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 24.8602, largest |miss| / u 0.9959, radius 0.05000, 168168 simulations
+GRI-Mech 3.0:  parameter 12 high corner 24.8602: 12 rounds, 168168 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 13 low, round 1: step 0.05000 of the width (p_k -0.00402), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 27.2464, largest |miss| / u 0.9983, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 13 low, round 2: step 0.10000 of the width (p_k -0.00000), total excess 0.2319 -> 0.0313 in the linear model, rejected, 0.83 of the step kept; p_k = 27.2464, largest |miss| / u 0.9993, radius 0.05000, 18447 simulations
+GRI-Mech 3.0:   parameter 13 low, round 3: step 0.05000 of the width (p_k -0.00075), total excess 0.0252 -> 0.0000 in the linear model, fits; p_k = 27.2453, largest |miss| / u 0.9971, radius 0.02500, 33462 simulations
+GRI-Mech 3.0:   parameter 13 low, round 4: step 0.02500 of the width (p_k -0.00288), total excess 0.0021 -> 0.0000 in the linear model, fits; p_k = 27.2410, largest |miss| / u 0.9968, radius 0.05000, 48477 simulations
+GRI-Mech 3.0:   parameter 13 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.0618 -> 0.0213 in the linear model, fits; p_k = 27.2410, largest |miss| / u 0.9951, radius 0.02500, 63492 simulations
+GRI-Mech 3.0:   parameter 13 low, round 6: step 0.02500 of the width (p_k -0.00018), total excess 0.0001 -> 0.0000 in the linear model, fits; p_k = 27.2408, largest |miss| / u 0.9966, radius 0.01250, 78507 simulations
+GRI-Mech 3.0:   parameter 13 low, round 7: step 0.01250 of the width (p_k -0.00139), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.2387, largest |miss| / u 0.9979, radius 0.02500, 93522 simulations
+GRI-Mech 3.0:   parameter 13 low, round 8: step 0.02500 of the width (p_k -0.00000), total excess 0.0329 -> 0.0109 in the linear model, fits; p_k = 27.2387, largest |miss| / u 0.9976, radius 0.01250, 108537 simulations
+GRI-Mech 3.0:   parameter 13 low, round 9: step 0.01250 of the width (p_k -0.00005), total excess 0.0002 -> 0.0000 in the linear model, fits; p_k = 27.2386, largest |miss| / u 0.9977, radius 0.00625, 123552 simulations
+GRI-Mech 3.0:   parameter 13 low, round 10: no step to test, radius 0.00625
+GRI-Mech 3.0:   parameter 13 low, round 11: no step to test, radius 0.00313
+GRI-Mech 3.0:   parameter 13 low, round 12: no step to test, radius 0.00156
+GRI-Mech 3.0:  parameter 13 low corner 27.2386: 12 rounds, 138138 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:   parameter 13 high, round 1: step 0.05000 of the width (p_k +0.00000), total excess 0.0451 -> 0.0057 in the linear model, rejected, 0.98 of the step kept; p_k = 27.2523, largest |miss| / u 0.9995, radius 0.02500, 3003 simulations
+GRI-Mech 3.0:   parameter 13 high, round 2: step 0.02500 of the width (p_k +0.00099), total excess 0.0068 -> 0.0000 in the linear model, fits; p_k = 27.2538, largest |miss| / u 0.9964, radius 0.01250, 18018 simulations
+GRI-Mech 3.0:   parameter 13 high, round 3: no step to test, radius 0.01250
+GRI-Mech 3.0:   parameter 13 high, round 4: step 0.00625 of the width (p_k +0.00102), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.2553, largest |miss| / u 0.9990, radius 0.01250, 33033 simulations
+GRI-Mech 3.0:   parameter 13 high, round 5: step 0.01250 of the width (p_k +0.00014), total excess 0.0114 -> 0.0000 in the linear model, fits; p_k = 27.2555, largest |miss| / u 0.9978, radius 0.00625, 48048 simulations
+GRI-Mech 3.0:   parameter 13 high, round 6: no step to test, radius 0.00625
+GRI-Mech 3.0:   parameter 13 high, round 7: no step to test, radius 0.00313
+GRI-Mech 3.0:   parameter 13 high, round 8: no step to test, radius 0.00156
+GRI-Mech 3.0:  parameter 13 high corner 27.2555: 8 rounds, 62634 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+GRI-Mech 3.0:   parameter 14 low, round 1: step 0.05000 of the width (p_k -0.00000), total excess 0.0451 -> 0.0043 in the linear model, fits; p_k = 28.9643, largest |miss| / u 0.9980, radius 0.02500, 429 simulations
+GRI-Mech 3.0:   parameter 14 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0030 -> 0.0000 in the linear model, fits; p_k = 28.9279, largest |miss| / u 0.9959, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 14 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0533 -> 0.0057 in the linear model, fits; p_k = 28.9279, largest |miss| / u 0.9950, radius 0.02500, 30459 simulations
+GRI-Mech 3.0:   parameter 14 low, round 4: step 0.02500 of the width (p_k -0.01817), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9015, largest |miss| / u 0.9956, radius 0.05000, 45474 simulations
+GRI-Mech 3.0:   parameter 14 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.0655 -> 0.0102 in the linear model, fits; p_k = 28.9015, largest |miss| / u 0.9950, radius 0.02500, 60489 simulations
+GRI-Mech 3.0:   parameter 14 low, round 6: step 0.02500 of the width (p_k -0.00991), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.8871, largest |miss| / u 0.9955, radius 0.05000, 75504 simulations
+GRI-Mech 3.0:   parameter 14 low, round 7: step 0.05000 of the width (p_k -0.00000), total excess 0.0658 -> 0.0121 in the linear model, fits; p_k = 28.8871, largest |miss| / u 0.9950, radius 0.02500, 90519 simulations
+GRI-Mech 3.0:   parameter 14 low, round 8: step 0.02500 of the width (p_k -0.00831), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.8750, largest |miss| / u 0.9957, radius 0.05000, 105534 simulations
+GRI-Mech 3.0:   parameter 14 low, round 9: step 0.05000 of the width (p_k -0.00000), total excess 0.0662 -> 0.0177 in the linear model, fits; p_k = 28.8750, largest |miss| / u 0.9950, radius 0.02500, 120549 simulations
+GRI-Mech 3.0:   parameter 14 low, round 10: step 0.02500 of the width (p_k -0.00411), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.8691, largest |miss| / u 0.9955, radius 0.05000, 135564 simulations
+GRI-Mech 3.0:   parameter 14 low, round 11: step 0.05000 of the width (p_k -0.00000), total excess 0.0714 -> 0.0329 in the linear model, fits; p_k = 28.8691, largest |miss| / u 0.9950, radius 0.02500, 150579 simulations
+GRI-Mech 3.0:   parameter 14 low, round 12: step 0.02500 of the width (p_k -0.00216), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.8659, largest |miss| / u 0.9967, radius 0.05000, 165594 simulations
+GRI-Mech 3.0:  parameter 14 low corner 28.8659: 12 rounds, 165594 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 14 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 29.0370, largest |miss| / u 0.9974, radius 0.10000, 429 simulations
+GRI-Mech 3.0:   parameter 14 high, round 2: step 0.10000 of the width (p_k +0.00003), total excess 0.1208 -> 0.0182 in the linear model, fits; p_k = 29.0370, largest |miss| / u 0.9900, radius 0.05000, 15444 simulations
+GRI-Mech 3.0:   parameter 14 high, round 3: step 0.05000 of the width (p_k +0.03878), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 29.0934, largest |miss| / u 0.9959, radius 0.10000, 30459 simulations
+GRI-Mech 3.0:   parameter 14 high, round 4: step 0.10000 of the width (p_k +0.00000), total excess 0.1405 -> 0.0368 in the linear model, fits; p_k = 29.0934, largest |miss| / u 0.9906, radius 0.05000, 45474 simulations
+GRI-Mech 3.0:   parameter 14 high, round 5: step 0.05000 of the width (p_k +0.02625), total excess 0.0006 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 29.1309, largest |miss| / u 0.9999, radius 0.02500, 63063 simulations
+GRI-Mech 3.0:   parameter 14 high, round 6: step 0.02500 of the width (p_k +0.02056), total excess 0.0112 -> 0.0000 in the linear model, fits; p_k = 29.1608, largest |miss| / u 0.9971, radius 0.05000, 78078 simulations
+GRI-Mech 3.0:   parameter 14 high, round 7: step 0.05000 of the width (p_k +0.00000), total excess 0.0696 -> 0.0042 in the linear model, fits; p_k = 29.1608, largest |miss| / u 0.9968, radius 0.02500, 93093 simulations
+GRI-Mech 3.0:   parameter 14 high, round 8: step 0.02500 of the width (p_k +0.01141), total excess 0.0046 -> 0.0000 in the linear model, fits; p_k = 29.1774, largest |miss| / u 0.9956, radius 0.05000, 108108 simulations
+GRI-Mech 3.0:   parameter 14 high, round 9: step 0.02950 of the width (p_k +0.00000), total excess 0.0674 -> 0.0471 in the linear model, fits; p_k = 29.1774, largest |miss| / u 0.9960, radius 0.02500, 123123 simulations
+GRI-Mech 3.0:   parameter 14 high, round 10: step 0.02500 of the width (p_k +0.00024), total excess 0.0013 -> 0.0000 in the linear model, fits; p_k = 29.1778, largest |miss| / u 0.9955, radius 0.01250, 138138 simulations
+GRI-Mech 3.0:   parameter 14 high, round 11: step 0.01250 of the width (p_k +0.00604), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 29.1865, largest |miss| / u 0.9978, radius 0.02500, 153153 simulations
+GRI-Mech 3.0:   parameter 14 high, round 12: step 0.02500 of the width (p_k +0.00000), total excess 0.0340 -> 0.0251 in the linear model, fits; p_k = 29.1865, largest |miss| / u 0.9981, radius 0.01250, 168168 simulations
+GRI-Mech 3.0:  parameter 14 high corner 29.1865: 12 rounds, 168168 direct simulations; the walk stops because 12 rounds
+GRI-Mech 3.0:   parameter 15 low, round 1: step 0.05000 of the width (p_k -0.00302), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 26.0498, largest |miss| / u 0.9969, radius 0.10000, 429 simulations
+/opt/anaconda3/envs/ratecamp/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

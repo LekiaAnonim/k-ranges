@@ -57,7 +57,8 @@ The group is the largest set of measurements that fit together (step 8a).
    The surrogates cover the region near the data (step 8a). We use a surrogate only inside its region. If a range
    end is on a face of the region inside the allowed box, the region becomes larger in that direction. Then step
    8b samples the larger region again. If one quadratic then misses by more than 0.1 of the uncertainty, we cut the
-   region into pieces with their own quadratics. Thus the region does not set a range.
+   region into pieces with their own quadratics. Thus the region does not set a range. The section "How a
+   surrogate is used" gives the rules for each surrogate.
 5. **The overlap.** The overlap uses only ranges of the same group (your decision, 2026-11-26). The groups of
    step 8a are different: in the laptop test, 413, 420 and 420 measurements, and 387 in all three groups. A range
    of a smaller group is wider, because it has fewer conditions. Thus an overlap of ranges of different groups
@@ -115,6 +116,70 @@ The proven range has two limits. First, epsilon is the largest surrogate error a
 bounds. It is not a sure bound at every point, and the report gives this condition with each range. Second, the proof does not exclude a separate set of
 points that fit at a different place in the allowed box. Step 10b searches for such a set, but it cannot
 prove that there is none.
+
+### How a surrogate is used (2026-12-14)
+
+The steps use surrogates in four places. Each place has its own region and its own rules (the table at the end of
+this section). This section gives one definition. Each step that uses a surrogate must obey it.
+
+**The surrogate.** A surrogate q_i is a full quadratic of the miss of one measurement i, ln τ_sim − ln τ_meas, in
+the active parameters. The parameters are scaled to w in [−1, 1] on the region of the surrogate. A quadratic in n
+parameters has (n + 1)(n + 2)/2 terms. For the 17 active parameters of GRI-Mech 3.0, this is 171 terms.
+
+**The rules.**
+
+1. **Region.** Each surrogate has one region: a box or a piece. A step never calculates a surrogate outside its
+   region.
+2. **Samples.** Direct simulation gives the misses at random points of the region. The number of points is
+   SAMPLES_PER_TERM (3) times the number of terms. The fit does not use one point in HELD_BACK_EVERY (5).
+3. **Error.** epsilon_i is the largest error of q_i at the held-back points. Step 10 also simulates the point of
+   each bound of the relaxation. If the error at this point is more than epsilon_i, epsilon_i becomes larger.
+4. **Use.** A point of the region fits the surrogate problem when |q_i(w)| ≤ u_i + epsilon_i for each measurement
+   of the group. B2BDC uses the same rule.
+5. **Acceptance.** A surrogate is accepted when epsilon_i ≤ L × u_i. L = 0.3 is the SPLIT_LIMIT of step 9, and it
+   is our choice. When a surrogate is not accepted, the step does one of these three things, and the report says
+   which:
+   - It cuts the piece into two halves, and it fits new surrogates in each half.
+   - It removes the condition of measurement i from the relaxation of that piece. This is always safe for an outer
+     bound. Fewer conditions permit more points, thus a bound cannot become too narrow. But it can become wider.
+   - It keeps the condition. The condition is correct, but weak. It can still remove a piece where |q_i| is much
+     more than u_i + epsilon_i at all points, for example a piece far from F.
+6. **Role.** Surrogates give only outer bounds: the proven ranges (step 10) and the removal of boxes (gate tests).
+   Direct simulation gives all the other results: the verified ends, the corner walk, the VCM check and the misses
+   of the measurements outside the group.
+
+**Why the acceptance rule is necessary.** Without a limit, rule 4 accepts a point for each value of epsilon_i. In
+the first gate test, epsilon / u was 1.30 (median) and 37 (largest). A measurement with epsilon = 37 u permits
+almost all points of the region. Then the proof is correct, but it removes almost nothing. Gate test 4 removed 1 of
+21 slabs (4.1 × 10⁻⁶ of the allowed volume).
+
+With rule 5, the report shows each piece and each measurement that is not accepted before the relaxation starts.
+
+**The condition of the proof.** epsilon_i is the largest error at the held-back points. It is not a sure bound at
+each point of the region. If the true error at a point is more than epsilon_i, the relaxation can remove a point
+that fits (limitation 7 in `minimal/README.md`). The report gives this condition with each proven range. B2BDC has
+the same condition.
+
+**What rule 5 does not repair.** A test used the pieces of round 29 of gate test 3 without the measurements with a
+large epsilon. These measurements limit F near the faces that fail. When the test removed them, fewer faces passed
+(72, then 55 of 184 at 0.05 u). Thus the removal of a condition keeps a bound correct, but it does not make the
+proof stronger. Only a smaller piece or a more accurate surrogate does this.
+
+Also, with epsilon = 0 for all
+measurements, only 37 of the 112 failed faces passed. Thus a part of the failure comes from the relaxation or from
+F, not from the surrogates.
+
+**Where the steps are different from this definition now.**
+
+| Place | Region of a surrogate | Parameters in q_i | Rule on epsilon now |
+|---|---|---|---|
+| Standard steps 8b to 10 | The ridge region, in pieces | The parameters that are active at the point | A cut when epsilon > 0.3 u; the check needs < 0.1 u |
+| Minimal step 10 (`minimal/proven_range.py`) | 1.5 × the verified ranges | All 17 | No limit |
+| Gate tests 1 to 3 | The allowed box, then boxes that grow and are cut | All 17 | No limit; gate test 3 cuts a piece when a face fails |
+| Gate test 4 | 21 slabs that fill the rest of the allowed box | All 17, for a set of 40 measurements in each slab | No limit; the removal of conditions (rule 5) is part of the design |
+
+The change of minimal step 10 to rule 5 waits for your decision on the limitations of the minimal code. They are on
+hold now.
 
 ### Checks against a fit for a wrong reason
 
@@ -862,7 +927,7 @@ edge. Direct simulation changed them by 0.0001 to 0.0017 u, and this put them ou
 **The change** (`minimal/walk_to_corners.py`, minimal/README.md limitation 3):
 1. A first linear program moves the measurements outside their band back inside it.
 2. Each measurement has an edge margin of 0.01 u at the first radius. The margin becomes smaller with the radius.
-3. A step never moves p_k away from its corner.
+3. A step never moves p_k back. In the low walk, p_k goes down or stays. In the high walk, p_k goes up or stays.
 4. The radius becomes two times larger only after a step that moves p_k.
 
 **The test** (`checks/check_walk_back_inside.py`, two corners, 12 rounds each):
@@ -944,6 +1009,524 @@ measurements of the group and the measurements that are out (650 in total). The 
 gives the full cost.
 
 **When.** After gate test 3, and after you start the next limitation of the minimal code.
+
+**A change of the design (2026-12-14).** The pieces of gate test 3 do not have the quadratics that this design needs.
+Of the 52 last pieces, 48 never got their own quadratics, and these 48 pieces have 97 % of the volume of the outer
+box. Most pieces have only 76 to 337 samples, and a quadratic in 17 parameters has 171 terms. Thus the semidefinite
+lower bound needs new samples of all 650 measurements: about 52 × 642 × 650 = 22 million simulations. You chose
+the local form first.
+
+**The local form** (`checks/vcm_left_out.py`, `checks/vcm_equations.py`):
+- `vector_consistency_measure` does eq. 4.9 of the paper exactly, for affine models. For affine models, eq. 4.9 is a
+  linear program. `checks/check_vcm_equations.py` gives the results of the paper for its linear example. These
+  are δ* = (0, 1) and (0, 7/3) for r = (1, 1), and δ* = (0.75, 0) for r = (2, 1).
+- The models are linear models from direct simulation in a trust square, as in the walk of step 8.2. These are our
+  additions. A point stays only when the whole group fits there in direct simulation, and when the sum of the true
+  relaxations becomes smaller.
+- Run 1: the allowed bounds cannot change. Run 2: they can change, in units of the allowed width.
+- The sum is an upper bound of the VCM. The check gives no lower bound, thus it proves nothing about a smaller sum.
+
+**The result of the local form** (GRI-Mech 3.0, `results/minimal/vcm_left_out/GRI-Mech_3.0/`):
+
+| Item | Run 1 | Run 2 |
+|---|---|---|
+| Sum of relaxations at the start | 272.09 | 270.35 |
+| Sum of relaxations at the end | 270.35 | 269.62 (269.44 from measurements, 0.18 from bounds) |
+| Measurements out that fit at the end | 4 of 221 | 4 of 221 |
+| Rounds, simulations, time | 20, 234 000, 39 minutes | 20, 234 000, 37 minutes |
+
+The start is the known fitting point with the smallest sum. The step 8.1 point has a sum of 280.93. Neither run
+reached its stop condition. In the last rounds, the sum became smaller by about 0.035 for each round.
+
+The relaxations of the 221 measurements (run 1), in units of u:
+- 13 are at most 0.1, 66 are at most 0.5, and 126 are at most 1.
+- The median is 0.86, and the largest is 6.96.
+- For 147 measurements, the simulated delay is too long. For 74, it is too short.
+
+The sources with the largest mean relaxation (run 1):
+
+| Source | Out | Mean Δ | Largest Δ | Simulated delay too long | T (K) | p (atm) |
+|---|---|---|---|---|---|---|
+| Fujimoto 1967 | 15 | 4.32 | 6.96 | 2 of 15 | 1000 to 1335 | 1.3 to 2.7 |
+| Asaba 1965 | 37 | 1.65 | 4.30 | 37 of 37 | 1428 to 2554 | 0.23 to 0.46 |
+| Chaumeix 2007 | 17 | 1.57 | 2.68 | 17 of 17 | 1164 to 1519 | 2.0 to 2.2 |
+| Wang 2003 | 37 | 1.21 | 3.64 | 21 of 37 | 1011 to 1252 | 4 to 16 |
+| Herzler 2009 | 10 | 1.10 | 4.12 | 4 of 10 | 1047 to 1718 | 1.0 to 19 |
+| Petersen 2003 | 12 | 0.73 | 2.10 | 12 of 12 | 1026 to 1753 | 1.0 |
+| Schott 1958 | 11 | 0.20 | 0.59 | 11 of 11 | 1154 to 1836 | 0.7 to 2.0 |
+
+**What the result shows.**
+1. The allowed bounds do not keep these measurements out. In run 2, two parameters went past their allowed bound
+   (row 12 by 0.065 of the width, row 67 by 0.11). This made the sum smaller by only 0.73 of 270.
+2. The 17 active parameters cannot move these measurements into the group. In 40 rounds, the sum became smaller by
+   only 2.5, and only 4 of 221 measurements fit at the end.
+3. In 4 sources, all misses have the same sign. Thus each of these sources misses as one set. A cause that acts on
+   one source (for example the signal definition, the time zero or a pressure rise) can give such a pattern. The
+   rate parameters act on all sources. This is a list of sources to examine, not a proof of an error. The
+   relaxations are not unique (section 4.2 of the paper).
+
+### Gate test 5: an adaptive partition of the allowed box (design, 2026-12-14)
+
+**Why.** You chose the adaptive partition (2026-12-14). Gate test 4 was a first form of it, but it had two limits:
+
+- The 52 pieces of gate test 3 kept their box limits. Thus no proven range could become narrower than the outer box
+  of gate test 3: 1.2 to 6.8 times the verified width.
+- Each round worked on all pieces. Round 0 used 960 040 simulations for 21 slabs in 6.1 hours.
+
+**What is different from gate test 4.**
+
+1. **All pieces are equal.** The start is the 52 pieces of gate test 3 and the 20 slabs that gate test 4 did not
+   remove. The pieces fill the allowed box. Thus the proof needs no face test, and no part of F can be at a place
+   that the test does not see. The only condition of the proof is that epsilon is a bound of the surrogate error
+   (section "How a surrogate is used").
+2. **The ends decide the work.** The proven range of a parameter goes from the lowest to the highest relaxed bound
+   of the pieces that stay. A piece without quadratics gives its box limits. Only a piece that gives an end can
+   change a range. Thus each round works only on these pieces: for each of the 34 ends (17 parameters × 2), the
+   largest piece that gives that end.
+3. **The point of the relaxation tests the surrogates.** For each end, direct simulation with all measurements tests
+   the point of the relaxation at that bound:
+   - If the group fits, the point is a new fitting point. The work on this end stops, because a fitting point at
+     the end shows that the end cannot move.
+   - If the group does not fit, the error of each quadratic at the point is |q_i − miss_i|. When it is more than
+     epsilon_i, epsilon_i becomes 1.2 times this error, as in step 10. The ADDED_MEASUREMENTS (20) measurements
+     with the largest |miss| / u join the set of the piece.
+4. **The cut rule.** A piece that stays is cut into two halves. The cut goes along the parameter with the largest
+   change of the measurement that has the largest error at the point of item 3. In the epsilon-per-cut test, the
+   median ratio of epsilon was 0.69 for this rule and 0.91 for other cuts.
+5. **The saved samples.** Gate tests 1, 3 and 4 saved 8.4 million misses of GRI-Mech 3.0. Each piece uses all saved
+   samples inside it. New samples only fill a piece to 642 samples for each measurement of its set.
+6. **Weak conditions stay.** A measurement with epsilon above 0.3 u keeps its condition (rule 5, third choice). The
+   report lists these measurements for each piece.
+
+**The cost.** Gate test 4 did 43.6 simulations per second on the laptop. A half gets about half of the samples of
+its piece. Thus it needs about 321 new samples for each of its 40 to 60 measurements: 13 000 to 19 000 simulations.
+One round with 34 pieces and 2 halves for each piece needs 0.9 to 1.3 million simulations: 6 to 8 hours on the
+laptop.
+
+The first round can need more, because 48 of the 52 pieces of gate test 3 have no quadratics.
+
+**The test.** GRI-Mech 3.0 only, because the saved samples are for this mechanism. The test stops at the first of
+three limits: 3 rounds, 3 000 000 simulations (about 19 hours on the laptop), or a removed piece with a known fitting
+point. A stopped test can continue from its saved state.
+
+The report of each round gives:
+- each end: the proven end, the verified end, and the part of the gap that the round removed (the gap is from the
+  allowed end to the verified end);
+- the pieces that the round worked on, the removed pieces, and the removed part of the allowed volume;
+- the new fitting points, the changes of epsilon at the points of item 3, and the weak conditions;
+- the simulations and the time.
+
+**The decision rule (written before the run).**
+- **The partition works** when, after 3 rounds, at least 10 of the 34 ends move in by 10 % of their gap or more, and
+  no removed piece contains a fitting point. Then the next step is a longer run on the cluster or on OSPool.
+- **The partition is too slow** when fewer than 4 ends move in by 10 % of their gap. Then a proven range of
+  GRI-Mech 3.0 costs too much. The result for GRI-Mech 3.0 is the verified range, and the next test is Burke and
+  Glarborg. On the hand-worked example, their largest epsilon / u was 0.649 and 0.326.
+- **Epsilon is not a bound** when a removed piece contains a known fitting point. Then the error estimate must
+  change before other work.
+- The report gives all other results, and you decide.
+
+### Gate test 5: the result (2026-12-15)
+
+**The result.** The partition is too slow. After 3 rounds, 0 of the 29 open ends moved. The largest part of a gap
+that a round removed was 7 × 10⁻¹¹. Thus the result for GRI-Mech 3.0 is the verified range. The other 5 ends of
+the 34 had no gap to close at the start.
+
+**The run.** The code is `checks/gate_partition.py`. The results are in `results/minimal/gate_partition/GRI-Mech_3.0/`
+(rounds.csv, ends.csv, pieces.csv, points.csv, state.pkl). The run stopped at its limit of 3 rounds.
+
+| Round | Pieces worked on | Pieces fitted | Simulations | Seconds |
+|---|---|---|---|---|
+| 0 | 1 | 1 | 18 640 | 338 |
+| 1 | 2 | 3 | 80 200 | 3 771 |
+| 2 | 3 | 5 | 156 768 | 3 997 |
+| All | | 9 | 255 608 | 8 106 |
+
+The run used 8.5 % of its budget of 3 000 000 simulations. No round removed a piece. The only removed piece is
+slab 100 of gate test 4 (4.1 × 10⁻⁶ of the allowed volume). No removed piece contains a fitting point.
+
+**Why the ends did not move.**
+
+1. **One piece gives most ends.** Item 2 works on the largest piece at each end. Slab 116 (0.54 of the allowed
+   volume) gave most of the 29 ends. Thus each round worked on 1 to 3 pieces, not on up to 34.
+2. **Many pieces give each end.** An end moves only when all pieces at that end move or go. After round 2, the
+   number of pieces at an end has a median of 16. It is 72 to 75 for the low ends of rows 1, 27 and 34. It is 1
+   for the high end of row 37 and the low ends of rows 38 and 67. Of the 75 pieces that stay, 69 have no quadratics
+   and give their box limits.
+3. **A cut makes epsilon smaller only by a small amount.** The table gives epsilon / u for the pieces with all 429
+   measurements. Each cut makes the median approximately 10 % smaller. In these pieces, 260 to 284 of the 429
+   conditions are weak (epsilon above 0.3 u).
+
+| Piece | Part of the allowed volume | Epsilon / u, median | Epsilon / u, largest | Weak conditions |
+|---|---|---|---|---|
+| 116 | 0.54 | 0.96 | 56.7 | 273 |
+| 117, 118 (halves of 116) | 0.27 each | 0.92, 0.80 | 9.8, 33.7 | 268, 268 |
+| 119, 120 (halves of 117) | 0.13 each | 0.74, 0.80 | 9.8, 9.8 | 263, 260 |
+| 111 | 0.14 | 1.35 | 70.5 | 284 |
+
+The slabs with fewer measurements in their set had a larger median: 3.48 (slab 115), 2.55 and 3.07 (its halves).
+
+4. **The relaxed bounds are far from F.** Item 3 tested 83 points of the relaxation. No point fits. The largest
+   |miss| / u at a point has a median of 8.1 and a smallest value of 2.3. Thus the surrogates with epsilon reach the
+   box limits where the true misses are large.
+
+**Epsilon at the points.** At 4 of the 83 points, the error of a quadratic was more than its epsilon. Epsilon grew
+9 times in total. The largest error at a point was 19.3 u (piece 111). No removed piece contains a fitting point.
+Thus the rule "epsilon is not a bound" did not apply, but the held-back error is not a safe bound in large pieces.
+
+**The cost of more rounds (an estimate, not a measurement).** The median epsilon / u must go from 0.77 to 0.3. At
+10 % for each cut, this needs about 9 more cuts on each line of halves. Then each of the 75 pieces becomes about
+2⁹ = 512 pieces.
+
+One fit used about 500 new samples for 60 measurements: 30 000 simulations. The total is about
+1.2 × 10⁹ simulations, approximately 300 days on the laptop. A piece far from F can go before it is that small.
+Thus the true cost is smaller, but the run gives no sign of a removal.
+
+**A fix during the test.** In the first small test, a new piece without quadratics filled all its measurements.
+Round 0 then used 105 963 simulations. After the fix, a new piece fills only its first set, and round 0 used
+9 202 simulations for slab 116.
+
+**What stays open.**
+- The three ends with one piece (row 37 high, rows 38 and 67 low) can show if a removal works. A continuation from
+  state.pkl can test them. This does not change the result for GRI-Mech 3.0.
+- The decision rule gives Burke and Glarborg as the next test. This test waits for your decision.
+
+### The corner walk on the laptop: the figures (2026-12-15)
+
+**The run.** The cluster is down. Thus steps 8.2 and 9 for GRI-Mech 3.0 run on the laptop, with the new walk and a
+limit of 12 rounds for each walk. Step 10 does not run.
+
+The job is `minimal/jobs/new_walk_gri_laptop.yaml`. The
+results go to `results/minimal_new_walk/`. Each walk takes approximately 19 minutes. The run ended on 2026-12-16
+with all 34 walks. It stopped two times (a laptop restart and the end of a session) and continued from the saved
+walk files. The figures below use all 34 walks.
+
+**The shape and its corners.** F is the set of points of the 17 active parameters where all 429 measurements of the
+group fit. Each measurement gives F two walls: miss = +u (the simulated delay is too long) and miss = −u (the
+simulated delay is too short). The allowed range of each parameter gives two flat walls.
+
+The low corner of
+parameter k is the point of F with the smallest p_k that the walk finds. The high corner has the largest p_k. The
+verified range of p_k goes from the p_k of the low corner to the p_k of the high corner. Thus the range is the
+shadow of F on the axis of p_k.
+
+**The figures.** The code is `figures/walk_corners.py`. It reads only result files and makes no simulations.
+
+| Figure | What it shows |
+|---|---|
+| `figures/walk_corners_overview` | For each parameter, the start point and a bar from the start point to each corner. The axis is the position in the allowed range. |
+| `figures/walk_one_path_parameter_0_low` | (a) The path of one walk, on p_k and on the parameter that moved most. (b) The largest \|miss\| / u at each tested point. |
+| `figures/walk_corner_shape_parameter_0_low` | A cut through F at the corner, in the same plane. The other 15 parameters stay at their corner values. |
+| `figures/walk_projection_rows_0_12` | The start point and the 34 corners, on the plane of rows 0 and 12. The dashed rectangle gives the verified ranges of the two rows. A ring marks the point that sets each side. An arrow gives the net move of a walk, not its path. |
+| `figures/walk_planes_rows_0_12_35` | The three planes of rows 0, 12 and 35. Green points are the 476 tested points that fit: they are known points of F. Triangles are the corners of the walks of the three rows. |
+| `figures/walk_3d_rows_0_12_35` | A solid on rows 0, 12 and 35: the convex hull of the 473 known points of F. The view is from azimuth 35° and elevation 25° (`figures/walk_3d_view_choices.png` gives nine views). |
+
+The cut uses the linear model from the last slopes of the walk (central differences in the walk file). At the
+tested points within 0.04 of the allowed width from the corner, the error of this model is at most 0.003 u.
+
+**What the figures show for the low corner of row 0.**
+
+1. **The walk moves along F.** Row 0 goes from 28.925 to 28.717 (−0.075 of the allowed width). Row 12 goes up by
+   0.265 of its width, to its allowed high. All 11 tested points fit, at 0.990 to 0.996 u. No step was rejected.
+2. **Many walls meet at the corner.** At the corner, 18 measurements are within 0.98 u of a wall. Rows 12 and 67 are
+   at their allowed high. Thus 20 walls touch the corner. In 17 dimensions, 17 walls are sufficient to fix a point.
+3. **In the cut, F is a narrow channel.** A +u wall (Herzler_2009_st_p15.9atm, point 11) and a −u wall
+   (Naumann_2011_st_p18bar, point 7) have the same slope sign. Thus a smaller row 0 fits only with a larger row 12.
+   This is why the path in the walk figure goes up and to the left.
+4. **The tip of the channel is at a box wall.** The tip is where the Herzler wall meets the allowed high of row 12,
+   at 28.7154. The corner is at 28.7174. The walk keeps an edge margin, and it stopped at its limit of 12 rounds.
+5. **The cut is not all of F.** In the cut, row 0 goes only from 28.715 to 28.733. But the high walk of row 0 went to
+   29.061. That walk also moved the other 15 parameters. Thus each corner has its own cut. The projection is the
+   figure that shows all corners together.
+
+**What the projection shows (34 walks).** Row 0 goes from 28.717 to 29.061. Row 12 goes from 31.375 to 32.667.
+The low end of row 12 does not come from the low walk of row 12. That walk stopped at 31.579. The end at 31.375
+comes from the high walk of row 35 (the ring at the bottom of the figure).
+
+17 of the 34 corners are at the allowed high of row 0.
+
+**The three planes of rows 0, 12 and 35.** F cannot be drawn as a solid. A linear model at the start point misses
+the real corners by up to 0.6 u. It puts 32 of the 34 corners outside F.
+
+Thus the figure shows only the 476 tested points that fit in direct simulation. In the plane of rows 12 and 35, these points make a narrow diagonal
+band. A larger row 12 fits only with a smaller row 35. Thus the high walk of row 35 also goes to a small row 12, and
+it sets the low end of row 12.
+
+**Does F have dents?** The 3D figure draws the convex hull of the known points of F. The hull gives the shadow of F
+only if each point on a straight line between two points of F is also in F. The check
+`checks/check_feasible_set_convex.py` simulated the midpoints of 60 pairs of known points:
+
+| Pairs | Midpoints that fit | Largest \|miss\| / u |
+|---|---|---|
+| 30 pairs of corners | 9 of 30 | 0.990 to 1.060 |
+| 30 pairs of random known points | 24 of 30 | 0.987 to 1.019 |
+
+Two corners simulated again gave the same misses (change 0), so the settings are the same as in the run.
+
+Thus F has dents, but they are shallow. At a midpoint that does not fit, 1 to 4 measurements are outside u, by at
+most 6 % of u. The walls of F curve, so a straight line between two corners goes just outside F. Thus parts of the
+solid are just outside F. Also, F can go further than the solid, because the walks found only some of its points.
+
+Two of the four ends are at their own allowed limit: the high end of row 0 and the high end of row 12. The two low
+ends are inside the allowed box. But the low end of row 0 comes partly from the allowed high of row 12 (finding 4).
+The report of step 9 must give this ("What holds each end" in "Checks against a fit for a wrong reason").
+
+### The corner walk on the laptop: the result (2026-12-16)
+
+**Step 9.** All 35 points (the start point and the 34 corners) fit all 429 measurements in direct simulation.
+
+**The ranges.** The table compares the laptop run (new walk, 12 rounds) with the cluster run of 2026-12-10 (old walk,
+which stalled after 6 to 8 rounds). The width is a fraction of the allowed width. The files are
+`results/minimal/GRI-Mech_3.0_verified.csv` and `results/minimal_new_walk/GRI-Mech_3.0_verified.csv`.
+
+| Row | Parameter | Reaction | Cluster range | Laptop range | Cluster width | Laptop width |
+|---|---|---|---|---|---|---|
+| 0 | ln k | H + H2O2 <=> H2 + HO2 | 28.783 to 29.061 | 28.717 to 29.061 | 0.101 | 0.124 |
+| 1 | ln k | H + H2O2 <=> H2 + HO2 | 28.083 to 28.424 | 27.692 to 28.493 | 0.123 | 0.290 |
+| 6 | ln k | H + HO2 <=> H2 + O2 | 30.503 to 30.813 | 29.705 to 31.543 | 0.124 | 0.735 |
+| 12 | ln k | H + HO2 <=> OH + OH | 32.041 to 32.280 | 31.375 to 32.667 | 0.130 | 0.699 |
+| 13 | ln k | H + HO2 <=> OH + OH | 31.268 to 31.466 | 30.775 to 31.526 | 0.098 | 0.371 |
+| 25 | ln k0(Ar) | H + O2 <=> HO2 | 35.348 to 35.461 | 35.334 to 35.477 | 0.071 | 0.090 |
+| 26 | ln k0(Ar) | H + O2 <=> HO2 | 35.084 to 35.184 | 35.037 to 35.202 | 0.054 | 0.089 |
+| 27 | ln k0(Ar) | H + O2 <=> HO2 | 34.889 to 35.113 | 34.501 to 35.507 | 0.098 | 0.438 |
+| 31 | ln k0(H2)/k0(Ar) | H + O2 <=> HO2 | 1.178 to 1.272 | 1.096 to 1.272 | 0.062 | 0.115 |
+| 32 | ln k0(H2O)/k0(Ar) | H + O2 <=> HO2 | 3.351 to 3.408 | 3.336 to 3.431 | 0.040 | 0.068 |
+| 33 | ln k0(N2)/k0(Ar) | H + O2 <=> HO2 | 0.465 to 0.512 | 0.464 to 0.520 | 0.034 | 0.040 |
+| 34 | ln k0(O2)/k0(Ar) | H + O2 <=> HO2 | -0.444 to -0.294 | -0.505 to -0.008 | 0.105 | 0.349 |
+| 35 | ln k | H + O2 <=> O + OH | 24.733 to 24.835 | 24.683 to 24.862 | 0.070 | 0.124 |
+| 36 | ln k | H + O2 <=> O + OH | 27.241 to 27.255 | 27.239 to 27.260 | 0.010 | 0.015 |
+| 37 | ln k | H + O2 <=> O + OH | 28.910 to 29.047 | 28.866 to 29.187 | 0.095 | 0.221 |
+| 38 | ln k | H2 + O <=> H + OH | 26.023 to 26.150 | 25.982 to 26.339 | 0.067 | 0.189 |
+| 67 | ln k0(Ar) | H2O2 <=> OH + OH | 17.090 to 17.244 | 16.686 to 17.244 | 0.070 | 0.256 |
+
+**What the comparison shows.**
+
+1. **The new walk gives wider ranges.** Each laptop range contains the cluster range. The one exception is the high
+   end of row 31: 1.2722 against 1.2723, a difference of 0.0001. The sum of the widths goes from 2.685 to 8.600
+   (3.2 times). The median ratio of the widths is 2.3.
+2. **Both runs give inner bounds.** Each end is the p_k of a point that fits. A wider inner bound is nearer to the
+   true range. Thus the cluster ranges were too narrow, because the old walk stalled.
+3. **Five ends are at an allowed limit.** The high ends of rows 0, 12, 27 and 67 are at their allowed high. The low
+   end of row 13 is at its allowed low. At these ends, the allowed range sets the end, not the data.
+4. **The walks still stop short.** 7 of the 34 ends come from the corner of a different walk, not from the walk of
+   that parameter and side. Ends where the own corner has the same value (at an allowed limit) are not counted.
+
+   | End | Own corner | End value | From the walk | Short by (of the width) |
+   |---|---|---|---|---|
+   | row 6 low | 29.971 | 29.705 | row 35 high | 0.106 |
+   | row 12 low | 31.579 | 31.375 | row 35 high | 0.110 |
+   | row 27 low | 34.691 | 34.501 | row 37 low | 0.083 |
+   | row 38 high | 26.316 | 26.339 | row 31 low | 0.012 |
+   | row 36 high | 27.256 | 27.260 | row 37 low | 0.003 |
+   | row 6 high | 31.537 | 31.543 | row 38 low | 0.002 |
+   | row 35 high | 24.860 | 24.862 | row 25 high | 0.001 |
+
+   Three walks stopped short by approximately 0.1 of the width. Thus a walk with more than 12 rounds can give wider
+   ranges. The true ranges can be wider than the laptop ranges.
+
+**Next.** The user decides on the runs for Burke and Glarborg and on the number of rounds.
+
+### The mathematics of steps 8.2 and 9 (2026-12-15)
+
+Step 8.2 uses sequential linear programs in a trust region. Direct simulation tests each step. Step 9 simulates the
+group again at the corners and takes the smallest and largest values.
+
+**The problem of step 8.2.** Each active parameter k has two sides. On the low side, a walk finds the smallest p_k
+in F. On the high side, a walk finds the largest p_k in F. Thus GRI-Mech 3.0 has 17 × 2 = 34 walks. Each walk
+solves this problem:
+
+    minimise p_k (low corner), or maximise p_k (high corner)
+    subject to   −u_i ≤ miss_i(p) ≤ u_i   for each measurement i of the group
+                 allowed low_j ≤ p_j ≤ allowed high_j   for each active parameter j
+
+Here miss_i(p) = ln(τ_simulated,i(p) / τ_measured,i). Each value of miss_i is one ignition simulation. The
+conditions are not linear, and F is not convex. Thus no formula gives the corner, and the walk finds it in rounds.
+
+**One round at the point p** (`minimal/walk_to_corners.py`):
+
+1. **The linear model.** Central differences give the slopes:
+
+       S_ij = [miss_i(p + h_j e_j) − miss_i(p − h_j e_j)] / (2 h_j)
+       miss_i(p + s) ≈ miss_i(p) + S_i s
+
+   This needs 2 × 17 simulations of the group (14 586 simulations for GRI-Mech 3.0).
+2. **The band.** The band of measurement i is b_i = u_i − margin_i, with
+
+       margin_i = max(curvature_i × r², EDGE_MARGIN × u_i × r / FIRST_RADIUS)
+
+   The radius of the trust square is r. The value curvature_i is the error of the linear model at the last step,
+   divided by the square of the step size. Thus curvature_i × r² estimates the second-order term that the linear
+   model does not contain. EDGE_MARGIN is 0.01.
+3. **The conditions of the two linear programs.** The unknowns are the step s and the excess e_i ≥ 0:
+
+       |miss_i(p) + S_i s| ≤ b_i + e_i,   e_i ≤ the excess of measurement i at p
+       |s_j| ≤ r × allowed width_j,   p + s in the allowed box
+       s_k ≤ 0 (low corner) or s_k ≥ 0 (high corner)
+
+   s = 0 satisfies all conditions. No measurement goes further outside its band.
+4. **Program (a).** When a measurement is outside its band at p, program (a) minimises Σ e_i / u_i. This moves the
+   measurements on the edge back inside their band.
+5. **Program (b).** Program (b) minimises s_k (low corner) or −s_k (high corner). An added condition keeps
+   Σ e_i / u_i at or below the minimum of program (a). Thus the fit comes first, and p_k comes second. HiGHS solves
+   both programs.
+6. **The test.** Direct simulation gives the misses of the group at p + s.
+   - If every measurement fits, the walk moves to p + s. The radius becomes 2 times larger when p_k moved by
+     END_TOLERANCE of its allowed width or more. Otherwise the radius becomes half as large.
+   - If a measurement does not fit, bisection on the line from p to p + s finds the last point that fits. The walk
+     moves to this point, and the radius becomes half as large.
+7. **The stop.** The walk stops after MOST_ROUNDS rounds (12 in the laptop run). It also stops when the radius is
+   smaller than END_TOLERANCE, or when the programs give no step and the margin is zero.
+
+The walk moves only to points where direct simulation shows that all measurements fit. Thus each corner is a point
+of F. The linear model only proposes the steps.
+
+**Step 9** (`minimal/verified_range.py`). Step 9 does not solve a problem. It simulates the group again at 35 points:
+the start point and the 34 corners. A point counts only when all 429 measurements fit there. Then
+
+    verified low_k  = the smallest p_k over the points that count
+    verified high_k = the largest p_k over the points that count
+
+**What this proves.** The true range of p_k goes from the smallest to the largest p_k over all points of F. We do
+not know these two values. But we know one point of F at each end of the verified range:
+
+- At one point of F, p_k is the verified low. The smallest p_k in F cannot be larger than the p_k of a point of F.
+  Thus the true low is at or below the verified low.
+- At one point of F, p_k is the verified high. Thus the true high is at or above the verified high.
+
+    true low_k ≤ verified low_k ≤ verified high_k ≤ true high_k
+
+Thus the true range contains the verified range: the verified range is an inner bound. Example: at the low corner
+of row 0, all 429 measurements fit and row 0 is 28.717. Thus the true low of row 0 is 28.717 or lower.
+
+**What this does not prove.**
+- **The ends can be further out.** Sequential linear programs find a local corner at best (a KKT point). A walk with
+  a limit of 12 rounds can stop before this point. For example, the low walk of row 0 stopped 0.002 inside the tip of
+  its cut. Another part of F can go further. Only an outer bound (the proven range) can show that no point of F is
+  further out. Gate test 5 showed that the proven range costs too much for GRI-Mech 3.0 in this allowed box.
+- **The values between the ends are not tested.** Step 9 shows that the two ends are points of F. It does not show
+  that each value of p_k between them has a point in F.
+
+### Trade-offs between parameters (2026-12-17)
+
+Role: this analysis supports the ranges. It explains why some ranges are wide, and it tells which differences
+between the mechanisms the data can settle. It is not a main result. The concept and the chemistry are known.
+
+Code: `tradeoffs/combinations.py`, `tradeoffs/experiment_search.py`, `tradeoffs/two_models.py`, `figures/tradeoffs.py`,
+`figures/why_wide.py`, `figures/two_models.py`, `figures/where_to_measure.py`. Results:
+`results/tradeoffs/`. Mechanism: GRI-Mech 3.0, laptop run of steps 8.2 and 9, 17 active parameters, 429 measurements.
+
+#### What a trade-off is
+
+A trade-off is a set of parameters that can change together, and every measurement of the group still fits. One rate
+goes up, a partner rate goes down, and their effects on each delay cancel. This occurs when the sensitivities of the
+partner rates keep the same ratio in all measurements.
+
+Example: two points of F, the low and the high corner of row 35. Every measurement fits at both points.
+
+| Point | ln k12 (H + HO2 <=> OH + OH) | ln k35 (H + O2 <=> O + OH) |
+|---|---|---|
+| A | 31.375 | 24.860 |
+| B | 32.653 | 24.683 |
+| From A to B | k12 x 3.6 | k35 x 0.84 |
+
+The delays are more sensitive to k35 than to k12 (Naumann 2011, 1083 K: d ln tau / d ln k = -1.01 and -0.32). Thus
+a small decrease of k35 cancels a large increase of k12. A trade-off can have more than two parameters. From the low
+corner to the high corner of row 12, k12 increases by 3.0 and k6 (H + HO2 <=> H2 + O2) increases by 2.4. The two
+channels of H + HO2 increase together, and their effects on the delays almost cancel.
+
+#### What we found
+
+1. Every parameter is in a trade-off (`figures/why_wide.png`). When the other 16 parameters stay
+   at the start point, a parameter can move 0.00005 to 0.026 of its allowed width. A direct simulation puts each end
+   of these ranges on the edge of F (largest |miss| / u from 0.99994 to 1.00047). The verified ranges are 10 to 329
+   times wider.
+2. The data fix 8 combinations of parameters and leave 9 open (`figures/tradeoff_combinations.png`). The combinations
+   come from the singular value decomposition of the scaled slopes at the start point,
+   A_ij = (d miss_i / d p_j) width_j / u_i. Along the fixed combinations, the 473 known points of F spread 0.007 to 0.066 of the allowed width. Along the
+   open combinations, they spread 0.22 to 0.85.
+   - The most fixed combination is k0 of H + O2 (+M) <=> HO2 against k of H + O2 <=> O + OH: the competition of the
+     second explosion limit.
+   - The most open combination is the two channels of H + HO2 (rows 12 and 6), with rows 67 and 27.
+3. A search of 270 new delay conditions (1000 K to 1900 K, 1 atm to 80 atm, Ar or N2, u = 0.2) found conditions
+   that must cut 10 of the 17 single ranges (`figures/where_to_measure.png`). The test uses the two end points of each
+   verified range. Row 12 is cut only at the limit (separation 1.01), because k6 cancels k12 at every condition. A
+   different type of measurement (for example the branching ratio of H + HO2) is necessary. The best single condition
+   (1050 K, 30 atm, phi 1, N2) cuts 8 ranges. In Ar, a condition cuts 1 range at most. `figures/two_models.png` shows
+   the two end points of row 6 at this condition. All the best conditions
+   are at 1000 K to 1050 K, with delays of 5 ms to 10 ms. At such delays the pressure rise of a shock tube is large,
+   and our model has no pressure rise. Thus these conditions are not recommendations yet.
+
+#### Use in the results
+
+- A wide range does not mean poor data. The report gives the partners of each wide range.
+- When two mechanisms differ on a rate, the combinations tell if the data can settle this difference.
+- Burke and Glarborg get the same analysis after their laptop runs.
+
+#### The strategy for trade-offs (decided 2026-12-17; step 1 done for GRI-Mech 3.0)
+
+1. Report each trade-off clearly. For each wide range, the report gives:
+   - the partners: the other parameters that move with it, from the combination map and from the moves of each
+     parameter between the two corners of the range;
+   - the combination that the data fix. Example: "k(H + HO2 <=> OH + OH) and k(H + HO2 <=> H2 + O2) can increase
+     together; the data fix their combination, but not each rate";
+   - what holds each end: the data, or our allowed bound.
+   A partner can also be a quantity that is not one of our parameters. Examples are the thermochemistry (fixed to
+   ATcT) and an effect of the facility (our model has no pressure rise). For each wide range, the report names this possibility.
+2. Constrain the partners with direct measurements and theory.
+   - For each partner, find the direct measurements of its rate (for example shock-tube laser absorption or flash
+     photolysis) and the theoretical rates (ab initio calculations and master equations). For H2, Nagy et al. (2015)
+     is the start.
+   - Replace the allowed range of the partner with the narrower range of this work. Then do steps 8.2 and 9 again.
+     Thus the data fix the other partners more tightly.
+   - Check that F is not empty. If no point fits both the direct value and the ignition data, the two data sets
+     disagree. We report this disagreement.
+   - Each new walk takes one to two days for each mechanism on the laptop. Thus we constrain only the partners of the
+     important wide ranges.
+3. Report the joint uncertainty.
+   - The main report is the verified ranges and the combination table: the members of each combination, and the
+     spread of F along it. These numbers come from F itself.
+   - A full covariance matrix needs an even sample of F, for example a random walk inside F with a surrogate model.
+     The known points are not such a sample, because they are near the walk paths and the corners. This is a later
+     task.
+
+The workflow:
+
+1. For each wide range, list its partners and what holds each end.
+2. For each partner, find the direct measurements and the theory, with their uncertainty.
+3. Narrow the allowed range of the partner to this uncertainty, do steps 8.2 and 9 again, and check that F is not
+   empty.
+4. Report which ranges became narrower, which trade-offs remain, and each disagreement between the direct data and
+   the ignition data.
+
+Step 1, the result for GRI-Mech 3.0 (2026-12-17): `tradeoffs/partner_report.py`, report in
+`results/tradeoffs/GRI-Mech_3.0_partner_report.md`.
+
+- 7 of the 17 ranges are wide (a factor of 1.5 or more on the quantity): rows 6 (6.3), 12 (3.6), 27 (2.7), 1 (2.2),
+  13 (2.1), 67 (1.7) and 34 (1.6).
+- Their own allowed bound holds 4 of their 14 ends: row 12 high, row 27 high, row 13 low and row 67 high.
+- The data hold the other 10 ends, with 3 to 17 measurements at the edge. At 9 of these 10 ends, other parameters are
+  at an allowed bound. All 10 points come from walks that used all 12 rounds, thus these ends can be farther.
+- Five allowed bounds occur again and again at the end points of all 17 ranges: row 0 high (18 times), row 67 high
+  (15), row 13 low (9), row 12 high (7) and row 27 high (3). Thus these bounds are partners of many ranges. Step 2
+  starts with them: H + H2O2 <=> H2 + HO2, H2O2 (+M) <=> OH + OH, the two channels of H + HO2, and H + O2 (+M) <=> HO2
+  at high temperature.
+- The cancelled parts come from the slopes at the start point. Their sum over all parameters is 0.73 to 1.37. For a
+  narrow range (rows 33 and 36), the cancelled parts are large and not useful, because the change of p_k is small.
+
+#### Literature
+
+Correlated rate uncertainty is known in combustion kinetics: covariance matrices from mechanism optimisation (Nagy and
+Turanyi 2011; Varga et al. 2015), the feasible set of Bound-to-Bound Data Collaboration (Frenklach et al. 2004), and
+MUM-PCE (Sheen and Wang 2011; Wang and Sheen 2015). The general mathematics is the analysis of "sloppy" models
+(Gutenkunst et al. 2007). Our verified range is close to a profile likelihood with hard limits (Raue et al. 2009).
+
+- Frenklach M, Packard A, Seiler P, Feeley R. Int. J. Chem. Kinet. 36 (2004) 57-66.
+- Nagy T, Turanyi T. Int. J. Chem. Kinet. 43 (2011) 359-378. doi:10.1002/kin.20551
+- Sheen DA, Wang H. Combust. Flame 158 (2011) 2358-2374.
+- Varga T, et al. Proc. Combust. Inst. 35 (2015) 589-596.
+- Wang H, Sheen DA. Prog. Energy Combust. Sci. 47 (2015) 1-31. doi:10.1016/j.pecs.2014.10.002
+- Gutenkunst RN, et al. PLoS Comput. Biol. 3 (2007) e189. doi:10.1371/journal.pcbi.0030189
+- Raue A, et al. Bioinformatics 25 (2009) 1923-1929. doi:10.1093/bioinformatics/btp358
 
 ## What we leave out at the start
 

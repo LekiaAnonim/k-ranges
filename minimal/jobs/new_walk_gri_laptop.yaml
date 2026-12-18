@@ -1,0 +1,17 @@
+# Steps 8.2 and 9 again with the new walk (2026-12-13), for GRI-Mech 3.0, on the laptop (the cluster is down).
+# The walk stops after 12 rounds, not 40: in the walk test, 12 rounds went 7 to 9 times further than the cluster
+# walk, for about 160 000 simulations each. 34 walks thus need about 5.4 million simulations.
+# Copy results/minimal/GRI-Mech_3.0_group.npz to results/minimal_new_walk/ before the run, as
+# minimal/run_new_walk_mpi.slurm does. Then, from k_ranges:
+#   python -m minimal.run minimal/jobs/new_walk_gri_laptop.yaml
+# Each walk file is written when its walk ends; a second run continues with the next walk.
+base: hydrogen.yaml
+run:
+  from_step: 8.2
+  to_step: 9
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal_new_walk
+  executor: process
+  workers: auto
+walk:
+  most_rounds: 12

@@ -1,0 +1,16 @@
+samples from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_margin/GRI-Mech_3.0/samples.npz: 8953
+fitting points from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_margin/GRI-Mech_3.0/fitting.npz: 80
+GRI-Mech 3.0: 80 known fitting points simulated again: 72 fit, 8 fit within the noise (largest miss 1.000045 u)
+4 pieces from gate_cut_boxes_margin, 4 of them with a new part
+GRI-Mech 3.0, round 0: 2488 new samples in 4 pieces x 429 measurements
+GRI-Mech 3.0, round 0: 0 new samples in 0 halves of cheap cuts (0 simulations)
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-lekiaprosper-CoMoChEng/fa423f03-6ca5-4a35-8438-3ca43f98d980/scratchpad/cheap_gate3.py", line 10, in <module>
+    g.main("GRI-Mech 3.0")
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_cut_boxes.py", line 464, in main
+    ratio = np.concatenate([p.quadratics[3] / problem.u for p in to_test])   # the pieces of this round
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_cut_boxes.py", line 464, in <listcomp>
+    ratio = np.concatenate([p.quadratics[3] / problem.u for p in to_test])   # the pieces of this round
+                            ~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,32 @@
+GRI-Mech 3.0: 52 pieces in the outer box (2.45e-07 of the allowed volume), 21 slabs, 80 fitting points
+GRI-Mech 3.0, round 0: 21 pieces (21 new slabs), 13062 new samples, 522480 simulations
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/fit_test.py:137: RuntimeWarning: divide by zero encountered in log
+  result[k, position[r["row"]]] = np.log(r["simulated_s"])
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_global_search.py:147: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  program.solve(solver=cp.CLARABEL, **options)
+mechanism                             GRI-Mech 3.0
+round                                            0
+pieces_tested                                   21
+new_slabs                                       21
+removed_now                                      1
+staying                                         20
+removed_total                                    1
+removed_volume_over_allowed               0.000004
+pieces                                          93
+new_fitting_points                               0
+fitting_points_outside_outer_box                 0
+removed_pieces_with_fitting_points               0
+relaxation_solver_errors                         0
+bounds_from_piece_limits                         0
+simulations_so_far                          960040
+seconds                               22028.280604
+                         0      1      2       3       4       5       6       7       8       9       10      11      12      13      14      15      16
+parameter_row         0.000  1.000  6.000  12.000  13.000  25.000  26.000  27.000  31.000  32.000  33.000  34.000  35.000  36.000  37.000  38.000  67.000
+proven_over_allowed   1.000  1.000  1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000
+proven_over_verified  9.918  3.602  1.408   1.228   2.931  13.459  14.864   2.557  10.945  19.965  29.716   3.258  11.391  83.969   4.691   4.761   4.045
+
+GRI-Mech 3.0, round 1: 40 pieces (0 new slabs), 12820 new samples, 578262 simulations
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/fit_test.py:137: RuntimeWarning: divide by zero encountered in log
+  result[k, position[r["row"]]] = np.log(r["simulated_s"])
+/opt/anaconda3/envs/ratecamp/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

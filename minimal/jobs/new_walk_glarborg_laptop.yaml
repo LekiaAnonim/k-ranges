@@ -1,0 +1,15 @@
+# Steps 8.2 and 9 again with the new walk (2026-12-13), for Glarborg 2018, on the laptop (the cluster is down).
+# The walk stops after 12 rounds, as in the GRI-Mech 3.0 laptop run of 2026-12-16.
+# Copy results/minimal/Glarborg_2018_group.npz to results/minimal_new_walk/ before the run. Then, from k_ranges:
+#   python -m minimal.run minimal/jobs/new_walk_glarborg_laptop.yaml
+# Each walk file is written when its walk ends; a second run continues with the next walk.
+base: hydrogen.yaml
+run:
+  from_step: 8.2
+  to_step: 9
+  selected_mechanisms: [Glarborg 2018]
+  out: minimal_new_walk
+  executor: process
+  workers: auto
+walk:
+  most_rounds: 12

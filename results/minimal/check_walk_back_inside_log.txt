@@ -1,0 +1,63 @@
+slopes at the start point: 14586 simulations in 111 s
+parameter 2 (row 6), high corner
+  round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 30.8133, largest |miss| / u 0.9970, radius 0.10000, 429 simulations
+  round 2: step 0.10000 of the width (p_k +0.00009), total excess 0.1414 -> 0.0189 in the linear model, fits; p_k = 30.8135, largest |miss| / u 0.9900, radius 0.05000, 15444 simulations
+  round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 30.9385, largest |miss| / u 1.0000, radius 0.10000, 30459 simulations
+  round 4: step 0.10000 of the width (p_k +0.00004), total excess 0.2164 -> 0.0130/opt/anaconda3/envs/ratecamp/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+r: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+he linear model, fits; p_k = 31.0637, largest |miss| / u 0.9900, radius 0.05000, 75504 simulations
+  round 7: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.89 of the ste/opt/anaconda3/envs/ratecamp/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+05000, 108108 simulations
+  round 9: step 0.05000 of the width (p_k +0.05000), total excess 0.0565 -> 0.0000 in the linear model, fits; p_k = 31.3625, largest |miss| / u 0.9973, radius 0.10000, 123123 simulations
+  round 10: step 0.06207 of the width (p_k +0.00001), total excess 0.1982 -> 0.0182 in the linear model, fits; p_k = 31.3625, largest |miss| / u 0.9900, radius 0.05000, 138138 simulations
+  round 11: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.97 of the step kept; p_k = 31.4836, largest |miss| / u 0.9998, radius 0.02500, 155727 simulations
+  round 12: step 0.02500 of the width (p_k +0.02130), total excess 0.0098 -> 0.0000 in the linear model, fits; p_k = 31.5368, largest |miss| / u 0.9969, radius 0.05000, 170742 simulations
+parameter_row                             6
+side                                   high
+start                             30.688306
+cluster_corner                    30.783992
+new_corner                        31.536823
+furthest_known_fitting_point      31.356643
+allowed_end                       31.588938
+new_over_allowed_width             0.339468
+cluster_over_allowed_width         0.038281
+rounds                                   12
+simulations                          170742
+seconds                         1281.463296
+reason                            12 rounds
+group_fits_again                       True
+largest_miss_over_u                0.996929
+parameter 3 (row 12), high corner
+  round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0451 -> 0.0000 in the linear model, fits; p_k = 32.2703, largest |miss| / u 0.9970, radius 0.10000, 429 simulations
+  round 2: step 0.10000 of the width (p_k +0.00014), total excess 0.1404 -> 0.0182 in the linear model, fits; p_k = 32.2705, largest |miss| / u 0.9900, radius 0.05000, 15444 simulations
+  round 3: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 32.3630, largest |miss| / u 0.9957, radius 0.10000, 30459 simulations
+  round 4: step 0.10000 of the width (p_k +0.02660), total excess 0.1841 -> 0.0117 in the linear model, fits; p_k = 32.4122, largest |miss| / u 0.9900, radius 0.20000, 45474 simulations
+  round 5: no step to test, radius 0.20000
+  round 6: step 0.04517 of the width (p_k +0.00042), total excess 0.0242 -> 0.0110 in the linear model, fits; p_k = 32.4129, largest |miss| / u 0.9900, radius 0.05000, 60489 simulations
+  round 7: step 0.05000 of the width (p_k +0.05000), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.98 of the step kept; p_k = 32.5039, largest |miss| / u 0.9991, radius 0.02500, 78078 simulations
+  round 8: step 0.02500 of the width (p_k +0.02500), total excess 0.0041 -> 0.0000 in the linear model, fits; p_k = 32.5501, largest |miss| / u 0.9971, radius 0.05000, 93093 simulations
+  round 9: step 0.05000 of the width (p_k +0.05000), total excess 0.0546 -> 0.0000 in the linear model, fits; p_k = 32.6426, largest |miss| / u 0.9946, radius 0.10000, 108108 simulations
+  round 10: step 0.10000 of the width (p_k +0.00010), total excess 0.1456 -> 0.0119 in the linear model, fits; p_k = 32.6428, largest |miss| / u 0.9925, radius 0.05000, 123123 simulations
+  round 11: step 0.05000 of the width (p_k +0.01333), total excess 0.0025 -> 0.0000 in the linear model, fits; p_k = 32.6674, largest |miss| / u 0.9956, radius 0.10000, 138138 simulations
+  round 12: step 0.06686 of the width (p_k +0.00000), total excess 0.1539 -> 0.0124 in the linear model, fits; p_k = 32.6674, largest |miss| / u 0.9900, radius 0.05000, 153153 simulations
+parameter_row                            12
+side                                   high
+start                             32.177827
+cluster_corner                    32.255824
+new_corner                        32.667409
+furthest_known_fitting_point      32.667409
+allowed_end                       32.667409
+new_over_allowed_width             0.264808
+cluster_over_allowed_width         0.042187
+rounds                                   12
+simulations                          153153
+seconds                         1190.792262
+reason                            12 rounds
+group_fits_again                       True
+largest_miss_over_u                0.989982
+   parameter_row  side      start  cluster_corner  new_corner  furthest_known_fitting_point  allowed_end  new_over_allowed_width  cluster_over_allowed_width  rounds  simulations      seconds     reason  group_fits_again  largest_miss_over_u
+0              6  high  30.688306       30.783992   31.536823                     31.356643    31.588938                0.339468                    0.038281      12       170742  1281.463296  12 rounds              True             0.996929
+1             12  high  32.177827       32.255824   32.667409                     32.667409    32.667409                0.264808                    0.042187      12       153153  1190.792262  12 rounds              True             0.989982

@@ -1,0 +1,307 @@
+piece,parameter_row,side,variant,measurements_changed,status,passed
+1,1,high,epsilon 0 for the largest misses,10,infeasible,True
+1,1,high,epsilon 0 above 0.5,39,optimal_inaccurate,False
+1,1,high,epsilon 0 above 0.2,65,infeasible,True
+1,1,high,epsilon 0 above 0.1,98,infeasible,True
+1,1,high,epsilon 0 above 0.05,124,infeasible,True
+1,1,high,epsilon 0 above 0.0,429,infeasible,True
+1,1,high,epsilon x 0.5,429,optimal_inaccurate,False
+1,1,high,epsilon x 0.25,429,infeasible,True
+1,1,high,epsilon x 0.1,429,infeasible,True
+1,6,low,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,6,low,epsilon 0 above 0.5,39,optimal_inaccurate,False
+1,6,low,epsilon 0 above 0.2,65,optimal,False
+1,6,low,epsilon 0 above 0.1,98,optimal_inaccurate,False
+1,6,low,epsilon 0 above 0.05,124,optimal,False
+1,6,low,epsilon 0 above 0.0,429,optimal,False
+1,6,low,epsilon x 0.5,429,optimal_inaccurate,False
+1,6,low,epsilon x 0.25,429,optimal_inaccurate,False
+1,6,low,epsilon x 0.1,429,optimal,False
+1,13,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,13,high,epsilon 0 above 0.5,39,optimal,False
+1,13,high,epsilon 0 above 0.2,65,optimal,False
+1,13,high,epsilon 0 above 0.1,98,infeasible,True
+1,13,high,epsilon 0 above 0.05,124,infeasible,True
+1,13,high,epsilon 0 above 0.0,429,infeasible,True
+1,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+1,13,high,epsilon x 0.25,429,infeasible,True
+1,13,high,epsilon x 0.1,429,infeasible,True
+1,25,low,epsilon 0 for the largest misses,10,optimal,False
+1,25,low,epsilon 0 above 0.5,39,infeasible,True
+1,25,low,epsilon 0 above 0.2,65,infeasible,True
+1,25,low,epsilon 0 above 0.1,98,infeasible,True
+1,25,low,epsilon 0 above 0.05,124,infeasible,True
+1,25,low,epsilon 0 above 0.0,429,infeasible,True
+1,25,low,epsilon x 0.5,429,optimal_inaccurate,False
+1,25,low,epsilon x 0.25,429,optimal,False
+1,25,low,epsilon x 0.1,429,infeasible,True
+1,25,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,25,high,epsilon 0 above 0.5,39,optimal,False
+1,25,high,epsilon 0 above 0.2,65,optimal_inaccurate,False
+1,25,high,epsilon 0 above 0.1,98,optimal,False
+1,25,high,epsilon 0 above 0.05,124,optimal_inaccurate,False
+1,25,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+1,25,high,epsilon x 0.5,429,optimal,False
+1,25,high,epsilon x 0.25,429,optimal,False
+1,25,high,epsilon x 0.1,429,optimal,False
+1,27,low,epsilon 0 for the largest misses,10,infeasible,True
+1,27,low,epsilon 0 above 0.5,39,infeasible,True
+1,27,low,epsilon 0 above 0.2,65,infeasible,True
+1,27,low,epsilon 0 above 0.1,98,infeasible,True
+1,27,low,epsilon 0 above 0.05,124,infeasible,True
+1,27,low,epsilon 0 above 0.0,429,infeasible,True
+1,27,low,epsilon x 0.5,429,infeasible,True
+1,27,low,epsilon x 0.25,429,infeasible,True
+1,27,low,epsilon x 0.1,429,infeasible,True
+1,31,low,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,31,low,epsilon 0 above 0.5,39,optimal,False
+1,31,low,epsilon 0 above 0.2,65,optimal,False
+1,31,low,epsilon 0 above 0.1,98,optimal,False
+1,31,low,epsilon 0 above 0.05,124,optimal_inaccurate,False
+1,31,low,epsilon 0 above 0.0,429,optimal_inaccurate,False
+1,31,low,epsilon x 0.5,429,optimal,False
+1,31,low,epsilon x 0.25,429,optimal,False
+1,31,low,epsilon x 0.1,429,optimal,False
+1,31,high,epsilon 0 for the largest misses,10,optimal,False
+1,31,high,epsilon 0 above 0.5,39,optimal_inaccurate,False
+1,31,high,epsilon 0 above 0.2,65,optimal,False
+1,31,high,epsilon 0 above 0.1,98,optimal,False
+1,31,high,epsilon 0 above 0.05,124,optimal_inaccurate,False
+1,31,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+1,31,high,epsilon x 0.5,429,optimal,False
+1,31,high,epsilon x 0.25,429,optimal,False
+1,31,high,epsilon x 0.1,429,optimal,False
+1,32,low,epsilon 0 for the largest misses,10,optimal,False
+1,32,low,epsilon 0 above 0.5,39,optimal,False
+1,32,low,epsilon 0 above 0.2,65,infeasible,True
+1,32,low,epsilon 0 above 0.1,98,infeasible,True
+1,32,low,epsilon 0 above 0.05,124,infeasible,True
+1,32,low,epsilon 0 above 0.0,429,infeasible,True
+1,32,low,epsilon x 0.5,429,infeasible,True
+1,32,low,epsilon x 0.25,429,infeasible,True
+1,32,low,epsilon x 0.1,429,infeasible,True
+1,32,high,epsilon 0 for the largest misses,10,infeasible,True
+1,32,high,epsilon 0 above 0.5,39,optimal,False
+1,32,high,epsilon 0 above 0.2,65,infeasible,True
+1,32,high,epsilon 0 above 0.1,98,infeasible,True
+1,32,high,epsilon 0 above 0.05,124,infeasible,True
+1,32,high,epsilon 0 above 0.0,429,infeasible,True
+1,32,high,epsilon x 0.5,429,optimal,False
+1,32,high,epsilon x 0.25,429,infeasible,True
+1,32,high,epsilon x 0.1,429,infeasible,True
+1,33,low,epsilon 0 for the largest misses,10,infeasible,True
+1,33,low,epsilon 0 above 0.5,39,infeasible,True
+1,33,low,epsilon 0 above 0.2,65,infeasible,True
+1,33,low,epsilon 0 above 0.1,98,infeasible,True
+1,33,low,epsilon 0 above 0.05,124,infeasible,True
+1,33,low,epsilon 0 above 0.0,429,infeasible,True
+1,33,low,epsilon x 0.5,429,optimal,False
+1,33,low,epsilon x 0.25,429,optimal,False
+1,33,low,epsilon x 0.1,429,infeasible,True
+1,33,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,33,high,epsilon 0 above 0.5,39,infeasible,True
+1,33,high,epsilon 0 above 0.2,65,infeasible,True
+1,33,high,epsilon 0 above 0.1,98,infeasible,True
+1,33,high,epsilon 0 above 0.05,124,infeasible,True
+1,33,high,epsilon 0 above 0.0,429,infeasible,True
+1,33,high,epsilon x 0.5,429,optimal_inaccurate,False
+1,33,high,epsilon x 0.25,429,optimal_inaccurate,False
+1,33,high,epsilon x 0.1,429,infeasible,True
+1,34,high,epsilon 0 for the largest misses,10,optimal,False
+1,34,high,epsilon 0 above 0.5,39,optimal,False
+1,34,high,epsilon 0 above 0.2,65,optimal,False
+1,34,high,epsilon 0 above 0.1,98,optimal_inaccurate,False
+1,34,high,epsilon 0 above 0.05,124,optimal,False
+1,34,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+1,34,high,epsilon x 0.5,429,optimal,False
+1,34,high,epsilon x 0.25,429,optimal,False
+1,34,high,epsilon x 0.1,429,optimal_inaccurate,False
+1,35,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+1,35,high,epsilon 0 above 0.5,39,optimal,False
+1,35,high,epsilon 0 above 0.2,65,optimal_inaccurate,False
+1,35,high,epsilon 0 above 0.1,98,optimal_inaccurate,False
+1,35,high,epsilon 0 above 0.05,124,optimal,False
+1,35,high,epsilon 0 above 0.0,429,optimal,False
+1,35,high,epsilon x 0.5,429,optimal,False
+1,35,high,epsilon x 0.25,429,optimal_inaccurate,False
+1,35,high,epsilon x 0.1,429,optimal,False
+1,37,high,epsilon 0 for the largest misses,10,infeasible,True
+1,37,high,epsilon 0 above 0.5,39,infeasible,True
+1,37,high,epsilon 0 above 0.2,65,infeasible,True
+1,37,high,epsilon 0 above 0.1,98,infeasible,True
+1,37,high,epsilon 0 above 0.05,124,infeasible,True
+1,37,high,epsilon 0 above 0.0,429,infeasible,True
+1,37,high,epsilon x 0.5,429,infeasible,True
+1,37,high,epsilon x 0.25,429,infeasible,True
+1,37,high,epsilon x 0.1,429,infeasible,True
+1,67,low,epsilon 0 for the largest misses,10,infeasible,True
+1,67,low,epsilon 0 above 0.5,39,infeasible,True
+1,67,low,epsilon 0 above 0.2,65,infeasible,True
+1,67,low,epsilon 0 above 0.1,98,infeasible,True
+1,67,low,epsilon 0 above 0.05,124,infeasible,True
+1,67,low,epsilon 0 above 0.0,429,infeasible,True
+1,67,low,epsilon x 0.5,429,infeasible,True
+1,67,low,epsilon x 0.25,429,infeasible,True
+1,67,low,epsilon x 0.1,429,infeasible,True
+2,0,low,epsilon 0 for the largest misses,10,infeasible,True
+2,0,low,epsilon 0 above 0.5,22,infeasible,True
+2,0,low,epsilon 0 above 0.2,66,infeasible,True
+2,0,low,epsilon 0 above 0.1,98,infeasible,True
+2,0,low,epsilon 0 above 0.05,123,infeasible,True
+2,0,low,epsilon 0 above 0.0,429,infeasible,True
+2,0,low,epsilon x 0.5,429,optimal,False
+2,0,low,epsilon x 0.25,429,infeasible,True
+2,0,low,epsilon x 0.1,429,infeasible,True
+2,1,high,epsilon 0 for the largest misses,10,optimal,False
+2,1,high,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,1,high,epsilon 0 above 0.2,66,infeasible,True
+2,1,high,epsilon 0 above 0.1,98,infeasible,True
+2,1,high,epsilon 0 above 0.05,123,infeasible,True
+2,1,high,epsilon 0 above 0.0,429,infeasible,True
+2,1,high,epsilon x 0.5,429,optimal_inaccurate,False
+2,1,high,epsilon x 0.25,429,optimal_inaccurate,False
+2,1,high,epsilon x 0.1,429,infeasible,True
+2,6,low,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+2,6,low,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,6,low,epsilon 0 above 0.2,66,optimal,False
+2,6,low,epsilon 0 above 0.1,98,optimal_inaccurate,False
+2,6,low,epsilon 0 above 0.05,123,optimal_inaccurate,False
+2,6,low,epsilon 0 above 0.0,429,optimal,False
+2,6,low,epsilon x 0.5,429,optimal,False
+2,6,low,epsilon x 0.25,429,optimal,False
+2,6,low,epsilon x 0.1,429,optimal,False
+2,13,high,epsilon 0 for the largest misses,10,optimal,False
+2,13,high,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,13,high,epsilon 0 above 0.2,66,infeasible,True
+2,13,high,epsilon 0 above 0.1,98,infeasible,True
+2,13,high,epsilon 0 above 0.05,123,infeasible,True
+2,13,high,epsilon 0 above 0.0,429,infeasible,True
+2,13,high,epsilon x 0.5,429,optimal_inaccurate,False
+2,13,high,epsilon x 0.25,429,optimal_inaccurate,False
+2,13,high,epsilon x 0.1,429,infeasible,True
+2,25,low,epsilon 0 for the largest misses,10,infeasible,True
+2,25,low,epsilon 0 above 0.5,22,infeasible,True
+2,25,low,epsilon 0 above 0.2,66,infeasible,True
+2,25,low,epsilon 0 above 0.1,98,infeasible,True
+2,25,low,epsilon 0 above 0.05,123,infeasible,True
+2,25,low,epsilon 0 above 0.0,429,infeasible,True
+2,25,low,epsilon x 0.5,429,optimal,False
+2,25,low,epsilon x 0.25,429,infeasible,True
+2,25,low,epsilon x 0.1,429,infeasible,True
+2,25,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+2,25,high,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,25,high,epsilon 0 above 0.2,66,optimal,False
+2,25,high,epsilon 0 above 0.1,98,optimal_inaccurate,False
+2,25,high,epsilon 0 above 0.05,123,optimal_inaccurate,False
+2,25,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+2,25,high,epsilon x 0.5,429,optimal_inaccurate,False
+2,25,high,epsilon x 0.25,429,optimal,False
+2,25,high,epsilon x 0.1,429,optimal_inaccurate,False
+2,26,high,epsilon 0 for the largest misses,10,infeasible,True
+2,26,high,epsilon 0 above 0.5,22,infeasible,True
+2,26,high,epsilon 0 above 0.2,66,infeasible,True
+2,26,high,epsilon 0 above 0.1,98,infeasible,True
+2,26,high,epsilon 0 above 0.05,123,infeasible,True
+2,26,high,epsilon 0 above 0.0,429,infeasible,True
+2,26,high,epsilon x 0.5,429,infeasible,True
+2,26,high,epsilon x 0.25,429,infeasible,True
+2,26,high,epsilon x 0.1,429,infeasible,True
+2,27,low,epsilon 0 for the largest misses,10,infeasible,True
+2,27,low,epsilon 0 above 0.5,22,optimal,False
+2,27,low,epsilon 0 above 0.2,66,infeasible,True
+2,27,low,epsilon 0 above 0.1,98,infeasible,True
+2,27,low,epsilon 0 above 0.05,123,infeasible,True
+2,27,low,epsilon 0 above 0.0,429,infeasible,True
+2,27,low,epsilon x 0.5,429,optimal,False
+2,27,low,epsilon x 0.25,429,infeasible,True
+2,27,low,epsilon x 0.1,429,infeasible,True
+2,31,low,epsilon 0 for the largest misses,10,optimal,False
+2,31,low,epsilon 0 above 0.5,22,optimal,False
+2,31,low,epsilon 0 above 0.2,66,optimal,False
+2,31,low,epsilon 0 above 0.1,98,optimal_inaccurate,False
+2,31,low,epsilon 0 above 0.05,123,optimal,False
+2,31,low,epsilon 0 above 0.0,429,optimal,False
+2,31,low,epsilon x 0.5,429,optimal,False
+2,31,low,epsilon x 0.25,429,optimal,False
+2,31,low,epsilon x 0.1,429,optimal,False
+2,31,high,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+2,31,high,epsilon 0 above 0.5,22,optimal,False
+2,31,high,epsilon 0 above 0.2,66,optimal_inaccurate,False
+2,31,high,epsilon 0 above 0.1,98,optimal_inaccurate,False
+2,31,high,epsilon 0 above 0.05,123,optimal_inaccurate,False
+2,31,high,epsilon 0 above 0.0,429,optimal,False
+2,31,high,epsilon x 0.5,429,optimal,False
+2,31,high,epsilon x 0.25,429,optimal_inaccurate,False
+2,31,high,epsilon x 0.1,429,optimal,False
+2,32,low,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+2,32,low,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,32,low,epsilon 0 above 0.2,66,infeasible,True
+2,32,low,epsilon 0 above 0.1,98,infeasible,True
+2,32,low,epsilon 0 above 0.05,123,infeasible,True
+2,32,low,epsilon 0 above 0.0,429,infeasible,True
+2,32,low,epsilon x 0.5,429,infeasible,True
+2,32,low,epsilon x 0.25,429,infeasible,True
+2,32,low,epsilon x 0.1,429,infeasible,True
+2,32,high,epsilon 0 for the largest misses,10,infeasible,True
+2,32,high,epsilon 0 above 0.5,22,optimal_inaccurate,False
+2,32,high,epsilon 0 above 0.2,66,infeasible,True
+2,32,high,epsilon 0 above 0.1,98,infeasible,True
+2,32,high,epsilon 0 above 0.05,123,infeasible,True
+2,32,high,epsilon 0 above 0.0,429,infeasible,True
+2,32,high,epsilon x 0.5,429,optimal_inaccurate,False
+2,32,high,epsilon x 0.25,429,infeasible,True
+2,32,high,epsilon x 0.1,429,infeasible,True
+2,33,low,epsilon 0 for the largest misses,10,optimal_inaccurate,False
+2,33,low,epsilon 0 above 0.5,22,optimal,False
+2,33,low,epsilon 0 above 0.2,66,infeasible,True
+2,33,low,epsilon 0 above 0.1,98,infeasible,True
+2,33,low,epsilon 0 above 0.05,123,infeasible,True
+2,33,low,epsilon 0 above 0.0,429,infeasible,True
+2,33,low,epsilon x 0.5,429,optimal_inaccurate,False
+2,33,low,epsilon x 0.25,429,optimal_inaccurate,False
+2,33,low,epsilon x 0.1,429,optimal_inaccurate,False
+2,33,high,epsilon 0 for the largest misses,10,optimal,False
+2,33,high,epsilon 0 above 0.5,22,infeasible,True
+2,33,high,epsilon 0 above 0.2,66,infeasible,True
+2,33,high,epsilon 0 above 0.1,98,infeasible,True
+2,33,high,epsilon 0 above 0.05,123,infeasible,True
+2,33,high,epsilon 0 above 0.0,429,infeasible,True
+2,33,high,epsilon x 0.5,429,optimal,False
+2,33,high,epsilon x 0.25,429,optimal_inaccurate,False
+2,33,high,epsilon x 0.1,429,infeasible,True
+2,34,high,epsilon 0 for the largest misses,10,optimal,False
+2,34,high,epsilon 0 above 0.5,22,optimal,False
+2,34,high,epsilon 0 above 0.2,66,optimal,False
+2,34,high,epsilon 0 above 0.1,98,optimal,False
+2,34,high,epsilon 0 above 0.05,123,optimal,False
+2,34,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+2,34,high,epsilon x 0.5,429,optimal,False
+2,34,high,epsilon x 0.25,429,optimal_inaccurate,False
+2,34,high,epsilon x 0.1,429,optimal_inaccurate,False
+2,35,high,epsilon 0 for the largest misses,10,optimal,False
+2,35,high,epsilon 0 above 0.5,22,optimal,False
+2,35,high,epsilon 0 above 0.2,66,optimal_inaccurate,False
+2,35,high,epsilon 0 above 0.1,98,optimal_inaccurate,False
+2,35,high,epsilon 0 above 0.05,123,optimal,False
+2,35,high,epsilon 0 above 0.0,429,optimal_inaccurate,False
+2,35,high,epsilon x 0.5,429,optimal_inaccurate,False
+2,35,high,epsilon x 0.25,429,optimal,False
+2,35,high,epsilon x 0.1,429,optimal_inaccurate,False
+2,37,high,epsilon 0 for the largest misses,10,infeasible,True
+2,37,high,epsilon 0 above 0.5,22,optimal,False
+2,37,high,epsilon 0 above 0.2,66,infeasible,True
+2,37,high,epsilon 0 above 0.1,98,infeasible,True
+2,37,high,epsilon 0 above 0.05,123,infeasible,True
+2,37,high,epsilon 0 above 0.0,429,infeasible,True
+2,37,high,epsilon x 0.5,429,optimal,False
+2,37,high,epsilon x 0.25,429,infeasible,True
+2,37,high,epsilon x 0.1,429,infeasible,True
+2,67,low,epsilon 0 for the largest misses,10,optimal,False
+2,67,low,epsilon 0 above 0.5,22,optimal,False
+2,67,low,epsilon 0 above 0.2,66,optimal,False
+2,67,low,epsilon 0 above 0.1,98,optimal,False
+2,67,low,epsilon 0 above 0.05,123,optimal,False
+2,67,low,epsilon 0 above 0.0,429,optimal,False
+2,67,low,epsilon x 0.5,429,optimal,False
+2,67,low,epsilon x 0.25,429,optimal,False
+2,67,low,epsilon x 0.1,429,optimal,False

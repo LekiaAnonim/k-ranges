@@ -1,0 +1,10 @@
+Burke H2: 11 ln k parameters of 21 (7 keys), 50 measurements
+
+Delay of the sensitivity run against the plain run: largest |ln ratio| 8.05e-05
+Error of S (Cantera - central) over the allowed range, in u: median 0.00645, 90 % 0.11, largest 1.28e+03; the size of S itself: median 0.159
+Relative error where |S| over the range is above 0.1 u: median 0.0388, 90 % 0.331
+             count       50%          max
+signal_type                              
+d/dt max     341.0  0.002668     0.725432
+max          209.0  0.025177  1284.434915
+Time: a run with 8 sensitivity parameters takes 12.44 times a plain run (median; 10 % to 90 %: 11.33 to 14.45). Central differences for the 11 ln k parameters take 22 plain runs.

@@ -1,0 +1,195 @@
+job /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_burke_laptop.yaml:
+job_file: /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/jobs/new_walk_burke_laptop.yaml
+started_utc: '2026-12-16 21:29:07'
+executor: process
+simulation_workers: 8
+steps:
+- '8.2'
+- '9'
+run:
+  from_step: '8.2'
+  to_step: '9'
+  selected_mechanisms:
+  - Burke H2
+  results: results
+  out: minimal_new_walk
+  executor: process
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 3
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  edge_margin: 0.01
+  most_rounds: 12
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+system:
+  name: hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 8, part 2: the walk to the corners (21:29:07 UTC)
+Burke H2: 21 active parameters, 434 measurements in the group
+Burke H2:   parameter 0 low, round 1: step 0.05000 of the width (p_k -0.00000), total excess 0.0703 -> 0.0046 in the linear model, rejected, 0.53 of the step kept; p_k = 29.0613, largest |miss| / u 0.9988, radius 0.02500, 3038 simulations
+Burke H2:   parameter 0 low, round 2: step 0.02500 of the width (p_k -0.01378), total excess 0.0200 -> 0.0000 in the linear model, fits; p_k = 29.0232, largest |miss| / u 0.9960, radius 0.05000, 21700 simulations
+Burke H2:   parameter 0 low, round 3: step 0.05000 of the width (p_k -0.00000), total excess 0.0895 -> 0.0326 in the linear model, fits; p_k = 29.0232, largest |miss| / u 0.9975, radius 0.02500, 40362 simulations
+Burke H2:   parameter 0 low, round 4: step 0.02500 of the width (p_k -0.00420), total excess 0.0025 -> 0.0000 in the linear model, rejected, 0.75 of the step kept; p_k = 29.0145, largest |miss| / u 0.9990, radius 0.01250, 61194 simulations
+Burke H2:   parameter 0 low, round 5: step 0.01250 of the width (p_k -0.00297), total excess 0.0022 -> 0.0000 in the linear model, fits; p_k = 29.0063, largest |miss| / u 0.9979, radius 0.02500, 79856 simulations
+Burke H2:   parameter 0 low, round 6: step 0.02500 of the width (p_k -0.00000), total excess 0.0457 -> 0.0004 in the linear model, fits; p_k = 29.0063, largest |miss| / u 0.9957, radius 0.01250, 98518 simulations
+Burke H2:   parameter 0 low, round 7: step 0.01250 of the width (p_k -0.00265), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9990, largest |miss| / u 0.9978, radius 0.02500, 117180 simulations
+Burke H2:   parameter 0 low, round 8: step 0.01845 of the width (p_k -0.00000), total excess 0.0362 -> 0.0035 in the linear model, fits; p_k = 28.9990, largest |miss| / u 0.9975, radius 0.01250, 135842 simulations
+Burke H2:   parameter 0 low, round 9: step 0.01250 of the width (p_k -0.00176), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9941, largest |miss| / u 1.0000, radius 0.02500, 154504 simulations
+Burke H2:   parameter 0 low, round 10: step 0.02500 of the width (p_k -0.00000), total excess 0.0392 -> 0.0079 in the linear model, fits; p_k = 28.9941, largest |miss| / u 0.9975, radius 0.01250, 173166 simulations
+Burke H2:   parameter 0 low, round 11: step 0.01250 of the width (p_k -0.00142), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.9902, largest |miss| / u 0.9990, radius 0.02500, 191828 simulations
+Burke H2:   parameter 0 low, round 12: step 0.02500 of the width (p_k -0.00000), total excess 0.0371 -> 0.0121 in the linear model, fits; p_k = 28.9902, largest |miss| / u 0.9977, radius 0.01250, 210490 simulations
+Burke H2:  parameter 0 low corner 28.9902: 12 rounds, 210490 direct simulations; the walk stops because 12 rounds
+Burke H2:   parameter 0 high, round 1: step 0.05000 of the width (p_k +0.00000), total excess 0.0703 -> 0.0046 in the linear model, rejected, 0.55 of the step kept; p_k = 29.0613, largest |miss| / u 0.9999, radius 0.02500, 3038 simulations
+Burke H2:   parameter 0 high, round 2: step 0.02500 of the width (p_k +0.00000), total excess 0.0210 -> 0.0000 in the linear model, fits; p_k = 29.0613, largest |miss| / u 0.9975, radius 0.01250, 21700 simulations
+Burke H2:   parameter 0 high, round 3: step 0.01250 of the width (p_k +0.00000), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 29.0613, largest |miss| / u 0.9979, radius 0.00625, 40362 simulations
+Burke H2:   parameter 0 high, round 4: no step to test, radius 0.00625
+Burke H2:   parameter 0 high, round 5: no step to test, radius 0.00313
+Burke H2:   parameter 0 high, round 6: no step to test, radius 0.00156
+Burke H2:  parameter 0 high corner 29.0613: 6 rounds, 58590 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:   parameter 1 low, round 1: step 0.05000 of the width (p_k -0.02314), total excess 0.0703 -> 0.0046 in the linear model, rejected, 0.55 of the step kept; p_k = 27.9070, largest |miss| / u 1.0000, radius 0.02500, 3038 simulations
+Burke H2:   parameter 1 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0210 -> 0.0000 in the linear model, fits; p_k = 27.8379, largest |miss| / u 0.9964, radius 0.05000, 21700 simulations
+Burke H2:   parameter 1 low, round 3: step 0.05000 of the width (p_k -0.00001), total excess 0.0661 -> 0.0011 in the linear model, fits; p_k = 27.8379, largest |miss| / u 0.9911, radius 0.02500, 40362 simulations
+Burke H2:   parameter 1 low, round 4: step 0.02500 of the width (p_k -0.00646), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.75 of the step kept; p_k = 27.8245, largest |miss| / u 0.9997, radius 0.01250, 61194 simulations
+Burke H2:   parameter 1 low, round 5: step 0.01250 of the width (p_k -0.00405), total excess 0.0024 -> 0.0000 in the linear model, rejected, 0.69 of the step kept; p_k = 27.8169, largest |miss| / u 1.0000, radius 0.00625, 81592 simulations
+Burke H2:   parameter 1 low, round 6: step 0.00625 of the width (p_k -0.00228), total excess 0.0012 -> 0.0000 in the linear model, rejected, 0.75 of the step kept; p_k = 27.8121, largest |miss| / u 1.0000, radius 0.00313, 101556 simulations
+Burke H2:   parameter 1 low, round 7: step 0.00313 of the width (p_k -0.00114), total excess 0.0006 -> 0.0000 in the linear model, fits; p_k = 27.8090, largest |miss| / u 0.9999, radius 0.00625, 120218 simulations
+Burke H2:   parameter 1 low, round 8: step 0.00625 of the width (p_k -0.00068), total excess 0.0055 -> 0.0000 in the linear model, fits; p_k = 27.8071, largest |miss| / u 0.9988, radius 0.00313, 138880 simulations
+Burke H2:   parameter 1 low, round 9: no step to test, radius 0.00313
+Burke H2:   parameter 1 low, round 10: no step to test, radius 0.00156
+Burke H2:  parameter 1 low corner 27.8071: 10 rounds, 157108 direct simulations; the walk stops because the trust square is smaller than END_TOLERANCE
+Burke H2:   parameter 1 high, round 1: step 0.05000 of the width (p_k +0.00000), total excess 0.0703 -> 0.0186 in the linear model, fits; p_k = 27.9420, largest |miss| / u 0.9997, radius 0.02500, 434 simulations
+Burke H2:   parameter 1 high, round 2: step 0.02500 of the width (p_k +0.01208), total excess 0.0089 -> 0.0000 in the linear model, fits; p_k = 27.9754, largest |miss| / u 0.9954, radius 0.05000, 19096 simulations
+Burke H2:   parameter 1 high, round 3: step 0.05000 of the width (p_k +0.00000), total excess 0.0828 -> 0.0633 in the linear model, fits; p_k = 27.9754, largest |miss| / u 0.9953, radius 0.02500, 37758 simulations
+Burke H2:   parameter 1 high, round 4: step 0.02500 of the width (p_k +0.00022), total excess 0.0013 -> 0.0000 in the linear model, fits; p_k = 27.9760, largest |miss| / u 0.9951, radius 0.01250, 56420 simulations
+Burke H2:   parameter 1 high, round 5: step 0.01250 of the width (p_k +0.00834), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 27.9990, largest |miss| / u 0.9977, radius 0.02500, 75082 simulations
+Burke H2:   parameter 1 high, round 6: step 0.02500 of the width (p_k +0.00000), total excess 0.0437 -> 0.0213 in the linear model, fits; p_k = 27.9990, largest |miss| / u 0.9977, radius 0.01250, 93744 simulations
+Burke H2:   parameter 1 high, round 7: step 0.01250 of the width (p_k +0.00143), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 28.0030, largest |miss| / u 0.9976, radius 0.02500, 112406 simulations
+Burke H2:   parameter 1 high, round 8: step 0.02500 of the width (p_k +0.00000), total excess 0.0352 -> 0.0239 in the linear model, fits; p_k = 28.0030, largest |miss| / u 0.9976, radius 0.01250, 131068 simulations
+Burke H2:   parameter 1 high, round 9: step 0.01250 of the width (p_k +0.00063), total excess 0.0005 -> 0.0000 in the linear model, fits; p_k = 28.0047, largest |miss| / u 0.9975, radius 0.00625, 149730 simulations
+Burke H2:   parameter 1 high, round 10: step 0.00625 of the width (p_k +0.00352), total excess 0.0000 -> 0.0000 in the linear model, fits; p_k = 28.0144, largest |miss| / u 0.9988, radius 0.01250, 168392 simulations
+Burke H2:   parameter 1 high, round 11: step 0.01250 of the width (p_k +0.00000), total excess 0.0168 -> 0.0091 in the linear model, fits; p_k = 28.0144, largest |miss| / u 0.9989, radius 0.00625, 187054 simulations
+Burke H2:   parameter 1 high, round 12: step 0.00625 of the width (p_k +0.00087), total excess 0.0003 -> 0.0000 in the linear model, fits; p_k = 28.0169, largest |miss| / u 0.9988, radius 0.00313, 205716 simulations
+Burke H2:  parameter 1 high corner 28.0169: 12 rounds, 205716 direct simulations; the walk stops because 12 rounds
+Burke H2:   parameter 2 low, round 1: step 0.05000 of the width (p_k -0.00001), total excess 0.0703 -> 0.0091 in the linear model, fits; p_k = 31.3826, largest |miss| / u 0.9989, radius 0.02500, 434 simulations
+Burke H2:   parameter 2 low, round 2: step 0.02500 of the width (p_k -0.02500), total excess 0.0039 -> 0.0000 in the linear model, rejected, 0.41 of the step kept; p_k = 31.3638, largest |miss| / u 0.9996, radius 0.01250, 21266 simulations
+Burke H2:   parameter 2 low, round 3: step 0.01250 of the width (p_k -0.01250), total excess 0.0078 -> 0.0000 in the linear model, fits; p_k = 31.3407, largest |miss| / u 0.9978, radius 0.02500, 39928 simulations
+Burke H2:   parameter 2 low, round 4: step 0.02500 of the width (p_k -0.02500), total excess 0.0240 -> 0.0000 in the linear model, fits; p_k = 31.2945, largest |miss| / u 0.9955, radius 0.05000, 58590 simulations
+Burke H2:   parameter 2 low, round 5: step 0.05000 of the width (p_k -0.00000), total excess 0.1229 -> 0.0309 in the linear model, rejected, 0.84 of the step kept; p_k = 31.2945, largest |miss| / u 0.9998, radius 0.02500, 79856 simulations
+Burke H2:   parameter 2 low, round 6: step 0.02500 of the width (p_k -0.02500), total excess 0.0061 -> 0.0000 in the linear model, fits; p_k = 31.2483, largest |miss| / u 0.9980, radius 0.05000, 98518 simulations
+Burke H2:   parameter 2 low, round 7: step 0.03000 of the width (p_k -0.00000), total excess 0.1000 -> 0.0390 in the linear model, fits; p_k = 31.2483, largest |miss| / u 0.9954, radius 0.02500, 117180 simulations
+Burke H2:   parameter 2 low, round 8: step 0.02500 of the width (p_k -0.02330), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 31.2052, largest |miss| / u 0.9970, radius 0.05000, 135842 simulations
+Burke H2:   parameter 2 low, round 9: step 0.03976 of the width (p_k -0.00000), total excess 0.0727 -> 0.0636 in the linear model, fits; p_k = 31.2052, largest |miss| / u 0.9953, radius 0.02500, 154504 simulations
+Burke H2:   parameter 2 low, round 10: step 0.02500 of the width (p_k -0.00077), total excess 0.0010 -> 0.0000 in the linear model, fits; p_k = 31.2038, largest |miss| / u 0.9951, radius 0.01250, 173166 simulations
+Burke H2:   parameter 2 low, round 11: step 0.01250 of the width (p_k -0.01250), total excess 0.0000 -> 0.0000 in the linear model, rejected, 0.75 of the step kept; p_k = 31.1865, largest |miss| / u 0.9997, radius 0.00625, 193564 simulations
+Burke H2:   parameter 2 low, round 12: step 0.00625 of the width (p_k -0.00625), total excess 0.0010 -> 0.0000 in the linear model, rejected, 0.25 of the step kept; p_k = 31.1836, largest |miss| / u 0.9999, radius 0.00313, 213528 simulations
+Burke H2:  parameter 2 low corner 31.1836: 12 rounds, 213528 direct simulations; the walk stops because 12 rounds
+Burke H2:   parameter 2 high, round 1: step 0.05000 of the width (p_k +0.05000), total excess 0.0703 -> 0.0046 in the linear model, rejected, 0.55 of the step kept; p_k = 31.4332, largest |miss| / u 0.9999, radius 0.02500, 3038 simulations
+Burke H2:   parameter 2 high, round 2: step 0.02500 of the width (p_k +0.02500), total excess 0.0210 -> 0.0000 in the linear model, rejected, 0.81 of the step kept; p_k = 31.4708, largest |miss| / u 0.9999, radius 0.01250, 23870 simulations
+Burke H2:   parameter 2 high, round 3: step 0.01250 of the width (p_k +0.01250), total excess 0.0054 -> 0.0000 in the linear model, fits; p_k = 31.4939, largest |miss| / u 0.9977, radius 0.02500, 42532 simulations
+Burke H2:   parameter 2 high, round 4: step 0.02500 of the width (p_k +0.02500), total excess 0.0246 -> 0.0000 in the linear model, fits; p_k = 31.5401, largest |miss| / u 0.9988, radius 0.05000, 61194 simulations
+Burke H2:   parameter 2 high, round 5: step 0.05000 of the width (p_k +0.02394), total excess 0.0679 -> 0.0000 in the linear model, fits; p_k = 31.5843, largest |miss| / u 0.9910, radius 0.10000, 79856 simulations
+Burke H2:   parameter 2 high, round 6: no step to test, radius 0.10000
+Burke H2:   parameter 2 high, round 7: step 0.01406 of the width (p_k +0.00689), total excess 0.0028 -> 0.0000 in the linear model, fits; p_k = 31.5971, largest |miss| / u 0.9903, radius 0.10000, 98518 simulations
+Burke H2:   parameter 2 high, round 8: no step to test, radius 0.10000
+Burke H2:   parameter 2 high, round 9: step 0.00421 of the width (p_k +0.00273), total excess 0.0004 -> 0.0000 in the linear model, fits; p_k = 31.6021, largest |miss| / u 0.9900, radius 0.10000, 117180 simulations
+Burke H2:   parameter 2 high, round 10: no step to test, radius 0.10000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/run.py", line 119, in <module>
+    run(parser.parse_args().job_file)
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/run.py", line 108, in run
+    driver(*driver_arguments)
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/main.py", line 288, in walk_to_all_corners
+    p, miss, rounds, simulations, reason = walk_to_corners.walk(
+                                           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/walk_to_corners.py", line 164, in walk
+    step, excess_at_p, excess_of_step = corner_step(problem, miss, S, p, k, sign, radius, margin)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/walk_to_corners.py", line 131, in corner_step
+    x = solved(np.concatenate([sign * np.eye(n)[k], np.zeros(m)]), A_ub, b_ub, bounds).x
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/minimal/walk_to_corners.py", line 102, in solved
+    raise RuntimeError(result.message)
+RuntimeError: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

@@ -1,0 +1,112 @@
+samples from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_cheap_no_margin/GRI-Mech_3.0/samples.npz: 16080
+fitting points from /Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/results/minimal/gate_cut_boxes_cheap_no_margin/GRI-Mech_3.0/fitting.npz: 80
+GRI-Mech 3.0: 80 known fitting points simulated again: 80 fit, 0 fit within the noise (largest miss 0.000000 u)
+4 pieces from gate_cut_boxes_margin, 4 of them with a new part
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_cut_boxes.py:293: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  program.solve(solver=cp.CLARABEL)
+mechanism                                GRI-Mech 3.0
+round                                               0
+pieces                                             13
+pieces_tested                                       4
+new_samples                                         0
+cheap_samples                                       0
+cheap_simulations                                   0
+measurements_refit                                  0
+new_quadratics_kept                                 0
+simulations_so_far                              54912
+faces_passed                                       40
+faces_failed                                       48
+face_points_fit                                     0
+face_points_near                                    7
+face_points_do_not_fit                             41
+cuts                                                4
+growths                                             5
+new_part_pieces                                     5
+epsilon_over_u_median                        0.013098
+epsilon_over_u_90                            0.599826
+epsilon_over_u_largest                       4.371903
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                    118.375069
+
+GRI-Mech 3.0, round 1: 1927 new samples in 5 pieces x 429 measurements
+GRI-Mech 3.0, round 1: 0 new samples in 8 halves of cheap cuts (0 simulations)
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_cut_boxes.py:293: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  program.solve(solver=cp.CLARABEL)
+mechanism                                GRI-Mech 3.0
+round                                               1
+pieces                                             28
+pieces_tested                                      13
+new_samples                                      1927
+cheap_samples                                       0
+cheap_simulations                                   0
+measurements_refit                                744
+new_quadratics_kept                               619
+simulations_so_far                             924924
+faces_passed                                       60
+faces_failed                                      101
+face_points_fit                                     0
+face_points_near                                    3
+face_points_do_not_fit                             98
+cuts                                               13
+growths                                             2
+new_part_pieces                                     2
+epsilon_over_u_median                        0.012718
+epsilon_over_u_90                            0.539974
+epsilon_over_u_largest                       6.008231
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                    189.642963
+
+GRI-Mech 3.0, round 2: 780 new samples in 2 pieces x 429 measurements
+GRI-Mech 3.0, round 2: 3827 new samples in 26 halves of cheap cuts (366011 simulations)
+/Users/lekiaprosper/CoMoChEng/Research_question/Rate_inference_campaign/k_ranges/checks/gate_cut_boxes.py:293: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  program.solve(solver=cp.CLARABEL)
+mechanism                                GRI-Mech 3.0
+round                                               2
+pieces                                             52
+pieces_tested                                      28
+new_samples                                       780
+cheap_samples                                    3827
+cheap_simulations                              366011
+measurements_refit                               2160
+new_quadratics_kept                              1432
+simulations_so_far                            1679180
+faces_passed                                       67
+faces_failed                                      125
+face_points_fit                                     0
+face_points_near                                    0
+face_points_do_not_fit                            125
+cuts                                               24
+growths                                             0
+new_part_pieces                                     0
+epsilon_over_u_median                        0.013473
+epsilon_over_u_90                            0.409866
+epsilon_over_u_largest                       6.638798
+fitting_points                                     80
+fitting_points_excluded_by_quadratics               0
+seconds                                    205.184198
+
+The test stops: 3 rounds.
+replay: 519 s, largest change of a point 0.0
+failed faces: run 274, replay 274, the same: True
+
+2904 pairs of a half and a measurement, from 34 halves
+        pairs  ratio_10  ratio_median  ratio_90  new_smaller  half_or_less  kept_ratio_median  geometric_mean_ratio
+round                                                                                                              
+1       744.0     0.288         0.701     1.134        0.832         0.272              0.701                 0.626
+2      2160.0     0.369         0.836     1.412        0.663         0.193              0.836                 0.773
+                           pairs  ratio_10  ratio_median  ratio_90  new_smaller  half_or_less  kept_ratio_median  geometric_mean_ratio
+cut_along_largest_change                                                                                                              
+False                     1276.0     0.491         0.913     1.415        0.605         0.107              0.913                  0.87
+True                      1628.0     0.284         0.692     1.236        0.786         0.296              0.692                  0.64
+pieces with epsilon / u above 1:
+pairs                   644.000
+ratio_10                  0.276
+ratio_median              0.689
+ratio_90                  1.183
+new_smaller               0.789
+half_or_less              0.307
+kept_ratio_median         0.689
+geometric_mean_ratio      0.621
+cuts in a row for a ratio of 0.1 at the geometric mean ratio per cut: 7.4

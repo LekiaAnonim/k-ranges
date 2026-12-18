@@ -1,0 +1,94 @@
+piece 123 (642 samples), epsilon/u > inf: 0 of 429 measurements left out, 11 of 24 faces pass (12 s)
+piece 123 (642 samples), epsilon/u > 0.5: 2 of 429 measurements left out, 11 of 24 faces pass (12 s)
+piece 123 (642 samples), epsilon/u > 0.2: 11 of 429 measurements left out, 11 of 24 faces pass (12 s)
+piece 123 (642 samples), epsilon/u > 0.1: 22 of 429 measurements left out, 11 of 24 faces pass (11 s)
+piece 123 (642 samples), epsilon/u > 0.05: 52 of 429 measurements left out, 8 of 24 faces pass (10 s)
+piece 124 (917 samples), epsilon/u > inf: 0 of 429 measurements left out, 9 of 24 faces pass (12 s)
+piece 124 (917 samples), epsilon/u > 0.5: 13 of 429 measurements left out, 9 of 24 faces pass (11 s)
+piece 124 (917 samples), epsilon/u > 0.2: 35 of 429 measurements left out, 8 of 24 faces pass (10 s)
+piece 124 (917 samples), epsilon/u > 0.1: 51 of 429 measurements left out, 8 of 24 faces pass (10 s)
+piece 124 (917 samples), epsilon/u > 0.05: 65 of 429 measurements left out, 8 of 24 faces pass (10 s)
+piece 125 (1345 samples), epsilon/u > inf: 0 of 429 measurements left out, 6 of 22 faces pass (9 s)
+piece 125 (1345 samples), epsilon/u > 0.5: 12 of 429 measurements left out, 6 of 22 faces pass (9 s)
+piece 125 (1345 samples), epsilon/u > 0.2: 33 of 429 measurements left out, 6 of 22 faces pass (9 s)
+piece 125 (1345 samples), epsilon/u > 0.1: 53 of 429 measurements left out, 5 of 22 faces pass (9 s)
+piece 125 (1345 samples), epsilon/u > 0.05: 88 of 429 measurements left out, 4 of 22 faces pass (7 s)
+piece 126 (1316 samples), epsilon/u > inf: 0 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 126 (1316 samples), epsilon/u > 0.5: 0 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 126 (1316 samples), epsilon/u > 0.2: 13 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 126 (1316 samples), epsilon/u > 0.1: 37 of 429 measurements left out, 6 of 22 faces pass (9 s)
+piece 126 (1316 samples), epsilon/u > 0.05: 73 of 429 measurements left out, 5 of 22 faces pass (8 s)
+piece 127 (642 samples), epsilon/u > inf: 0 of 429 measurements left out, 10 of 24 faces pass (11 s)
+piece 127 (642 samples), epsilon/u > 0.5: 2 of 429 measurements left out, 10 of 24 faces pass (11 s)
+piece 127 (642 samples), epsilon/u > 0.2: 11 of 429 measurements left out, 10 of 24 faces pass (10 s)
+piece 127 (642 samples), epsilon/u > 0.1: 21 of 429 measurements left out, 10 of 24 faces pass (10 s)
+piece 127 (642 samples), epsilon/u > 0.05: 50 of 429 measurements left out, 7 of 24 faces pass (9 s)
+piece 128 (642 samples), epsilon/u > inf: 0 of 429 measurements left out, 12 of 24 faces pass (11 s)
+piece 128 (642 samples), epsilon/u > 0.5: 13 of 429 measurements left out, 11 of 24 faces pass (11 s)
+piece 128 (642 samples), epsilon/u > 0.2: 31 of 429 measurements left out, 11 of 24 faces pass (11 s)
+piece 128 (642 samples), epsilon/u > 0.1: 46 of 429 measurements left out, 11 of 24 faces pass (10 s)
+piece 128 (642 samples), epsilon/u > 0.05: 53 of 429 measurements left out, 11 of 24 faces pass (10 s)
+piece 129 (642 samples), epsilon/u > inf: 0 of 429 measurements left out, 10 of 22 faces pass (10 s)
+piece 129 (642 samples), epsilon/u > 0.5: 5 of 429 measurements left out, 10 of 22 faces pass (10 s)
+piece 129 (642 samples), epsilon/u > 0.2: 20 of 429 measurements left out, 9 of 22 faces pass (10 s)
+piece 129 (642 samples), epsilon/u > 0.1: 42 of 429 measurements left out, 8 of 22 faces pass (9 s)
+piece 129 (642 samples), epsilon/u > 0.05: 87 of 429 measurements left out, 6 of 22 faces pass (7 s)
+piece 130 (642 samples), epsilon/u > inf: 0 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 130 (642 samples), epsilon/u > 0.5: 1 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 130 (642 samples), epsilon/u > 0.2: 10 of 429 measurements left out, 7 of 22 faces pass (10 s)
+piece 130 (642 samples), epsilon/u > 0.1: 26 of 429 measurements left out, 7 of 22 faces pass (9 s)
+piece 130 (642 samples), epsilon/u > 0.05: 66 of 429 measurements left out, 6 of 22 faces pass (8 s)
+
+all measurements: 0 of the 108 faces that failed in round 29 pass now (expected 0; 108 failed in that round)
+           faces  passed  left_out_median  left_out_largest
+threshold                                                  
+inf          184      72              0.0                 0
+0.50         184      71              3.5                13
+0.20         184      69             16.5                35
+0.10         184      66             39.5                53
+0.05         184      55             65.0                88
+
+the measurements that each threshold leaves out in at least one piece:
+epsilon/u > 0.5: 22 measurements
+              count   T_low  T_high  p_bar_low  p_bar_high
+source                                                    
+Herzler_2009      5  1002.0  1021.0        4.0         4.1
+Naumann_2011     11  1002.0  1165.0        3.6        18.1
+Pang_2009         3  1000.0  1014.0        3.5         3.7
+Skinner_1965      2  1004.0  1005.0        5.1         5.1
+Slack_1977        1  1004.0  1004.0        2.0         2.0
+epsilon/u > 0.2: 42 measurements
+               count   T_low  T_high  p_bar_low  p_bar_high
+source                                                     
+Herzler_2009       6  1002.0  1021.0        4.0         4.1
+Naumann_2011      21  1002.0  1223.0        3.6        18.1
+Pang_2009          5  1000.0  1021.0        3.4         3.7
+Petersen_1996      1  1344.0  1344.0       64.8        64.8
+Skinner_1965       3  1004.0  1024.0        5.1         5.1
+Slack_1977         3  1004.0  1024.0        2.0         2.0
+Wang_2003          1  1052.0  1052.0        4.1         4.1
+Zhang_2012         2  1038.4  1051.5        5.0         5.0
+epsilon/u > 0.1: 69 measurements
+               count   T_low  T_high  p_bar_low  p_bar_high
+source                                                     
+Fujimoto_1967      3  1015.0  1023.0        2.5         2.5
+Herzler_2009      12  1002.0  1121.0        3.8        16.3
+Naumann_2011      29  1002.0  1243.0        3.6        18.1
+Pang_2009          6  1000.0  1027.0        3.1         3.7
+Petersen_1996      3  1344.0  1366.0       64.8        64.8
+Skinner_1965       3  1004.0  1024.0        5.1         5.1
+Slack_1977         5  1004.0  1031.0        2.0         2.0
+Wang_2003          5  1030.0  1272.0        4.1         4.1
+Zhang_2012         3  1038.4  1089.3        5.0        10.0
+epsilon/u > 0.05: 99 measurements
+               count   T_low  T_high  p_bar_low  p_bar_high
+source                                                     
+Fujimoto_1967      3  1015.0  1023.0        2.5         2.5
+Herzler_2009      25  1002.0  1121.0        3.8        16.6
+Naumann_2011      38  1002.0  1243.0        3.6        18.1
+Pang_2009          6  1000.0  1027.0        3.1         3.7
+Petersen_1996      4  1314.0  1366.0       64.8        64.8
+Skinner_1965       4  1004.0  1075.0        5.1         5.1
+Slack_1977         5  1004.0  1031.0        2.0         2.0
+Wang_2003         10  1030.0  1331.0        4.1         4.1
+Zhang_2012         4  1038.4  1089.3        5.0        10.0

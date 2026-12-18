@@ -1,0 +1,2 @@
+round,piece,event,parent,volume_over_allowed,measurements,new_samples,filled_measurements,epsilon_over_u_median,epsilon_over_u_largest,weak_conditions,removal,removed,bounds_from_piece_limits
+0,116,fit,-1,0.53651562679571696,429,283,31,0.96486367715794508,56.662166435594358,273,optimal,False,0

@@ -1,0 +1,2 @@
+mechanism,round,pieces,pieces_tested,new_samples,simulations_so_far,faces_passed,faces_failed,face_points_fit,face_points_do_not_fit,cuts,growths,epsilon_over_u_median,epsilon_over_u_90,epsilon_over_u_largest,fitting_points,fitting_points_excluded_by_quadratics,seconds
+GRI-Mech 3.0,0,15,1,0,30459,4,28,13,15,1,13,0.00060550612739287437,0.03473705867428447,0.73405058825706304,56,0,146.23353920900263

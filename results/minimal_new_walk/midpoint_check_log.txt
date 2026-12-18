@@ -1,0 +1,3 @@
+two corners simulated again: largest change of miss / u 0.00e+00
+corner pairs: 9 of 30 midpoints fit; largest |miss| / u from 0.990 to 1.060
+random pairs: 24 of 30 midpoints fit; largest |miss| / u from 0.987 to 1.019
