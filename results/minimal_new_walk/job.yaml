@@ -1,5 +1,5 @@
-job_file: /scratch/lekia.p/k-ranges/minimal/jobs/new_walk_glarborg_mpi.yaml
-started_utc: '2026-12-17 20:41:40'
+job_file: /scratch/lekia.p/k-ranges/minimal/jobs/continue_walk_glarborg_mpi.yaml
+started_utc: '2026-12-19 03:10:49'
 executor: mpi
 simulation_workers: 59
 steps:
@@ -46,6 +46,10 @@ parameters:
   fcent_limits:
   - 0.05
   - 1.0
+  rate_network: false
+  rate_network_file: data/rate_network.yaml
+  respecth_folder: data/respecth
+  network_sigmas: 2.0
 simulation:
   row: 0
   steps_per_delay: 500
@@ -69,7 +73,8 @@ walk:
   end_tolerance: 0.001
   curvature_memory: 0.5
   edge_margin: 0.01
-  most_rounds: 40
+  most_rounds: 100
+  continue_walks: true
 proven_range:
   region_factor: 1.5
   samples_per_term: 3
