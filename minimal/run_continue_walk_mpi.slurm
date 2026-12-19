@@ -25,11 +25,6 @@
 # run then writes <stem>_corners.npz, <stem>_verified.csv and <stem>_verified_points.npz again.
 # If the job stops at the time limit, submit it again: a walk that has continued does not continue a second time.
 #
-# Cost: a round needs about 2 x (active parameters) x (group size) simulations for the slopes: 14 586 for GRI-Mech 3.0,
-# 18 228 for Burke H2 and 16 378 for Glarborg 2018. If each walk does all its rounds, the run needs at most 4.2, 15.1 and
-# 6.8 million simulations. The 40-round jobs did 340 (GRI-Mech 3.0), 206 (Burke H2) and 208 (Glarborg 2018) simulations
-# per second, thus at most about 4, 20 and 9 hours. Walks that stop earlier make the job shorter.
-#
 # Go to the folder k_ranges, then:
 #   sbatch minimal/run_continue_walk_mpi.slurm "GRI-Mech 3.0"
 #   sbatch minimal/run_continue_walk_mpi.slurm "Burke H2"
