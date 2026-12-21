@@ -1,8 +1,8 @@
-description: GRI-Mech 3.0 core (ATcT enthalpies, OH* sub-model, three-body reactions split by collider) at end point 26 of the verified ranges (cluster run of steps 8.2 and 9 (40 rounds per walk)). This point is the high end of parameter row 35. All 429 measurements of the group fit at this point in step 9 (largest |miss| / u 0.9997). Written by tradeoffs/export_end_points.py.
+description: GRI-Mech 3.0 core (ATcT enthalpies, OH* sub-model, three-body reactions split by collider) at end point 26 of the verified ranges (cluster run of steps 8.2 and 9 (100 rounds per walk)). This point is the high end of parameter row 35. All 429 measurements of the group fit at this point in step 9 (largest |miss| / u 0.9997). Written by tradeoffs/export_end_points.py.
 generator: YamlWriter
 cantera-version: 3.2.0
 git-commit: unknown
-date: Fri Dec 18 13:49:26 2026
+date: Mon Dec 21 15:08:57 2026
 phases:
   - name: ""
     thermo: ideal-gas

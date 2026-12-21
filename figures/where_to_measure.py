@@ -104,7 +104,7 @@ def draw_worked_example(fig, axis, data):
               fontweight="bold", ha="left", va="center")
     axis.annotate("", xy=(high_ms / 1.03, 1.0), xytext=(low_ms * 1.03, 1.0),
                   arrowprops=dict(arrowstyle="<|-|>", color="black", lw=2.0, mutation_scale=16))
-    axis.text(middle, 1.55, f"gap = ln({high_ms:.2f} / {low_ms:.2f}) = {gap:.2f}", fontsize=13, ha="center",
+    axis.text(middle, 1.55, f"gap = ln({high_ms:.2f} / {low_ms:.2f}) = {gap:.3f}", fontsize=13, ha="center",
               va="bottom", fontweight="bold")
     axis.errorbar(middle, 0.0, xerr=[[middle * (1 - np.exp(-u_new))], [middle * (np.exp(u_new) - 1)]], fmt="s",
                   color="black", ms=7, lw=3.0, capsize=8, capthick=3.0)
@@ -144,7 +144,7 @@ def draw_ranges(data):
              f"At this new condition they predict:", fontsize=13, va="top", linespacing=1.3)
     best, gap = draw_worked_example(fig, axes_at(12, 26, 160, 36), data)
     value = gap / (2 * u_new)
-    lines = [f"separation = gap / width of the error bar = {gap:.2f} / {2 * u_new:g} = {value:.2f}",
+    lines = [f"separation = gap / width of the error bar = {gap:.3f} / {2 * u_new:g} = {value:.2f}",
              "Above 1: whatever value the new measurement reads, its error bar cannot",
              "reach both predictions. Thus one end point (or both) does not fit: that end",
              f"of the range is ruled out, and the range of row {EXAMPLE_ROW} becomes narrower.",

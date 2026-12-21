@@ -49,7 +49,12 @@ def main():
     low_name = f"low end of row {row} (point {low_index})"
     high_name = f"high end of row {row} (point {high_index})"
 
-    height_mm = 262
+    # the parameters that differ, for panel (b); the figure grows with their number
+    ratio = np.exp(points[2] - points[1])
+    shown = [j for j in np.argsort(-np.abs(np.log(ratio))) if abs(np.log(ratio[j])) > np.log(1 + CHANGE_SHOWN)]
+    bar_mm = 6.0
+    bars_mm = bar_mm * (len(shown) + 1)                      # half a bar step of space above and below the bars
+    height_mm = 98 + bars_mm + 28 + 64 + 24                  # panels (a) and (b), panel (c), the x label of (c)
     fig = plt.figure(figsize=(180 * MM, height_mm * MM))
 
     def axes_at(left_mm, top_mm, width_mm, tall_mm):
@@ -85,10 +90,7 @@ def main():
     title(axis, f"(a) both models fit all {len(temperature)} measurements: |miss| / u ≤ 1")
 
     # (b) the parameters that differ
-    ratio = np.exp(points[2] - points[1])
-    shown = [j for j in np.argsort(-np.abs(np.log(ratio))) if abs(np.log(ratio[j])) > np.log(1 + CHANGE_SHOWN)]
-    bar_mm = 6.0
-    axis = axes_at(88, 98, 87, bar_mm * len(shown))
+    axis = axes_at(88, 98, 87, bars_mm)
     y = np.arange(len(shown))[::-1]
     for position, j in zip(y, shown):
         up = ratio[j] > 1
@@ -101,17 +103,20 @@ def main():
     axis.set_yticks(y)
     axis.set_yticklabels([f"{rows[j]}  {NAME[rows[j]]}" for j in shown], fontsize=14)
     axis.tick_params(axis="y", which="both", length=0)
-    ticks = [0.5, 1, 2, 4, 8]
+    # room for the bar labels: 0.45 decades beyond the longest bar on each side
+    left = min(np.log10(0.25), np.log10(ratio[shown].min()) - 0.45)
+    right = max(np.log10(22), np.log10(ratio[shown].max()) + 0.45)
+    ticks = [t for t in (0.125, 0.25, 0.5, 1, 2, 4, 8, 16) if left + 0.1 < np.log10(t) < right - 0.1]
     axis.set_xticks(np.log10(ticks))
     axis.set_xticklabels([f"{t:g}" for t in ticks])
     axis.set_xticks([], minor=True)
-    axis.set_xlim(np.log10(0.25), np.log10(22))
-    axis.set_ylim(-0.6, len(shown) - 0.4)
+    axis.set_xlim(left, right)
+    axis.set_ylim(-1.0, len(shown))
     axis.set_xlabel("high end / low end", labelpad=2)
     title(axis, f"(b) the {len(shown)} parameters that differ by more than {CHANGE_SHOWN:.0%}")
 
     # (c) the delays at the best new condition
-    axis = axes_at(32, 98 + bar_mm * len(shown) + 28, 143, 64)
+    axis = axes_at(32, 98 + bars_mm + 28, 143, 64)
     temperatures, delay_ms = data["temperatures_K"], np.exp(data["ln_tau"]) * 1e3
     longest_ms = experiment_search.LONGEST_DELAY_S * 1e3
     axis.axhspan(longest_ms, 200, facecolor="white", edgecolor="black", hatch="//", lw=0, zorder=0)

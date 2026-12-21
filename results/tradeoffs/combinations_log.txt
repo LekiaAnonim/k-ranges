@@ -1,4 +1,4 @@
-GRI-Mech 3.0: 17 parameters, 429 measurements, 786 known points of F; largest |miss| / u at the start point 1.0000
+GRI-Mech 3.0: 17 parameters, 429 measurements, 853 known points of F; largest |miss| / u at the start point 1.0000
 direction   sigma   known spread  members (moves in fractions of the allowed width)
         0   239.01        0.0081  +0.64 x row 25; -0.63 x row 35; +0.26 x row 26; -0.24 x row 36
         1   113.48        0.0195  +0.64 x row 36; -0.60 x row 26; +0.28 x row 25; -0.28 x row 35
@@ -10,29 +10,29 @@ direction   sigma   known spread  members (moves in fractions of the allowed wid
         7    19.95        0.0365  +0.53 x row 25; +0.50 x row 35; +0.49 x row 38; -0.29 x row 37
         8     9.73        0.3082  +0.63 x row 1; -0.46 x row 38; +0.43 x row 6; -0.32 x row 12
         9     8.88        0.2631  +0.64 x row 1; +0.39 x row 38; -0.31 x row 0; +0.28 x row 13
-       10     8.46        0.2599  +0.71 x row 34; -0.46 x row 38; -0.30 x row 6; +0.21 x row 35
+       10     8.46        0.2616  +0.71 x row 34; -0.46 x row 38; -0.30 x row 6; +0.21 x row 35
        11     6.14        0.3783  +0.61 x row 37; +0.42 x row 34; +0.41 x row 6; +0.28 x row 38
        12     5.80        0.3821  +0.62 x row 37; -0.48 x row 34; +0.30 x row 35; +0.27 x row 25
        13     3.01        0.4492  +0.86 x row 13; +0.36 x row 6; -0.21 x row 12; -0.18 x row 27
        14     2.30        0.4499  +0.71 x row 27; +0.60 x row 67; +0.19 x row 37; -0.18 x row 0
-       15     1.92        0.8309  +0.66 x row 67; -0.56 x row 27; -0.31 x row 12; -0.24 x row 6
-       16     1.25        1.1657  +0.76 x row 12; +0.50 x row 6; +0.30 x row 67; -0.21 x row 27
+       15     1.92        0.8797  +0.66 x row 67; -0.56 x row 27; -0.31 x row 12; -0.24 x row 6
+       16     1.25        1.2362  +0.76 x row 12; +0.50 x row 6; +0.30 x row 67; -0.21 x row 27
 
 row  alone width  verified width  verified / alone
   0      0.00728          0.1260              17.3
   1      0.00631          0.3270              51.8
-  6      0.02124          0.9052              42.6
- 12      0.01515          0.9506              62.8
+  6      0.02124          0.9926              46.7
+ 12      0.01515          0.9939              65.6
  13      0.00176          0.3762             214.0
  25      0.00107          0.1030              95.9
  26      0.00191          0.0987              51.6
- 27      0.00138          0.5284             384.1
+ 27      0.00138          0.5352             389.0
  31      0.00909          0.1239              13.6
  32      0.00176          0.0705              40.1
  33      0.00117          0.0400              34.3
  34      0.01038          0.3665              35.3
  35      0.00111          0.1360             122.3
- 36      0.00005          0.0186             406.5
+ 36      0.00005          0.0186             406.6
  37      0.01802          0.2761              15.3
- 38      0.01952          0.2737              14.0
+ 38      0.01952          0.2801              14.3
  67      0.01448          0.2787              19.2

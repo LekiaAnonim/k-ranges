@@ -23,7 +23,7 @@
     "evaluated uncertainty (Nagy 2015 R7)",
     "lowest published ÷ 2 or highest × 2"
    ],
-   "factor": 9.606894215869358,
+   "factor": 11.954483801297698,
    "wide": true,
    "linear_factor": 6.787278782947424,
    "itself": [
@@ -45,12 +45,12 @@
    "ends": [
     {
      "side": "low",
-     "value": "5.45e+12 cm3/mol/s",
-     "stopped_by": "the data and the bounds of other parameters",
-     "measurements_at_edge": 14,
-     "sources": "Naumann_2011 (3: 1052-1165 K, 4.1-17.8 atm, Ar/N2; 0 too slow, 3 too fast); Herzler_2009 (2: 1094-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 1 too fast); Wang_2003 (2: 1030-1166 K, 4-4 atm, N2; 1 too slow, 1 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Fujimoto_1967 (1: 1018-1018 K, 2.45-2.45 atm, Ar; 0 too slow, 1 too fast); Pang_2009 (1: 1000-1000 K, 3.65-3.65 atm, Ar; 1 too slow, 0 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Petersen_2003 (1: 1305-1305 K, 1-1 atm, Ar; 1 too slow, 0 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
+     "value": "4.38e+12 cm3/mol/s",
+     "stopped_by": "its own allowed bound",
+     "measurements_at_edge": 17,
+     "sources": "Naumann_2011 (4: 1005-1165 K, 4.1-17.8 atm, Ar/N2; 0 too slow, 4 too fast); Herzler_2009 (2: 1094-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 1 too fast); Petersen_2003 (2: 1096-1305 K, 1-1 atm, Ar; 2 too slow, 0 too fast); Wang_2003 (2: 1030-1166 K, 4-4 atm, N2; 1 too slow, 1 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Fujimoto_1967 (1: 1018-1018 K, 2.45-2.45 atm, Ar; 0 too slow, 1 too fast); Pang_2009 (1: 1000-1000 K, 3.65-3.65 atm, Ar; 1 too slow, 0 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Skinner_1965 (1: 1004-1004 K, 5-5 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
      "others_at_limit": "row 0 at its allowed high; row 67 at its allowed high",
-     "walk_stop": "40 rounds"
+     "walk_stop": "the trust square is smaller than END_TOLERANCE"
     },
     {
      "side": "high",
@@ -66,113 +66,113 @@
     {
      "row": 12,
      "name": "H + HO2 <=> OH + OH, k at 1000 K",
-     "effect": -0.764512282507112,
-     "factor": 5.753291252107585,
+     "effect": -0.7271335118366337,
+     "factor": 6.203023417908745,
      "range_if_measured": 4.7221347419819875
-    },
-    {
-     "row": 35,
-     "name": "H + O2 <=> O + OH, k at 1000 K",
-     "effect": -0.10761805278546879,
-     "factor": 0.9356299707468884,
-     "range_if_measured": 6.787278782947424
     },
     {
      "row": 38,
      "name": "H2 + O <=> H + OH, k at 1000 K",
-     "effect": -0.09198632045762735,
-     "factor": 0.7189895114781112,
+     "effect": -0.10811500624621631,
+     "factor": 0.653624039587538,
      "range_if_measured": 6.4118477909943685
     },
     {
      "row": 1,
      "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
-     "effect": 0.07525062670792908,
-     "factor": 0.7247450007355087,
+     "effect": 0.07685810113770698,
+     "factor": 0.6972676831766772,
      "range_if_measured": 6.747506756973776
+    },
+    {
+     "row": 35,
+     "name": "H + O2 <=> O + OH, k at 1000 K",
+     "effect": -0.06966135238175611,
+     "factor": 0.9538678977336796,
+     "range_if_measured": 6.787278782947424
     },
     {
      "row": 0,
      "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
-     "effect": 0.052785074966897216,
-     "factor": 0.92816471608143,
+     "effect": 0.04795436155158264,
+     "factor": 0.9284227754398237,
      "range_if_measured": 6.787278782947424
+    },
+    {
+     "row": 13,
+     "name": "H + HO2 <=> OH + OH, k at 1437 K",
+     "effect": -0.04475539519081358,
+     "factor": 1.1524008562253734,
+     "range_if_measured": 6.314827523218461
     },
     {
      "row": 67,
      "name": "H2O2 <=> OH + OH, k0(Ar) at 1000 K",
-     "effect": 0.03396877320424627,
+     "effect": 0.0309755772270122,
      "factor": 0.8966572580349172,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 27,
      "name": "H + O2 <=> HO2, k0(Ar) at 2554 K",
-     "effect": -0.01919647027702457,
-     "factor": 1.2199756097824677,
+     "effect": -0.02357037496765574,
+     "factor": 1.306988025972751,
      "range_if_measured": 6.693303176591397
     },
     {
      "row": 34,
      "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
-     "effect": -0.018815091293873078,
-     "factor": 1.1914503534243979,
+     "effect": -0.014254846675359312,
+     "factor": 1.15666298452744,
      "range_if_measured": 6.787278782947424
     },
     {
-     "row": 25,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
-     "effect": 0.016054676003486777,
-     "factor": 0.9766001982124225,
+     "row": 31,
+     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
+     "effect": -0.00729804262623431,
+     "factor": 1.1092964366700262,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 26,
      "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
-     "effect": -0.013317621881835598,
-     "factor": 0.9836638108222084,
-     "range_if_measured": 6.787278782947424
-    },
-    {
-     "row": 13,
-     "name": "H + HO2 <=> OH + OH, k at 1437 K",
-     "effect": -0.010081246010267199,
-     "factor": 1.0295646070815383,
-     "range_if_measured": 6.314827523218461
-    },
-    {
-     "row": 31,
-     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
-     "effect": -0.006473709887725182,
-     "factor": 1.0875226453281264,
+     "effect": -0.005891022190963019,
+     "factor": 0.992041832443545,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 37,
      "name": "H + O2 <=> O + OH, k at 2554 K",
-     "effect": -0.0048578675034537866,
-     "factor": 1.1137469605184893,
+     "effect": -0.004780437746711638,
+     "factor": 1.1232844848548755,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 36,
      "name": "H + O2 <=> O + OH, k at 1437 K",
-     "effect": 0.0014365596986254804,
-     "factor": 0.9960367559994104,
+     "effect": 0.0019678123007955445,
+     "factor": 0.994052443420457,
+     "range_if_measured": 6.787278782947424
+    },
+    {
+     "row": 25,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
+     "effect": 0.001611735770615012,
+     "factor": 0.9973966625785594,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 32,
      "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
-     "effect": -0.0004430567228765114,
-     "factor": 1.002808437432763,
+     "effect": -0.00045282107584313164,
+     "factor": 1.003148227516202,
      "range_if_measured": 6.787278782947424
     },
     {
      "row": 33,
      "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
-     "effect": 7.393359730852344e-05,
-     "factor": 1.0143657832766795,
+     "effect": 6.348512092807726e-05,
+     "factor": 1.0135219317916404,
      "range_if_measured": 6.787278782947424
     }
    ],
@@ -191,7 +191,7 @@
     "evaluated uncertainty (Nagy 2015 R6)",
     "evaluated uncertainty (Nagy 2015 R6)"
    ],
-   "factor": 5.7979730913741925,
+   "factor": 6.281488057210353,
    "wide": true,
    "linear_factor": 4.50353530554941,
    "itself": [
@@ -213,12 +213,12 @@
    "ends": [
     {
      "side": "low",
-     "value": "2.65e+13 cm3/mol/s",
-     "stopped_by": "the data and the bounds of other parameters",
-     "measurements_at_edge": 14,
-     "sources": "Naumann_2011 (4: 1005-1165 K, 4.1-17.8 atm, Ar/N2; 0 too slow, 4 too fast); Fujimoto_1967 (2: 1018-1023 K, 2.45-2.47 atm, Ar; 0 too slow, 2 too fast); Wang_2003 (2: 1030-1166 K, 4-4 atm, N2; 1 too slow, 1 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Herzler_2009 (1: 1456-1456 K, 0.87-0.87 atm, Ar; 0 too slow, 1 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Petersen_2003 (1: 1305-1305 K, 1-1 atm, Ar; 1 too slow, 0 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
+     "value": "2.45e+13 cm3/mol/s",
+     "stopped_by": "its own allowed bound",
+     "measurements_at_edge": 16,
+     "sources": "Naumann_2011 (4: 1005-1165 K, 4.1-17.8 atm, Ar/N2; 0 too slow, 4 too fast); Wang_2003 (3: 1030-1210 K, 4-4 atm, N2; 2 too slow, 1 too fast); Fujimoto_1967 (2: 1018-1023 K, 2.45-2.47 atm, Ar; 0 too slow, 2 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Herzler_2009 (1: 1456-1456 K, 0.87-0.87 atm, Ar; 0 too slow, 1 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Petersen_2003 (1: 1305-1305 K, 1-1 atm, Ar; 1 too slow, 0 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Skinner_1965 (1: 1004-1004 K, 5-5 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
      "others_at_limit": "row 0 at its allowed high; row 67 at its allowed high",
-     "walk_stop": "40 rounds"
+     "walk_stop": "the trust square is smaller than END_TOLERANCE"
     },
     {
      "side": "high",
@@ -234,106 +234,106 @@
     {
      "row": 35,
      "name": "H + O2 <=> O + OH, k at 1000 K",
-     "effect": -0.2991565139657757,
-     "factor": 0.9558484154615556,
+     "effect": -0.322305473363472,
+     "factor": 0.9504047115737174,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 0,
      "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
-     "effect": -0.28239295073937637,
-     "factor": 0.713407808527322,
+     "effect": -0.27752336641839404,
+     "factor": 0.7068024218305108,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 6,
      "name": "H + HO2 <=> H2 + O2, k at 1000 K",
-     "effect": -0.16771535603690893,
-     "factor": 4.5238363403311395,
+     "effect": -0.17283117316364546,
+     "factor": 5.084963214643697,
      "range_if_measured": 3.525392803401811
     },
     {
      "row": 31,
      "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
-     "effect": -0.1376137595769619,
-     "factor": 1.108236439766334,
+     "effect": -0.1364857486847054,
+     "factor": 1.1124590361065643,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 38,
      "name": "H2 + O <=> H + OH, k at 1000 K",
-     "effect": -0.12194831512544525,
-     "factor": 0.7301087585543671,
+     "effect": -0.12164914727833316,
+     "factor": 0.7202974170653387,
      "range_if_measured": 4.260809326878569
     },
     {
      "row": 25,
      "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
-     "effect": 0.08389167055222302,
-     "factor": 0.9864034265549604,
+     "effect": 0.11061988188137127,
+     "factor": 0.981302811001613,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 27,
      "name": "H + O2 <=> HO2, k0(Ar) at 2554 K",
-     "effect": -0.08072929088580755,
-     "factor": 0.7590259423968776,
+     "effect": -0.07377564406664922,
+     "factor": 0.7683932078541925,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 26,
      "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
-     "effect": 0.03319140595858294,
-     "factor": 0.9843845875356037,
-     "range_if_measured": 4.50353530554941
-    },
-    {
-     "row": 37,
-     "name": "H + O2 <=> O + OH, k at 2554 K",
-     "effect": 0.014920965295372809,
-     "factor": 0.9551619026157734,
-     "range_if_measured": 4.50353530554941
-    },
-    {
-     "row": 13,
-     "name": "H + HO2 <=> OH + OH, k at 1437 K",
-     "effect": 0.011261089653594212,
-     "factor": 1.0371598899036718,
-     "range_if_measured": 4.50353530554941
-    },
-    {
-     "row": 34,
-     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
-     "effect": 0.004230435210436336,
-     "factor": 0.9839425191118665,
+     "effect": 0.033435048153236904,
+     "factor": 0.9835599371392157,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 1,
      "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
-     "effect": -0.00376901102314954,
-     "factor": 0.9873142594246719,
+     "effect": -0.013216534795451589,
+     "factor": 0.9542695210751565,
+     "range_if_measured": 4.50353530554941
+    },
+    {
+     "row": 37,
+     "name": "H + O2 <=> O + OH, k at 2554 K",
+     "effect": 0.013153093648944868,
+     "factor": 0.9585992983033481,
+     "range_if_measured": 4.50353530554941
+    },
+    {
+     "row": 13,
+     "name": "H + HO2 <=> OH + OH, k at 1437 K",
+     "effect": 0.011411997172373633,
+     "factor": 1.0394172132730268,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 33,
      "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
-     "effect": -0.003671789964069352,
-     "factor": 1.00248240681405,
+     "effect": -0.0051566203795859805,
+     "factor": 1.0036472689915512,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 36,
      "name": "H + O2 <=> O + OH, k at 1437 K",
-     "effect": 0.0033499573432770515,
-     "factor": 1.0014638709300459,
+     "effect": 0.00341621275891577,
+     "factor": 1.001560934492866,
+     "range_if_measured": 4.50353530554941
+    },
+    {
+     "row": 34,
+     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
+     "effect": 0.0030110595552904156,
+     "factor": 0.9880253183820495,
      "range_if_measured": 4.50353530554941
     },
     {
      "row": 32,
      "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
-     "effect": 0.00025905514685021244,
-     "factor": 0.9982743872998372,
+     "effect": 0.0013398621727056946,
+     "factor": 0.9907035986071915,
      "range_if_measured": 4.50353530554941
     },
     {
@@ -368,7 +368,7 @@
     "lowest published ÷ 2 or highest × 2",
     "lowest published ÷ 2 or highest × 2"
    ],
-   "factor": 3.362959194487369,
+   "factor": 3.4155873730068382,
    "wide": true,
    "linear_factor": 3.726068787952298,
    "itself": [
@@ -386,15 +386,15 @@
     ],
     "range": 2.7618814667103213
    },
-   "main_partners": 6,
+   "main_partners": 7,
    "ends": [
     {
      "side": "low",
-     "value": "7.83e+14 cm6/mol2/s",
+     "value": "7.7e+14 cm6/mol2/s",
      "stopped_by": "the data and the bounds of other parameters",
      "measurements_at_edge": 14,
-     "sources": "Naumann_2011 (4: 1005-1183 K, 3.36-15.4 atm, Ar/N2; 1 too slow, 3 too fast); Wang_2003 (4: 1030-1301 K, 4-4 atm, N2; 3 too slow, 1 too fast); Herzler_2009 (3: 1002-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 2 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
-     "others_at_limit": "row 13 at its allowed low; row 67 at its allowed high",
+     "sources": "Herzler_2009 (4: 1002-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 3 too fast); Naumann_2011 (4: 1052-1183 K, 3.36-17.8 atm, Ar/N2; 1 too slow, 3 too fast); Wang_2003 (3: 1030-1301 K, 4-4 atm, N2; 2 too slow, 1 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
+     "others_at_limit": "row 0 at its allowed high; row 13 at its allowed low; row 67 at its allowed high",
      "walk_stop": "the trust square is smaller than END_TOLERANCE"
     },
     {
@@ -411,106 +411,106 @@
     {
      "row": 35,
      "name": "H + O2 <=> O + OH, k at 1000 K",
-     "effect": -0.7958658701263357,
-     "factor": 0.9105071831715434,
-     "range_if_measured": 3.726068787952298
-    },
-    {
-     "row": 26,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
-     "effect": -0.6971624895929168,
-     "factor": 1.110108764249315,
+     "effect": -1.048207142893269,
+     "factor": 0.882443602283459,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 12,
      "name": "H + HO2 <=> OH + OH, k at 1000 K",
-     "effect": 0.4943343779001239,
-     "factor": 2.2205324552907544,
+     "effect": 0.7116546891396035,
+     "factor": 3.200023909475364,
      "range_if_measured": 3.689923345433063
+    },
+    {
+     "row": 26,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
+     "effect": -0.6812596353065025,
+     "factor": 1.108915075387632,
+     "range_if_measured": 3.726068787952298
+    },
+    {
+     "row": 25,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
+     "effect": 0.47472272453144426,
+     "factor": 0.9405730428277138,
+     "range_if_measured": 3.726068787952298
     },
     {
      "row": 1,
      "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
-     "effect": -0.43929142775960267,
-     "factor": 0.4763349601963222,
+     "effect": -0.4417928251381914,
+     "factor": 0.4698196278802453,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 13,
      "name": "H + HO2 <=> OH + OH, k at 1437 K",
-     "effect": 0.35845112142614133,
+     "effect": 0.35391976237377176,
      "factor": 1.7693945336668766,
      "range_if_measured": 2.7789001589645976
     },
     {
-     "row": 25,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
-     "effect": 0.24302476293579572,
-     "factor": 0.9695071824363812,
-     "range_if_measured": 3.726068787952298
-    },
-    {
      "row": 37,
      "name": "H + O2 <=> O + OH, k at 2554 K",
-     "effect": -0.19816372864013695,
-     "factor": 1.2336984824897959,
+     "effect": -0.20277097567054822,
+     "factor": 1.243152892651538,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 36,
      "name": "H + O2 <=> O + OH, k at 1437 K",
-     "effect": -0.09322385760930396,
-     "factor": 0.9866053876755855,
-     "range_if_measured": 3.726068787952298
-    },
-    {
-     "row": 0,
-     "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
-     "effect": 0.08589925472169618,
-     "factor": 1.1098790230057096,
+     "effect": -0.10286186560231979,
+     "factor": 0.9850431783060328,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 6,
      "name": "H + HO2 <=> H2 + O2, k at 1000 K",
-     "effect": -0.07263383706331607,
-     "factor": 4.046129257482376,
-     "range_if_measured": 3.726068787952298
-    },
-    {
-     "row": 34,
-     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
-     "effect": 0.0675665457029409,
-     "factor": 0.877309212878184,
-     "range_if_measured": 3.726068787952298
-    },
-    {
-     "row": 32,
-     "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
-     "effect": 0.05829716028665576,
-     "factor": 0.9481625001913445,
+     "effect": -0.08435836701920416,
+     "factor": 5.176719443773564,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 31,
      "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
-     "effect": -0.04261999907474458,
-     "factor": 1.024294036775755,
+     "effect": -0.06374073634124561,
+     "factor": 1.0370275323984017,
+     "range_if_measured": 3.726068787952298
+    },
+    {
+     "row": 32,
+     "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
+     "effect": 0.05881641762426,
+     "factor": 0.9470616565881108,
+     "range_if_measured": 3.726068787952298
+    },
+    {
+     "row": 34,
+     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
+     "effect": 0.054624453834147796,
+     "factor": 0.898365643328566,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 33,
      "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
-     "effect": 0.025435550739919842,
-     "factor": 0.9939184556299333,
+     "effect": 0.006028545946985119,
+     "factor": 0.9985367569999704,
      "range_if_measured": 3.726068787952298
     },
     {
      "row": 38,
      "name": "H2 + O <=> H + OH, k at 1000 K",
-     "effect": 0.004664449202168652,
-     "factor": 1.0091680287475937,
+     "effect": -0.0016357495031445622,
+     "factor": 0.9967638353990407,
+     "range_if_measured": 3.726068787952298
+    },
+    {
+     "row": 0,
+     "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
+     "effect": 0.0,
+     "factor": 1.0,
      "range_if_measured": 3.726068787952298
     },
     {
@@ -1059,9 +1059,178 @@
     "low end of row 35 (its high limit)",
     "high end of row 35 (its high limit)",
     "low end of row 36 (its high limit)",
+    "high end of row 36 (its high limit)",
     "high end of row 37 (its high limit)",
     "high end of row 38 (its high limit)"
    ]
+  },
+  {
+   "row": 38,
+   "name": "H2 + O <=> H + OH, k at 1000 K",
+   "units": "cm3/mol/s",
+   "published": "2.09e+11 cm3/mol/s",
+   "allowed": [
+    "6.32e+10 cm3/mol/s",
+    "4.17e+11 cm3/mol/s"
+   ],
+   "allowed_from": [
+    "lowest published ÷ 2 or highest × 2",
+    "lowest published ÷ 2 or highest × 2"
+   ],
+   "factor": 1.6969980162220122,
+   "wide": true,
+   "linear_factor": 1.6172158742641822,
+   "itself": [
+    1.210000000000002,
+    1.3287032664971892
+   ],
+   "best_partner": {
+    "row": 6,
+    "range": 1.5432827915146463
+   },
+   "best_pair": {
+    "rows": [
+     6,
+     13
+    ],
+    "range": 1.4551548682319213
+   },
+   "main_partners": 4,
+   "ends": [
+    {
+     "side": "low",
+     "value": "1.89e+11 cm3/mol/s",
+     "stopped_by": "the data and the bounds of other parameters",
+     "measurements_at_edge": 17,
+     "sources": "Naumann_2011 (5: 1060-1183 K, 3.36-17.3 atm, Ar/N2; 2 too slow, 3 too fast); Herzler_2009 (4: 1002-1160 K, 3.95-14.9 atm, Ar; 2 too slow, 2 too fast); Petersen_1996 (2: 1361-1684 K, 64-64 atm, Ar; 1 too slow, 1 too fast); Wang_2003 (2: 1061-1210 K, 4-4 atm, N2; 2 too slow, 0 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Petersen_2003 (1: 1305-1305 K, 1-1 atm, Ar; 1 too slow, 0 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Slack_1977 (1: 1024-1024 K, 2-2 atm, N2; 1 too slow, 0 too fast)",
+     "others_at_limit": "row 0 at its allowed high; row 12 at its allowed high",
+     "walk_stop": "the trust square is smaller than END_TOLERANCE"
+    },
+    {
+     "side": "high",
+     "value": "3.21e+11 cm3/mol/s",
+     "stopped_by": "the data and the bounds of other parameters",
+     "measurements_at_edge": 16,
+     "sources": "Naumann_2011 (5: 1012-1165 K, 3.55-17.8 atm, Ar/N2; 0 too slow, 5 too fast); Fujimoto_1967 (2: 1018-1023 K, 2.45-2.47 atm, Ar; 0 too slow, 2 too fast); Petersen_2003 (2: 1096-1305 K, 1-1 atm, Ar; 2 too slow, 0 too fast); Wang_2003 (2: 1030-1301 K, 4-4 atm, N2; 1 too slow, 1 too fast); Herzler_2009 (1: 1456-1456 K, 0.87-0.87 atm, Ar; 0 too slow, 1 too fast); Pang_2009 (1: 1000-1000 K, 3.65-3.65 atm, Ar; 1 too slow, 0 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
+     "others_at_limit": "row 0 at its allowed high; row 67 at its allowed high",
+     "walk_stop": "the trust square is smaller than END_TOLERANCE"
+    }
+   ],
+   "partners": [
+    {
+     "row": 12,
+     "name": "H + HO2 <=> OH + OH, k at 1000 K",
+     "effect": -1.1347967709932747,
+     "factor": 0.220946469569063,
+     "range_if_measured": 1.543407394288596
+    },
+    {
+     "row": 25,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
+     "effect": 0.3223822603109497,
+     "factor": 0.9725674748611504,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 6,
+     "name": "H + HO2 <=> H2 + O2, k at 1000 K",
+     "effect": -0.302171935283845,
+     "factor": 0.11102441372446634,
+     "range_if_measured": 1.5432827915146463
+    },
+    {
+     "row": 31,
+     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
+     "effect": 0.25017512765614575,
+     "factor": 0.8803024871547082,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 13,
+     "name": "H + HO2 <=> OH + OH, k at 1437 K",
+     "effect": -0.1710298938392377,
+     "factor": 0.5822573323159722,
+     "range_if_measured": 1.5775268581653417
+    },
+    {
+     "row": 35,
+     "name": "H + O2 <=> O + OH, k at 1000 K",
+     "effect": 0.15542352096188222,
+     "factor": 1.0109442530935546,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 1,
+     "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
+     "effect": 0.08414273540332272,
+     "factor": 1.6548541913514685,
+     "range_if_measured": 1.6123859834532126
+    },
+    {
+     "row": 36,
+     "name": "H + O2 <=> O + OH, k at 1437 K",
+     "effect": 0.06268435739453763,
+     "factor": 1.0134890708994961,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 34,
+     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
+     "effect": -0.04287365477446271,
+     "factor": 1.071730939750172,
+     "range_if_measured": 1.5985782692637636
+    },
+    {
+     "row": 26,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
+     "effect": -0.04215106715379694,
+     "factor": 1.013238074222416,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 27,
+     "name": "H + O2 <=> HO2, k0(Ar) at 2554 K",
+     "effect": -0.0349081192794316,
+     "factor": 0.9281540453151111,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 67,
+     "name": "H2O2 <=> OH + OH, k0(Ar) at 1000 K",
+     "effect": 0.027435983788683557,
+     "factor": 1.2395538271575572,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 37,
+     "name": "H + O2 <=> O + OH, k at 2554 K",
+     "effect": 0.015163535459269127,
+     "factor": 0.9804881918836515,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 0,
+     "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
+     "effect": 0.009973438454005975,
+     "factor": 1.020621285295154,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 33,
+     "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
+     "effect": 0.00807019749744808,
+     "factor": 0.9967029863464273,
+     "range_if_measured": 1.6172158742641822
+    },
+    {
+     "row": 32,
+     "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
+     "effect": 0.004370467255518386,
+     "factor": 0.9737920690252074,
+     "range_if_measured": 1.6172158742641822
+    }
+   ],
+   "at_limit_elsewhere": []
   },
   {
    "row": 34,
@@ -1227,174 +1396,6 @@
      "effect": 0.0,
      "factor": 1.0,
      "range_if_measured": 1.7992853306255596
-    }
-   ],
-   "at_limit_elsewhere": []
-  },
-  {
-   "row": 38,
-   "name": "H2 + O <=> H + OH, k at 1000 K",
-   "units": "cm3/mol/s",
-   "published": "2.09e+11 cm3/mol/s",
-   "allowed": [
-    "6.32e+10 cm3/mol/s",
-    "4.17e+11 cm3/mol/s"
-   ],
-   "allowed_from": [
-    "lowest published ÷ 2 or highest × 2",
-    "lowest published ÷ 2 or highest × 2"
-   ],
-   "factor": 1.6767689300889148,
-   "wide": true,
-   "linear_factor": 1.6172158742641822,
-   "itself": [
-    1.210000000000002,
-    1.3287032664971892
-   ],
-   "best_partner": {
-    "row": 6,
-    "range": 1.5432827915146463
-   },
-   "best_pair": {
-    "rows": [
-     6,
-     13
-    ],
-    "range": 1.4551548682319213
-   },
-   "main_partners": 4,
-   "ends": [
-    {
-     "side": "low",
-     "value": "1.89e+11 cm3/mol/s",
-     "stopped_by": "the data and the bounds of other parameters",
-     "measurements_at_edge": 17,
-     "sources": "Naumann_2011 (5: 1060-1183 K, 3.36-17.3 atm, Ar/N2; 2 too slow, 3 too fast); Herzler_2009 (4: 1002-1160 K, 3.95-14.9 atm, Ar; 2 too slow, 2 too fast); Petersen_1996 (2: 1361-1684 K, 64-64 atm, Ar; 1 too slow, 1 too fast); Wang_2003 (2: 1061-1210 K, 4-4 atm, N2; 2 too slow, 0 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Petersen_2003 (1: 1305-1305 K, 1-1 atm, Ar; 1 too slow, 0 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Slack_1977 (1: 1024-1024 K, 2-2 atm, N2; 1 too slow, 0 too fast)",
-     "others_at_limit": "row 0 at its allowed high; row 12 at its allowed high",
-     "walk_stop": "the trust square is smaller than END_TOLERANCE"
-    },
-    {
-     "side": "high",
-     "value": "3.17e+11 cm3/mol/s",
-     "stopped_by": "the data and the bounds of other parameters",
-     "measurements_at_edge": 16,
-     "sources": "Naumann_2011 (5: 1012-1165 K, 3.55-17.8 atm, Ar/N2; 0 too slow, 5 too fast); Fujimoto_1967 (2: 1018-1023 K, 2.45-2.47 atm, Ar; 0 too slow, 2 too fast); Petersen_2003 (2: 1096-1305 K, 1-1 atm, Ar; 2 too slow, 0 too fast); Wang_2003 (2: 1030-1301 K, 4-4 atm, N2; 1 too slow, 1 too fast); Herzler_2009 (1: 1456-1456 K, 0.87-0.87 atm, Ar; 0 too slow, 1 too fast); Pang_2009 (1: 1000-1000 K, 3.65-3.65 atm, Ar; 1 too slow, 0 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
-     "others_at_limit": "row 0 at its allowed high; row 67 at its allowed high",
-     "walk_stop": "40 rounds"
-    }
-   ],
-   "partners": [
-    {
-     "row": 12,
-     "name": "H + HO2 <=> OH + OH, k at 1000 K",
-     "effect": -1.1324354414513738,
-     "factor": 0.22934491468442963,
-     "range_if_measured": 1.543407394288596
-    },
-    {
-     "row": 6,
-     "name": "H + HO2 <=> H2 + O2, k at 1000 K",
-     "effect": -0.3084064318768272,
-     "factor": 0.11163886420869575,
-     "range_if_measured": 1.5432827915146463
-    },
-    {
-     "row": 25,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
-     "effect": 0.30108161671600947,
-     "factor": 0.9749306898989658,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 31,
-     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
-     "effect": 0.2531278210105934,
-     "factor": 0.8815536707311625,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 35,
-     "name": "H + O2 <=> O + OH, k at 1000 K",
-     "effect": 0.18437738241790622,
-     "factor": 1.012699696234883,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 13,
-     "name": "H + HO2 <=> OH + OH, k at 1437 K",
-     "effect": -0.18194124879809595,
-     "factor": 0.5698961098494539,
-     "range_if_measured": 1.5775268581653417
-    },
-    {
-     "row": 1,
-     "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
-     "effect": 0.08311557331120603,
-     "factor": 1.6262576071788863,
-     "range_if_measured": 1.6123859834532126
-    },
-    {
-     "row": 36,
-     "name": "H + O2 <=> O + OH, k at 1437 K",
-     "effect": 0.06443887937057398,
-     "factor": 1.0135526216516157,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 34,
-     "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
-     "effect": -0.044540225990841675,
-     "factor": 1.0728685821778547,
-     "range_if_measured": 1.5985782692637636
-    },
-    {
-     "row": 27,
-     "name": "H + O2 <=> HO2, k0(Ar) at 2554 K",
-     "effect": -0.04133990522139914,
-     "factor": 0.9173257817307185,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 26,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
-     "effect": -0.031840139414272654,
-     "factor": 1.0097562095457981,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 67,
-     "name": "H2O2 <=> OH + OH, k0(Ar) at 1000 K",
-     "effect": 0.028072539913326443,
-     "factor": 1.2395538271575572,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 37,
-     "name": "H + O2 <=> O + OH, k at 2554 K",
-     "effect": 0.01682934725076279,
-     "factor": 0.9788533287378194,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 0,
-     "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
-     "effect": 0.010204837239649846,
-     "factor": 1.020621285295154,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 33,
-     "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
-     "effect": 0.0076710743675970795,
-     "factor": 0.9969367495841602,
-     "range_if_measured": 1.6172158742641822
-    },
-    {
-     "row": 32,
-     "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
-     "effect": 0.00431290791172104,
-     "factor": 0.9747117961579322,
-     "range_if_measured": 1.6172158742641822
     }
    ],
    "at_limit_elsewhere": []
@@ -1739,6 +1740,7 @@
     "low end of row 12 (its high limit)",
     "high end of row 25 (its high limit)",
     "low end of row 26 (its high limit)",
+    "low end of row 27 (its high limit)",
     "high end of row 27 (its high limit)",
     "low end of row 31 (its high limit)",
     "low end of row 32 (its high limit)",
@@ -2776,7 +2778,7 @@
     "lowest published ÷ 2 or highest × 2",
     "lowest published ÷ 2 or highest × 2"
    ],
-   "factor": 1.0277745954595137,
+   "factor": 1.0277752958438053,
    "wide": false,
    "linear_factor": 1.030162908334756,
    "itself": [
@@ -2794,7 +2796,7 @@
     ],
     "range": 1.0211886832404622
    },
-   "main_partners": 8,
+   "main_partners": 10,
    "ends": [
     {
      "side": "low",
@@ -2809,9 +2811,9 @@
      "side": "high",
      "value": "6.93e+11 cm3/mol/s",
      "stopped_by": "the data and the bounds of other parameters",
-     "measurements_at_edge": 17,
-     "sources": "Naumann_2011 (5: 1052-1183 K, 3.36-17.8 atm, Ar/N2; 1 too slow, 4 too fast); Herzler_2009 (4: 1002-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 3 too fast); Wang_2003 (3: 1030-1301 K, 4-4 atm, N2; 2 too slow, 1 too fast); Fujimoto_1967 (2: 1018-1023 K, 2.45-2.47 atm, Ar; 0 too slow, 2 too fast); Cheng_1984 (1: 1026-1026 K, 1.9-1.9 atm, Ar; 1 too slow, 0 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast)",
-     "others_at_limit": "row 0 at its allowed high; row 13 at its allowed low",
+     "measurements_at_edge": 14,
+     "sources": "Herzler_2009 (4: 1002-1456 K, 0.87-14.9 atm, Ar; 1 too slow, 3 too fast); Naumann_2011 (4: 1052-1183 K, 3.36-17.8 atm, Ar/N2; 1 too slow, 3 too fast); Wang_2003 (3: 1030-1301 K, 4-4 atm, N2; 2 too slow, 1 too fast); Petersen_1996 (1: 1684-1684 K, 64-64 atm, Ar; 0 too slow, 1 too fast); Schott_1958 (1: 1670-1670 K, 0.75-0.75 atm, Ar; 1 too slow, 0 too fast); Zhang_2012 (1: 1267-1267 K, 19.7-19.7 atm, Ar; 1 too slow, 0 too fast)",
+     "others_at_limit": "row 0 at its allowed high; row 13 at its allowed low; row 67 at its allowed high",
      "walk_stop": "the trust square is smaller than END_TOLERANCE"
     }
    ],
@@ -2819,113 +2821,113 @@
     {
      "row": 27,
      "name": "H + O2 <=> HO2, k0(Ar) at 2554 K",
-     "effect": -2.2641520206167294,
-     "factor": 0.42130893425657473,
+     "effect": -2.346880412865659,
+     "factor": 0.40820142405578563,
      "range_if_measured": 1.0256174760822105
     },
     {
      "row": 13,
      "name": "H + HO2 <=> OH + OH, k at 1437 K",
-     "effect": -1.542627428088337,
+     "effect": -1.542589057063815,
      "factor": 0.5358692370876585,
      "range_if_measured": 1.0233440228699962
     },
     {
-     "row": 26,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
-     "effect": 1.2802088520108192,
-     "factor": 0.9505049163152292,
+     "row": 35,
+     "name": "H + O2 <=> O + OH, k at 1000 K",
+     "effect": 1.27840071295495,
+     "factor": 1.0495103274462767,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 12,
      "name": "H + HO2 <=> OH + OH, k at 1000 K",
-     "effect": -0.8853915822086775,
-     "factor": 0.6174661541661767,
+     "effect": -1.131180034656982,
+     "factor": 0.5401070282392493,
      "range_if_measured": 1.030078270207359
+    },
+    {
+     "row": 26,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1437 K",
+     "effect": 0.9445206835610754,
+     "factor": 0.9632402628487827,
+     "range_if_measured": 1.030162908334756
     },
     {
      "row": 37,
      "name": "H + O2 <=> O + OH, k at 2554 K",
-     "effect": 0.6886121326877932,
-     "factor": 0.742792214592848,
-     "range_if_measured": 1.030162908334756
-    },
-    {
-     "row": 35,
-     "name": "H + O2 <=> O + OH, k at 1000 K",
-     "effect": 0.6510322159299805,
-     "factor": 1.024913771695695,
+     "effect": 0.6473247263054572,
+     "factor": 0.7561479594021125,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 1,
      "name": "H + H2O2 <=> H2 + HO2, k at 1437 K",
-     "effect": 0.3532451212424994,
-     "factor": 1.1931052953969061,
+     "effect": 0.53831044259393,
+     "factor": 1.3087410751976118,
      "range_if_measured": 1.03002487995992
     },
     {
-     "row": 31,
-     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
-     "effect": 0.2791874368726425,
-     "factor": 0.9532611453599747,
-     "range_if_measured": 1.030162908334756
-    },
-    {
-     "row": 38,
-     "name": "H2 + O <=> H + OH, k at 1000 K",
-     "effect": 0.19777523353880047,
-     "factor": 1.1076137644709467,
+     "row": 25,
+     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
+     "effect": -0.3946270413561507,
+     "factor": 1.0170609121963483,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 34,
      "name": "H + O2 <=> HO2, k0(O2)/k0(Ar) at 1437 K",
-     "effect": 0.18532582860759106,
-     "factor": 0.8903829679301375,
+     "effect": 0.3042126410192323,
+     "factor": 0.8264722012365029,
      "range_if_measured": 1.0300694345348271
+    },
+    {
+     "row": 38,
+     "name": "H2 + O <=> H + OH, k at 1000 K",
+     "effect": 0.2217664657712236,
+     "factor": 1.1214350726310691,
+     "range_if_measured": 1.030162908334756
     },
     {
      "row": 6,
      "name": "H + HO2 <=> H2 + O2, k at 1000 K",
-     "effect": 0.11343142861661706,
-     "factor": 0.21490676500316863,
+     "effect": 0.12114916258762003,
+     "factor": 0.1935528049036062,
      "range_if_measured": 1.0297154278652885
+    },
+    {
+     "row": 31,
+     "name": "H + O2 <=> HO2, k0(H2)/k0(Ar) at 1437 K",
+     "effect": 0.11587300496877952,
+     "factor": 0.9803292471036719,
+     "range_if_measured": 1.030162908334756
     },
     {
      "row": 32,
      "name": "H + O2 <=> HO2, k0(H2O)/k0(Ar) at 1437 K",
-     "effect": -0.09134535953961324,
-     "factor": 1.0177557446818521,
+     "effect": -0.036854228301101584,
+     "factor": 1.0071263316163752,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 33,
      "name": "H + O2 <=> HO2, k0(N2)/k0(Ar) at 1437 K",
-     "effect": -0.06717873571993722,
-     "factor": 1.00506861427296,
+     "effect": -0.024531674053746524,
+     "factor": 1.0018479833837945,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 0,
      "name": "H + H2O2 <=> H2 + HO2, k at 1000 K",
-     "effect": -0.038129544160579044,
-     "factor": 0.9836831181555138,
+     "effect": 0.0,
+     "factor": 1.0,
      "range_if_measured": 1.030162908334756
     },
     {
      "row": 67,
      "name": "H2O2 <=> OH + OH, k0(Ar) at 1000 K",
-     "effect": -0.0354527984443412,
-     "factor": 0.958184457025968,
-     "range_if_measured": 1.030162908334756
-    },
-    {
-     "row": 25,
-     "name": "H + O2 <=> HO2, k0(Ar) at 1000 K",
-     "effect": 0.024394281663338832,
-     "factor": 0.9989548300312479,
+     "effect": 0.0,
+     "factor": 1.0,
      "range_if_measured": 1.030162908334756
     }
    ],
@@ -2939,8 +2941,8 @@
   1,
   13,
   67,
-  34,
   38,
+  34,
   37,
   0,
   35,
@@ -2973,60 +2975,60 @@
  "effect_matrix": [
   [
    null,
-   -0.764512282507112,
-   -0.01919647027702457,
-   0.07525062670792908,
-   -0.010081246010267199,
-   0.03396877320424627,
-   -0.018815091293873078,
-   -0.09198632045762735,
-   -0.0048578675034537866,
-   0.052785074966897216,
-   -0.10761805278546879,
-   -0.006473709887725182,
-   -0.013317621881835598,
-   0.016054676003486777,
-   -0.0004430567228765114,
-   7.393359730852344e-05,
-   0.0014365596986254804
+   -0.7271335118366337,
+   -0.02357037496765574,
+   0.07685810113770698,
+   -0.04475539519081358,
+   0.0309755772270122,
+   -0.10811500624621631,
+   -0.014254846675359312,
+   -0.004780437746711638,
+   0.04795436155158264,
+   -0.06966135238175611,
+   -0.00729804262623431,
+   -0.005891022190963019,
+   0.001611735770615012,
+   -0.00045282107584313164,
+   6.348512092807726e-05,
+   0.0019678123007955445
   ],
   [
-   -0.16771535603690893,
+   -0.17283117316364546,
    null,
-   -0.08072929088580755,
-   -0.00376901102314954,
-   0.011261089653594212,
+   -0.07377564406664922,
+   -0.013216534795451589,
+   0.011411997172373633,
    0.0,
-   0.004230435210436336,
-   -0.12194831512544525,
-   0.014920965295372809,
-   -0.28239295073937637,
-   -0.2991565139657757,
-   -0.1376137595769619,
-   0.03319140595858294,
-   0.08389167055222302,
-   0.00025905514685021244,
-   -0.003671789964069352,
-   0.0033499573432770515
+   -0.12164914727833316,
+   0.0030110595552904156,
+   0.013153093648944868,
+   -0.27752336641839404,
+   -0.322305473363472,
+   -0.1364857486847054,
+   0.033435048153236904,
+   0.11061988188137127,
+   0.0013398621727056946,
+   -0.0051566203795859805,
+   0.00341621275891577
   ],
   [
-   -0.07263383706331607,
-   0.4943343779001239,
+   -0.08435836701920416,
+   0.7116546891396035,
    null,
-   -0.43929142775960267,
-   0.35845112142614133,
+   -0.4417928251381914,
+   0.35391976237377176,
    0.0,
-   0.0675665457029409,
-   0.004664449202168652,
-   -0.19816372864013695,
-   0.08589925472169618,
-   -0.7958658701263357,
-   -0.04261999907474458,
-   -0.6971624895929168,
-   0.24302476293579572,
-   0.05829716028665576,
-   0.025435550739919842,
-   -0.09322385760930396
+   -0.0016357495031445622,
+   0.054624453834147796,
+   -0.20277097567054822,
+   0.0,
+   -1.048207142893269,
+   -0.06374073634124561,
+   -0.6812596353065025,
+   0.47472272453144426,
+   0.05881641762426,
+   0.006028545946985119,
+   -0.10286186560231979
   ],
   [
    0.23254744495523869,
@@ -3035,8 +3037,8 @@
    null,
    -0.4149697920623285,
    0.0,
-   -0.05120348969448071,
    0.0466223456573815,
+   -0.05120348969448071,
    0.07779675721119778,
    -0.18086744262189922,
    0.2059858186093141,
@@ -3054,8 +3056,8 @@
    -0.18386304927267333,
    null,
    -0.11106895905117595,
-   0.015212419791556001,
    -0.15938344772370466,
+   0.015212419791556001,
    -0.018163504778308113,
    -0.012989475882508946,
    0.10450882691947613,
@@ -3073,8 +3075,8 @@
    0.20902045575979838,
    0.086153591750749,
    null,
-   -0.015514354748738737,
    -0.01957798769506951,
+   -0.015514354748738737,
    0.15891411742322556,
    -1.462451956190495,
    -0.2234949382792384,
@@ -3086,14 +3088,33 @@
    0.02848405016071603
   ],
   [
+   -0.302171935283845,
+   -1.1347967709932747,
+   -0.0349081192794316,
+   0.08414273540332272,
+   -0.1710298938392377,
+   0.027435983788683557,
+   null,
+   -0.04287365477446271,
+   0.015163535459269127,
+   0.009973438454005975,
+   0.15542352096188222,
+   0.25017512765614575,
+   -0.04215106715379694,
+   0.3223822603109497,
+   0.004370467255518386,
+   0.00807019749744808,
+   0.06268435739453763
+  ],
+  [
    -0.07531041959022242,
    -0.5800609270073493,
    0.10966163301790346,
    0.012563093937809341,
    0.28039156549001076,
    0.049686137360667605,
-   null,
    -0.15200184882984802,
+   null,
    -0.027461433782092263,
    0.0,
    2.4962880117339847,
@@ -3105,33 +3126,14 @@
    -0.03875282373694793
   ],
   [
-   -0.3084064318768272,
-   -1.1324354414513738,
-   -0.04133990522139914,
-   0.08311557331120603,
-   -0.18194124879809595,
-   0.028072539913326443,
-   -0.044540225990841675,
-   null,
-   0.01682934725076279,
-   0.010204837239649846,
-   0.18437738241790622,
-   0.2531278210105934,
-   -0.031840139414272654,
-   0.30108161671600947,
-   0.00431290791172104,
-   0.0076710743675970795,
-   0.06443887937057398
-  ],
-  [
    -0.06377342978686723,
    -1.0331783809305808,
    -1.7235026077131266,
    0.10972675362513848,
    -0.11250266664737442,
    -0.01932130979710354,
-   0.16402488801612164,
    0.10600395363690138,
+   0.16402488801612164,
    null,
    0.07827292707800851,
    0.849715960049231,
@@ -3149,8 +3151,8 @@
    -0.34295181995878776,
    -0.27130500543630925,
    0.0,
-   -0.020761551319783595,
    0.040438260089187855,
+   -0.020761551319783595,
    -0.05921939050552802,
    null,
    0.6637567203127286,
@@ -3168,8 +3170,8 @@
    0.020582161489859863,
    0.044263892779546184,
    0.0,
-   0.09314791130594013,
    -0.03476623813777278,
+   0.09314791130594013,
    0.03322916369868432,
    0.03321585991424009,
    null,
@@ -3187,8 +3189,8 @@
    0.10189575210949284,
    -0.34708568218032787,
    0.025918787416273282,
-   -0.3128618077153566,
    0.29523452907538894,
+   -0.3128618077153566,
    0.06092926861542598,
    0.29200856521449864,
    -0.7758153041555003,
@@ -3206,8 +3208,8 @@
    -0.20967034815562677,
    -0.32003308346822296,
    0.02854900320783881,
-   -0.13437964693894147,
    -0.008458094936646218,
+   -0.13437964693894147,
    -0.05779730189542972,
    0.06448655415096359,
    0.02625027838553626,
@@ -3225,8 +3227,8 @@
    -0.02845552868251978,
    0.0982179868420101,
    0.0,
-   -0.054451471052182066,
    0.024870060123523486,
+   -0.054451471052182066,
    -0.03993905329748739,
    -0.059784472854554196,
    -1.0717113647766272,
@@ -3244,8 +3246,8 @@
    -0.6540078335580211,
    0.37460372672658904,
    0.012111289759598498,
-   0.06990535603717422,
    0.017916668897863877,
+   0.06990535603717422,
    -0.040097886411602134,
    0.0,
    -0.2119137319842228,
@@ -3263,8 +3265,8 @@
    -0.07382257203811424,
    0.34512800755139167,
    0.07834744209963648,
-   0.1430740749366033,
    -0.026304145853476082,
+   0.1430740749366033,
    0.022144585728921723,
    0.03372791179053867,
    0.7788304043127254,
@@ -3276,22 +3278,22 @@
    0.001582341348348254
   ],
   [
-   0.11343142861661706,
-   -0.8853915822086775,
-   -2.2641520206167294,
-   0.3532451212424994,
-   -1.542627428088337,
-   -0.0354527984443412,
-   0.18532582860759106,
-   0.19777523353880047,
-   0.6886121326877932,
-   -0.038129544160579044,
-   0.6510322159299805,
-   0.2791874368726425,
-   1.2802088520108192,
-   0.024394281663338832,
-   -0.09134535953961324,
-   -0.06717873571993722,
+   0.12114916258762003,
+   -1.131180034656982,
+   -2.346880412865659,
+   0.53831044259393,
+   -1.542589057063815,
+   0.0,
+   0.2217664657712236,
+   0.3042126410192323,
+   0.6473247263054572,
+   0.0,
+   1.27840071295495,
+   0.11587300496877952,
+   0.9445206835610754,
+   -0.3946270413561507,
+   -0.036854228301101584,
+   -0.024531674053746524,
    null
   ]
  ],
@@ -3303,8 +3305,8 @@
    6.747506756973776,
    6.314827523218461,
    6.787278782947424,
-   6.787278782947424,
    6.4118477909943685,
+   6.787278782947424,
    6.787278782947424,
    6.787278782947424,
    6.787278782947424,
@@ -3322,8 +3324,8 @@
    4.50353530554941,
    4.50353530554941,
    4.50353530554941,
-   4.50353530554941,
    4.260809326878569,
+   4.50353530554941,
    4.50353530554941,
    4.50353530554941,
    4.50353530554941,
@@ -3360,8 +3362,8 @@
    null,
    2.3871210582317413,
    2.5155000602062447,
-   2.5155000602062447,
    2.502308428275776,
+   2.5155000602062447,
    2.5155000602062447,
    2.5155000602062447,
    2.5155000602062447,
@@ -3379,8 +3381,8 @@
    2.1952100157550034,
    null,
    2.192503408489304,
-   2.1900846802228675,
    2.1952100157550034,
+   2.1900846802228675,
    2.1952100157550034,
    2.1952100157550034,
    2.1952100157550034,
@@ -3411,33 +3413,14 @@
    1.9462043229598747
   ],
   [
-   1.7975841400834172,
-   1.7989124768162064,
-   1.7978295486809586,
-   1.7908513886531683,
-   1.718957873987815,
-   1.794753063856708,
-   null,
-   1.7940058914053396,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596,
-   1.7992853306255596
-  ],
-  [
    1.5432827915146463,
    1.543407394288596,
    1.6172158742641822,
    1.6123859834532126,
    1.5775268581653417,
    1.6172158742641822,
-   1.5985782692637636,
    null,
+   1.5985782692637636,
    1.6172158742641822,
    1.6172158742641822,
    1.6172158742641822,
@@ -3449,14 +3432,33 @@
    1.6172158742641822
   ],
   [
+   1.7975841400834172,
+   1.7989124768162064,
+   1.7978295486809586,
+   1.7908513886531683,
+   1.718957873987815,
+   1.794753063856708,
+   1.7940058914053396,
+   null,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596,
+   1.7992853306255596
+  ],
+  [
    1.50996572106346,
    1.5424739287313378,
    1.3997598372791964,
    1.549597118050647,
    1.443362038799103,
    1.549597118050647,
-   1.539217292153231,
    1.549597118050647,
+   1.539217292153231,
    null,
    1.549597118050647,
    1.549597118050647,
@@ -3493,8 +3495,8 @@
    1.2211450905243537,
    1.2098663957266889,
    1.2211450905243537,
-   1.2092309431472705,
    1.2117978466856423,
+   1.2092309431472705,
    1.2211450905243537,
    1.2211450905243537,
    null,
@@ -3512,8 +3514,8 @@
    1.1962497616612124,
    1.1887361417521634,
    1.1962497616612124,
-   1.1817098121969778,
    1.1759572310389248,
+   1.1817098121969778,
    1.1962497616612124,
    1.1962497616612124,
    1.1962497616612124,
@@ -3531,8 +3533,8 @@
    1.2140668740428808,
    1.1545452059317958,
    1.2257963401162462,
-   1.2213794191266858,
    1.2257963401162462,
+   1.2213794191266858,
    1.2257963401162462,
    1.2257963401162462,
    1.2257963401162462,
@@ -3550,8 +3552,8 @@
    1.1814618032845052,
    1.1793931584198787,
    1.1814618032845052,
-   1.1779652127033173,
    1.1811971495331468,
+   1.1779652127033173,
    1.1814618032845052,
    1.1814618032845052,
    1.1814618032845052,
@@ -3569,8 +3571,8 @@
    1.1021310341627513,
    1.100777909149279,
    1.1150571274496035,
-   1.1137596060497221,
    1.1154124785379862,
+   1.1137596060497221,
    1.1154124785379862,
    1.1154124785379862,
    1.1154124785379862,
@@ -3588,8 +3590,8 @@
    1.0672972354104393,
    1.0650124738876432,
    1.0673077210520598,
-   1.066431026869421,
    1.0674922222756924,
+   1.066431026869421,
    1.0674922222756924,
    1.0674922222756924,
    1.0674922222756924,
@@ -3607,8 +3609,8 @@
    1.03002487995992,
    1.0233440228699962,
    1.030162908334756,
-   1.0300694345348271,
    1.030162908334756,
+   1.0300694345348271,
    1.030162908334756,
    1.030162908334756,
    1.030162908334756,
@@ -3623,7 +3625,7 @@
  "at_limits": [
   {
    "row": 67,
-   "count": 20,
+   "count": 21,
    "where": [
     "low end of row 0 (its high limit)",
     "high end of row 0 (its high limit)",
@@ -3643,19 +3645,21 @@
     "low end of row 35 (its high limit)",
     "high end of row 35 (its high limit)",
     "low end of row 36 (its high limit)",
+    "high end of row 36 (its high limit)",
     "high end of row 37 (its high limit)",
     "high end of row 38 (its high limit)"
    ]
   },
   {
    "row": 0,
-   "count": 19,
+   "count": 20,
    "where": [
     "low end of row 1 (its high limit)",
     "low end of row 6 (its high limit)",
     "low end of row 12 (its high limit)",
     "high end of row 25 (its high limit)",
     "low end of row 26 (its high limit)",
+    "low end of row 27 (its high limit)",
     "high end of row 27 (its high limit)",
     "low end of row 31 (its high limit)",
     "low end of row 32 (its high limit)",
@@ -3748,20 +3752,20 @@
   "modeller": [
    "A wide range is not a free parameter. When you move it inside its range, its partners must move as the partner table shows, or the model stops to fit the data. Use the end points (full sets of 17 values that fit), not the box of 17 independent ranges.",
    "The partner table tells you which rate constants to update together. When a new value replaces one rate constant, check its main partners: their old values may only compensate for the old value.",
-   "An end at our allowed limit depends on our choice of limit, not on the data. Report it as such. Row 67 (H2O2 <=> OH + OH, k0(Ar) at 1000 K) is at its allowed limit at 20 range ends of other parameters, thus its allowed limits (lowest published ÷ 2 or highest × 2) affect many other ranges.",
+   "An end at our allowed limit depends on our choice of limit, not on the data. Report it as such. Row 67 (H2O2 <=> OH + OH, k0(Ar) at 1000 K) is at its allowed limit at 21 range ends of other parameters, thus its allowed limits (lowest published ÷ 2 or highest × 2) affect many other ranges.",
    "A narrow range does not mean that a parameter is unimportant. Rows 35 (H + O2 <=> O + OH, k at 1000 K, ×1.22), 25 (H + O2 <=> HO2, k0(Ar) at 1000 K, ×1.18) and 0 (H + H2O2 <=> H2 + HO2, k at 1000 K, ×1.42) have narrow ranges. But in the partner table, the small change of each one between the two end points of another range has an effect of 146 % to 250 % of the effect of that range parameter."
   ]
  },
- "walks_all_rounds": 3,
- "run": "cluster run of steps 8.2 and 9 (40 rounds per walk)",
- "rounds": 40,
+ "walks_all_rounds": 0,
+ "run": "cluster run of steps 8.2 and 9 (100 rounds per walk)",
+ "rounds": 100,
  "linear_ratio": [
-  0.8464380929045088,
+  0.7718532652621979,
   1.1644884074918993
  ],
  "example": {
   "row": 6,
-  "factor": 9.606894215869358
+  "factor": 11.954483801297698
  },
  "ends_total": 34
 }
