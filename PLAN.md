@@ -954,6 +954,90 @@ rounds in all. The other 93 walks do not run again. If each walk does all its ro
 million (GRI-Mech 3.0), 15.1 million (Burke H2) and 6.8 million (Glarborg 2018) simulations. At the speed of the
 40-round jobs, this is at most about 4, 20 and 9 hours.
 
+**Result of the continuation run (2026-12-19).** The cluster continued the 21 walks. All 21 walks stopped because the
+trust square became smaller than END_TOLERANCE. No walk used 100 rounds. The longest walk (Burke H2, row 80 high) used
+94 rounds. The jobs took 44 minutes (GRI-Mech 3.0), 4.5 hours (Burke H2) and 1.9 hours (Glarborg 2018).
+
+No verified range became narrower. These ranges became wider by more than 0.03:
+
+| Mechanism | Row | Rate | Verified range, 40 rounds | Verified range, 100 rounds |
+|---|---|---|---|---|
+| GRI-Mech 3.0 | 6 | H + HO2 = H2 + O2, ln k | 29.327 to 31.589 | 29.108 to 31.589 |
+| GRI-Mech 3.0 | 12 | H + HO2 = OH + OH, ln k | 30.910 to 32.667 | 30.830 to 32.667 |
+| Burke H2 | 37 | H + O2 = O + OH, ln k | 28.503 to 28.568 | 28.503 to 28.618 |
+| Burke H2 | 41 | H2 + OH = H + H2O, ln k | 28.189 to 28.607 | 28.151 to 28.607 |
+| Burke H2 | 80 | HO2 + O = O2 + OH, ln k | 29.934 to 31.072 | 29.934 to 31.725 |
+| Burke H2 | 83 | HO2 + OH = H2O + O2, ln k | 29.900 to 31.330 | 29.770 to 31.330 |
+| Glarborg 2018 | 22 | H + O2 = HO2, F_cent | 0.300 to 0.659 | 0.300 to 0.700 |
+| Glarborg 2018 | 25 | H + O2 = HO2, ln k0(Ar) | 35.418 to 35.773 | 35.378 to 35.775 |
+
+The run wrote the verified ranges again to `results/minimal_new_walk/`. The 40-round walk files are in
+`results/minimal_new_walk/<stem>_walks_40_rounds/`.
+
+The continuation run does not remove the conflict with the rate network. With the network on, the verified ranges of
+H + O2 = O + OH are outside the network ranges in all three mechanisms.
+
+### Step 9.2: widen the allowed ranges until the data define the ends (design and build, 2026-12-21)
+
+**Why.** Step 9 now marks each end of a verified range that is at the allowed limit of its parameter
+(`at_allowed_limit` in `<mechanism>_verified.csv`). The 100-round run has 6 of 34 such ends (GRI-Mech 3.0), 10 of 42
+(Burke H2) and 11 of 38 (Glarborg 2018). These ends come from our rule for the allowed range, not from the
+measurements. 25, 32 and 27 other ends are at a corner where another parameter is at its allowed limit. Thus a wider
+allowed range can also move these ends.
+
+**The step** (`minimal/widen_allowed.py`, driver `widen_allowed_ranges` in `minimal/main.py`):
+
+1. Screen. An end at its own allowed limit gets a wider limit on that side. A limit at its cap does not move. A limit
+   from the rate network does not move, because direct k data set it.
+2. Widen. One pass of the step moves the limits of the screened sides. The first move of a side is ln 2 (F_cent:
+   0.1).
+3. Use the result of the pass before. If the end follows the limit to its new value, the data did not stop the end
+   inside the step. Then the next step of that side is two times the step before. If the end stops inside the new
+   limit, the data define it, and the side does not widen again.
+4. Cap. A limit of ln k, ln k0 or a collider ratio moves at most ln 10 beyond its step-4 value. F_cent stays from
+   0.05 to 1.0. An end at its cap shows that the data do not bound that side within the cap.
+5. Walk again. A walk continues when the farthest known point on its side has some parameter at a limit that moved.
+   Each continued walk can do 100 new rounds. Then step 9 runs again, and the step goes back to item 1.
+
+A side that the data never stop thus moves ln 2, then ln 4, and then to the cap (three passes). F_cent moves 0.1,
+then 0.2, and then to its cap.
+
+**Decisions (the user, 2026-12-21).**
+
+- The step and the cap: two times per pass, cap of ln 10 beyond step 4.
+- The step grows from the result of the pass before (the user asked for a step from the growth of the verified
+  range).
+- The group of step 8.1 stays. The wider ranges can let more measurements fit, but this step does not look for them.
+- A limit from the rate network does not move.
+- The step is off by default (`widen.widen_allowed: false`).
+
+**Output.** `<out>/<mechanism>_allowed.csv` has the limits now, the step-4 limits, the caps and the status of each
+side: "step 4", "widened", "cap" or "network". `<out>/<mechanism>_widenings.csv` has one row for each limit that
+moved. The verified table gets `low_limit_status` and `high_limit_status`. Steps 8.2, 9 and 10 read the limits from
+`<mechanism>_allowed.csv` when it exists. `results/parameters/parameters.csv` keeps the step-4 limits.
+
+**Checks.**
+
+1. Without simulation, on the 100-round results, the first pass moves exactly the marked ends: 6, 10 and 11
+   sides. If the ends follow the limits again, the steps become ln 4 (F_cent 0.2). After three passes, all of
+   these sides are at their caps.
+2. After the first pass, 31 of 34 walks (GRI-Mech 3.0), 42 of 42 (Burke H2) and 38 of 38 (Glarborg 2018) continue.
+   Rows 0 and 67 are at their allowed limit at most corners, thus almost every corner has a limit that moved.
+3. The loop test ran step 9.2 on a copy of the GRI-Mech 3.0 results, with step 9 in direct simulation and a test
+   walk that does not move. The first pass moved the 6 sides, and 31 walks continued. Then no end was at its limit,
+   and the step stopped. A second run of the step continued no walk and moved no limit. Each walk file kept its
+   simulations and recorded the new limits. With `widen_allowed: false`, the step does nothing.
+
+**Cost.** In the 100-round run, a continued walk did about 12 new rounds. With 12 rounds for each continued walk, one
+pass needs about 5.4 million simulations (GRI-Mech 3.0), 9.2 million (Burke H2) and 7.5 million (Glarborg 2018).
+At the speed of the cluster jobs, this is 4.4, 12.4 and 10.0 hours. Three passes take about 13, 37 and 30 hours.
+
+If walks use many more rounds, a job stops at the 3-day limit. Then submit it again: it continues the walks that did
+not end.
+
+**Run.** `sbatch minimal/run_widen_mpi.slurm "<mechanism>"` for each mechanism. The job copies the 100-round results
+from `results/minimal_new_walk` to `results/minimal_widen` before the first run, and it changes only the copy.
+
 ### The VCM check of the measurements that step 8.1 leaves out (after gate test 3)
 
 **Why.** Step 8.1 finds the largest group of measurements that fit at one point. This is a maximum feasible

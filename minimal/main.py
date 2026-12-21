@@ -15,6 +15,7 @@ its step. The step modules have the computation only. run.py runs the drivers fr
 | 8, part 1 | find_largest_group | largest_group.py | <out>/<mechanism>_group.npz |
 | 8, part 2 | walk_to_all_corners | walk_to_corners.py | <out>/<mechanism>_corners.npz, <out>/<mechanism>_walks/ |
 | 9 | write_verified_ranges | verified_range.py | <out>/<mechanism>_verified.csv, _verified_points.npz |
+| 9.2 | widen_allowed_ranges | widen_allowed.py (with steps 8.2 and 9 in a loop) | <out>/<mechanism>_allowed.csv, _widenings.csv |
 | 10 | write_proven_ranges | proven_range.py | <out>/<mechanism>_proven.csv, _region.npz |
 """
 import time
@@ -41,6 +42,7 @@ from minimal import simulate
 from minimal import thermo
 from minimal import verified_range
 from minimal import walk_to_corners
+from minimal import widen_allowed
 
 
 def read_measurements(folder, out):
@@ -312,8 +314,12 @@ def find_largest_group(names, active_limit, out, parameter_rows=None, measuremen
 
 def known_points(problem, walks, start, start_miss):
     """Return the known points of F and the misses of the group there: the start point (row 0) and the corner of each
-    walk file in the folder walks that fits the whole group. These are the points of the verified range of step 9."""
-    points, misses = [start], [start_miss]
+    walk file in the folder walks that fits the whole group. These are the points of the verified range of step 9.
+    Also return the allowed limits under which each point was found (one row per point): the limits that the walk
+    file records (allowed_low, allowed_high), and the step-4 limits for the start point and for a file without them."""
+    step4 = (problem.parameters.allowed_low[problem.rows].to_numpy(),
+             problem.parameters.allowed_high[problem.rows].to_numpy())
+    points, misses, found_low, found_high = [start], [start_miss], [step4[0]], [step4[1]]
     for k in range(len(problem.rows)):
         for side in ("low", "high"):
             walk_file = walks / f"parameter_{k}_{side}.npz"
@@ -322,13 +328,17 @@ def known_points(problem, walks, start, start_miss):
                 if pr.fits(saved["corner_miss"], problem).all():
                     points.append(saved["corner"])
                     misses.append(saved["corner_miss"])
-    return np.array(points), np.array(misses)
+                    found_low.append(saved["allowed_low"] if "allowed_low" in saved else step4[0])
+                    found_high.append(saved["allowed_high"] if "allowed_high" in saved else step4[1])
+    return np.array(points), np.array(misses), np.array(found_low), np.array(found_high)
 
 
-def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, report):
+def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, report, fresh_rounds=False):
     """Continue the earlier walk of the file walk_file (its arrays are saved) from the known point begin, and write
     the file again. Return the corner, the misses there, the rounds and the direct simulations of both walks, and the
-    reason for the stop.
+    reason for the stop. With fresh_rounds (a walk after a widening of step 9.2), the walk can do most_rounds new
+    rounds; otherwise most_rounds counts the rounds of the earlier walk too. The file records the allowed limits of
+    the problem (allowed_low, allowed_high), under which the new corner was found.
 
     The new file has the simulations of both walks (the call numbers of the new walk come after those of the earlier
     walk). It also keeps each earlier corner, its rounds and its reason (earlier_corners, earlier_rounds,
@@ -337,7 +347,10 @@ def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, 
     n, m = len(problem.rows), len(problem.u)
     with pr.recording() as record:
         p, miss, rounds, simulations, reason = walk_to_corners.walk(
-            pool, problem, begin, begin_miss, None, k, sign, report=report, done_rounds=int(saved["rounds"]))
+            pool, problem, begin, begin_miss, None, k, sign, report=report,
+            done_rounds=0 if fresh_rounds else int(saved["rounds"]))
+    if fresh_rounds:
+        rounds += int(saved["rounds"])
     points, misses, calls = record.arrays(n, m)
     if sign * (p[k] - begin[k]) > 0:
         raise RuntimeError(f"parameter {k}: the continued walk went back from {begin[k]} to {p[k]}")
@@ -349,7 +362,8 @@ def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, 
         "earlier_corners": np.vstack([saved.get("earlier_corners", np.empty((0, n))), saved["corner"][None, :]]),
         "earlier_rounds": np.append(saved.get("earlier_rounds", np.empty(0, dtype=int)), int(saved["rounds"])),
         "earlier_reasons": np.append(saved.get("earlier_reasons", np.empty(0, dtype=str)), str(saved["reason"])),
-        "begin_points": np.vstack([saved.get("begin_points", np.empty((0, n))), begin[None, :]])}
+        "begin_points": np.vstack([saved.get("begin_points", np.empty((0, n))), begin[None, :]]),
+        "allowed_low": problem.low, "allowed_high": problem.high}
     partial = walk_file.with_name(walk_file.stem + "_partial.npz")
     np.savez(partial, **record_of)
     partial.replace(walk_file)
@@ -400,8 +414,9 @@ def walk_to_all_corners(names, out):
             if not pr.fits(start_miss, problem).all():
                 raise RuntimeError(f"{name}: the group does not fit at the start point")
             start_simulations = 2 * start_slopes.size
-            if walk_to_corners.CONTINUE_WALKS:
-                known, known_miss = known_points(problem, walks, start, start_miss)
+            widened = widen_allowed.allowed_path(out, problem.stem).exists()
+            if walk_to_corners.CONTINUE_WALKS or widened:
+                known, known_miss, found_low, found_high = known_points(problem, walks, start, start_miss)
                 print(f"{name}: the walks can continue from {len(known)} known points of F (the start point and the "
                       f"corners of the walk files)", flush=True)
             for k in range(len(problem.rows)):
@@ -415,24 +430,30 @@ def walk_to_all_corners(names, out):
                         simulations, reason = int(saved["simulations"]), str(saved["reason"])
                         print(f"{name}:  parameter {k} {side} corner {p[k]:.4f} comes from {walk_file.name}",
                               flush=True)
+                        begin, why, fresh = None, "", False
                         if walk_to_corners.CONTINUE_WALKS:
                             begin, why = walk_to_corners.continuation(problem, k, sign, p, rounds, reason, known)
-                            if begin is not None:
-                                print(f"{name}:  parameter {k} {side} continues from known point {begin} "
-                                      f"(p_k {known[begin, k]:.4f}) because {why}", flush=True)
-                                p, miss, rounds, simulations, reason = continued_walk(
-                                    pool, problem, walk_file, saved, known[begin], known_miss[begin], k, sign,
-                                    report)
-                                print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds in all, "
-                                      f"{simulations} direct simulations in all; the walk stops because {reason}",
-                                      flush=True)
+                        if begin is None and widened:
+                            begin, why = widen_allowed.continuation_after_widening(
+                                problem, k, sign, known, found_low, found_high, walk_to_corners.END_TOLERANCE)
+                            fresh = True
+                        if begin is not None:
+                            print(f"{name}:  parameter {k} {side} continues from known point {begin} "
+                                  f"(p_k {known[begin, k]:.4f}) because {why}", flush=True)
+                            p, miss, rounds, simulations, reason = continued_walk(
+                                pool, problem, walk_file, saved, known[begin], known_miss[begin], k, sign,
+                                report, fresh_rounds=fresh)
+                            print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds in all, "
+                                  f"{simulations} direct simulations in all; the walk stops because {reason}",
+                                  flush=True)
                     else:
                         with pr.recording() as record:
                             p, miss, rounds, simulations, reason = walk_to_corners.walk(
                                 pool, problem, start, start_miss, start_slopes, k, sign, report=report)
                         points, misses, calls = record.arrays(len(problem.rows), len(problem.u))
                         np.savez(walk_file, points=points, misses=misses, call=calls, corner=p, corner_miss=miss,
-                                 rounds=rounds, simulations=simulations, reason=reason)
+                                 rounds=rounds, simulations=simulations, reason=reason, allowed_low=problem.low,
+                                 allowed_high=problem.high)
                         print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds, {simulations} "
                               f"direct simulations; the walk stops because {reason}", flush=True)
                     corners.append((k, sign, p, miss, rounds, simulations, reason))
@@ -457,10 +478,62 @@ def write_verified_ranges(names, out):
             counts = pr.fits(miss, problem).all(axis=1)
             np.savez(out / f"{problem.stem}_verified_points.npz", point=points, miss=miss, counts=counts)
             table = verified_range.verified_table(problem, points, counts)
+            table = verified_range.mark_allowed_limits(problem, points, table, walk_to_corners.END_TOLERANCE)
+            allowed_file = widen_allowed.allowed_path(out, problem.stem)
+            limits = (pd.read_csv(allowed_file) if allowed_file.exists()
+                      else widen_allowed.first_table(problem.parameters, problem.rows))
+            table["low_limit_status"] = limits.low_status.to_numpy()
+            table["high_limit_status"] = limits.high_status.to_numpy()
             table.to_csv(out / f"{problem.stem}_verified.csv", index=False, float_format=core.FULL_PRECISION)
             print(f"{name}: {int(counts.sum())} of {len(points)} points fit the whole group in direct simulation",
                   flush=True)
-            print(table[["kind", "key", "verified_low", "verified_high"]].round(4).to_string(index=False), flush=True)
+            print(table[["parameter_row", "kind", "key", "verified_low", "verified_high", "at_allowed_limit"]]
+                  .round(4).to_string(index=False), flush=True)
+            print(f"{name}: {verified_range.limit_summary(table)}", flush=True)
+
+
+def widen_allowed_ranges(names, out):
+    """Step 9.2: widen the allowed limits that hold an end of a verified range, until the data define the ends or the
+    limits reach their caps (widen_allowed.py). Each pass of the loop continues the walks whose limits moved (step
+    8.2), writes the verified ranges again (step 9), and widens the limits of the ends that are at their limit. The
+    limits go to <out>/<mechanism>_allowed.csv, and each widening adds its rows to <out>/<mechanism>_widenings.csv.
+    The step can run again after an interruption: the walks whose limits moved since their corner was found continue,
+    and the others are read from their files."""
+    if not widen_allowed.WIDEN_ALLOWED:
+        print("step 9.2 does nothing: widen.widen_allowed is false in the job file", flush=True)
+        return
+    for name in names:
+        problem, _ = walk_to_corners.group_problem(name, out)
+        allowed_file = widen_allowed.allowed_path(out, problem.stem)
+        history_file = out / f"{problem.stem}_widenings.csv"
+        while True:
+            walk_to_all_corners([name], out)
+            write_verified_ranges([name], out)
+            table = (pd.read_csv(allowed_file) if allowed_file.exists()
+                     else widen_allowed.first_table(problem.parameters, problem.rows))
+            verified = pd.read_csv(out / f"{problem.stem}_verified.csv", keep_default_na=False)
+            if not np.array_equal(verified.parameter_row.to_numpy(), table.parameter_row.to_numpy()):
+                raise RuntimeError(f"{name}: the verified table and {allowed_file.name} have other parameter rows")
+            done = int(table.widenings.max())
+            if done >= widen_allowed.MOST_WIDENINGS:
+                print(f"{name}: the widening stops after {done} widenings (most_widenings); limits: "
+                      f"{widen_allowed.summary(table)}", flush=True)
+                break
+            table, changes = widen_allowed.widened(table, verified)
+            if not changes:
+                print(f"{name}: no end can widen after {done} widenings; limits: {widen_allowed.summary(table)}",
+                      flush=True)
+                break
+            table.to_csv(allowed_file, index=False, float_format=core.FULL_PRECISION)
+            history = pd.DataFrame(changes)
+            history.insert(0, "widening", done + 1)
+            history.to_csv(history_file, mode="a", header=not history_file.exists(), index=False,
+                           float_format=core.FULL_PRECISION)
+            print(f"{name}: widening {done + 1}: {len(changes)} sides", flush=True)
+            for c in changes:
+                print(f"{name}:   row {c['parameter_row']} {c['kind']} {c['side']}: end {c['end']:.4f}, limit "
+                      f"{c['old_limit']:.4f} -> {c['new_limit']:.4f} (step {c['step']:.4f}, {c['status']})",
+                      flush=True)
 
 
 def write_proven_ranges(names, out):

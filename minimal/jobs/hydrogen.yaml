@@ -84,6 +84,16 @@ walk:
   most_rounds: 40
   continue_walks: false
 
+# step 9.2 (minimal/widen_allowed.py): widen an allowed limit that holds an end of a verified range, walk again, and
+# repeat until the data define the ends or the limits reach their caps. false: step 9.2 does nothing.
+widen:
+  widen_allowed: false
+  first_step_ln: 0.6931471805599453      # ln 2: the first widening of a side (ln k, ln k0, collider ratios)
+  first_step_fcent: 0.1                  # the first widening of a side of F_cent
+  step_growth: 2.0                       # the next step, when the end followed the limit: 2 x the step before
+  most_ln: 2.302585092994046             # ln 10: the cap, beyond the step-4 limit (F_cent: parameters.fcent_limits)
+  most_widenings: 10
+
 proven_range:
   region_factor: 1.5
   samples_per_term: 3

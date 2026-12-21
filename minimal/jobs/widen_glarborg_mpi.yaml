@@ -1,0 +1,15 @@
+# Step 9.2 for one mechanism, on the cluster: widen the allowed limits that hold an end of a verified range, continue
+# the walks, and repeat until the data define the ends or the limits reach their caps (minimal/widen_allowed.py).
+# It starts from a copy of the 100-round results (results/minimal_new_walk, commit c8e23f9) in results/minimal_widen.
+# Submit with minimal/run_widen_mpi.slurm.
+base: hydrogen_mpi.yaml
+run:
+  from_step: 9.2
+  to_step: 9.2
+  selected_mechanisms: [Glarborg 2018]
+  out: minimal_widen
+walk:
+  most_rounds: 100          # new rounds for each walk that continues after a widening
+  continue_walks: false
+widen:
+  widen_allowed: true

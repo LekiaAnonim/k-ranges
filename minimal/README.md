@@ -26,7 +26,8 @@ verified range <= true range <= proven range, when the conditions of step 10 hol
 |---|---|---|---|---|
 | 8, part 1 | `largest_group.py` | the group (a maximum feasible subsystem) and the start point | the published point | `<mechanism>_group.npz` |
 | 8, part 2 | `walk_to_corners.py` | the 2n corners of F, each by a walk with linear programs and direct simulation | the group and the start point | `<mechanism>_corners.npz`; `<mechanism>_walks/` with every direct simulation of the walks |
-| 9 | `verified_range.py` | the verified range: the lowest and the highest value of each parameter over the start point and the corners, each checked again by direct simulation | the start point and the corners | `<mechanism>_verified.csv` |
+| 9 | `verified_range.py` | the verified range: the lowest and the highest value of each parameter over the start point and the corners, each checked again by direct simulation; each end is marked when it is at the allowed limit of its parameter (`at_allowed_limit`), and the other parameters at their allowed limit at the point of each end are listed (`others_at_limit_low_end`, `others_at_limit_high_end`) | the start point and the corners | `<mechanism>_verified.csv` |
+| 9.2 | `widen_allowed.py` | when `widen.widen_allowed` is true: the allowed limits that hold an end of a verified range move outward (ln 2, then twice the step before while the end follows the limit, up to a cap of ln 10 beyond step 4; F_cent 0.1 up to `fcent_limits`); the walks continue and step 9 runs again, until the data define the ends or the limits reach their caps; limits from the rate network stay | the verified ranges, the walk files | `<mechanism>_allowed.csv`, `_widenings.csv` |
 | 10 | `proven_range.py` | the proven range: one quadratic for each measurement in a box about the verified ranges, and the Shor relaxation | the verified ranges | `<mechanism>_proven.csv` |
 
 `problem.py` has the parts that steps 8 to 10 use: the mechanism, direct simulation, the fit test and the slopes.
@@ -39,16 +40,17 @@ simulations gives the true answer.
 |---|---|
 | `measurements.py`, `core.py`, `thermo.py`, `parameter_space.py`, `simulate.py`, `fit_test.py`, `sensitivities.py` | steps 1 to 7 |
 | `mechanisms.py`, `falloff_rate.py`, `nagy2015.py` | the mechanism files, the Troe rate of Cantera in Python, and Table 2 of Nagy et al. 2015 (step 4) |
-| `problem.py`, `largest_group.py`, `walk_to_corners.py`, `verified_range.py`, `proven_range.py` | steps 8, 9 and 10 |
+| `problem.py`, `largest_group.py`, `walk_to_corners.py`, `verified_range.py`, `widen_allowed.py`, `proven_range.py` | steps 8, 9, 9.2 and 10 |
 | `main.py` | one driver for each step: it reads the files, calls the step module and writes the files |
 | `run.py` | it reads a job file and runs the drivers from `from_step` to `to_step` |
 | `jobs/` | example job files |
 | `run_minimal.slurm` | it submits `run.py` with one job file to Slurm, on one node |
 | `run_minimal_mpi.slurm` | it submits `run.py` with one job file to Slurm, over more than one node (MPI) |
+| `run_continue_walk_mpi.slurm`, `run_widen_mpi.slurm` | the cluster jobs that continue the walks to 100 rounds, and that widen the allowed ranges (step 9.2), for one mechanism |
 | `figures/` | the figures of the limitations, their captions, and a deck that shows them (see Limitations) |
 
-The step modules have the computation only. The steps are 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk), 9
-and 10. Step 8 means 8.1 and 8.2. Each step reads the files of the steps before it. Thus a run can start at a step
+The step modules have the computation only. The steps are 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk), 9,
+9.2 (the widened allowed ranges; it does nothing unless `widen.widen_allowed` is true) and 10. Step 8 means 8.1 and 8.2. Each step reads the files of the steps before it. Thus a run can start at a step
 when these files exist, and it does not make them again.
 
 ## How to run
@@ -254,6 +256,19 @@ of OH* noisy.
 | `edge_margin` | the smallest margin of each measurement at the first radius, as a fraction of u; it becomes smaller with the radius |
 | `most_rounds` | the largest number of rounds of one walk |
 | `continue_walks` | when true, a walk that has its file continues when it stopped at its largest number of rounds and `most_rounds` is larger, or when its corner is short of a known point by more than 2 x `end_tolerance` of the allowed width (`walk_to_corners.continuation`) |
+
+**widen** (step 9.2)
+
+| Key | Meaning |
+|---|---|
+| `widen_allowed` | when true, step 9.2 widens the allowed limits that hold an end of a verified range, and walks again; when false, step 9.2 does nothing |
+| `first_step_ln` | the first widening of a side of ln k, ln k0 or a collider ratio (ln 2) |
+| `first_step_fcent` | the first widening of a side of F_cent |
+| `step_growth` | when the end follows the limit again after a widening, the next step is this number times the step before |
+| `most_ln` | the cap: a limit moves at most this much beyond its step-4 value (ln 10); F_cent stays inside `parameters.fcent_limits` |
+| `most_widenings` | the largest number of widenings |
+
+With step 9.2, `walk.most_rounds` is the number of new rounds of each walk that continues after a widening.
 
 **proven_range** (step 10)
 

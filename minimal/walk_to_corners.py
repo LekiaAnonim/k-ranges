@@ -74,9 +74,12 @@ run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 8.2 and to_
 import numpy as np
 from scipy.optimize import linprog
 
+import pandas as pd
+
 from minimal import core
 from minimal import problem as pr
 from minimal import job
+from minimal import widen_allowed
 
 # the half-width of the first trust square, as a fraction of each allowed width
 FIRST_RADIUS = float(job.setting("walk", "first_radius"))
@@ -91,9 +94,13 @@ CONTINUE_WALKS = bool(job.setting("walk", "continue_walks"))
 
 
 def group_problem(name, out):
-    """Return the problem of a mechanism with only the measurements of its group, and the start point."""
+    """Return the problem of a mechanism with only the measurements of its group, and the start point. When step 9.2
+    widened the allowed ranges (<out>/<mechanism>_allowed.csv exists), the problem has the widened limits."""
     saved = np.load(out / f"{core.core_file(name).stem}_group.npz")
     problem = pr.problem_of(name, saved["parameter_rows"], saved["measurement_rows"][saved["group"]])
+    allowed_file = widen_allowed.allowed_path(out, problem.stem)
+    if allowed_file.exists():
+        widen_allowed.apply(problem, pd.read_csv(allowed_file))
     return problem, saved["start"]
 
 

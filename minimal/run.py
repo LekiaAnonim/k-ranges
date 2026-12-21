@@ -5,7 +5,8 @@ step. minimal/jobs/hydrogen.yaml has every key, and minimal/README.md gives the 
 values. job.py reads and checks the job file. A job file can start from another job file with the key base, and then
 give only the values that it changes (for example minimal/jobs/hand_example.yaml).
 
-The steps, in their order: 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk to the corners), 9, 10. Step 8 means
+The steps, in their order: 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk to the corners), 9, 9.2 (the
+allowed ranges widened; it does nothing unless widen.widen_allowed is true), 10. Step 8 means
 8.1 and 8.2. Each step reads the files of the steps before it, thus a job can start at any step when these files
 exist. For example, from_step 8 uses the files of steps 1 to 7 and does not make them again. A step starts only when
 the step before it ended without an error. Steps 2, 3 and 4 always do every mechanism of the study, because the
@@ -29,12 +30,13 @@ from pathlib import Path
 
 import yaml
 
-ORDER = ["1", "2", "3", "4", "5", "6", "7", "8.1", "8.2", "9", "10"]
+ORDER = ["1", "2", "3", "4", "5", "6", "7", "8.1", "8.2", "9", "9.2", "10"]
 TITLES = {"1": "step 1: the measurements", "2": "step 2: the cores of the mechanisms",
           "3": "step 3: the ATcT enthalpies", "4": "step 4: the parameter space",
           "5": "step 5: one simulation", "6": "step 6: the fit test at the published point",
           "7": "step 7: the sensitivities", "8.1": "step 8, part 1: the group",
           "8.2": "step 8, part 2: the walk to the corners", "9": "step 9: the verified range",
+          "9.2": "step 9.2: the allowed ranges widened until the data define the ends",
           "10": "step 10: the proven range"}
 
 
@@ -64,6 +66,7 @@ def step_call(step, job, main, measurements):
                     setting("group", "parameter_rows"), setting("group", "measurement_rows")),
             "8.2": (main.walk_to_all_corners, names, job.OUT),
             "9": (main.write_verified_ranges, names, job.OUT),
+            "9.2": (main.widen_allowed_ranges, names, job.OUT),
             "10": (main.write_proven_ranges, names, job.OUT)}[step]
 
 
