@@ -24,7 +24,8 @@ gave factors of 3.7 and 2.4, and 632 adjustments gave a factor of 920 to two off
 report gives the factor of each block, thus each block that lost weight.
 
 The provenance. The share of block b in the variance of x_j is (M^-1 A_b^T C_b^-1 A_b M^-1)_jj / (M^-1)_jj, with the
-final C_b. The shares and the share of the weak term add up to 1.
+final C_b. The shares and the share of the weak term add up to 1, because M^-1 M M^-1 = M^-1. The same split holds for
+a linear combination c . x, for example an apparent activation energy between two anchors (shares_along).
 
 An anchor is covered by a rate when the temperatures of one used block of the rate go across it (lowest <= anchor <=
 highest). The network gives a value and a standard deviation only at a covered anchor.
@@ -61,6 +62,9 @@ class Network:
     covered: np.ndarray           # unknowns: True at a covered anchor
     used: list                    # the blocks with values, in the order of factor, test and share
     adjustments: int
+    first_test: np.ndarray        # q_b of each used block before the first adjustment (all factors 1)
+    information: list             # A_b^T C_b^-1 A_b of each used block, without its factor
+    weak: np.ndarray              # the weak term W
 
     def index(self, key, kind):
         """Return the indices of the three unknowns of a rate, or None when the network has no block of it."""
@@ -93,12 +97,15 @@ def solve(blocks, anchors, shape):
     information = [A.T @ Ci @ A for A, Ci in zip(design, inverse)]
     right = [A.T @ Ci @ y for A, Ci, y in zip(design, inverse, target)]
     adjustments = 0
+    first_test = None
     while True:
         M = weak + sum(I / f ** 2 for I, f in zip(information, factor))
         covariance = np.linalg.inv(M)
         value = covariance @ (weak @ x0 + sum(r / f ** 2 for r, f in zip(right, factor)))
         test = np.array([(y - A @ value) @ Ci @ (y - A @ value) / f ** 2 / q
                          for A, Ci, y, f, q in zip(design, inverse, target, factor, limit)])
+        if first_test is None:
+            first_test = test.copy()
         worst = int(np.argmax(test)) if len(test) else None
         if worst is None or test[worst] <= 1 or adjustments >= MOST_ADJUSTMENTS:
             break
@@ -112,7 +119,19 @@ def solve(blocks, anchors, shape):
         start = 3 * rates.index((b.key, b.kind))
         covered[start:start + 3] |= (b.temperature.min() <= anchors) & (anchors <= b.temperature.max())
     return Network(rates, np.asarray(anchors), value, covariance, factor, test, share, weak_share, covered, used,
-                   adjustments)
+                   adjustments, first_test, information, weak)
+
+
+def shares_along(network, direction):
+    """Return the share of each used block and the share of the weak term in the variance of direction . x. With
+    v = cov(x) c, the share of block b is v^T I_b v / f_b^2 / (c^T cov(x) c), with I_b = A_b^T C_b^-1 A_b and f_b its
+    factor, and the share of the weak term is v^T W v / (c^T cov(x) c). The shares add up to 1. With c = e_j, the
+    shares are those of the variance of x_j (Network.share)."""
+    c = np.asarray(direction, dtype=float)
+    v = network.covariance @ c
+    variance = c @ v
+    blocks = np.array([v @ I @ v / f ** 2 for I, f in zip(network.information, network.factor)]) / variance
+    return blocks, float(v @ network.weak @ v / variance)
 
 
 def anchor_value(network, key, kind, anchor_index):

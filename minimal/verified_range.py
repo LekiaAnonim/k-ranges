@@ -13,6 +13,8 @@ An end of a verified range can stop at the allowed range instead of at the data.
     point of that end ("12 high; 35 low"). The allowed range of these parameters can also stop the end: the walk could
     not move them further, thus a wider allowed range for them can let the end move.
 "At the limit" means within END_TOLERANCE of the allowed width (the walk stops a step at this distance).
+With priors (priors.use_priors), a point counts only when every row of the priors also holds there, and the columns
+priors_at_low_end and priors_at_high_end give the rows of the priors that hold each end.
 
 Run walk_to_corners.py first. This step writes <out>/<mechanism>_verified.csv (one row per active parameter) and
 <out>/<mechanism>_verified_points.npz (the points, their misses and whether each point counts).
@@ -21,6 +23,8 @@ run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 9 and to_st
 
 import numpy as np
 import pandas as pd
+
+from minimal import priors as prior_laws
 
 
 def verified_table(problem, points, counts):
@@ -61,6 +65,17 @@ def mark_allowed_limits(problem, points, table, tolerance):
     table["at_allowed_limit"] = own
     table["others_at_limit_low_end"] = others["low"]
     table["others_at_limit_high_end"] = others["high"]
+    return table
+
+
+def mark_priors(problem, points, table, tolerance):
+    """Return the table with the columns priors_at_low_end and priors_at_high_end: the rows of the priors that hold
+    the point of each end (priors.rows_on_edge), or '' without priors. A prior that holds an end can stop it, as an
+    allowed limit can."""
+    table = table.copy()
+    for side in ("low", "high"):
+        table[f"priors_at_{side}_end"] = ["; ".join(prior_laws.rows_on_edge(problem, points[int(i)], tolerance))
+                                          for i in table[f"{side}_point"]]
     return table
 
 

@@ -41,6 +41,8 @@ simulations gives the true answer.
 | `measurements.py`, `core.py`, `thermo.py`, `parameter_space.py`, `simulate.py`, `fit_test.py`, `sensitivities.py` | steps 1 to 7 |
 | `mechanisms.py`, `falloff_rate.py`, `nagy2015.py` | the mechanism files, the Troe rate of Cantera in Python, and Table 2 of Nagy et al. 2015 (step 4) |
 | `problem.py`, `largest_group.py`, `walk_to_corners.py`, `verified_range.py`, `widen_allowed.py`, `proven_range.py` | steps 8, 9, 9.2 and 10 |
+| `priors.py` | the physical laws and the expert rules of `data/priors.yaml` as linear constraints on the active parameters |
+| `direction_walk.py` | a walk that makes one linear function of the parameters (for example an apparent activation energy) as large as possible, and the measurements and priors that hold its end |
 | `main.py` | one driver for each step: it reads the files, calls the step module and writes the files |
 | `run.py` | it reads a job file and runs the drivers from `from_step` to `to_step` |
 | `jobs/` | example job files |
@@ -278,6 +280,16 @@ With step 9.2, `walk.most_rounds` is the number of new rounds of each walk that 
 | `samples_per_term` | the samples for each term of the quadratic |
 | `held_back_every` | one sample in this number is held back to measure the error |
 | `seed` | the seed of the random samples |
+
+**priors** (steps 8 to 10; `priors.py`)
+
+| Key | Meaning |
+|---|---|
+| `use_priors` | true: the physical laws and the expert rules of `priors_file` are linear constraints G p <= h in steps 8.1, 8.2, 9 and 10. The group search and the walks keep each step inside them, a verified point counts only when it satisfies them, and step 10 adds them to the relaxation. false: no priors. |
+| `priors_file` | the file of the priors (default `data/priors.yaml`): the test temperatures, the laws (detailed balance A1, the collision limit A2), the Lennard-Jones table and the expert rules. The file explains each key. |
+
+`python -m minimal.priors JOB_FILE` prints the rows of each mechanism, the rows that the published values of inactive
+parameters fail, and the points of `<mechanism>_verified_points.npz` that fail the priors.
 
 ## Results on the hand-worked example
 

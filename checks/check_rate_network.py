@@ -15,6 +15,9 @@
 5. When results/network exists (a step 4 with rate_network: true), at each anchor with a network value, the allowed
    range must contain the network range and every published value, and low_from and high_from must name the end
    that sets it.
+6. The provenance of the test network (rate_network.shares_along): for each covered anchor, the shares along the unit
+   vector must equal Network.share within SAME_LIMIT, and for each covered anchor and each Ea between two covered
+   anchors, the shares of the blocks and of the weak term must add up to 1 within SAME_LIMIT.
 usage (from k_ranges): K_RANGES_JOB=<job file> python -m checks.check_rate_network
 """
 import numpy as np
@@ -74,6 +77,32 @@ def check_test_network():
     move = np.max(np.abs(wider.value - network.value)[network.covered] / np.sqrt(np.diag(network.covariance))[network.covered])
     print(f"2. weak term 10 times weaker: covered values move by at most {move:.2e} standard deviations")
     assert move < WEAK_LIMIT
+    check_provenance(network, anchors)
+
+
+def check_provenance(network, anchors):
+    """Item 6."""
+    largest_difference, largest_sum_error, count = 0.0, 0.0, 0
+    for r in range(len(network.rates)):
+        for a in range(len(anchors)):
+            j = 3 * r + a
+            if not network.covered[j]:
+                continue
+            c = np.zeros(len(network.value))
+            c[j] = 1.0
+            shares, weak = rate_network.shares_along(network, c)
+            largest_difference = max(largest_difference, np.max(np.abs(shares - network.share[:, j])))
+            largest_sum_error = max(largest_sum_error, abs(shares.sum() + weak - 1))
+            count += 1
+            if a + 1 < len(anchors) and network.covered[j + 1]:
+                c = np.zeros(len(network.value))
+                c[j + 1], c[j] = 1.0, -1.0
+                shares, weak = rate_network.shares_along(network, c)
+                largest_sum_error = max(largest_sum_error, abs(shares.sum() + weak - 1))
+                count += 1
+    print(f"6. provenance: {count} quantities; largest difference to Network.share {largest_difference:.1e}, largest "
+          f"error of the sum of the shares {largest_sum_error:.1e}")
+    assert largest_difference < SAME_LIMIT and largest_sum_error < SAME_LIMIT
 
 
 def gases_of_cores():

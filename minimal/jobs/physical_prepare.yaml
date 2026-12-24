@@ -1,0 +1,11 @@
+# Step 4 of the physical run, once for all mechanisms: the parameter table with the network ranges and the rate network
+# (results_physical/parameters/, results_physical/network/). Step 4 writes one table for all mechanisms, thus it runs
+# before the three jobs of the mechanisms and not in them. It runs no simulation, thus it needs no MPI.
+# Submit with minimal/run_physical_prepare.slurm (minimal/submit_physical.sh does this).
+base: physical_mpi.yaml
+run:
+  from_step: 4
+  to_step: 4
+  selected_mechanisms: all
+  executor: process
+  workers: auto

@@ -14,6 +14,7 @@ minimal/README.md ("The keys of a job file") gives the meaning of each key and i
   group          step 8.1: the subsets of parameters and measurements, and the trust square
   walk           step 8.2: the trust square, the stop and the curvature margin
   proven_range   step 10: the region and the samples
+  priors         the physical laws and the expert rules on the rate constants (minimal/priors.py), and the switch
 The sections system, mechanisms and experiments belong to one study, thus every job file must give them. The other
 sections have defaults (DEFAULTS), and a job file gives only the values that it changes. A job file can also start
 from another job file with the key base (given_in), for example base: hydrogen.yaml, and give only its changes. A
@@ -61,6 +62,7 @@ DEFAULTS = {
     "widen": {"widen_allowed": False, "first_step_ln": 0.6931471805599453, "first_step_fcent": 0.1,
               "step_growth": 2.0, "most_ln": 2.302585092994046, "most_widenings": 10},
     "proven_range": {"region_factor": 1.5, "samples_per_term": 3, "held_back_every": 5, "seed": 10},
+    "priors": {"use_priors": False, "priors_file": "data/priors.yaml"},
 }
 SYSTEM_KEYS = {"name", "data", "bath_gases", "atct_ids"}
 MECHANISM_KEYS = {"prometheus", "file"}

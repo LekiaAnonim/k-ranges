@@ -1,0 +1,8 @@
+# Steps 7 to 9 of the physical run for Glarborg 2018, on the cluster: the sensitivities, the group, the walks to the
+# corners and the verified ranges, with the settings of physical_mpi.yaml. Step 4 (physical_prepare.yaml) must be
+# done first. Submit with minimal/run_physical_mpi.slurm "Glarborg 2018" (minimal/submit_physical.sh does this).
+base: physical_mpi.yaml
+run:
+  from_step: 7
+  to_step: 9
+  selected_mechanisms: [Glarborg 2018]

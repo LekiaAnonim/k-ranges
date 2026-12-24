@@ -1,0 +1,12 @@
+# The global search before the local walk (minimal/global_start.py) for GRI-Mech 3.0 on the laptop, with the
+# physical rows of data/priors.yaml (A1, A2 and the Ea floor A3).
+base: hydrogen.yaml
+run:
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal_widen
+  executor: process
+  workers: auto
+walk:
+  most_rounds: 100
+priors:
+  use_priors: true

@@ -1,0 +1,12 @@
+# The H + H2O2 slope test for GRI-Mech 3.0, on the laptop: a walk along the direction of the largest activation
+# energy of H + H2O2 <=> H2 + HO2 between 1000 and 1437 K, in the feasible set of the widened allowed ranges
+# (results/minimal_widen). From k_ranges:
+#   python -m minimal.direction_walk minimal/jobs/h2o2_slope_gri_laptop.yaml
+base: hydrogen.yaml
+run:
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal_widen
+  executor: process
+  workers: auto
+walk:
+  most_rounds: 100

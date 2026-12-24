@@ -1,0 +1,6 @@
+Provenance of the rate-network values of H + O2 <=> O + OH (step 4, minimal/rate_network.py).
+Left: the share of each study in the variance of each network quantity; the shares of the studies and of the weak term add up to 1 for each quantity.
+Right: the temperature range of the values of each study, the number of values n and the factor by which the worst-offender adjustment made the uncertainty of the study larger. Dashed lines: the anchors (K).
+Network values (2 sigma): Ea, 1437–2554 K = 14.25 ± 0.15 kcal/mol; Ea, 1000–1437 K = 15.07 ± 0.16 kcal/mol; ln k at 1437 K = 27.027 ± 0.099.
+Studies with less than 1 % in each quantity are not drawn: 0.
+Shares (%), in the order of the rows: Ryu 1995 (10.1021/j100038a033): 43.7, 23.0, 7.8; Hwang 2005 (10.1016/j.cplett.2005.03.140): 35.9, 47.9, 11.8; Yang 1994 (10.1016/0009-2614(94)01288-1): 9.8, 4.9, 13.4; Masten 1990 (10.1021/j100381a033): 6.6, 2.1, 13.7; Du 1992 (10.1063/1.462194): 2.0, 0.9, 12.9; Hong 2011 (10.1016/j.proci.2010.05.101): 1.2, 16.8, 13.0; Shin 1991 (10.1063/1.461483): 0.5, 1.1, 13.7; Pirraglia 1989 (10.1021/j100338a058): 0.4, 3.4, 13.7.

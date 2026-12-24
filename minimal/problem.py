@@ -10,6 +10,7 @@ simulations of the slopes. Thus a step can save every simulation that it made.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from functools import cached_property
 
 import numpy as np
 import pandas as pd
@@ -17,6 +18,7 @@ import pandas as pd
 from minimal import core
 from minimal import fit_test
 from minimal import parameter_space as space
+from minimal import priors as prior_laws
 from minimal import sensitivities as sens
 
 
@@ -48,6 +50,12 @@ class Problem:
     @property
     def stem(self):
         return core.core_file(self.name).stem
+
+    @cached_property
+    def prior_rows(self):
+        """Return the priors of the mechanism (priors.Priors: the rows G p <= h on the active parameters), or None when
+        the job does not use priors (priors.use_priors). The rows are made at the first use."""
+        return prior_laws.priors_of(self) if prior_laws.USE_PRIORS else None
 
 
 def problem_of(name, parameter_rows=None, measurement_rows=None, active_limit=sens.ACTIVE_LIMIT):

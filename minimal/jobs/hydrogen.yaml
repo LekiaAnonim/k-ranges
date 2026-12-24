@@ -94,6 +94,11 @@ widen:
   most_ln: 2.302585092994046             # ln 10: the cap, beyond the step-4 limit (F_cent: parameters.fcent_limits)
   most_widenings: 10
 
+# the physical laws and the expert rules on the rate constants (minimal/priors.py); false: no priors
+priors:
+  use_priors: false
+  priors_file: data/priors.yaml
+
 proven_range:
   region_factor: 1.5
   samples_per_term: 3

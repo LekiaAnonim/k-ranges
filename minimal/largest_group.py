@@ -8,7 +8,8 @@ an uncertainty. It is a sequential mixed-integer linear program in a trust squar
   2. A mixed-integer linear program finds the step s that fits the most measurements in the linear model. It
      maximises sum y_i, with y_i = 0 or 1 and |miss_i + S_i s| <= u_i + big_i (1 - y_i). The step stays inside the
      trust square (|s_j| <= radius) and inside the allowed box. big_i is the largest value of |miss_i + S_i s| - u_i
-     in the square, thus y_i = 0 removes the condition of measurement i.
+     in the square, thus y_i = 0 removes the condition of measurement i. With priors (priors.use_priors), the rows
+     of the priors are hard constraints on the step; they are exact, thus a kept point satisfies them.
   3. Direct simulation at p + s. The search keeps the step when more measurements fit than at p. If not, the radius
      becomes half as large and the program runs again with the same slopes.
 The search stops when every measurement fits, or when the radius becomes smaller than SMALLEST_RADIUS. The group is
@@ -24,6 +25,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 from minimal import problem as pr
+from minimal import priors as prior_laws
 from minimal import job
 
 # the half-width of the first trust square, in units of the parameters (ln k)
@@ -33,9 +35,10 @@ SMALLEST_RADIUS = float(job.setting("group", "smallest_radius"))
 MILP_SECONDS = float(job.setting("group", "milp_seconds"))
 
 
-def largest_group_step(miss, S, u, step_low, step_high):
+def largest_group_step(miss, S, u, step_low, step_high, prior_G=None, prior_b=None):
     """Return the step of the mixed-integer linear program (item 2 of the module docstring) and the number of
-    measurements that fit in the linear model. A measurement without a simulation (nan) cannot be in the group."""
+    measurements that fit in the linear model. A measurement without a simulation (nan) cannot be in the group. The
+    rows prior_G s <= prior_b of the priors (priors.step_rows) are hard constraints of the program."""
     count, n = S.shape
     simulated = np.isfinite(miss) & np.all(np.isfinite(S), axis=1)
     miss, S = np.where(simulated, miss, 0.0), np.where(simulated[:, None], S, 0.0)
@@ -44,7 +47,10 @@ def largest_group_step(miss, S, u, step_low, step_high):
     # the variables are [s, y]; milp minimises, thus the objective is -sum y
     upper = LinearConstraint(np.hstack([S, np.diag(big)]), -np.inf, u + big - miss)
     lower = LinearConstraint(np.hstack([-S, np.diag(big)]), -np.inf, u + big + miss)
-    result = milp(np.r_[np.zeros(n), -np.ones(count)], constraints=[upper, lower],
+    constraints = [upper, lower]
+    if prior_G is not None and len(prior_b):
+        constraints.append(LinearConstraint(np.hstack([prior_G, np.zeros((len(prior_b), count))]), -np.inf, prior_b))
+    result = milp(np.r_[np.zeros(n), -np.ones(count)], constraints=constraints,
                   integrality=np.r_[np.zeros(n), np.ones(count)],
                   bounds=Bounds(np.r_[step_low, np.zeros(count)], np.r_[step_high, simulated.astype(float)]),
                   options={"time_limit": MILP_SECONDS})
@@ -65,7 +71,7 @@ def search(pool, problem, log=print):
         if S is None:
             S = pr.slopes(pool, problem, p, miss)
         step, predicted = largest_group_step(miss, S, problem.u, np.maximum(problem.low - p, -radius),
-                                             np.minimum(problem.high - p, radius))
+                                             np.minimum(problem.high - p, radius), *prior_laws.step_rows(problem, p))
         trial_miss = pr.misses(pool, problem, p + step)[0]
         trial_count = int(pr.fits(trial_miss, problem).sum())
         kept = trial_count > count

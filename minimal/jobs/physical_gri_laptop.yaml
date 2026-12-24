@@ -1,0 +1,23 @@
+# The local test of the physical pipeline for GRI-Mech 3.0, steps 4 to 9 on the laptop. The rate network of the direct
+# and theory studies sets the allowed ranges of the anchors that it covers (parameters.rate_network), and the priors
+# hold detailed balance, the collision limit, the Ea floor and the network slope rows (data/priors_network.yaml).
+# The results go to results_physical/, thus the files of results/ do not change. Steps 1 to 3 and 6 do not depend on
+# the allowed ranges; copy their files from results/ before the run.
+base: hydrogen.yaml
+run:
+  from_step: 4
+  to_step: 9
+  selected_mechanisms: [GRI-Mech 3.0]
+  results: results_physical
+  out: minimal_gri
+  executor: process
+  workers: auto
+parameters:
+  rate_network: true
+sensitivities:
+  active_limit: 5
+walk:
+  most_rounds: 20
+priors:
+  use_priors: true
+  priors_file: data/priors_network.yaml

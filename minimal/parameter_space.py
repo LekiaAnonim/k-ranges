@@ -40,6 +40,7 @@ from minimal import thermo
 from minimal import nagy2015
 from minimal import job
 from minimal import rate_network
+from minimal import rate_studies
 
 OUT = core.RESULTS / "parameters"
 ANCHOR_COUNT = int(job.setting("parameters", "anchor_count"))
@@ -303,6 +304,27 @@ def mean_ln_kc(gases, key, temperatures):
     """Return the mean ln Kc of a key (forward, mol and cm) over the mechanisms that have it."""
     return np.mean([ln_kc_of(gas, by_key[key], key, temperatures) for gas, by_key in gases.values()
                     if key in by_key], axis=0)
+
+
+def solved_network(gases, reactions, anchors, colliders):
+    """Read the direct and theory studies (ReSpecTh and the input file NETWORK_FILE), make the blocks and solve the
+    rate network. Return (network, blocks, ReSpecTh studies, studies of the input file, skipped files). gases maps
+    each mechanism to (Cantera solution, core reactions by key)."""
+    keys = sorted(reactions.key.unique())
+    rules, changes, own_studies = rate_studies.input_file(NETWORK_FILE, keys)
+    found, skipped = rate_studies.respecth_studies(RESPECTH_FOLDER, keys)
+    unknown = set(changes) - {s["file"] for s in found} - {f for f, _ in skipped}
+    if unknown:
+        raise ValueError(f"{NETWORK_FILE}: changes to ReSpecTh files that the network does not read: {unknown}")
+
+    def ln_k_in_key(key, direction, temperatures, ln_k):
+        return ln_k if direction == 1 else ln_k + mean_ln_kc(gases, key, temperatures)
+
+    published = lambda key, kind, temperatures: published_of_each(gases, key, kind, temperatures)
+    blocks = rate_studies.make_blocks(found + own_studies, changes, rules, colliders, ln_k_in_key, published,
+                                      network_window(anchors))
+    network = rate_network.solve(blocks, anchors, lambda key, kind, t: published(key, kind, t).mean(axis=0))
+    return network, blocks, found, own_studies, skipped
 
 
 def add_network_ranges(table, network, anchors, reference, sigmas):

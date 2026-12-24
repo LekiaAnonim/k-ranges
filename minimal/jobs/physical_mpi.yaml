@@ -1,0 +1,20 @@
+# The settings of the physical run on the cluster, for the verified ranges of the three mechanisms:
+#   - the rate network of the direct and theory studies sets the allowed range of each anchor that it covers
+#     (parameters.rate_network);
+#   - the priors of data/priors.yaml hold detailed balance (A1), the collision limit (A2) and the Ea floor (A3).
+#     The network slope rows are off in that file: the slope band of an experiment does not have the temperature
+#     error of the experiment yet (reports/rate_network_method, known limitation 1).
+# The results go to results_physical/, thus the files of results/ do not change.
+# physical_prepare.yaml (step 4) and physical_<mechanism>_mpi.yaml (steps 7 to 9) use this file.
+# Submit all four jobs with minimal/submit_physical.sh.
+base: hydrogen_mpi.yaml
+run:
+  results: results_physical
+  out: minimal
+parameters:
+  rate_network: true
+walk:
+  most_rounds: 100
+priors:
+  use_priors: true
+  priors_file: data/priors.yaml

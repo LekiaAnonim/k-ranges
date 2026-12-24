@@ -12,9 +12,10 @@ has three parts:
      miss is outside its band: |miss_i + S_i s| <= band_i + e_i, with 0 <= e_i <= the excess at p. Thus the step
      s = 0 is a solution, and no measurement goes further outside its band. In both programs,
      |s_j| <= radius x (allowed width of parameter j), p + s is in the allowed box, and s_k does not move p_k away
-     from its corner. Without this last condition, a test walk of GRI-Mech 3.0 moved p_k back by 0.074 of the
-     allowed width in one round: the margins became larger with the radius, and the first program moved the
-     measurements inside at the cost of p_k.
+     from its corner. With priors (priors.use_priors), the step also satisfies the rows of the priors
+     (priors.step_rows); they are exact and need no margin. Without the condition on s_k, a test walk of GRI-Mech
+     3.0 moved p_k back by 0.074 of the allowed width in one round: the margins became larger with the radius, and
+     the first program moved the measurements inside at the cost of p_k.
        a. When a measurement is outside its band at p, the first program finds the smallest total excess,
           sum of e_i / u_i. This program moves the measurements on the edge back inside their band.
        b. The second program moves p_k as far as possible to its side. Its total excess is not larger than the
@@ -78,6 +79,7 @@ import pandas as pd
 
 from minimal import core
 from minimal import problem as pr
+from minimal import priors as prior_laws
 from minimal import job
 from minimal import widen_allowed
 
@@ -105,8 +107,16 @@ def group_problem(name, out):
 
 
 def solved(objective, A_ub, b_ub, bounds):
-    """Return the solution of one linear program, or raise an error when HiGHS does not solve it."""
+    """Return the solution of one linear program, or raise an error when HiGHS does not solve it.
+
+    When HiGHS finds the program infeasible, the program is solved once more with the presolve of HiGHS off. The
+    presolve can find a feasible program infeasible: in the walk of GRI-Mech 3.0 with the rows of the priors
+    (parameter 1, low corner, round 14), the step s = 0 satisfies every row, but HiGHS with presolve finds the program
+    infeasible, and HiGHS without presolve solves it. The error stays when the program is infeasible without presolve
+    too. checks/check_presolve_retry.py replays this program."""
     result = linprog(objective, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
+    if result.status == 2:      # 2: HiGHS finds the program infeasible
+        result = linprog(objective, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs", options={"presolve": False})
     if not result.success:
         raise RuntimeError(result.message)
     return result
@@ -127,9 +137,11 @@ def corner_step(problem, miss, S, p, k, sign, radius, margin):
     else:
         lowest[k] = 0.0
     bounds = list(zip(lowest, highest)) + list(zip(np.zeros(m), excess_at_p))
-    # the unknowns are (s, e); |miss + S s| <= band + e is S s - e <= band - miss and -S s - e <= band + miss
-    A_ub = np.block([[S, -np.eye(m)], [-S, -np.eye(m)]])
-    b_ub = np.concatenate([band - miss, band + miss])
+    # the unknowns are (s, e); |miss + S s| <= band + e is S s - e <= band - miss and -S s - e <= band + miss.
+    # The rows of the priors (priors.step_rows) are exact, thus they have no band and no excess.
+    G, b = prior_laws.step_rows(problem, p)
+    A_ub = np.block([[S, -np.eye(m)], [-S, -np.eye(m)], [G, np.zeros((len(b), m))]])
+    b_ub = np.concatenate([band - miss, band + miss, b])
     excess_weights = np.concatenate([np.zeros(n), 1 / problem.u])
     total_at_p = float(excess_weights[n:] @ excess_at_p)
     first = None

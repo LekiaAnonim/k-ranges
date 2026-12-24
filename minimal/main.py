@@ -36,7 +36,6 @@ from minimal import parameter_space as space
 from minimal import problem as pr
 from minimal import proven_range
 from minimal import rate_network
-from minimal import rate_studies
 from minimal import sensitivities as sens
 from minimal import simulate
 from minimal import thermo
@@ -123,20 +122,7 @@ def rate_network_of(gases, reactions, anchors, colliders):
     """Part of step 4 when parameters.rate_network is true: read the direct and theory studies, make the blocks,
     solve the rate network and write its files to results/network/. Return the network."""
     space.NETWORK_OUT.mkdir(parents=True, exist_ok=True)
-    keys = sorted(reactions.key.unique())
-    rules, changes, own_studies = rate_studies.input_file(space.NETWORK_FILE, keys)
-    found, skipped = rate_studies.respecth_studies(space.RESPECTH_FOLDER, keys)
-    unknown = set(changes) - {s["file"] for s in found} - {f for f, _ in skipped}
-    if unknown:
-        raise ValueError(f"{space.NETWORK_FILE}: changes to ReSpecTh files that the network does not read: {unknown}")
-
-    def ln_k_in_key(key, direction, temperatures, ln_k):
-        return ln_k if direction == 1 else ln_k + space.mean_ln_kc(gases, key, temperatures)
-
-    published = lambda key, kind, temperatures: space.published_of_each(gases, key, kind, temperatures)
-    blocks = rate_studies.make_blocks(found + own_studies, changes, rules, colliders, ln_k_in_key, published,
-                                      space.network_window(anchors))
-    network = rate_network.solve(blocks, anchors, lambda key, kind, t: published(key, kind, t).mean(axis=0))
+    network, blocks, found, own_studies, skipped = space.solved_network(gases, reactions, anchors, colliders)
 
     pd.DataFrame(skipped, columns=["file", "reason"]).to_csv(space.NETWORK_OUT / "skipped_files.csv", index=False)
     pd.DataFrame([item for b in blocks for item in b.left_out], columns=["file", "temperature_K", "reason"]).to_csv(
@@ -169,12 +155,80 @@ def rate_network_of(gases, reactions, anchors, colliders):
                                "weak_share": network.weak_share[j], "largest_source": network.used[leader].source,
                                "largest_share": network.share[leader, j]})
     pd.DataFrame(value_rows).to_csv(space.NETWORK_OUT / "values.csv", index=False, float_format="%.6g")
-    offenders = sum(network.factor > 1)
+    offenders = network_offenders(network)
+    offenders.to_csv(space.NETWORK_OUT / "offenders.csv", index=False, float_format="%.6g")
+    network_provenance(network, anchors).to_csv(space.NETWORK_OUT / "provenance.csv", index=False,
+                                                float_format="%.6g")
     print(f"rate network: {len(found)} ReSpecTh studies and {len(own_studies)} studies of the input file on core keys, "
           f"{len(skipped)} files skipped; {len(network.used)} blocks with values on {len(network.rates)} rates; "
-          f"{network.adjustments} adjustments of the worst offender, {offenders} blocks with a larger uncertainty "
-          f"(largest factor {network.factor.max():.2f})")
+          f"{network.adjustments} adjustments of the worst offender, {len(offenders)} blocks with a larger uncertainty "
+          f"(largest factor {network.factor.max():.2f}; results/network/offenders.csv)")
+    for row in offenders.head(LOGGED_OFFENDERS).to_dict("records"):
+        print(f"rate network:   offender {row['source']} ({row['key']}, {row['kind']}, {row['class']}, "
+              f"{row['values']} values): factor {row['uncertainty_factor']:.2f}, test value {row['first_test']:.2f} "
+              f"at the start")
     return network
+
+
+LOGGED_OFFENDERS = 5          # the offenders with the largest factors that step 4 names in its output
+SHOWN_SHARE = 1e-3            # provenance.csv lists a block when its share is at least this
+
+
+def network_offenders(network):
+    """Return the table of the offenders: the blocks whose uncertainty the worst-offender loop made larger, with the
+    largest factor first. first_test is the test value q_b before the first adjustment; adjustments is the number of
+    steps of rate_network.OFFENDER_STEP on the block."""
+    rows = []
+    for i, b in enumerate(network.used):
+        if network.factor[i] <= 1:
+            continue
+        rows.append({"source": b.source, "key": b.key, "kind": b.kind, "class": b.study_class,
+                     "files": " ".join(b.files), "values": len(b.temperature), "lowest_K": b.temperature.min(),
+                     "highest_K": b.temperature.max(), "u_sys_from": b.u_sys_from,
+                     "first_test": network.first_test[i],
+                     "adjustments": int(round(np.log(network.factor[i]) / np.log(rate_network.OFFENDER_STEP))),
+                     "uncertainty_factor": network.factor[i], "final_test": network.test[i]})
+    columns = ["source", "key", "kind", "class", "files", "values", "lowest_K", "highest_K", "u_sys_from",
+               "first_test", "adjustments", "uncertainty_factor", "final_test"]
+    return pd.DataFrame(rows, columns=columns).sort_values("uncertainty_factor", ascending=False)
+
+
+def network_provenance(network, anchors):
+    """Return the provenance table: for each rate, the share of each block in the variance of ln k at each covered
+    anchor and of the apparent activation energy Ea = R (ln k_b - ln k_a) / (1/T_a - 1/T_b) between two neighbouring
+    covered anchors (rate_network.shares_along). A block is listed when its share is at least SHOWN_SHARE; the weak
+    term has one row (source 'weak term'). Blocks of other rates have no share."""
+    gas_constant_kcal = ct.gas_constant / 4.184e6                  # kcal/mol/K
+    rows = []
+    for r, (key, kind) in enumerate(network.rates):
+        quantities = []
+        for a, anchor in enumerate(anchors):
+            if network.covered[3 * r + a]:
+                c = np.zeros(len(network.value))
+                c[3 * r + a] = 1.0
+                quantities.append((f"ln k at {anchor:g} K", anchor, anchor, "ln k", c))
+        for a in range(len(anchors) - 1):
+            if network.covered[3 * r + a] and network.covered[3 * r + a + 1]:
+                factor = gas_constant_kcal / (1 / anchors[a] - 1 / anchors[a + 1])
+                c = np.zeros(len(network.value))
+                c[3 * r + a + 1], c[3 * r + a] = factor, -factor
+                quantities.append((f"Ea between {anchors[a]:g} and {anchors[a + 1]:g} K", anchors[a], anchors[a + 1],
+                                   "kcal/mol", c))
+        for quantity, low, high, units, c in quantities:
+            value, sigma = c @ network.value, float(np.sqrt(c @ network.covariance @ c))
+            shares, weak = rate_network.shares_along(network, c)
+            common = {"key": key, "kind": kind, "quantity": quantity, "low_K": low, "high_K": high, "units": units,
+                      "value": value, "sigma": sigma}
+            for i in np.argsort(-shares):
+                if shares[i] < SHOWN_SHARE:
+                    break
+                b = network.used[i]
+                rows.append({**common, "source": b.source, "class": b.study_class, "values": len(b.temperature),
+                             "lowest_K": b.temperature.min(), "highest_K": b.temperature.max(),
+                             "uncertainty_factor": network.factor[i], "share": shares[i]})
+            rows.append({**common, "source": "weak term", "class": "", "values": 0, "lowest_K": np.nan,
+                         "highest_K": np.nan, "uncertainty_factor": np.nan, "share": weak})
+    return pd.DataFrame(rows)
 
 
 def write_parameter_space():
@@ -475,18 +529,27 @@ def write_verified_ranges(names, out):
             corners = np.load(out / f"{problem.stem}_corners.npz")["corner"]
             points = np.vstack([start[None, :], corners])            # point 0 is the start point
             miss = pr.misses(pool, problem, points)
-            counts = pr.fits(miss, problem).all(axis=1)
-            np.savez(out / f"{problem.stem}_verified_points.npz", point=points, miss=miss, counts=counts)
+            # a point counts when every measurement of the group fits and, with priors, every row of the priors holds
+            fit_all = pr.fits(miss, problem).all(axis=1)
+            priors_hold = (problem.prior_rows.holds_at(points) if problem.prior_rows is not None
+                           else np.ones(len(points), dtype=bool))
+            counts = fit_all & priors_hold
+            if not counts.any():
+                raise SystemExit(f"{name}: no point fits the group and satisfies the priors; run step 8.1 again "
+                                 "with the priors, so that the start point satisfies them")
+            np.savez(out / f"{problem.stem}_verified_points.npz", point=points, miss=miss, counts=counts,
+                     fit_all=fit_all, priors_hold=priors_hold)
             table = verified_range.verified_table(problem, points, counts)
             table = verified_range.mark_allowed_limits(problem, points, table, walk_to_corners.END_TOLERANCE)
+            table = verified_range.mark_priors(problem, points, table, walk_to_corners.END_TOLERANCE)
             allowed_file = widen_allowed.allowed_path(out, problem.stem)
             limits = (pd.read_csv(allowed_file) if allowed_file.exists()
                       else widen_allowed.first_table(problem.parameters, problem.rows))
             table["low_limit_status"] = limits.low_status.to_numpy()
             table["high_limit_status"] = limits.high_status.to_numpy()
             table.to_csv(out / f"{problem.stem}_verified.csv", index=False, float_format=core.FULL_PRECISION)
-            print(f"{name}: {int(counts.sum())} of {len(points)} points fit the whole group in direct simulation",
-                  flush=True)
+            print(f"{name}: {int(fit_all.sum())} of {len(points)} points fit the whole group in direct simulation; "
+                  f"{int(counts.sum())} of these also satisfy the priors", flush=True)
             print(table[["parameter_row", "kind", "key", "verified_low", "verified_high", "at_allowed_limit"]]
                   .round(4).to_string(index=False), flush=True)
             print(f"{name}: {verified_range.limit_summary(table)}", flush=True)
@@ -560,7 +623,11 @@ def write_proven_ranges(names, out):
                   f"{np.max(epsilon / problem.u):.3f}", flush=True)
             # 4. the bounds
             direction = cp.Parameter(n)
-            program, w_bound = proven_range.relaxation(c, b, A, wider, direction)
+            extra = ()
+            if problem.prior_rows is not None:
+                G, h = problem.prior_rows.G, problem.prior_rows.h
+                extra = (lambda w: (G * half) @ w <= h - G @ middle,)
+            program, w_bound = proven_range.relaxation(c, b, A, wider, direction, extra)
             rows = []
             for k, row in enumerate(problem.rows):
                 entry = verified.iloc[k][["parameter_row", "key", "kind", "allowed_low", "allowed_high",

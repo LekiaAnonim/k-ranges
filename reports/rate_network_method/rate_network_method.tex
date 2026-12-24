@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=2pt,topsep=3pt}
+\numberwithin{equation}{section}
+\input{numbers}
+
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\code}[1]{\texttt{#1}}
+% Source tag after an equation: standard result, published method, or a formulation of this document.
+\newcommand{\source}[2]{\par\nopagebreak\vspace{1pt}\noindent\hspace*{1.5em}%
+  \parbox{\dimexpr\linewidth-1.5em}{\small\sffamily\textbf{#1.}\ #2}\par\medskip}
+\newcommand{\srcS}[1]{\source{Standard}{#1}}
+\newcommand{\srcP}[1]{\source{Published method}{#1}}
+\newcommand{\srcO}[1]{\source{Our formulation}{#1}}
+
+\title{A rate network for direct rate-constant data:\\ allowed ranges and slope limits for kinetic-model inference}
+\author{}
+\date{Example data: hydrogen--oxygen rate constants of ReSpecTh v2.5, 2026-12-23}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A kinetic model has uncertain rate constants. When indirect measurements, such as ignition delays, are used to infer
+them, each rate parameter first needs an allowed range. This document describes a method that sets the range from
+direct measurements and theory calculations of the rate constant. The method follows the four parts of Active
+Thermochemical Tables (ATcT)~\cite{ruscic2004,ruscic2014}: a network of redundant determinations, one weighted
+least-squares solution for all unknowns, a worst-offender loop for inconsistent determinations, and the provenance of
+each value. The unknowns are
+$\ln k$ at a few anchor temperatures, so the network also gives the apparent activation energy between the anchors,
+with its uncertainty. The document gives each operation in order, from the data files to the allowed ranges and the
+slope limits, with every equation. All numbers are from one example, the H$_2$/O$_2$ reactions; the H +
+O$_2$ $\rightarrow$ O + OH reaction is shown in detail. Each equation has a source tag: a standard result, a
+published method with its reference, or our formulation (section~\ref{sec:sources}).
+Section~\ref{sec:verification} gives the tests of the method,
+section~\ref{sec:limits} its known limitations, and appendix~\ref{app:code} a map to one implementation.
+\end{abstract}
+
+\tableofcontents
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The problem and the operations}\label{sec:overview}
+
+\paragraph{The setting.} A kinetic model (a mechanism) gives each rate constant as a function of temperature,
+$k(T)$. An inference changes the rate constants until the model reproduces indirect measurements. Each rate constant
+is represented by its value $\ln k$ at $N$ anchor temperatures; between the anchors, $\ln k(T)$ follows the shape of
+the model with one smooth change (section~\ref{sec:model}). The inference needs an allowed range for each of these
+parameters. A fixed factor about the published value (for example $\times/\div 2$) is a common choice, but it is not
+evidence. Many studies measure or calculate $k$ directly, and these studies should set the range. The rate network
+does this.
+
+\paragraph{The operations.}
+\begin{enumerate}
+\item Read the studies: the data files and a file of corrections and extra studies (section~\ref{sec:entry}).
+\item Match each study to a reaction of the model, and find its direction and its kind (section~\ref{sec:match}).
+\item Convert each value to $\ln k$ of the model reaction, in one direction and one set of units
+  (section~\ref{sec:convert}).
+\item Choose the anchors and the temperature window, and form the published shape (section~\ref{sec:anchors}).
+\item Leave out values that are entry errors or outside the window (section~\ref{sec:leaveout}).
+\item Group the values into blocks and give each block its covariance (section~\ref{sec:blocks}).
+\item Write each block as a linear function of the unknowns (section~\ref{sec:model}).
+\item Solve all blocks together by weighted least squares (section~\ref{sec:solution}).
+\item Widen the uncertainty of inconsistent blocks until the network is consistent (section~\ref{sec:offender}).
+\item Split the variance of each result between the blocks: the provenance (section~\ref{sec:provenance}).
+\item Give the allowed range of each parameter (section~\ref{sec:output}).
+\item Give the limits on the slope between two anchors (section~\ref{sec:slopes}).
+\end{enumerate}
+In the example, the network reads \NFiles{} study files on the reactions of the model (\NSkipped{} more files on these
+reactions cannot be used), makes \NBlocks{} blocks, and uses \NUsed{} blocks with \NValues{} values on \NRates{}
+rates. It gives a value at \NCovered{} anchors.
+
+\paragraph{Notation.}
+$T$ is the temperature in K. $\ln k$ is the natural logarithm of a rate constant in cm, mol and s. A \emph{model
+reaction} is a reaction of the kinetic model in a fixed direction (for example H + O$_2$ $\rightleftharpoons$ O +
+OH). A \emph{rate} is a model reaction and a kind: $\ln k$, or $\ln k_0(X)$ for the low-pressure limit in the bath
+gas $X$. The unknowns $x$ are $\ln k$ of each rate at the anchors. The \emph{reference mechanisms} are the published
+models that give the published values; in the example they are GRI-Mech 3.0, Burke et al.\ (2012) and Glarborg et
+al.\ (2018). $R = 1.987204\times10^{-3}$ kcal\,mol$^{-1}$\,K$^{-1}$. $N_A = 6.02214076\times10^{23}$ mol$^{-1}$.
+
+\paragraph{Source tags.} A tag under each equation or rule gives its source:
+\begin{itemize}
+\item \textsf{\textbf{Standard}}: a definition or a textbook result of thermodynamics, statistics or error
+  propagation.
+\item \textsf{\textbf{Published method}}: a method of a cited paper. The tag gives the part of the paper that was
+  compared with this document.
+\item \textsf{\textbf{Our formulation}}: a choice or an extension of this document, with no reference. The tests of
+  section~\ref{sec:verification} show that the equations are solved correctly; they do not show that such a choice is
+  correct.
+\end{itemize}
+Section~\ref{sec:sources} lists all tags in one table.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Data entry}\label{sec:entry}
+
+\paragraph{Data files.} The example uses the ReSpecTh v2.5 files of direct rate constants. A file is an experiment
+or a theory calculation. From each file the method reads:
+\begin{itemize}
+\item the reaction as written and the bath gas;
+\item each data point: the temperature $T_i$, the rate constant $k_i$ and its units, and the reported uncertainty
+  $d_i$ when the file has one;
+\item the evaluated standard deviation $\sigma^{\mathrm{ev}}$ of the file, when it has one (an evaluation of the
+  ELTE group);
+\item the source (the DOI of the paper), the method and the reference text.
+\end{itemize}
+The reported uncertainty becomes a relative uncertainty, taken as one standard deviation of $\ln k_i$:
+\begin{equation}
+\rho_i = \begin{cases} d_i & \text{when the file gives it as relative,}\\ d_i / k_i & \text{otherwise.}\end{cases}
+\label{eq:reported}
+\end{equation}
+\srcO{The conversion to a relative value is standard ($\delta\ln k \approx \delta k/k$). To read a reported
+uncertainty as one standard deviation is an assumption: the data files do not state the confidence level. ATcT notes
+that the accepted standard is the 95\,\% interval, but that some authors report one standard deviation
+\cite[pp.~9981--9982]{ruscic2004}.}
+
+\paragraph{The correction file.} A second file is written by hand. It has three parts:
+\begin{itemize}
+\item default uncertainties: the systematic uncertainty of an experiment without a stated value (in the example
+  0.262, a 95\,\% half-width in $\ln k$, a factor of 1.3), and the barrier uncertainty of a theory calculation without
+  a stated value (in the example 1.0 kcal/mol);
+\item corrections to a study, by its file: leave the whole study out (weight 0), leave out values at named
+  temperatures (entry errors), give its systematic uncertainty, or turn its screen off; each with a note that gives
+  the reason;
+\item studies that the data files do not have, with their points $[T, k]$. The example has none.
+\end{itemize}
+\srcO{The two default uncertainties (0.262 and 1.0 kcal/mol) have no reference. They are assumptions, and every
+block without a stated uncertainty depends on them. To give a study weight 0 is the ``blocked'' entry of ATcT
+\cite{ruscic2004}.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The reaction, the direction and the kind}\label{sec:match}
+
+The method splits the reaction of a study into its two sides and sorts the species of each side (``2OH'' counts as
+OH + OH; M is not a species). The study matches a model reaction when its two sides are the two sides of that
+reaction. The direction is $\delta = +1$ when the study writes the model reaction as it is, and $\delta=-1$ when it
+writes the reverse. The kind is:
+\begin{itemize}
+\item $\ln k_0(X)$ for a low-pressure limit, with $X$ the bath gas of the study, or the main diluent of the
+  application when the study gives none;
+\item none for a value at the pressure of the measurement (in the fall-off region). Such a value needs the fall-off
+  form, and the method does not use it;
+\item $\ln k$ otherwise.
+\end{itemize}
+In the example, \NSkipped{} files on model reactions are values in the fall-off region and are not used.
+\srcO{The matching rules, and the choice to leave out fall-off values, are rules of this method.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Units and direction}\label{sec:convert}
+
+\paragraph{Units.} The order $n$ of $k$ comes from its units:
+\begin{equation}
+n = 1 + N_{\mathrm{cm^3}} + 2N_{\mathrm{cm^6}},
+\end{equation}
+with $N_{\mathrm{cm^3}}$ and $N_{\mathrm{cm^6}}$ the number of times that cm$^3$ and cm$^6$ occur in the units. A
+value per molecule becomes a value per mole:
+\begin{equation}
+\ln k^{\mathrm{mol}}_i = \ln k_i + (n-1)\ln N_A \quad\text{(units per molecule)},\qquad
+\ln k^{\mathrm{mol}}_i = \ln k_i \quad\text{(units per mole).}
+\label{eq:units}
+\end{equation}
+\srcS{Unit definitions.}
+
+\paragraph{Equilibrium constant.} Each reference mechanism $m$ that has the model reaction gives its equilibrium
+constant from its thermochemistry (in the example, with the ATcT enthalpies of formation in every mechanism). In mol
+and cm$^3$, for the model reaction in its own direction:
+\begin{equation}
+\ln K_{c,m}(T) = \delta_r \ln K_{c,m}^{\mathrm{SI}}(T) - \Delta\nu \ln 1000,
+\label{eq:kc}
+\end{equation}
+with $K_{c,m}^{\mathrm{SI}}$ in kmol and m$^3$, $\delta_r = \pm1$ the direction of the mechanism's reaction relative
+to the model reaction, and $\Delta\nu$ the number of products minus the number of reactants. The method uses the mean
+over the mechanisms $\mathcal{M}$ that have the reaction:
+\begin{equation}
+\ln \bar K_c(T) = \frac{1}{|\mathcal{M}|}\sum_{m\in\mathcal{M}} \ln K_{c,m}(T).
+\label{eq:kcmean}
+\end{equation}
+\srcS{Equation~\eqref{eq:kc}: $K_c$ from the Gibbs energy of reaction, and the conversion of units.}
+\srcO{Equation~\eqref{eq:kcmean}: the mean over the mechanisms. The uncertainty of $K_c$ is not added. Nagy et
+al.\ give it from the covariance of the enthalpies of formation \cite[eqs.~10--11]{nagy2015}
+(section~\ref{sec:limits}, item~\ref{lim:kc}).}
+
+\paragraph{Direction.} A value of the reverse reaction becomes a value of the model reaction by detailed balance,
+$k_{\mathrm{forward}} = k_{\mathrm{reverse}} K_c$:
+\begin{equation}
+\ln k^{\mathrm{f}}_i = \begin{cases} \ln k^{\mathrm{mol}}_i & \delta = +1,\\
+\ln k^{\mathrm{mol}}_i + \ln \bar K_c(T_i) & \delta = -1.\end{cases}
+\label{eq:direction}
+\end{equation}
+\srcS{Detailed balance.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The anchors, the window and the published shape}\label{sec:anchors}
+
+\paragraph{Anchors.} The anchors are $N$ temperatures at equal steps in $1/T$ across the temperature range of the
+application, from $T_{\min}$ to $T_{\max}$:
+\begin{equation}
+\frac{1}{T_a} = \frac{1}{T_{\min}} + \frac{a-1}{N-1}\left(\frac{1}{T_{\max}} - \frac{1}{T_{\min}}\right),\qquad
+a = 1,\dots,N.
+\label{eq:anchors}
+\end{equation}
+The example has $N = 3$ and the range of the ignition-delay measurements to be fitted, so the anchors are \AnchorOne,
+\AnchorTwo{} and \AnchorThree{} K.
+
+\paragraph{Window.} The network uses only values near the anchors, because its three-term form
+(section~\ref{sec:model}) must hold only there. The window is the anchor span, wider by half an anchor step in $1/T$
+on each side:
+\begin{equation}
+h = \frac{1}{2(N-1)}\left(\frac{1}{T_{\min}} - \frac{1}{T_{\max}}\right),\qquad
+T_{\mathrm{low}} = \frac{1}{1/T_{\min} + h},\qquad T_{\mathrm{high}} = \frac{1}{1/T_{\max} - h}.
+\label{eq:window}
+\end{equation}
+In the example the window is \WindowLow--\WindowHigh{} K.
+\srcO{The number of anchors, their equal steps in $1/T$, and the window of half an anchor step. Three anchors are the
+least number that fixes a three-parameter Arrhenius form \cite{nagy2015}.}
+
+\paragraph{Published values and shape.} For a mechanism $m$ and a rate, the published rate constant is the sum over
+the mechanism's reactions $r$ that are the model reaction (duplicates add), with a reaction written in reverse divided
+by its $K_c$, and converted from m$^3$ and kmol to cm$^3$ and mol:
+\begin{equation}
+k^{\mathrm{pub}}_m(T) = 1000^{\,n-1}\sum_{r} \frac{k_r(T)}{K_{c,r}(T)^{[\delta_r<0]}},
+\label{eq:published}
+\end{equation}
+with $n$ the order of the rate (the number of reactants, plus one for $k_0$). For $\ln k_0(X)$, $k_r$ is the
+low-pressure limit with the collision efficiency of $X$. The \emph{shape} of the rate is the mean over the mechanisms
+that have it:
+\begin{equation}
+\mathrm{shape}(T) = \frac{1}{|\mathcal{M}|}\sum_{m\in\mathcal{M}} \ln k^{\mathrm{pub}}_m(T).
+\label{eq:shape}
+\end{equation}
+\srcS{Equation~\eqref{eq:published}: duplicate reactions add; a reverse reaction gives the forward rate constant by
+detailed balance.}
+\srcO{Equation~\eqref{eq:shape}: the shape as the mean of the mechanisms.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Values that stay out}\label{sec:leaveout}
+
+The method tests each value $i$ of a study in this order. A value that fails one test stays out of the network, and
+the method lists it with the reason.
+\begin{enumerate}
+\item The correction file gives the study weight 0: all its values stay out (as a blocked entry in ATcT).
+\item The correction file names the temperature of the value (an entry error).
+\item No reference mechanism has the rate (for example, a bath gas that no mechanism has).
+\item The screen, unless the correction file turns it off for the study. A value is a suspected entry error when it is
+  more than a factor of 10 from the published value of every mechanism:
+  \begin{equation}
+  \min_{m\in\mathcal{M}} \left| \ln k^{\mathrm{f}}_i - \ln k^{\mathrm{pub}}_m(T_i) \right| > \ln 10.
+  \label{eq:screen}
+  \end{equation}
+\item The window: $T_i < T_{\mathrm{low}}$ or $T_i > T_{\mathrm{high}}$.
+\end{enumerate}
+In the example, \NLeftOut{} values stay out: \NScreen{} by the screen, \NWindow{} by the window and \NInput{} by the
+correction file.
+\srcO{The tests and their order, the screen limit of a factor of 10, and the window.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The blocks and their covariance}\label{sec:blocks}
+
+\paragraph{Blocks.} One block is all the values of one source (paper) for one rate. Two files of the same paper are
+thus one block. The values of a block share one systematic error, thus a block of 100 values does not count as 100
+independent determinations.
+
+\paragraph{Scatter.} For an experiment, the scatter of a block is the standard deviation of its values about its own
+Arrhenius fit. With $n_b$ values and the basis
+\begin{equation}
+\psi(T) = \begin{cases}[\,1,\ -1000/T,\ \ln T\,] & n_b \ge 6,\\ [\,1,\ -1000/T\,] & n_b = 4, 5,\end{cases}
+\end{equation}
+the least-squares fit $\hat\beta = \arg\min_\beta \sum_i (\ln k_i - \psi(T_i)\beta)^2$ gives
+\begin{equation}
+\sigma^{\mathrm{scat}}_b = \sqrt{\frac{1}{n_b - p}\sum_{i} \left(\ln k_i - \psi(T_i)\hat\beta\right)^2},
+\label{eq:scatter}
+\end{equation}
+with $p$ the number of terms of $\psi$. A block with fewer than 4 values, and a theory block, has no scatter.
+\srcS{The residual standard deviation of a least-squares fit.}
+\srcO{One block for each source and rate; the basis chosen by the number of values.}
+
+\paragraph{Point uncertainty.} The standard deviation of one value in $\ln k$ is the largest of the scatter, the
+reported uncertainty~\eqref{eq:reported} and a floor:
+\begin{equation}
+\sigma_i = \max\left(\sigma^{\mathrm{scat}}_b,\ \rho_i,\ 0.02\right),
+\label{eq:point}
+\end{equation}
+where a missing $\sigma^{\mathrm{scat}}_b$ or $\rho_i$ counts as 0.
+\srcO{The rule of the largest of three values, and the floor of 0.02.}
+
+\paragraph{Systematic uncertainty.} $u_i$ is the 95\,\% half-width of the systematic error of the block in $\ln k$ at
+$T_i$. It comes from the first of these sources that exists:
+\begin{equation}
+u_i = \begin{cases}
+u^{\mathrm{corr}} & \text{correction file: the systematic uncertainty of the study},\\
+\Delta E / (R T_i) & \text{correction file: a barrier uncertainty } \Delta E \text{ (theory)},\\
+2\sigma^{\mathrm{ev}} & \text{data file: the evaluated standard deviation},\\
+\Delta E_{\mathrm{def}} / (R T_i) & \text{theory, the default } (\Delta E_{\mathrm{def}} = 1.0\ \mathrm{kcal/mol}),\\
+0.262 & \text{experiment, the default.}
+\end{cases}
+\label{eq:usys}
+\end{equation}
+The systematic standard deviation is $s_i = u_i / 2$.
+\srcP{The evaluated standard deviation is defined in the ReSpecTh kinetics data format \cite[pp.~19--20]{rkd24}. A
+value of kind ``relative'' is an absolute error on the natural-log scale, that is a standard deviation of $\ln k$.
+The attribute \code{sigmarange} marks a value given at more than $1\sigma$. All 24 example files with this value are
+of kind ``relative'' and have no \code{sigmarange}, so $\sigma^{\mathrm{ev}}$ is $1\sigma$ of $\ln k$, as used here.}
+\srcO{The specification says that the evaluating program uses $\sigma^{\mathrm{ev}}$ in its error function
+\cite[pp.~19--20]{rkd24}, that is, as the uncertainty of each value. Here it is a systematic term shared by all values of
+the block; this use is our choice. $\Delta E/(RT)$ follows from $k \propto \exp(-E/RT)$; the order of the sources and
+the two defaults are our choices.}
+
+\paragraph{Covariance.} The values of a block share one systematic error, fully correlated, and have independent point
+errors:
+\begin{equation}
+C_b = \operatorname{diag}(\sigma_1^2,\dots,\sigma_{n_b}^2) + s\,s^\T,\qquad s = (s_1,\dots,s_{n_b})^\T.
+\label{eq:cov}
+\end{equation}
+For an experiment with a constant $u$, $s$ is the same at every temperature: the systematic error shifts the whole
+block up or down and does not tilt it. For theory, $s_i \propto 1/T_i$: the systematic error tilts the block in
+$1/T$ (section~\ref{sec:limits}).
+\srcS{The form: independent errors plus one fully correlated error.}
+\srcO{One systematic term for each block, with no slope term for an experiment (section~\ref{sec:limits},
+item~\ref{lim:slope}).}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The linear model of a block}\label{sec:model}
+
+\paragraph{Anchor weights.} With the basis $\varphi(T) = [\,1,\ \ln T,\ -1000/T\,]$ and the $3\times3$ matrix $B$
+whose row $a$ is $\varphi(T_a)$, the anchor weights are
+\begin{equation}
+w(T) = \varphi(T)\,B^{-1}.
+\label{eq:weights}
+\end{equation}
+$w(T)$ is a row of three numbers, with $w(T_a) = e_a^\T$ at the anchors.
+
+\paragraph{Rate between the anchors.} For a rate $r$ with the unknowns $x_r = (x_{r,1}, x_{r,2}, x_{r,3})^\T$
+($\ln k$ at the three anchors), $\ln k$ at $T$ is the published shape plus one change of the modified Arrhenius form
+$\alpha + \beta\ln T - \gamma\cdot1000/T$:
+\begin{equation}
+\ln k_r(T) = \mathrm{shape}_r(T) + w(T)\left(x_r - \mathrm{shape}_r(T_{1:3})\right).
+\label{eq:model}
+\end{equation}
+This is exactly linear in $x$. The same form gives $\ln k(T)$ of a mechanism between the anchors in the inference,
+with the mechanism's own published curve in place of the shape.
+\srcP{The three-parameter Arrhenius form $\kappa(T) = \alpha + n\ln T - \varepsilon/T$ and its covariance,
+$\sigma^2(\kappa(T)) = \Theta^\T \Sigma_p \Theta$ with $\Theta = (1, \ln T, -1/T)^\T$, of Nagy and Turányi
+\cite{nagy2011}, as given in \cite[eq.~7]{nagy2015}. The anchor values are $x = B p$ (with $1000/T$ in place of
+$1/T$), an exact linear change of the parameters. Thus $\Sigma_x = B\Sigma_pB^\T$, and $w(T)\Sigma_x w(T)^\T =
+\varphi(T)\Sigma_p\varphi(T)^\T$ is the same variance.}
+\srcO{Equation~\eqref{eq:model}: the published shape plus an Arrhenius-form change between the anchors.}
+
+\paragraph{Design and target.} Let $x$ stack the unknowns of all rates. For block $b$ on rate $r$, row $i$ of the
+design matrix $A_b$ has $w(T_i)$ in the three columns of $r$ and zeros elsewhere. The target is
+\begin{equation}
+y_{b,i} = \ln k^{\mathrm{f}}_i - \mathrm{shape}_r(T_i) + w(T_i)\,\mathrm{shape}_r(T_{1:3}),
+\label{eq:target}
+\end{equation}
+so that the model of the block is
+\begin{equation}
+y_b = A_b x + \varepsilon_b,\qquad \varepsilon_b \sim \mathcal{N}(0,\ f_b^2 C_b),
+\label{eq:blockmodel}
+\end{equation}
+with $f_b \ge 1$ the uncertainty factor of the worst-offender loop (section~\ref{sec:offender}); at the start
+$f_b = 1$.
+\srcS{A linear model with Gaussian errors.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The weighted least-squares solution}\label{sec:solution}
+
+A weak term keeps the solution unique when the blocks of a rate do not fix all three anchors. It pulls $x$ to the
+mean published values $x_0 = \mathrm{shape}(T_{1:3})$ with the standard deviation $\sigma_w = \WeakSigma$ in
+$\ln k$:
+\begin{equation}
+W = \sigma_w^{-2} I.
+\end{equation}
+The information of block $b$ is $I_b = A_b^\T C_b^{-1} A_b$. The solution and its covariance are
+\begin{align}
+M &= W + \sum_b f_b^{-2}\,A_b^\T C_b^{-1} A_b, \label{eq:M}\\
+\hat x &= M^{-1}\left(W x_0 + \sum_b f_b^{-2}\,A_b^\T C_b^{-1} y_b\right), \label{eq:xhat}\\
+\Sigma &= \operatorname{cov}(\hat x) = M^{-1}. \label{eq:sigma}
+\end{align}
+This is the generalised least-squares estimate of model~\eqref{eq:blockmodel} with the Gaussian weak term. The blocks
+of different rates share no unknowns, thus $M$ has one $3\times3$ block for each rate.
+\srcP{ATcT, appendix \cite[pp.~9992--9995]{ruscic2004}: each equation is divided by its uncertainty $Z_i$, the
+normal equations $a = s^\T s$, $w = s^\T y$ are solved as $H = c\,w$ with the covariance $c = a^{-1}$, and $c_{jj}$
+is the variance of the result on the scale of the initial uncertainties. ATcT does not scale $c$ by the reduced
+$\chi^2$ of the fit when the uncertainties are known \cite[p.~9995]{ruscic2004}; this method does not scale it
+either. ATcT has independent determinations; with the covariance $C_b$ of a block, the same solution is generalised
+least squares \cite{aitken1935}. The weak term is a Gaussian prior of linear Bayesian regression (standard).}
+\srcO{The weak term and $\sigma_w = \WeakSigma$. Test~2 of section~\ref{sec:verification} shows that it has no
+visible effect on the covered values.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The worst-offender loop and the covered anchors}\label{sec:offender}
+
+\paragraph{Test value.} After each solution, block $b$ has the residual $r_b = y_b - A_b\hat x$ and the test value
+\begin{equation}
+q_b = \frac{r_b^\T\, C_b^{-1}\, r_b}{f_b^2\ \chi^2_{0.95}(n_b)},
+\label{eq:q}
+\end{equation}
+with $\chi^2_{0.95}(n_b)$ the 95\,\% quantile of the $\chi^2$ distribution with $n_b$ degrees of freedom. $q_b > 1$
+means that the block is outside its 95\,\% uncertainty.
+\srcP{ATcT ranks the determinations by their deviation from the trial solution in error-weighted space, and the
+network is self-consistent when each determination agrees within its uncertainty
+\cite[pp.~9982--9984]{ruscic2004}, by default a 95\,\% interval. For a block of one value, $q_b > 1$ is the same test:
+$|r| > 1.96\,f_b\sigma$.}
+\srcO{The test for a block of $n_b > 1$ correlated values, with $\chi^2_{0.95}(n_b)$. ATcT tests single
+determinations. This extension dilutes a level offset in a large block (section~\ref{sec:limits},
+item~\ref{lim:dilute}).}
+
+\paragraph{Loop.} While the largest test value is above 1, the uncertainty of that block becomes larger by the step
+$\lambda = \OffenderStep$, and the network is solved again:
+\begin{equation}
+b^* = \arg\max_b q_b;\qquad \text{if } q_{b^*} > 1:\quad f_{b^*} \leftarrow \lambda f_{b^*},
+\quad\text{then solve \eqref{eq:M}--\eqref{eq:sigma} again.}
+\label{eq:loop}
+\end{equation}
+The loop stops when $\max_b q_b \le 1$, or after \MostAdjustments{} adjustments. It deletes no block. The step of 2\,\%
+is about the step that ATcT uses. In the example, \NAdjustments{} adjustments widened \NOffenders{} blocks; the largest
+factor is \LargestFactor{} (\LargestFactorWhat, \LargestFactorSource).
+\srcP{ATcT \cite[p.~9983]{ruscic2004}: the uncertainty of the top-ranking offender (or of the top tier of equivalent
+offenders) is expanded by ``about two percent'', and a new iteration is attempted until the network is
+self-consistent. Only one offender is corrected in each iteration.}
+\srcO{The limit of \MostAdjustments{} adjustments.}
+
+\paragraph{Covered anchors.} The network gives a value only where data exist. Anchor $a$ of rate $r$ is covered when
+one used block of $r$ goes across it:
+\begin{equation}
+\exists\, b \text{ on } r:\quad \min_i T_{b,i} \le T_a \le \max_i T_{b,i}.
+\label{eq:covered}
+\end{equation}
+At an anchor that is not covered, the network does not extrapolate, and the parameter keeps its default range.
+\srcO{The rule for a covered anchor.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The provenance}\label{sec:provenance}
+
+Because $\Sigma M \Sigma = \Sigma$, the variance of each unknown $x_j$ divides exactly into the share of each block
+and the share of the weak term:
+\begin{equation}
+\Sigma_{jj} = \sum_b f_b^{-2}\left(\Sigma I_b \Sigma\right)_{jj} + \left(\Sigma W \Sigma\right)_{jj},\qquad
+\pi_{b,j} = \frac{f_b^{-2}(\Sigma I_b\Sigma)_{jj}}{\Sigma_{jj}},\qquad
+\pi_{W,j} = \frac{(\Sigma W\Sigma)_{jj}}{\Sigma_{jj}},
+\label{eq:share}
+\end{equation}
+and $\sum_b \pi_{b,j} + \pi_{W,j} = 1$. The same split holds for any linear combination $c^\T x$, for example a slope
+(section~\ref{sec:slopes}). With $v = \Sigma c$:
+\begin{equation}
+\pi_b(c) = \frac{f_b^{-2}\, v^\T I_b\, v}{c^\T \Sigma c},\qquad \pi_W(c) = \frac{v^\T W v}{c^\T\Sigma c}.
+\label{eq:sharec}
+\end{equation}
+Equation~\eqref{eq:share} is the case $c = e_j$. The provenance shows which studies set each allowed range and each
+slope limit.
+\srcS{The split is exact algebra: $M = W + \sum_b f_b^{-2} I_b$, multiplied on both sides by $\Sigma = M^{-1}$. Test~2
+of section~\ref{sec:verification} confirms it by finite differences.}
+\srcP{The concept: ATcT gives the provenance of a value as the relative contribution of each determination to its
+variance \cite{ruscic2014}. That paper was not available for this document, so it is not yet confirmed that the ATcT
+formula is the same as equation~\eqref{eq:share}.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The allowed ranges of the rate parameters}\label{sec:output}
+
+\paragraph{Values.} At a covered anchor $a$ of rate $r$ with the index $j$, the network value is $\hat x_j$ with the
+standard deviation $\sigma_j = \sqrt{\Sigma_{jj}}$. A model can also have a collider-ratio parameter, $\ln k_0(X) -
+\ln k_0(\mathrm{ref})$, the low-pressure limit in the bath gas $X$ relative to the reference bath gas. It needs both
+rates covered at $a$, with the indices $j_X$ and $j_R$:
+\begin{equation}
+\hat x_{j_X} - \hat x_{j_R},\qquad
+\sigma^2 = \Sigma_{j_Xj_X} + \Sigma_{j_Rj_R} - 2\Sigma_{j_Xj_R}.
+\label{eq:ratio}
+\end{equation}
+\srcS{The variance of a difference of two correlated values.}
+
+\paragraph{Allowed range.} With $z$ standard deviations (in the example $z = \Sigmas$), the network range is
+$[\hat x_j - z\sigma_j,\ \hat x_j + z\sigma_j]$. The allowed range is the network range, made wider when needed to
+contain the published value $p_m$ of every reference mechanism:
+\begin{equation}
+\mathrm{low}_j = \min\left(\hat x_j - z\sigma_j,\ \min_m p_m\right),\qquad
+\mathrm{high}_j = \max\left(\hat x_j + z\sigma_j,\ \max_m p_m\right).
+\label{eq:allowed}
+\end{equation}
+The method records which term sets each end. In the example, \NOutside{} published values are outside their network
+range. A parameter at an anchor that the network does not cover keeps its default range.
+\srcP{The concept that direct measurements and theory set the prior range of a rate parameter: Varga et al.\
+\cite{varga2015}, and the uncertainty limits of Nagy et al.\ \cite{nagy2015}.}
+\srcO{The range of $z$ standard deviations about the network value, made wider to contain every published value.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The slope limits}\label{sec:slopes}
+
+\paragraph{Slope between two anchors.} For anchors $a<b$ ($T_a < T_b$), the apparent activation energy of the forward
+rate is
+\begin{equation}
+E_{a\to b} = F_{ab}\,(\ln k(T_b) - \ln k(T_a)),\qquad F_{ab} = \frac{R}{1/T_a - 1/T_b}.
+\label{eq:ea}
+\end{equation}
+With $c = F_{ab}(e_b - e_a)$ on the three unknowns of the rate, the network gives
+\begin{equation}
+\hat E_{a\to b} = c^\T \hat x_r,\qquad \sigma_E^2 = c^\T \Sigma_r\, c
+= F_{ab}^2\left(\Sigma_{aa} + \Sigma_{bb} - 2\Sigma_{ab}\right).
+\label{eq:easigma}
+\end{equation}
+The term $-2\Sigma_{ab}$ is large when the anchors are correlated, because a systematic error of a block moves both
+anchors together (section~\ref{sec:example}).
+\srcS{The apparent activation energy $E = -R\,\mathrm{d}\ln k/\mathrm{d}(1/T)$ as a finite difference between two
+anchors, and linear error propagation.}
+
+\paragraph{Limits in the inference.} A slope limit exists only when the network covers both anchors~\eqref{eq:covered}.
+In the inference, $\ln k$ of a mechanism at the anchors is a linear function of the parameters $p$ that the inference
+varies: $\ln k(T) = A(T)\,p + b(T)$, with $A(T)$ the anchor weights~\eqref{eq:weights} on the varied anchors (plus 1 on
+a varied collider-ratio parameter) and $b(T) = \ln k^{\mathrm{pub}}(T) - A(T)\,p^{\mathrm{pub}}$. The two limits are
+linear inequalities on $p$:
+\begin{equation}
+\hat E_{a\to b} - z\sigma_E \;\le\; F_{ab}\left[(A(T_b)-A(T_a))\,p + b(T_b) - b(T_a)\right] \;\le\;
+\hat E_{a\to b} + z\sigma_E.
+\label{eq:slopeRows}
+\end{equation}
+When $A(T_b) - A(T_a) = 0$, the inference varies neither anchor; the slope is fixed at its published value, and the
+limit can only be reported, not imposed. In a local search, a step $s$ from the point $p$ must satisfy, for each limit
+$g^\T p \le h$,
+\begin{equation}
+g^\T s \le \max(h - g^\T p,\ 0),
+\label{eq:steprow}
+\end{equation}
+so a limit that holds at $p$ stays true, and a limit that fails at $p$ does not fail by more.
+\srcO{The slope limits as linear inequalities on the varied parameters, and the step rule~\eqref{eq:steprow}.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{\texorpdfstring{Example: H + O$_2$ $\rightarrow$ O + OH}{Example: H + O2 -> O + OH}}\label{sec:example}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Anchor (K) & \AnchorOne & \AnchorTwo & \AnchorThree \\
+\midrule
+$\hat x$ ($\ln k$, cm$^3$ mol$^{-1}$ s$^{-1}$) & \HOValueOne & \HOValueTwo & \HOValueThree \\
+$\sigma$ & \HOSigmaOne & \HOSigmaTwo & \HOSigmaThree \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$F_{ab}$ is \HOFactorLow{} and \HOFactorHigh{} kcal/mol per unit of $\ln k$ for the two anchor pairs. The slopes
+($\pm 2\sigma_E$) are $E_{1\to2} = \HOEaLow \pm \HOEaLowHalf$ kcal/mol and $E_{2\to3} = \HOEaHigh \pm \HOEaHighHalf$
+kcal/mol. The correlation of the anchors at \AnchorTwo{} and \AnchorThree{} K is \HOCorrelation. Without it, the half
+width of $E_{2\to3}$ would be \HOEaHighIndependent{} kcal/mol.
+
+Figure~\ref{fig:provenance} gives the provenance~\eqref{eq:sharec} of the two slopes and of $\ln k$ at \AnchorTwo{} K.
+The level of $k$ comes from eight studies with similar shares. The slope between \AnchorTwo{} and \AnchorThree{} K
+comes mostly from two studies with about 180 values each across both anchors.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{h_o2_slope_provenance.pdf}
+\caption{Provenance of the network values of H + O$_2$ $\rightarrow$ O + OH (equation~\ref{eq:sharec}). Left: the
+share of each study in the variance of each quantity. Right: the temperature range of each study, its number of
+values, and its factor $f_b$ when the loop widened it. Dashed lines: the anchors.}
+\label{fig:provenance}
+\end{figure}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Sources of the equations}\label{sec:sources}
+
+The table collects the source tags. ``Checked'' means that the equation of this document was compared with the text
+of the cited paper.
+
+{\small
+\begin{longtable}{@{}p{0.27\textwidth} p{0.17\textwidth} p{0.48\textwidth}@{}}
+\toprule
+Equation or rule & Source & Reference and status \\
+\midrule
+\endhead
+Units \eqref{eq:units}, $K_c$ \eqref{eq:kc}, detailed balance \eqref{eq:direction}, published $k$
+  \eqref{eq:published} & Standard & Definitions and thermodynamics. \\
+Scatter \eqref{eq:scatter} & Standard & Residual standard deviation of a least-squares fit. \\
+Covariance form \eqref{eq:cov} & Standard & Independent errors plus one fully correlated error. \\
+Anchor weights \eqref{eq:weights} & Published & Nagy and Turányi \cite{nagy2011}, as given in
+  \cite[eq.~7]{nagy2015}. Checked: an exact linear change of the parameters. \\
+Solution \eqref{eq:M}--\eqref{eq:sigma} & Published & ATcT appendix \cite[pp.~9992--9995]{ruscic2004}, with correlated values: generalised least squares \cite{aitken1935}. Checked; no $\chi^2$ scaling, as in ATcT. \\
+Test value \eqref{eq:q}, one value & Published & ATcT \cite[pp.~9982--9983]{ruscic2004}. Checked. \\
+Test value \eqref{eq:q}, a block & Our formulation & No reference. It dilutes a level offset
+  (item~\ref{lim:dilute} of section~\ref{sec:limits}). \\
+Loop \eqref{eq:loop} & Published & ATcT \cite[p.~9983]{ruscic2004}: one offender per iteration, a step of about
+  2\,\%. Checked. \\
+Provenance \eqref{eq:share}, \eqref{eq:sharec} & Standard; concept published & Exact algebra, tested. The ATcT
+  provenance \cite{ruscic2014}: the formula is not yet compared. \\
+Evaluated standard deviation in \eqref{eq:usys} & Published & ReSpecTh format \cite[pp.~19--20]{rkd24}: $1\sigma$
+  of $\ln k$. Checked for all 24 example files. Its use as a shared systematic term is our formulation. \\
+Ratio \eqref{eq:ratio}, slope \eqref{eq:ea}, \eqref{eq:easigma} & Standard & Error propagation. \\
+Allowed range \eqref{eq:allowed} & Our formulation & The concept of a range from direct data:
+  \cite{varga2015,nagy2015}. \\
+Reported uncertainty as $1\sigma$ \eqref{eq:reported} & Our formulation & An assumption; see
+  \cite[pp.~9981--9982]{ruscic2004} on mixed conventions. \\
+Default systematic uncertainties (0.262; 1.0 kcal/mol) & Our formulation & No reference. \\
+Point uncertainty \eqref{eq:point}, mean $K_c$ \eqref{eq:kcmean}, anchors \eqref{eq:anchors}, window
+  \eqref{eq:window}, shape \eqref{eq:shape}, model \eqref{eq:model}, screen \eqref{eq:screen}, weak term, covered
+  anchors \eqref{eq:covered}, slope limits \eqref{eq:slopeRows}, step rule \eqref{eq:steprow} & Our formulation & No
+  reference. \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{What is not proven.} The equations of our formulation are solved correctly (section~\ref{sec:verification},
+tests 1 and 2). Their correctness as a model of the data is not proven. Two of them fail a test
+(section~\ref{sec:limits}, items~\ref{lim:slope} and~\ref{lim:dilute}). The default systematic uncertainties have the
+largest effect, because every block without a stated uncertainty depends on them.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Verification}\label{sec:verification}
+
+\paragraph{Tests of the implementation} (all pass on the example):
+\begin{enumerate}
+\item A test network with known values and one wrong block (+1.0 in $\ln k$, systematic uncertainty 0.2): the loop
+  gives the wrong block the largest factor (2.12; all others 1.00), and each covered value is within 1.60 standard
+  deviations of the true value.
+\item A weak term 10 times weaker moves each covered value by at most $3.1\times10^{-4}$ standard deviations.
+\item Three data files converted by hand (units per molecule, units per mole, and the reverse direction with $K_c$
+  from the forward and reverse rate constants of the mechanism) agree with the method to $7\times10^{-15}$.
+\item The screen leaves out exactly the known entry errors of two data files, and nothing else.
+\item Each allowed range contains the network range and every published value.
+\end{enumerate}
+
+\paragraph{Tests of the mathematics} (run 2026-12-23 on the example):
+\begin{enumerate}
+\item An independent solution (QR factorisation of the whitened system of all blocks) agrees
+  with~\eqref{eq:xhat} and~\eqref{eq:sigma}: $|\Delta\hat x| \le 4.1\times10^{-11}$, relative
+  $|\Delta\Sigma| \le 2.6\times10^{-11}$.
+\item The provenance~\eqref{eq:sharec} agrees with a finite difference of the variance when the weight of one block
+  changes by $10^{-6}$: largest difference $2.3\times10^{-7}$ (8 blocks, 3 quantities).
+\item Coverage: 4000 synthetic networks with the real design (the real temperatures and covariances of each block,
+  the truth equal to $\hat x$). The $2\sigma$ intervals contain the truth in 95.0--96.0\,\% of the networks for the
+  covered anchors and 95.2--95.8\,\% for the 9 slopes (expected $95.4 \pm 0.7$\,\%). With the offender loop (200
+  networks), 93.0--97.5\,\%; the loop widened at least one block in 160 of the 200 networks.
+\end{enumerate}
+Tests 1 and 2 show that the implementation solves the equations of this document. Test 3 shows that, under the
+uncertainty model~\eqref{eq:cov}, the stated uncertainties are correct. Test 3 cannot show that the uncertainty model
+itself is correct; section~\ref{sec:limits} gives what is known about it.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Known limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item\label{lim:slope} \textbf{No slope error in an experiment.} With a constant $u$, an experiment has one systematic term that is the
+  same at all temperatures~\eqref{eq:cov}. A temperature error of a shock tube tilts the block:
+  $\delta\ln k_i = (E_a/RT_i)(\delta T/T)$. The model does not have this term, thus the slope uncertainty of an
+  experiment comes only from its scatter. Test (2026-12-23): with $\delta T/T$ = 0.5, 1 and 2\,\% (one standard
+  deviation, one term for each H + O$_2$ experiment block), $E_{2\to3}$ becomes $14.54\pm0.19$, $14.68\pm0.25$ and
+  $14.77\pm0.35$ kcal/mol, against $\HOEaHigh\pm\HOEaHighHalf$ without it. The data files do not give $\delta T/T$; it
+  must come from the papers.
+\item\label{lim:dilute} \textbf{The test value dilutes a level offset in a large block.} In~\eqref{eq:q}, the $n_b$ degrees of freedom
+  of the scatter dominate the one degree of freedom of the systematic error. Test (2026-12-23): a level offset of one
+  H + O$_2$ block is flagged in 95\,\% of the draws only at 6--7.5\,$s$ (0.79--0.98 in $\ln k$) for blocks of 11--44
+  values, and at 9.5--10\,$s$ (1.24--1.31 in $\ln k$) for blocks of 124--189 values. A test of the level alone (one
+  degree of freedom) would flag about 4\,$s$.
+\item \textbf{Blocks are independent.} Two studies of the same group or apparatus can share a systematic error. The
+  two studies that give most of the H + O$_2$ slope (Ryu et al.\ 1995; Hwang et al.\ 2005) share authors. With a
+  shared temperature error of 1\,\%, $E_{2\to3}$ becomes $14.78 \pm 0.27$ kcal/mol (test of 2026-12-23).
+\item \textbf{The three-term form holds only near the anchors.} The difference between the true $\ln k(T)$ and the
+  form~\eqref{eq:model} inside the window is not part of $C_b$.
+\item \textbf{Rounding at the anchors.} In floating point, $w(T_a)$ equals $e_a^\T$ only to about $10^{-14}$. An
+  implementation must treat such coefficients as zero; otherwise a slope limit on two anchors that the inference does
+  not vary looks like a limit on a varied parameter~\eqref{eq:slopeRows}. The example implementation has this
+  defect; the fix is pending.
+\item \textbf{ATcT itself is not run.} The loop follows the description of ATcT, and its step was compared only with
+  one ATcT output.
+\item\label{lim:kc} \textbf{No uncertainty of $K_c$.} A value of the reverse reaction gets $\ln\bar K_c$ with no
+  uncertainty~\eqref{eq:direction}. Nagy et al.\ give the variance of $\ln K_c$ from the covariance of the enthalpies
+  of formation \cite[eqs.~10--11]{nagy2015}. With ATcT enthalpies this variance is small, but the method does not add
+  it to $C_b$.
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{ruscic2004} B. Ruscic, R. E. Pinzon, M. L. Morton, G. von Laszewski, S. J. Bittner, S. G. Nijsure,
+  K. A. Amin, M. Minkoff, A. F. Wagner. Introduction to Active Thermochemical Tables: several ``key'' enthalpies of
+  formation revisited. \emph{J. Phys. Chem. A} 108 (2004) 9979--9997. doi:10.1021/jp047912y.
+\bibitem{ruscic2014} B. Ruscic, D. Feller, K. A. Peterson. Active Thermochemical Tables: dissociation energies of
+  several homonuclear first-row diatomics and related thermochemical values. \emph{Theor. Chem. Acc.} 133 (2014) 1415.
+  doi:10.1007/s00214-013-1415-z.
+\bibitem{nagy2011} T. Nagy, T. Turányi. Uncertainty of Arrhenius parameters. \emph{Int. J. Chem. Kinet.} 43 (2011)
+  359--378. doi:10.1002/kin.20551.
+\bibitem{nagy2015} T. Nagy, É. Valkó, I. Sedyó, I. Gy. Zsély, M. J. Pilling, T. Turányi. Uncertainty of the rate
+  parameters of several important elementary reactions of the H$_2$ and syngas combustion systems. \emph{Combust.
+  Flame} 162 (2015) 2059--2076. doi:10.1016/j.combustflame.2015.01.005. Equation numbers refer to the accepted
+  manuscript, \url{http://real.mtak.hu/24082/}.
+\bibitem{varga2015} T. Varga, T. Nagy, C. Olm, I. Gy. Zsély, R. Pálvölgyi, É. Valkó, G. Vincze, M. Cserháti,
+  H. J. Curran, T. Turányi. Optimization of a hydrogen combustion mechanism using both direct and indirect
+  measurements. \emph{Proc. Combust. Inst.} 35 (2015) 589--596. doi:10.1016/j.proci.2014.06.071.
+\bibitem{rkd24} T. Varga, C. Olm, M. Papp, Á. Busai, I. Gy. Zsély, T. Turányi. \emph{ReSpecTh Kinetics Data Format
+  Specification v2.4}. ELTE Chemical Kinetics Laboratory, 15 December 2022.
+  \url{https://respecth.elte.hu/ReSpecTh_Kinetics_Data_Format_Specification_v2.4.pdf}.
+\bibitem{aitken1935} A. C. Aitken. On least squares and linear combination of observations. \emph{Proc. R. Soc.
+  Edinburgh} 55 (1935) 42--48.
+\end{thebibliography}
+
+%----------------------------------------------------------------------------------------------------------------------
+\appendix
+\section{Map to the k\_ranges implementation}\label{app:code}
+
+This appendix is only for readers of the k\_ranges code (directory \code{minimal/}). The method above does not need
+it.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth} p{0.58\textwidth}@{}}
+\toprule
+Operation & Code and files \\
+\midrule
+Data entry (section~\ref{sec:entry}) & \code{rate\_studies.respecth\_file}, \code{input\_file}; data in
+  \code{data/respecth}, corrections in \code{data/rate\_network.yaml} \\
+Reaction, direction, kind (\ref{sec:match}) & \code{rate\_studies.key\_and\_direction}, \code{kind\_of} \\
+Units and direction (\ref{sec:convert}) & \code{rate\_studies.ln\_unit\_factor}; \code{parameter\_space.ln\_kc\_of},
+  \code{mean\_ln\_kc} \\
+Anchors, window, shape (\ref{sec:anchors}) & \code{parameter\_space.anchor\_temperatures}, \code{network\_window},
+  \code{published\_ln\_k}, \code{published\_of\_each} \\
+Values that stay out, blocks (\ref{sec:leaveout}, \ref{sec:blocks}) & \code{rate\_studies.make\_blocks},
+  \code{own\_scatter}, \code{systematic\_u}, \code{Block.covariance} \\
+Model, solution, loop, provenance (\ref{sec:model}--\ref{sec:provenance}) & \code{rate\_network.anchor\_weights},
+  \code{solve}, \code{shares\_along}; the tables of offenders and provenance in \code{main.network\_offenders},
+  \code{network\_provenance} \\
+Allowed ranges (\ref{sec:output}) & \code{parameter\_space.add\_network\_ranges}; the parameter table of the
+  ``parameter space'' step (step 4), with the job key \code{parameters.rate\_network: true} \\
+Slope limits (\ref{sec:slopes}) & \code{priors.priors\_of} (network slope rows), \code{priors.step\_rows} \\
+Result files & \code{blocks.csv}, \code{values.csv}, \code{offenders.csv}, \code{provenance.csv},
+  \code{left\_out\_values.csv}, \code{skipped\_files.csv}, \code{published\_outside.csv} in
+  \code{<results>/network/} \\
+Tests & \code{checks/check\_rate\_network.py} (item 6: the provenance); the mathematics tests are a scratch
+  script, not yet in \code{checks/} \\
+Build of this document & \code{reports/rate\_network\_method/build.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
