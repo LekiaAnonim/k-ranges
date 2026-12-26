@@ -99,11 +99,19 @@ submit_continuation() {
     if [[ "$MODE" == resume || "$GROUP_FILE" -nt "$STARTED" ]]; then
         next_mode=resume
     fi
-    NEXT_JOB=$(sbatch --parsable --partition="$SLURM_JOB_PARTITION" --time="$limit" \
+    # the continuation has the nodes, the ranks per node and the memory of this job (short allows 2 nodes, not 3)
+    local layout=(--nodes="$SLURM_JOB_NUM_NODES")
+    if [[ -n "${SLURM_NTASKS_PER_NODE:-}" ]]; then
+        layout+=(--ntasks-per-node="$SLURM_NTASKS_PER_NODE")
+    fi
+    if [[ -n "${SLURM_MEM_PER_NODE:-}" ]]; then
+        layout+=(--mem="${SLURM_MEM_PER_NODE}M")
+    fi
+    NEXT_JOB=$(sbatch --parsable --partition="$SLURM_JOB_PARTITION" --time="$limit" "${layout[@]}" \
         --dependency=afterany:"$SLURM_JOB_ID" --export=ALL,K_RANGES_RESUBMITS=$((RESUBMITS + 1)) \
         minimal/run_physical_laws_mpi.slurm "$MECHANISM" $next_mode)
     echo "near the time limit: job $NEXT_JOB continues the run (${next_mode:-from the first step}) on" \
-         "$SLURM_JOB_PARTITION, time limit $limit, after this job ends" >&2
+         "$SLURM_JOB_PARTITION (${layout[*]}), time limit $limit, after this job ends" >&2
 }
 trap submit_continuation USR1
 
