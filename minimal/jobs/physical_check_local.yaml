@@ -1,0 +1,6 @@
+# The physical run (physical_mpi.yaml) on one computer with the process executor. Use it to read and check the
+# results in results_physical/ without MPI, for example in reports/gri_oh_h2o2_collision_limit.
+base: physical_mpi.yaml
+run:
+  executor: process
+  workers: auto

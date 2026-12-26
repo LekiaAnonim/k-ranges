@@ -1,0 +1,53 @@
+{
+ "t_lo": 1000.0,
+ "t_hi": 3064.530094271586,
+ "mechanisms": {
+  "Burke H2": {
+   "laws": 84,
+   "rows": 173544,
+   "breaks": 0
+  },
+  "Glarborg 2018": {
+   "laws": 83,
+   "rows": 171478,
+   "breaks": 0
+  },
+  "GRI-Mech 3.0": {
+   "laws": 87,
+   "rows": 179742,
+   "breaks": 1414
+  }
+ },
+ "base_moves": [
+  {
+   "mechanism": "GRI-Mech 3.0",
+   "parameter_row": 62,
+   "key": "H2O2 + OH <=> H2O + HO2",
+   "kind": "ln k",
+   "anchor_K": 1437.2537985368597,
+   "published": 31.709557776117208,
+   "base": 31.165319354954438,
+   "change": -0.5442384211627739
+  },
+  {
+   "mechanism": "GRI-Mech 3.0",
+   "parameter_row": 63,
+   "key": "H2O2 + OH <=> H2O + HO2",
+   "kind": "ln k",
+   "anchor_K": 2554.0,
+   "published": 36.182806328711045,
+   "base": 33.272627128793886,
+   "change": -2.9101791999171667
+  },
+  {
+   "mechanism": "GRI-Mech 3.0",
+   "parameter_row": 85,
+   "key": "HO2 + OH <=> H2O + O2",
+   "kind": "ln k",
+   "anchor_K": 2554.0,
+   "published": 32.82650288165008,
+   "base": 32.81840611609479,
+   "change": -0.0080967655552868
+  }
+ ]
+}

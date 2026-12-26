@@ -1,0 +1,275 @@
+"""Build the PDF of the report on the rate constant of OH + H2O2 -> H2O + HO2 in GRI-Mech 3.0
+(gri_oh_h2o2_collision_limit.tex).
+
+The script reads the core files, the parameters, the screening and the prior rows of the physical run
+(results_physical/), the result of capped_check.py (capped_check.npz) and the result of law_scan.py (law_scan.csv,
+law_scan.json: the search of the three mechanisms over the whole temperature range of the laws). It writes numbers.tex (one LaTeX macro for
+each number), table_rate.tex, the figure, and runs latexmk. No number of the PDF is typed by hand, except the
+citations and the temperature range of the measurements of Hippler et al. (1995), from the title of that paper.
+
+Run (from k_ranges, in the ratecamp environment), after capped_check.py and law_scan.py:
+    K_RANGES_JOB=minimal/jobs/physical_check_local.yaml python -m reports.gri_oh_h2o2_collision_limit.build
+"""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from reports.gri_oh_h2o2_collision_limit import rates
+from reports.gri_oh_h2o2_collision_limit import fig_rate_and_collision_limit as figure
+
+HERE = Path(__file__).resolve().parent
+RESULTS = rates.K_RANGES / "results_physical"
+AVOGADRO = 6.02214076e23
+BOLTZMANN_CGS = 1.380649e-16
+TABLE_TEMPERATURES = [1000, 1250, 1500, 1680, 2000, 2554, 3000]
+HO2_OH_TABLE_TEMPERATURES = [1000, 1500, 2000, 2554, 3000]     # and the crossing and T_hi of law_scan.json
+ACTIVE_LIMIT_KEY = ("sensitivities", "active_limit")
+
+
+def macro(name, value):
+    return f"\\newcommand{{\\{name}}}{{{value}}}\n"
+
+
+def power(value, digits=2):
+    """Return a number as LaTeX a \\times 10^{n}."""
+    mantissa, exponent = f"{value:.{digits - 1}e}".split("e")
+    return f"\\ensuremath{{{mantissa}\\times10^{{{int(exponent)}}}}}"
+
+
+def hard_sphere_rate(temperatures):
+    """Return pi sigma_AB^2 times the mean relative speed (cm3/mol/s): the collision rate without Omega(2,2)*."""
+    sigma, _, mu = rates.lennard_jones()
+    t = np.asarray(temperatures, dtype=float)
+    return AVOGADRO * np.pi * (sigma * 1e-8) ** 2 * np.sqrt(8 * BOLTZMANN_CGS * t / (np.pi * mu / AVOGADRO))
+
+
+def prior_rows():
+    """Return the fixed prior rows of GRI-Mech 3.0 in the physical run that fail: (name, excess in ln k)."""
+    from minimal import problem, priors
+    group = np.load(RESULTS / "minimal" / "GRI-Mech_3.0_group.npz")
+    rows = priors.priors_of(problem.problem_of("GRI-Mech 3.0", parameter_rows=group["parameter_rows"])).fixed_rows
+    return [(name, value) for name, _, value in rows if value > 1e-9]
+
+
+def state_at_delay(point_index, measurement_row, crossing):
+    """Simulate one measurement at one verified point of GRI-Mech 3.0 with the published rate constant. Return the
+    simulated delay (s), the temperature at that time (K), and the first time (s) at which the temperature is above
+    crossing. The reactor is the constant-volume reactor of minimal/simulate.py; the measurement has no pressure
+    rise, so the simulation needs no moving wall."""
+    import cantera as ct
+    from minimal import core, fit_test
+    from minimal import parameter_space as space
+    from minimal import simulate
+    parameters = pd.read_csv(space.OUT / "parameters.csv")
+    group = np.load(RESULTS / "minimal" / "GRI-Mech_3.0_group.npz")
+    verified = np.load(RESULTS / "minimal" / "GRI-Mech_3.0_verified_points.npz")
+    measurement = pd.read_csv(core.MEASUREMENTS).loc[measurement_row]
+    if not np.isnan(measurement.pressure_rise_per_s):
+        raise ValueError("this check is for a measurement without a pressure rise")
+    mechanism = simulate.Mechanism("GRI-Mech 3.0", parameters)
+    mechanism.set_point(fit_test.point_of(parameters, "GRI-Mech 3.0", group["parameter_rows"],
+                                          verified["point"][point_index]))
+    delay, _ = mechanism.ignition_delay(measurement)
+    gas = mechanism.gas
+    gas.TPX = (measurement.temperature_K, measurement.pressure_Pa,
+               {space.species_name(gas, s): x for s, x in json.loads(measurement.mixture).items()})
+    reactor = ct.IdealGasReactor(gas, clone=False)
+    network = ct.ReactorNet([reactor])
+    network.max_time_step = measurement.delay_s / simulate.STEPS_PER_DELAY
+    times, temperatures = [0.0], [measurement.temperature_K]
+    while network.time < 1.2 * delay:
+        network.step()
+        times.append(network.time)
+        temperatures.append(reactor.T)
+    times, temperatures = np.array(times), np.array(temperatures)
+    return delay, float(np.interp(delay, times, temperatures)), float(times[np.argmax(temperatures > crossing)])
+
+
+def arrhenius_text(terms):
+    """Return the sum of the Arrhenius terms of an expression as LaTeX, in cm3/mol/s and cal/mol."""
+    parts = []
+    for a, b, ea in terms:
+        part = power(a * rates.SI_TO_CGS, 3)
+        if b != 0:
+            part += f"\,T^{{{b:g}}}"
+        part += rf"\exp\!\left({-ea / 4184.0:+,.0f}~\mathrm{{cal/mol}}/RT\right)".replace(",", "{,}")
+        parts.append(part)
+    return " + ".join(parts)
+
+
+def scan_numbers():
+    """Return the macros of the search over the whole temperature range (law_scan.csv, law_scan.json) and of
+    HO2 + OH -> H2O + O2, and write table_ho2_oh.tex."""
+    from scipy.optimize import brentq
+    scan = pd.read_csv(HERE / "law_scan.csv")
+    summary = json.loads((HERE / "law_scan.json").read_text())
+    t_lo, t_hi = summary["t_lo"], summary["t_hi"]
+    out = macro("LawTlo", f"{t_lo:.0f}") + macro("LawThi", f"{t_hi:.0f}")
+    for prefix, name in (("Burke", "Burke H2"), ("Glarborg", "Glarborg 2018"), ("Gri", "GRI-Mech 3.0")):
+        found = summary["mechanisms"][name]
+        out += macro(f"ScanLaws{prefix}", str(found["laws"]))
+        out += macro(f"ScanRows{prefix}", f"{found['rows']:,}".replace(",", "{,}"))
+        out += macro(f"ScanLawsBroken{prefix}", str(int((scan.mechanism == name).sum()) if len(scan) else 0))
+    gri = scan[scan.mechanism == "GRI-Mech 3.0"]
+    h2o2 = gri[gri.law.str.contains(rates.EQUATION, regex=False)].iloc[0]
+    ho2 = gri[gri.law.str.contains(rates.HO2_OH, regex=False)].iloc[0]
+    out += macro("ScanHtwoOtwoLowK", f"{h2o2.lowest_K:.0f}")
+    out += macro("ScanHoLowK", f"{ho2.lowest_K:.0f}")
+    out += macro("ScanHoExcess", f"{ho2.largest_excess:.4f}")
+    out += macro("ScanHoPercent", f"{(np.exp(ho2.largest_excess) - 1) * 100:.1f}")
+    # HO2 + OH in the three mechanisms
+    z = lambda t: rates.pair_collision_rate("HO2", "OH", t)
+    k = {name: (lambda t, name=name: rates.term_values(rates.entries_of(name, rates.HO2_OH), t).sum(axis=0))
+         for name in rates.MECHANISMS}
+    gap = lambda t: np.log(k["GRI-Mech 3.0"]([t])[0]) - np.log(z([t])[0])
+    crossing = brentq(gap, 2000.0, t_hi)
+    out += macro("HoCrossK", f"{crossing:.0f}")
+    for prefix, name in (("Gri", "GRI-Mech 3.0"), ("Burke", "Burke H2"), ("Glarborg", "Glarborg 2018")):
+        out += macro(f"Ho{prefix}Expression", arrhenius_text(rates.entries_of(name, rates.HO2_OH)))
+        out += macro(f"Ho{prefix}OverZThi", f"{(k[name]([t_hi]) / z([t_hi]))[0]:.2f}")
+    grid = np.linspace(t_lo, t_hi, 400)
+    factor = max(k[name](grid).max() / k[name](grid).min() for name in ("Burke H2", "Glarborg 2018"))
+    out += macro("HoOtherFactor", f"{factor:.1f}")
+    out += macro("HoGriFactor", f"{k['GRI-Mech 3.0'](grid).max() / k['GRI-Mech 3.0'](grid).min():.0f}")
+    out += macro("HoGriOverBurkeThi", f"{(k['GRI-Mech 3.0']([t_hi]) / k['Burke H2']([t_hi]))[0]:.0f}")
+    lines = []
+    for t in HO2_OH_TABLE_TEMPERATURES + [crossing, t_hi]:
+        zt = z([t])[0]
+        lines.append(f"{t:.0f} & ${power(k['GRI-Mech 3.0']([t])[0])}$ & ${power(k['Burke H2']([t])[0])}$ & "
+                     f"${power(k['Glarborg 2018']([t])[0])}$ & ${power(zt)}$ & "
+                     f"{k['GRI-Mech 3.0']([t])[0] / zt:.3f} \\\\")
+    (HERE / "table_ho2_oh.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+    # the moves of the base point of GRI-Mech 3.0 (step 4 of the physical run with the laws)
+    moves = pd.DataFrame(summary["base_moves"])
+    for label, equation in (("HtwoOtwo", rates.EQUATION), ("Ho", rates.HO2_OH)):
+        mine = moves[(moves.mechanism == "GRI-Mech 3.0") & (moves.key == equation)].sort_values("anchor_K")
+        out += macro(f"Base{label}Moves", "; ".join(f"${c:+.4f}$ at {t:.0f}~K" for c, t in zip(mine.change, mine.anchor_K)))
+    other = int((moves.mechanism != "GRI-Mech 3.0").sum())
+    out += macro("BaseOtherText", "The base points of Burke H2 and Glarborg 2018 are their published points."
+                 if other == 0 else f"In the other two mechanisms, {other} parameters move.")
+    return out
+
+
+def main():
+    from minimal import job
+    out = "% Written by build.py. Do not edit the numbers by hand.\n"
+    gri_terms = rates.terms_of("GRI-Mech 3.0")
+    burke_terms = rates.terms_of("Burke H2")
+    glarborg_terms = rates.terms_of("Glarborg 2018")
+    ea_cal = lambda ea: ea / 4184.0                      # J/kmol to cal/mol
+    for prefix, terms in (("Gri", gri_terms), ("Burke", burke_terms), ("Glarborg", glarborg_terms)):
+        for n, (a, b, ea) in zip(("One", "Two"), terms):
+            out += macro(f"{prefix}A{n}", power(a * rates.SI_TO_CGS, 3))
+            out += macro(f"{prefix}Ea{n}", f"{ea_cal(ea):,.0f}".replace(",", "{,}"))
+            out += macro(f"{prefix}EaK{n}", f"{ea / rates.GAS_CONSTANT:,.0f}".replace(",", "{,}"))
+    sigma, epsilon, mu = rates.lennard_jones()
+    out += macro("SigmaAB", f"{sigma:.3f}") + macro("EpsilonAB", f"{epsilon:.1f}") + macro("ReducedMass", f"{mu:.2f}")
+    crossing = rates.crossing_temperature("GRI-Mech 3.0")
+    out += macro("CrossingK", f"{crossing:.0f}")
+    out += macro("RatioAtHipplerEnd", f"{(rates.rate('GRI-Mech 3.0', [1680]) / rates.collision_rate([1680]))[0]:.2f}")
+    t_top = float(pd.read_csv(RESULTS / "parameters" / "parameters.csv").anchor_K.max())   # the highest anchor
+    k_gri, k_burke, z = rates.rate("GRI-Mech 3.0", [t_top])[0], rates.rate("Burke H2", [t_top])[0], \
+        rates.collision_rate([t_top])[0]
+    out += macro("TopK", f"{t_top:.0f}")
+    out += macro("GriTop", power(k_gri)) + macro("ZTop", power(z)) + macro("RatioTop", f"{k_gri / z:.0f}")
+    out += macro("GriTopMolecule", power(k_gri / AVOGADRO))
+    out += macro("HardSphereTop", power(hard_sphere_rate([t_top])[0]))
+    out += macro("RatioHardSphereTop", f"{k_gri / hard_sphere_rate([t_top])[0]:.0f}")
+    out += macro("BurkeTop", power(k_burke)) + macro("GriOverBurkeTop", f"{k_gri / k_burke:.0f}")
+    out += macro("BurkeOverZTop", f"{k_burke / z:.2f}")
+    out += macro("SigmaFactor", f"{np.sqrt(k_gri / z):.1f}")
+    grid = np.linspace(1000, 3000, 201)
+    out += macro("GlarborgOverBurkeMax",
+                 f"{np.max(np.abs(rates.rate('Glarborg 2018', grid) / rates.rate('Burke H2', grid) - 1)) * 100:.0f}")
+    from scipy.optimize import brentq
+    term_gap = lambda t: np.log(rates.term_values(gri_terms, [t])[0, 0]) - np.log(rates.term_values(gri_terms, [t])[1, 0])
+    out += macro("TermCrossK", f"{brentq(term_gap, 500, 3000):.0f}")
+    out += macro("GrowthAboveHippler", f"{(rates.rate('GRI-Mech 3.0', [3000]) / rates.rate('GRI-Mech 3.0', [1680]))[0]:.0f}")
+
+    # the table of k, Z and k/Z
+    lines = []
+    for t in TABLE_TEMPERATURES:
+        two = rates.term_values(gri_terms, [t])[:, 0]
+        zt = rates.collision_rate([t])[0]
+        lines.append(f"{t} & ${power(two[0])}$ & ${power(two[1])}$ & ${power(two.sum())}$ & ${power(zt)}$ & "
+                     f"{two.sum() / zt:.2f} & ${power(rates.rate('Burke H2', [t])[0])}$ \\\\")
+    (HERE / "table_rate.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+
+    # the screening of the physical run
+    screening = pd.read_csv(RESULTS / "sensitivities" / "GRI-Mech_3.0_screening.csv")
+    mine = screening[screening.key == rates.EQUATION].sort_values("anchor_K")
+    out += macro("ScreenLargest", f"{mine.largest_linear_change.max():.2f}")
+    out += macro("ActiveLimit", f"{job.setting(*ACTIVE_LIMIT_KEY):g}")
+    parameters = pd.read_csv(RESULTS / "parameters" / "parameters.csv")
+    top = parameters[(parameters.key == rates.EQUATION) & (parameters.anchor_K == parameters.anchor_K.max())].iloc[0]
+    out += macro("AllowedHighTop", f"{top.allowed_high:.2f}")
+    out += macro("GriLnTop", f"{top['GRI-Mech 3.0']:.2f}")
+    out += macro("LnZTop", f"{np.log(z):.2f}")
+    out += macro("AllowedHighOverZ", f"{np.exp(top.allowed_high) / z:.0f}")
+
+    # the prior rows
+    failing = prior_rows()
+    out += macro("FixedRowsFailing", str(len(failing)))
+    temps = [float(name.split(" at ")[-1].replace(" K", "")) for name, _ in failing]
+    out += macro("FixedRowsLowestK", f"{min(temps):.0f}")
+    given = json.loads(json.dumps(__import__("yaml").safe_load(rates.PRIORS_FILE.read_text())))
+    out += macro("PriorTemperatures", ", ".join(f"{t:g}" for t in given["temperatures_K"]))
+
+    # the simulation with the capped rate
+    check = np.load(HERE / "capped_check.npz")
+    published, capped, stored, u = (check["miss_published_rate"][:-1], check["miss_capped_rate"][:-1],
+                                    check["miss_stored"], check["u"])
+    n_points, n_measurements = published.shape
+    out += macro("NPoints", str(n_points)) + macro("NMeasurements", str(n_measurements))
+    out += macro("ReproduceLargest", power(np.nanmax(np.abs(published - stored)), 2))
+    change = capped - published
+    out += macro("ChangeLargest", power(np.nanmax(np.abs(change)), 2))
+    out += macro("ChangeLargestPercentU", f"{np.nanmax(np.abs(change) / u) * 100:.2f}")
+    out += macro("ChangeLargestPercentDelay", f"{(np.exp(np.nanmax(np.abs(change))) - 1) * 100:.2f}")
+    out += macro("ChangeLargestPublishedPoint",
+                 power(np.nanmax(np.abs(check["miss_capped_rate"][-1] - check["miss_published_rate"][-1])), 2))
+    fit_stored = (np.abs(stored) <= u).all(axis=1)
+    fit_published = (np.abs(published) <= u).all(axis=1)
+    fit_capped = (np.abs(capped) <= u).all(axis=1)
+    out += macro("AllFitStored", str(int(fit_stored.sum())))
+    out += macro("AllFitPublished", str(int(fit_published.sum())))
+    out += macro("AllFitCapped", str(int(fit_capped.sum())))
+    fail_capped = np.abs(capped) > u
+    fail_published = np.abs(published) > u
+    out += macro("PairsFailCapped", str(int(fail_capped.sum())))
+    out += macro("PairsFailPublished", str(int(fail_published.sum())))
+    which = sorted(set(np.where(fail_capped | fail_published)[1]))
+    out += macro("NFailingMeasurements", "one measurement" if len(which) == 1 else f"{len(which)} measurements")
+    names = sorted({check["measurement_file"][j] for j in which})
+    out += macro("FailingFiles", ", ".join(n.replace("_", r"\_") for n in names))
+    margins = u[None, :] - np.abs(stored)
+    if which:
+        j = which[0]
+        out += macro("FailT", f"{check['temperature_K'][j]:.0f}")
+        out += macro("FailP", f"{check['pressure_Pa'][j] / 101325:.2f}")
+        out += macro("FailMarginLow", power(margins[:, j][fail_capped[:, j]].min(), 2))
+        out += macro("FailMarginHigh", power(margins[:, j][fail_capped[:, j]].max(), 2))
+        excess = np.abs(capped[:, j]) - u[j]
+        out += macro("FailExcessHigh", power(excess[fail_capped[:, j]].max(), 2))
+        point = int(np.where(fail_capped[:, j])[0][0])
+        delay, temperature, first_above = state_at_delay(point, int(check["measurement_rows"][j]), crossing)
+        out += macro("FailPoint", str(point))
+        out += macro("FailDelayUs", f"{delay * 1e6:.0f}")
+        out += macro("FailTemperatureAtDelay", f"{temperature:.0f}")
+        out += macro("FailMicrosecondsAbove", f"{(delay - first_above) * 1e6:.1f}")
+    out += macro("SmallestMargin", power(margins.min(), 2))
+    out += scan_numbers()
+    (HERE / "numbers.tex").write_text(out)
+
+    figure.main()
+    latexmk = shutil.which("latexmk")
+    subprocess.run([latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                    "gri_oh_h2o2_collision_limit.tex"], cwd=HERE, check=True)
+
+
+if __name__ == "__main__":
+    main()

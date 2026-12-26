@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=2pt,topsep=3pt}
+\input{numbers}
+\newcommand{\rxn}{OH + H$_2$O$_2$ $\rightarrow$ H$_2$O + HO$_2$}
+\newcommand{\ZLJ}{Z_{\mathrm{LJ}}}
+\newcommand{\rxnb}{HO$_2$ + OH $\rightarrow$ H$_2$O + O$_2$}
+
+\title{The rate constant of \rxn{} in GRI-Mech 3.0 is larger than the collision rate above \CrossingK~K:\\
+origin, size, and effect on the verified ranges}
+\author{}
+\date{2026-12-26}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+GRI-Mech 3.0 gives the rate constant of \rxn{} as the sum of two Arrhenius terms. The terms are the fit of Hippler
+et al.\ (1995) to shock-tube measurements between 930 and 1680~K. Above \CrossingK~K, this expression is larger than
+the Lennard-Jones collision rate constant $\ZLJ$ of OH and H$_2$O$_2$. At \TopK~K, the highest initial temperature of
+the ignition-delay measurements, it is \RatioTop{} times $\ZLJ$. Burke H2 and Glarborg 2018 use a later
+expression, which is \GriOverBurkeTop{} times smaller at \TopK~K and stays below $\ZLJ$. The ignition delays are not
+sensitive to this rate constant, so the error has no visible effect on the predictions of GRI-Mech 3.0. In the
+physical run of the k-ranges inference, the rate constant is not an active parameter, thus every point of GRI-Mech 3.0
+keeps the published value and fails the collision-limit prior. We capped the rate constant at $\ZLJ$ and simulated the
+group of \NMeasurements{} measurements again at each of the \NPoints{} verified points. The largest change of a
+simulated ignition delay is \ChangeLargestPercentDelay\,\%. This change is \ChangeLargestPercentU\,\% of the
+measurement uncertainty, but it moves one measurement out of its uncertainty band at
+\PairsFailCapped{} point--measurement pairs, because the verified points lie on the edge of the feasible set. This
+report gives the evidence and the decisions that are necessary for the method. A search of every published rate
+constant of the three mechanisms between \LawTlo{} and \LawThi~K, the temperature range of the simulations, finds one
+more break: \rxnb{} in GRI-Mech 3.0 is above its collision rate constant from \HoCrossK~K, by at most
+\ScanHoPercent\,\%. Burke H2 and Glarborg 2018 break no collision limit and no floor of the temperature exponent in
+this range.
+\end{abstract}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Terms in this document}
+
+\begin{description}[style=nextline]
+\item[Collision rate constant $\ZLJ$] The rate constant at which two molecules collide, from the Lennard-Jones model
+  of the collision (Section~\ref{sec:limit}). A bimolecular rate constant cannot be larger than the rate of
+  collisions of its reactants.
+\item[Physical run] The run of the k-ranges inference with the rate network and the priors (the physical laws on
+  the rate constants), in \texttt{results\_physical/}.
+\item[Active parameter] A parameter that the inference changes. A parameter is active when its change across its
+  allowed range moves the predicted ignition delay of some measurement by more than \ActiveLimit{} measurement
+  uncertainties. The other parameters keep their published values.
+\item[Group] The measurements that the inference requires to fit: $|\ln\tau_{\mathrm{sim}} -
+  \ln\tau_{\mathrm{meas}}| \le u$, with $u$ the measurement uncertainty in $\ln\tau$.
+\item[Verified point] A set of parameter values at which every measurement of the group fits and every prior holds.
+  The lowest and highest value of a parameter over the verified points give its verified range.
+\end{description}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The rate constant in GRI-Mech 3.0}\label{sec:rate}
+
+GRI-Mech 3.0~\cite{gri30} gives two duplicate entries for \rxn{}. The core file of the physical run gives
+\begin{equation}\label{eq:gri}
+k_{\mathrm{GRI}}(T) = \GriAOne\,\exp\!\left(-\frac{\GriEaOne~\mathrm{cal/mol}}{RT}\right)
+ + \GriATwo\,\exp\!\left(-\frac{\GriEaTwo~\mathrm{cal/mol}}{RT}\right)
+ \quad \mathrm{cm^3\,mol^{-1}\,s^{-1}}.
+\end{equation}
+The activation temperatures are \GriEaKOne~K and \GriEaKTwo~K. These are the two terms of the fit of Hippler et
+al.~\cite{hippler1995}, $k = [1.7\times10^{18}\exp(-14800~\mathrm{K}/T) + 2.0\times10^{12}\exp(-215~\mathrm{K}/T)]$
+cm$^3$\,mol$^{-1}$\,s$^{-1}$. Hippler et al.\ measured OH profiles in the thermal decomposition of H$_2$O$_2$ behind
+shock waves between 930 and 1680~K. They reported a strong increase of the rate constant with temperature above
+800~K, and they suggested a mechanism through an intermediate complex.
+
+The second term has a large activation energy and a large pre-exponential factor. Below \TermCrossK~K the first
+term is larger. Above \TermCrossK~K the second term controls the sum, and the sum increases by a factor of
+\GrowthAboveHippler{} between 1680 and 3000~K (Table~\ref{tab:rate}). Nothing in the form of Eq.~\eqref{eq:gri}
+limits this increase.
+
+Burke H2~\cite{burke2012} uses the two terms
+\begin{equation}\label{eq:burke}
+k_{\mathrm{Burke}}(T) = \BurkeAOne\,\exp\!\left(-\frac{\BurkeEaOne~\mathrm{cal/mol}}{RT}\right)
+ + \BurkeATwo\,\exp\!\left(-\frac{\BurkeEaTwo~\mathrm{cal/mol}}{RT}\right)
+ \quad \mathrm{cm^3\,mol^{-1}\,s^{-1}}.
+\end{equation}
+Burke et al.\ fitted them to the shock-tube measurements of Hong et
+al.~\cite{hong2010b} between 1020 and 1460~K and to earlier measurements between 250 and 400~K. Glarborg
+2018~\cite{glarborg2018} uses the same two terms to two significant figures. The two expressions differ by at most
+\GlarborgOverBurkeMax\,\% between 1000 and 3000~K. The activation energy of the second term is \BurkeEaTwo~cal/mol,
+against \GriEaTwo~cal/mol in GRI-Mech 3.0. Figure~\ref{fig:rate} and Table~\ref{tab:rate} compare the expressions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/rate_and_collision_limit.pdf}
+\caption{The rate constant of \rxn{} in GRI-Mech 3.0 (black), in Burke H2 (blue) and in Glarborg 2018 (light blue,
+dashed, on the blue curve), and the Lennard-Jones collision rate constant of OH and H$_2$O$_2$ (vermilion, dashed).
+The grey band is the temperature range of the measurements of Hippler et al.~\cite{hippler1995}. The circle marks the
+temperature at which $k_{\mathrm{GRI}} = \ZLJ$. The marks at the bottom are the initial temperatures of the
+\NMeasurements{} ignition-delay measurements in the GRI-Mech 3.0 group of the physical run.}
+\label{fig:rate}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The two terms of $k_{\mathrm{GRI}}$, their sum, the collision rate constant $\ZLJ$ and the rate constant
+of Burke H2, in cm$^3$\,mol$^{-1}$\,s$^{-1}$.}
+\label{tab:rate}
+\begin{tabular}{rllllrl}
+\toprule
+$T$ (K) & first term & second term & $k_{\mathrm{GRI}}$ & $\ZLJ$ & $k_{\mathrm{GRI}}/\ZLJ$ & $k_{\mathrm{Burke}}$ \\
+\midrule
+\input{table_rate}
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{The collision limit}\label{sec:limit}
+
+The collision-limit prior of the inference uses the Lennard-Jones collision rate constant
+\begin{equation}\label{eq:z}
+\ZLJ(T) = N_A\,\pi\sigma_{AB}^2\,\sqrt{\frac{8k_BT}{\pi\mu}}\;\Omega^{(2,2)*}(T^*), \qquad
+T^* = \frac{T}{\varepsilon_{AB}/k_B},
+\end{equation}
+with $\sigma_{AB} = (\sigma_A+\sigma_B)/2$, $\varepsilon_{AB} = \sqrt{\varepsilon_A\varepsilon_B}$, the reduced mass
+$\mu$, and the collision integral $\Omega^{(2,2)*}$ of Neufeld et al.~\cite{neufeld1972}. The Lennard-Jones parameters
+are the transport data of GRI-Mech 3.0. For OH and H$_2$O$_2$, $\sigma_{AB} = \SigmaAB$~\AA,
+$\varepsilon_{AB}/k_B = \EpsilonAB$~K and $\mu = \ReducedMass$~g/mol.
+
+The transport data of H$_2$O$_2$ in GRI-Mech 3.0 are estimates: they are the same as those of HO$_2$ and O$_2$. Thus
+$\ZLJ$ is uncertain. The excess of $k_{\mathrm{GRI}}$ is too large for this uncertainty to explain. At \TopK~K,
+$k_{\mathrm{GRI}} = \GriTop$~cm$^3$\,mol$^{-1}$\,s$^{-1}$ ($\GriTopMolecule$~cm$^3$\,molecule$^{-1}$\,s$^{-1}$) and
+$\ZLJ = \ZTop$~cm$^3$\,mol$^{-1}$\,s$^{-1}$. To reach $k_{\mathrm{GRI}}$, the collision diameter $\sigma_{AB}$ must
+be \SigmaFactor{} times larger. The hard-sphere collision rate with the same diameter and without the collision
+integral is $\HardSphereTop$~cm$^3$\,mol$^{-1}$\,s$^{-1}$, and $k_{\mathrm{GRI}}$ is \RatioHardSphereTop{} times this
+value. At the upper end of the measurements of Hippler et al.\ (1680~K), $k_{\mathrm{GRI}}/\ZLJ =
+\RatioAtHipplerEnd$. Thus the expression reaches the collision limit at the upper edge of the data that it fits, and
+it is larger than the limit at all higher temperatures.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Why the error does not show in the predictions of GRI-Mech 3.0}\label{sec:why}
+
+The error is in a rate constant to which the ignition delays are not sensitive. In the screening of the physical run,
+the change of $\ln k$ of \rxn{} across its whole allowed range moves no predicted ignition delay of GRI-Mech 3.0 by
+more than \ScreenLargest{} measurement uncertainties. The limit for an active parameter is \ActiveLimit{}. Above
+\CrossingK~K, the concentration of H$_2$O$_2$ in an igniting mixture is usually small, so the rate of this reaction
+is small even with a large rate constant. A mechanism is tested against measured targets, such as ignition delays and flame
+speeds. A rate constant that does not change these targets can be wrong by a large factor and pass every test.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Effect on the physical run}\label{sec:effect}
+
+\subsection{The prior check}
+
+The collision-limit prior tests each bimolecular rate constant at \PriorTemperatures~K. In GRI-Mech 3.0,
+\rxn{} fails the prior at \FixedRowsFailing{} of these temperatures, from \FixedRowsLowestK~K upward. The parameters
+of this reaction are not active, so these rows do not depend on the active parameters. The code reports such rows as
+fixed rows. Its documentation states that a failing fixed row makes every point of the mechanism fail the priors.
+The verified-range step does not use the fixed rows, and the run log does not report them. Thus the run counted each
+verified point of GRI-Mech 3.0 as physical, although every point keeps $k_{\mathrm{GRI}}$.
+
+\subsection{The allowed range}
+
+The allowed range of each parameter goes from the lowest published value divided by 2 to the highest published value
+times 2. At the anchor temperature of \TopK~K, the highest published value of $\ln k$ is that of GRI-Mech 3.0,
+\GriLnTop{}, and the upper limit of the allowed range is \AllowedHighTop{}. The collision limit is $\ln\ZLJ =
+\LnZTop$. Thus the allowed range contains values up to \AllowedHighOverZ{} times $\ZLJ$.
+
+\subsection{Simulation with the capped rate constant}
+
+We replaced $k_{\mathrm{GRI}}$ by $\min(k_{\mathrm{GRI}}, \ZLJ)$ in a copy of the model file of the physical run.
+All other reactions, the thermochemistry and the simulation of each measurement are those of the run. We simulated
+the \NMeasurements{} measurements of the group at the \NPoints{} verified points, with the published and with the
+capped rate constant, on one computer. With the published rate constant, the simulated $\ln\tau$ differs from the
+values of the run (computed on the cluster) by at most \ReproduceLargest.
+
+The results are:
+\begin{itemize}
+\item The largest change of $\ln\tau$ is $\ChangeLargest$, that is \ChangeLargestPercentDelay\,\% of the ignition
+  delay and \ChangeLargestPercentU\,\% of the measurement uncertainty. At the published point of GRI-Mech 3.0, the
+  largest change is $\ChangeLargestPublishedPoint$.
+\item With the published rate constant, every measurement fits at \AllFitPublished{} of the \NPoints{} verified
+  points (\AllFitStored{} with the misses of the run). With the capped rate constant, every measurement fits at
+  \AllFitCapped{} points.
+\item \PairsFailCapped{} point--measurement pairs fail with the capped rate constant. They are all
+  \NFailingMeasurements{}, from the file \FailingFiles{} (initial state \FailT~K and \FailP~atm in the data file). At these points, the measurement
+  is inside its band by only $\FailMarginLow$ to $\FailMarginHigh$ in $\ln\tau$. After the cap, it is outside its
+  band by at most $\FailExcessHigh$.
+\end{itemize}
+
+The initial temperature of this measurement is far below \CrossingK~K, but its ignition delay is the time of the
+largest OH concentration. At verified point \FailPoint{}, the simulated delay is \FailDelayUs~$\mu$s. At that time
+the gas is at \FailTemperatureAtDelay~K, and it has been above \CrossingK~K for \FailMicrosecondsAbove~$\mu$s. The
+cap acts in this short time and moves the time of the OH maximum by a small amount.
+
+The walk ends each corner at the edge of the feasible set. At most corners, the edge is a measurement that is on
+the edge of its band. The smallest margin $u - |\ln\tau_{\mathrm{sim}} - \ln\tau_{\mathrm{meas}}|$ at the verified
+points of the run is $\SmallestMargin$. Any change of the model that moves a
+prediction by more than this margin can move a corner out of the feasible set. The cap moves the predictions by less
+than 0.5\,\% of the uncertainty. We expect that the verified ranges change by a small amount, but this report does
+not compute that change. A new walk with the capped rate constant is necessary to compute it.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{All rate constants over the whole temperature range}\label{sec:scan}
+
+The sections above use the temperatures of the physical run, at most 3000~K. The highest temperature of the
+simulations is higher. Each measurement ends at the equilibrium state of its mixture, at constant internal energy and
+volume. The highest equilibrium temperature over the measurements and the three mechanisms is \LawThi~K. Thus a law on
+a rate constant must hold from \LawTlo{} to \LawThi~K.
+
+We searched the published point of each mechanism for every break of a law in this range. The laws are the collision
+limit and the floor of the local temperature exponent, in both directions of each rate term of the hydrogen core. The
+search evaluates each law on a 1~K grid. At each local maximum of the excess, it fits a parabola through three grid
+temperatures and evaluates the law again at the vertex of the parabola. Burke H2 has \ScanLawsBurke{} laws
+(\ScanRowsBurke{} rows on the grid), Glarborg 2018 has \ScanLawsGlarborg{} laws (\ScanRowsGlarborg{} rows) and
+GRI-Mech 3.0 has \ScanLawsGri{} laws (\ScanRowsGri{} rows). The results are:
+\begin{itemize}
+\item Burke H2 and Glarborg 2018 break no law.
+\item GRI-Mech 3.0 breaks \ScanLawsBrokenGri{} laws, both collision limits in the forward direction: \rxn{} from
+  \ScanHtwoOtwoLowK~K (Section~\ref{sec:limit}), and \rxnb{} from \ScanHoLowK~K.
+\end{itemize}
+
+\subsection{\rxnb{} in GRI-Mech 3.0}
+
+The three mechanisms give the rate constant in cm$^3$\,mol$^{-1}$\,s$^{-1}$ as
+\begin{align*}
+k_{\mathrm{GRI}} &= \HoGriExpression,\\
+k_{\mathrm{Burke}} &= \HoBurkeExpression,\\
+k_{\mathrm{Glarborg}} &= \HoGlarborgExpression.
+\end{align*}
+The collision rate constant $\ZLJ$ of HO$_2$ and OH uses Eq.~\eqref{eq:z} with the Lennard-Jones parameters of
+GRI-Mech 3.0. The second term of $k_{\mathrm{GRI}}$ has a large activation energy. It increases the sum at high
+temperatures: between \LawTlo{} and \LawThi~K, $k_{\mathrm{GRI}}$ increases by a factor of \HoGriFactor. The sum
+reaches $\ZLJ$ at \HoCrossK~K (Table~\ref{tab:ho2oh}). At \LawThi~K, $k_{\mathrm{GRI}}/\ZLJ = \HoGriOverZThi$: the
+excess is \ScanHoExcess{} in $\ln k$, or \ScanHoPercent\,\%. The expressions of Burke H2 and Glarborg 2018 have no
+term with a large activation energy. In the same range, each of them changes by less than a factor of
+\HoOtherFactor. At \LawThi~K they are \HoBurkeOverZThi{} and \HoGlarborgOverZThi{} times $\ZLJ$, and
+$k_{\mathrm{GRI}}$ is \HoGriOverBurkeThi{} times $k_{\mathrm{Burke}}$.
+
+This break is much smaller than that of \rxn{}, and it is only in the last \(\approx\)15~K of the range. Most
+measurements never reach this temperature. It is still a break of a physical law, and the method must not accept it.
+
+\begin{table}[t]
+\centering
+\caption{The rate constant of \rxnb{} in the three mechanisms, the collision rate constant $\ZLJ$ of HO$_2$ and OH,
+and $k_{\mathrm{GRI}}/\ZLJ$, in cm$^3$\,mol$^{-1}$\,s$^{-1}$. The last two rows are the temperature at which
+$k_{\mathrm{GRI}} = \ZLJ$ and the highest temperature of the simulations.}
+\label{tab:ho2oh}
+\begin{tabular}{rlllll}
+\toprule
+$T$ (K) & $k_{\mathrm{GRI}}$ & $k_{\mathrm{Burke}}$ & $k_{\mathrm{Glarborg}}$ & $\ZLJ$ & $k_{\mathrm{GRI}}/\ZLJ$ \\
+\midrule
+\input{table_ho2_oh}
+\end{tabular}
+\end{table}
+
+\subsection{How the new run treats the two breaks}
+
+The physical run with the laws on the whole temperature range starts each mechanism at its base point. The base point
+is the point of the allowed box nearest to the published point at which every law holds, at every temperature of the
+range. For GRI-Mech 3.0, the base point changes $\ln k$ of \rxn{} at its anchor temperatures by \BaseHtwoOtwoMoves,
+and $\ln k$ of \rxnb{} by \BaseHoMoves. No other parameter of GRI-Mech 3.0 moves. \BaseOtherText{} The allowed range at each anchor is also cut at the collision limit. Thus every point
+of the new run obeys both collision limits, also for a parameter that is not active.
+
+%----------------------------------------------------------------------------------------------------------------------
+\section{Conclusions and decisions for the method}
+
+\begin{enumerate}
+\item The GRI-Mech 3.0 rate constant of \rxn{} is the fit of Hippler et al.~(1995). It reaches the collision rate
+  constant at \CrossingK~K and is \RatioTop{} times larger at \TopK~K. The error is real: no plausible error of the
+  collision diameter explains it.
+\item The ignition delays are not sensitive to this rate constant, so the error has no visible effect on the
+  predictions of GRI-Mech 3.0. A validation against targets cannot show such an error.
+\item In the physical run, every verified point of GRI-Mech 3.0 fails the collision-limit prior, and the run does not
+  report it.
+\item With the rate constant capped at $\ZLJ$, the predictions change by less than \ChangeLargestPercentU\,\% of the
+  uncertainty. One measurement at the edge of its band moves out of the band at \PairsFailCapped{} of the \NPoints{}
+  verified points.
+\item Over the whole temperature range of the simulations, \LawTlo{} to \LawThi~K, GRI-Mech 3.0 breaks one more
+  collision limit: \rxnb{} from \HoCrossK~K, by at most \ScanHoPercent\,\%. Burke H2 and Glarborg 2018 break no law
+  in this range.
+\end{enumerate}
+
+The method needed three decisions. The physical run with the laws takes them as follows: (a) every parameter that is
+not active stays at its base point, the nearest point that obeys every law; (b) the allowed range of each anchor
+parameter is cut at the collision limit; (c) the verified ranges are computed again in the new run, not with a capped
+rate constant. The decisions were:
+\begin{enumerate}[label=(\alph*)]
+\item How to treat a published rate constant that is not active and fails a prior: stop the run, make the parameter
+  active so that the inference can move it into the physical set, or cap it at the limit and report the cap.
+\item Whether the allowed range of each parameter must also satisfy the priors. Now the allowed range at \TopK~K
+  contains values up to \AllowedHighOverZ{} times the collision limit.
+\item Whether the verified range must be computed again with the capped rate constant (a new walk of GRI-Mech 3.0),
+  or whether the small change of the predictions is sufficient to keep the present ranges with a note.
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------------------------------------
+\appendix
+\section{Files and reproduction}
+
+All files are in \texttt{reports/gri\_oh\_h2o2\_collision\_limit/} of the k-ranges repository.
+\begin{description}[style=nextline]
+\item[\texttt{rates.py}] The rate constants of the three mechanisms from the core files of the physical run, and
+  $\ZLJ$ of Eq.~\eqref{eq:z}.
+\item[\texttt{capped\_rate.py}] The Cantera rate $\min(k_1 + k_2, \ZLJ)$.
+\item[\texttt{capped\_check.py}] The simulation of the group at the verified points, with the published and the
+  capped rate constant. It writes \texttt{capped\_check.npz}.
+\item[\texttt{fig\_rate\_and\_collision\_limit.py}] Figure~\ref{fig:rate}.
+\item[\texttt{law\_scan.py}] The search of the published point of each mechanism for every break of a law between
+  \LawTlo{} and \LawThi~K. It writes \texttt{law\_scan.csv} and \texttt{law\_scan.json}.
+\item[\texttt{build.py}] All numbers of this report (\texttt{numbers.tex}, \texttt{table\_rate.tex}), the figure and
+  the PDF.
+\end{description}
+Run from the folder \texttt{k\_ranges}, in the ratecamp environment:
+\begin{verbatim}
+K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
+    python -m reports.gri_oh_h2o2_collision_limit.capped_check
+K_RANGES_JOB=minimal/jobs/physical_laws.yaml \
+    python -m reports.gri_oh_h2o2_collision_limit.law_scan
+K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
+    python -m reports.gri_oh_h2o2_collision_limit.build
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{gri30} G. P. Smith, D. M. Golden, M. Frenklach, N. W. Moriarty, B. Eiteneer, M. Goldenberg, C. T. Bowman,
+  R. K. Hanson, S. Song, W. C. Gardiner Jr., V. V. Lissianski, Z. Qin, GRI-Mech 3.0.
+  \url{http://combustion.berkeley.edu/gri-mech/}
+\bibitem{hippler1995} H. Hippler et al., Shock wave studies of the reactions HO + H$_2$O$_2$ $\rightarrow$
+  H$_2$O + HO$_2$ and HO + HO$_2$ $\rightarrow$ H$_2$O + O$_2$ between 930 and 1680 K, J. Chem. Phys. 103 (1995)
+  3510--3516.
+\bibitem{hong2010b} Z. Hong, R. D. Cook, D. F. Davidson, R. K. Hanson, J. Phys. Chem. A 114 (2010) 5718--5727,
+  doi:10.1021/jp100204z.
+\bibitem{burke2012} M. P. Burke, M. Chaos, Y. Ju, F. L. Dryer, S. J. Klippenstein, Int. J. Chem. Kinet. 44 (2012)
+  444--474, doi:10.1002/kin.20603.
+\bibitem{glarborg2018} P. Glarborg, J. A. Miller, B. Ruscic, S. J. Klippenstein, Prog. Energy Combust. Sci. 67 (2018)
+  31--68, doi:10.1016/j.pecs.2018.01.002.
+\bibitem{neufeld1972} P. D. Neufeld, A. R. Janzen, R. A. Aziz, J. Chem. Phys. 57 (1972) 1100--1102,
+  doi:10.1063/1.1678363.
+\end{thebibliography}
+
+\end{document}
