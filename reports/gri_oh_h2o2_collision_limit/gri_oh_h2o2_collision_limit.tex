@@ -37,8 +37,10 @@ measurement uncertainty, but it moves one measurement out of its uncertainty ban
 report gives the evidence and the decisions that are necessary for the method. A search of every published rate
 constant of the three mechanisms between \LawTlo{} and \LawThi~K, the temperature range of the simulations, finds one
 more break: \rxnb{} in GRI-Mech 3.0 is above its collision rate constant from \HoCrossK~K, by at most
-\ScanHoPercent\,\%. Burke H2 and Glarborg 2018 break no collision limit and no floor of the temperature exponent in
-this range.
+\ScanHoPercent\,\%. This excess is smaller than the uncertainty of the collision rate constant. Over the published
+Lennard-Jones parameters and three collision models, $k/\ZLJ$ of this reaction at \LawThi~K is between \ZHoMin{} and
+\ZHoMax. For \rxn{} at \TopK~K, $k/\ZLJ$ is between \ZHtwoMin{} and \ZHtwoMax{} for every choice. Burke H2 and
+Glarborg 2018 break no collision limit and no floor of the temperature exponent in this range.
 \end{abstract}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -117,6 +119,18 @@ $T$ (K) & first term & second term & $k_{\mathrm{GRI}}$ & $\ZLJ$ & $k_{\mathrm{G
 
 %----------------------------------------------------------------------------------------------------------------------
 \section{The collision limit}\label{sec:limit}
+
+A bimolecular reaction can occur only when its two reactants collide. The rate of the reaction is the rate of the
+collisions, $Z[\mathrm{A}][\mathrm{B}]$, times the fraction $P$ of the collisions that give products, with
+$0 \le P \le 1$. The fraction is smaller than 1 because of the energy barrier, the orientation of the molecules and
+their internal states. Thus
+\begin{equation}\label{eq:kz}
+k = P\,Z \le Z .
+\end{equation}
+A rate constant above $Z$ needs more reactions than collisions. In terms of cross-sections, $k = \sigma_r \langle v
+\rangle$ with the reactive cross-section $\sigma_r$ and the mean relative speed $\langle v \rangle$. The reactive
+cross-section cannot be larger than the cross-section in which the two molecules interact. The value of $Z$ depends on
+a model of the collision. Section~\ref{sec:zuncertainty} shows how much $Z$ changes with the model and its parameters.
 
 The collision-limit prior of the inference uses the Lennard-Jones collision rate constant
 \begin{equation}\label{eq:z}
@@ -239,7 +253,8 @@ term with a large activation energy. In the same range, each of them changes by 
 $k_{\mathrm{GRI}}$ is \HoGriOverBurkeThi{} times $k_{\mathrm{Burke}}$.
 
 This break is much smaller than that of \rxn{}, and it is only in the last \(\approx\)15~K of the range. Most
-measurements never reach this temperature. It is still a break of a physical law, and the method must not accept it.
+measurements never reach this temperature. Section~\ref{sec:zuncertainty} shows that it is also smaller than the
+uncertainty of $\ZLJ$.
 
 \begin{table}[t]
 \centering
@@ -252,6 +267,69 @@ $k_{\mathrm{GRI}} = \ZLJ$ and the highest temperature of the simulations.}
 $T$ (K) & $k_{\mathrm{GRI}}$ & $k_{\mathrm{Burke}}$ & $k_{\mathrm{Glarborg}}$ & $\ZLJ$ & $k_{\mathrm{GRI}}/\ZLJ$ \\
 \midrule
 \input{table_ho2_oh}
+\end{tabular}
+\end{table}
+
+\subsection{The uncertainty of the collision rate constant}\label{sec:zuncertainty}
+
+The law of the run uses one value of $Z$: the Lennard-Jones model with $\Omega^{(2,2)*}$ and the parameters of
+GRI-Mech 3.0. Two choices change this value.
+\begin{itemize}
+\item The Lennard-Jones parameters. We read the transport files of the published mechanisms in our collection.
+  \ZFiles{} files have one entry for each of OH, HO$_2$ and H$_2$O$_2$. We kept the three entries of each file
+  together, and the files give \ZSets{} distinct sets (Table~\ref{tab:zsets}). Sets that differ only in the rounding of the values of GRI-Mech 3.0 are separate rows.
+\item The collision model. The hard-sphere model has no attraction: $Z = N_A\pi\sigma_{AB}^2\sqrt{8k_BT/(\pi\mu)}$.
+  The Lennard-Jones model multiplies this value by a collision integral. Both $\Omega^{(2,2)*}$ (the law of the run)
+  and $\Omega^{(1,1)*}$ are in use, from the fits of Neufeld et al.~\cite{neufeld1972}.
+\end{itemize}
+Table~\ref{tab:z} gives $k_{\mathrm{GRI}}/\ZLJ$ for each set and each model: for \rxnb{} at \LawThi~K and for \rxn{}
+at \TopK~K. The results are:
+\begin{itemize}
+\item For \rxnb{}, $k/Z$ is between \ZHoMin{} and \ZHoMax{} over the \ZCombinations{} combinations: the
+  largest value is \ZSpreadRatio{} times the smallest. It is larger than 1 in \ZHoAbove{} of the \ZCombinations{} combinations. All of them use a
+  Lennard-Jones model and the HO$_2$ parameters of GRI-Mech 3.0 or a rounding of them. The law of the run gives \ZHoLaw. Thus the excess of \ScanHoPercent\,\% is a
+  break of the law as the run writes it, but it is not evidence that the rate constant is unphysical.
+\item For \rxn{}, $k/Z$ is between \ZHtwoMin{} and \ZHtwoMax{} for every combination. This excess does not depend on
+  the choice of $Z$.
+\end{itemize}
+
+This check has two limits. Only three of the sets are independent: GRI-Mech 3.0 (sets with OH at 80~K and 2.75~\AA),
+the sets with OH at 514.6~K and 2.582~\AA{}, and the set of Konnov. Many files copy one of these, so the number of
+files does not measure agreement. The three collision models are approximations of the transport collision; none of
+them is the exact capture rate of two radicals. Thus the spread is an estimate of the uncertainty of $Z$, not a bound.
+
+The law has a factor on $Z$ (\texttt{factor} of the collision limit in \texttt{data/priors\_laws.yaml}, now 1). A
+factor of at least \ZHoMax{} accepts \rxnb{} for every combination of Table~\ref{tab:z}, and it still finds the break
+of \rxn{}. This report does not choose the factor.
+
+\begin{table}[t]
+\centering
+\caption{The distinct sets of Lennard-Jones parameters of OH, HO$_2$ and H$_2$O$_2$ in the transport files of
+published mechanisms: $\varepsilon/k_B$ in K and $\sigma$ in \AA, and the number of files with each set. The file
+\texttt{transport\_sets.csv} gives one example file of each set.}
+\label{tab:zsets}
+\begin{tabular}{crrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{OH} & \multicolumn{2}{c}{HO$_2$} & \multicolumn{2}{c}{H$_2$O$_2$} & \\
+Set & $\varepsilon/k_B$ & $\sigma$ & $\varepsilon/k_B$ & $\sigma$ & $\varepsilon/k_B$ & $\sigma$ & files \\
+\midrule
+\input{table_z_sets}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{$k_{\mathrm{GRI}}/Z$ for each parameter set of Table~\ref{tab:zsets} and each collision model: hard sphere
+(HS), Lennard-Jones with $\Omega^{(2,2)*}$ (LJ 2,2, the law of the run) and Lennard-Jones with $\Omega^{(1,1)*}$
+(LJ 1,1).}
+\label{tab:z}
+\begin{tabular}{crrrrrr}
+\toprule
+ & \multicolumn{3}{c}{HO$_2$ + OH, \LawThi~K} & \multicolumn{3}{c}{OH + H$_2$O$_2$, \TopK~K} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Set & HS & LJ 2,2 & LJ 1,1 & HS & LJ 2,2 & LJ 1,1 \\
+\midrule
+\input{table_z}
 \end{tabular}
 \end{table}
 
@@ -278,8 +356,10 @@ of the new run obeys both collision limits, also for a parameter that is not act
   uncertainty. One measurement at the edge of its band moves out of the band at \PairsFailCapped{} of the \NPoints{}
   verified points.
 \item Over the whole temperature range of the simulations, \LawTlo{} to \LawThi~K, GRI-Mech 3.0 breaks one more
-  collision limit: \rxnb{} from \HoCrossK~K, by at most \ScanHoPercent\,\%. Burke H2 and Glarborg 2018 break no law
-  in this range.
+  collision limit: \rxnb{} from \HoCrossK~K, by at most \ScanHoPercent\,\%. This excess is smaller than the
+  uncertainty of $Z$: over the published Lennard-Jones parameters and three collision models, $k/Z$ of this reaction
+  is between \ZHoMin{} and \ZHoMax. The excess of \rxn{} is \ZHtwoMin{} to \ZHtwoMax{} times $Z$ for every choice.
+  Burke H2 and Glarborg 2018 break no law in this range.
 \end{enumerate}
 
 The method needed three decisions. The physical run with the laws takes them as follows: (a) every parameter that is
@@ -307,6 +387,9 @@ All files are in \texttt{reports/gri\_oh\_h2o2\_collision\_limit/} of the k-rang
 \item[\texttt{capped\_check.py}] The simulation of the group at the verified points, with the published and the
   capped rate constant. It writes \texttt{capped\_check.npz}.
 \item[\texttt{fig\_rate\_and\_collision\_limit.py}] Figure~\ref{fig:rate}.
+\item[\texttt{z\_uncertainty.py}] The Lennard-Jones parameter sets of published transport files
+  (\texttt{transport\_sets.csv}) and $k/Z$ for each set and collision model (\texttt{z\_uncertainty.csv}).
+\item[\texttt{standalone\_check.py}] A check of $k/\ZLJ$ of both reactions that needs only Cantera.
 \item[\texttt{law\_scan.py}] The search of the published point of each mechanism for every break of a law between
   \LawTlo{} and \LawThi~K. It writes \texttt{law\_scan.csv} and \texttt{law\_scan.json}.
 \item[\texttt{build.py}] All numbers of this report (\texttt{numbers.tex}, \texttt{table\_rate.tex}), the figure and
@@ -318,6 +401,7 @@ K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.capped_check
 K_RANGES_JOB=minimal/jobs/physical_laws.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.law_scan
+python -m reports.gri_oh_h2o2_collision_limit.z_uncertainty compute
 K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.build
 \end{verbatim}

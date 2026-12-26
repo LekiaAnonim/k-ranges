@@ -3,11 +3,12 @@
 
 The script reads the core files, the parameters, the screening and the prior rows of the physical run
 (results_physical/), the result of capped_check.py (capped_check.npz) and the result of law_scan.py (law_scan.csv,
-law_scan.json: the search of the three mechanisms over the whole temperature range of the laws). It writes numbers.tex (one LaTeX macro for
+law_scan.json: the search of the three mechanisms over the whole temperature range of the laws) and the result of
+z_uncertainty.py (z_uncertainty.csv: k/Z over the published Lennard-Jones parameters and three collision models). It writes numbers.tex (one LaTeX macro for
 each number), table_rate.tex, the figure, and runs latexmk. No number of the PDF is typed by hand, except the
 citations and the temperature range of the measurements of Hippler et al. (1995), from the title of that paper.
 
-Run (from k_ranges, in the ratecamp environment), after capped_check.py and law_scan.py:
+Run (from k_ranges, in the ratecamp environment), after capped_check.py, law_scan.py and z_uncertainty.py:
     K_RANGES_JOB=minimal/jobs/physical_check_local.yaml python -m reports.gri_oh_h2o2_collision_limit.build
 """
 import json
@@ -154,6 +155,39 @@ def scan_numbers():
     return out
 
 
+def z_numbers():
+    """Return the macros of the uncertainty of Z (z_uncertainty.csv) and write table_z_sets.tex (the parameter
+    sets) and table_z.tex (k/Z of each set and collision model)."""
+    import string
+    table = pd.read_csv(HERE / "z_uncertainty.csv")
+    models = list(dict.fromkeys(table.model))
+    columns = ["OH_epsilon_K", "OH_sigma_A", "HO2_epsilon_K", "HO2_sigma_A", "H2O2_epsilon_K", "H2O2_sigma_A"]
+    sets = table.drop_duplicates(columns)
+    labels = dict(zip(map(tuple, sets[columns].to_numpy()), string.ascii_uppercase))
+    set_lines, ratio_lines = [], []
+    for key, label in labels.items():
+        mine = table[(table[columns].to_numpy() == np.array(key)).all(axis=1)].set_index("model")
+        files = int(mine.files.iloc[0])
+        set_lines.append(f"{label} & {key[0]:g} & {key[1]:g} & {key[2]:g} & {key[3]:g} & {key[4]:g} & {key[5]:g} & "
+                         f"{files} \\\\")
+        ratio_lines.append(f"{label} & " + " & ".join(f"{mine.loc[m, 'ho2_oh_k_over_z']:.2f}" for m in models)
+                           + " & " + " & ".join(f"{mine.loc[m, 'oh_h2o2_k_over_z']:.1f}" for m in models) + " \\\\")
+    (HERE / "table_z_sets.tex").write_text("\n".join(set_lines) + "\n\\bottomrule\n")
+    (HERE / "table_z.tex").write_text("\n".join(ratio_lines) + "\n\\bottomrule\n")
+    law = table[table.model == "Lennard-Jones, Omega(2,2)*"]
+    gri_set = law[(law.OH_epsilon_K == 80.0) & (law.OH_sigma_A == 2.75) & (law.HO2_epsilon_K == 107.4)
+                  & (law.HO2_sigma_A == 3.458)].iloc[0]
+    out = macro("ZSets", str(len(labels))) + macro("ZFiles", str(int(sets.files.sum())))
+    out += macro("ZCombinations", str(len(table)))
+    out += macro("ZHoMin", f"{table.ho2_oh_k_over_z.min():.2f}") + macro("ZHoMax", f"{table.ho2_oh_k_over_z.max():.2f}")
+    out += macro("ZHoAbove", str(int((table.ho2_oh_k_over_z > 1).sum())))
+    out += macro("ZHoLaw", f"{gri_set.ho2_oh_k_over_z:.2f}")
+    out += macro("ZHtwoMin", f"{table.oh_h2o2_k_over_z.min():.1f}")
+    out += macro("ZHtwoMax", f"{table.oh_h2o2_k_over_z.max():.1f}")
+    out += macro("ZSpreadRatio", f"{table.ho2_oh_k_over_z.max() / table.ho2_oh_k_over_z.min():.1f}")
+    return out
+
+
 def main():
     from minimal import job
     out = "% Written by build.py. Do not edit the numbers by hand.\n"
@@ -263,6 +297,7 @@ def main():
         out += macro("FailMicrosecondsAbove", f"{(delay - first_above) * 1e6:.1f}")
     out += macro("SmallestMargin", power(margins.min(), 2))
     out += scan_numbers()
+    out += z_numbers()
     (HERE / "numbers.tex").write_text(out)
 
     figure.main()

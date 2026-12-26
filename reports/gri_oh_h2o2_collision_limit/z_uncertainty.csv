@@ -1,0 +1,22 @@
+OH_epsilon_K,OH_sigma_A,HO2_epsilon_K,HO2_sigma_A,H2O2_epsilon_K,H2O2_sigma_A,files,example,model,t_hi,ho2_oh_k_over_z,oh_h2o2_k_over_z
+80,2.75,107.4,3.458,107.4,3.458,233,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt,hard sphere,3064.53,0.698666,13.0024
+80,2.75,107.4,3.458,107.4,3.458,233,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,1.01217,18.3331
+80,2.75,107.4,3.458,107.4,3.458,233,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,1.13758,20.577
+514.6,2.582,963,3.129,1361.1,3.179,31,RMG-models/ANL-Brown/ANL_brown5_transport.txt,hard sphere,3064.53,0.82556,15.0984
+514.6,2.582,963,3.129,1361.1,3.179,31,RMG-models/ANL-Brown/ANL_brown5_transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,0.867736,14.592
+514.6,2.582,963,3.129,1361.1,3.179,31,RMG-models/ANL-Brown/ANL_brown5_transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,0.950657,15.9652
+80,2.75,107,3.46,107,3.46,18,PyTeCK/ipynb/Shrestha2021/trans.txt,hard sphere,3064.53,0.698216,12.994
+80,2.75,107,3.46,107,3.46,18,PyTeCK/ipynb/Shrestha2021/trans.txt,"Lennard-Jones, Omega(2,2)*",3064.53,1.0118,18.3263
+80,2.75,107,3.46,107,3.46,18,PyTeCK/ipynb/Shrestha2021/trans.txt,"Lennard-Jones, Omega(1,1)*",3064.53,1.13718,20.5697
+514.6,2.582,107.4,3.458,1361.1,3.179,6,RMG-models/Ammonia/Huang-2025-NH3-H2-CHEMKIN-Edition/transport.txt,hard sphere,3064.53,0.738072,15.0984
+514.6,2.582,107.4,3.458,1361.1,3.179,6,RMG-models/Ammonia/Huang-2025-NH3-H2-CHEMKIN-Edition/transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,0.931001,14.592
+514.6,2.582,107.4,3.458,1361.1,3.179,6,RMG-models/Ammonia/Huang-2025-NH3-H2-CHEMKIN-Edition/transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,1.03867,15.9652
+80,2.75,107.4,3.45,107.4,3.45,2,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt,hard sphere,3064.53,0.70047,13.036
+80,2.75,107.4,3.45,107.4,3.45,2,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,1.01478,18.3804
+80,2.75,107.4,3.45,107.4,3.45,2,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,1.14052,20.6301
+514.6,2.58,963,3.13,1361.2,3.18,1,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt,hard sphere,3064.53,0.825849,15.1037
+514.6,2.58,963,3.13,1361.2,3.18,1,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,0.86804,14.597
+514.6,2.58,963,3.13,1361.2,3.18,1,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,0.95099,15.9705
+809.1,2.641,298.3,4.196,298.3,4.196,1,RMG-models/CombFlame2015/3755-Konnov/transport.txt,hard sphere,3064.53,0.576025,10.72
+809.1,2.641,298.3,4.196,298.3,4.196,1,RMG-models/CombFlame2015/3755-Konnov/transport.txt,"Lennard-Jones, Omega(2,2)*",3064.53,0.648078,11.6733
+809.1,2.641,298.3,4.196,298.3,4.196,1,RMG-models/CombFlame2015/3755-Konnov/transport.txt,"Lennard-Jones, Omega(1,1)*",3064.53,0.713999,12.8173
