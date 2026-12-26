@@ -1,0 +1,82 @@
+mechanism,core index,equation,key,direction
+Burke H2,0,H + O2 <=> O + OH,H + O2 <=> O + OH,1
+Burke H2,1,H2 + O <=> H + OH,H2 + O <=> H + OH,1
+Burke H2,2,H2 + O <=> H + OH,H2 + O <=> H + OH,1
+Burke H2,3,H2 + OH <=> H + H2O,H2 + OH <=> H + H2O,1
+Burke H2,4,2 OH <=> H2O + O,OH + OH <=> H2O + O,1
+Burke H2,5,H2 + M <=> 2 H + M,H2 <=> H + H,1
+Burke H2,6,H2 + AR <=> 2 H + AR,H2 <=> H + H,1
+Burke H2,7,2 O + M <=> O2 + M,O + O <=> O2,1
+Burke H2,8,2 O + AR <=> O2 + AR,O + O <=> O2,1
+Burke H2,9,H + O + M <=> OH + M,H + O <=> OH,1
+Burke H2,10,H2O + M <=> H + OH + M,H2O <=> H + OH,1
+Burke H2,11,H2O + H2O <=> H + OH + H2O,H2O <=> H + OH,1
+Burke H2,12,H + O2 (+M) <=> HO2 (+M),H + O2 <=> HO2,1
+Burke H2,13,H + HO2 <=> H2 + O2,H + HO2 <=> H2 + O2,1
+Burke H2,14,H + HO2 <=> 2 OH,H + HO2 <=> OH + OH,1
+Burke H2,15,HO2 + O <=> O2 + OH,HO2 + O <=> O2 + OH,1
+Burke H2,16,HO2 + OH <=> H2O + O2,HO2 + OH <=> H2O + O2,1
+Burke H2,17,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+Burke H2,18,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+Burke H2,19,H2O2 (+M) <=> 2 OH (+M),H2O2 <=> OH + OH,1
+Burke H2,20,H + H2O2 <=> H2O + OH,H + H2O2 <=> H2O + OH,1
+Burke H2,21,H + H2O2 <=> H2 + HO2,H + H2O2 <=> H2 + HO2,1
+Burke H2,22,H2O2 + O <=> HO2 + OH,H2O2 + O <=> HO2 + OH,1
+Burke H2,23,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+Burke H2,24,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+Glarborg 2018,0,H + O2 <=> O + OH,H + O2 <=> O + OH,1
+Glarborg 2018,1,H2 + O <=> H + OH,H2 + O <=> H + OH,1
+Glarborg 2018,2,H2 + O <=> H + OH,H2 + O <=> H + OH,1
+Glarborg 2018,3,H2 + OH <=> H + H2O,H2 + OH <=> H + H2O,1
+Glarborg 2018,4,2 OH <=> H2O + O,OH + OH <=> H2O + O,1
+Glarborg 2018,5,2 OH <=> H2O + O,OH + OH <=> H2O + O,1
+Glarborg 2018,6,H2 + M <=> 2 H + M,H2 <=> H + H,1
+Glarborg 2018,7,H2 + AR <=> 2 H + AR,H2 <=> H + H,1
+Glarborg 2018,8,H + O + M <=> OH + M,H + O <=> OH,1
+Glarborg 2018,9,2 O + M <=> O2 + M,O + O <=> O2,1
+Glarborg 2018,10,H2O + M <=> H + OH + M,H2O <=> H + OH,1
+Glarborg 2018,11,H2O + H2O <=> H + OH + H2O,H2O <=> H + OH,1
+Glarborg 2018,12,H + O2 (+M) <=> HO2 (+M),H + O2 <=> HO2,1
+Glarborg 2018,13,H + HO2 <=> H2 + O2,H + HO2 <=> H2 + O2,1
+Glarborg 2018,14,H + HO2 <=> 2 OH,H + HO2 <=> OH + OH,1
+Glarborg 2018,15,H + HO2 <=> H2O + O,H + HO2 <=> H2O + O,1
+Glarborg 2018,16,HO2 + O <=> O2 + OH,HO2 + O <=> O2 + OH,1
+Glarborg 2018,17,HO2 + OH <=> H2O + O2,HO2 + OH <=> H2O + O2,1
+Glarborg 2018,18,HO2 + OH <=> H2O + O2,HO2 + OH <=> H2O + O2,1
+Glarborg 2018,19,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+Glarborg 2018,20,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+Glarborg 2018,21,H2O2 (+M) <=> 2 OH (+M),H2O2 <=> OH + OH,1
+Glarborg 2018,22,H + H2O2 <=> H2O + OH,H + H2O2 <=> H2O + OH,1
+Glarborg 2018,23,H + H2O2 <=> H2 + HO2,H + H2O2 <=> H2 + HO2,1
+Glarborg 2018,24,H2O2 + O <=> HO2 + OH,H2O2 + O <=> HO2 + OH,1
+Glarborg 2018,25,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+Glarborg 2018,26,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+GRI-Mech 3.0,0,2 O + M <=> O2 + M,O + O <=> O2,1
+GRI-Mech 3.0,1,H + O + M <=> OH + M,H + O <=> OH,1
+GRI-Mech 3.0,2,H2 + O <=> H + OH,H2 + O <=> H + OH,1
+GRI-Mech 3.0,3,HO2 + O <=> O2 + OH,HO2 + O <=> O2 + OH,1
+GRI-Mech 3.0,4,H2O2 + O <=> HO2 + OH,H2O2 + O <=> HO2 + OH,1
+GRI-Mech 3.0,5,H + O2 + M <=> HO2 + M,H + O2 <=> HO2,1
+GRI-Mech 3.0,6,H + O2 + O2 <=> HO2 + O2,H + O2 <=> HO2,1
+GRI-Mech 3.0,7,H + O2 + H2O <=> HO2 + H2O,H + O2 <=> HO2,1
+GRI-Mech 3.0,8,H + O2 + N2 <=> HO2 + N2,H + O2 <=> HO2,1
+GRI-Mech 3.0,9,H + O2 + AR <=> HO2 + AR,H + O2 <=> HO2,1
+GRI-Mech 3.0,10,H + O2 <=> O + OH,H + O2 <=> O + OH,1
+GRI-Mech 3.0,11,2 H + M <=> H2 + M,H2 <=> H + H,-1
+GRI-Mech 3.0,12,2 H + H2 <=> H2 + H2,H2 <=> H + H,-1
+GRI-Mech 3.0,13,2 H + H2O <=> H2 + H2O,H2 <=> H + H,-1
+GRI-Mech 3.0,14,H + OH + M <=> H2O + M,H2O <=> H + OH,-1
+GRI-Mech 3.0,15,H + HO2 <=> H2O + O,H + HO2 <=> H2O + O,1
+GRI-Mech 3.0,16,H + HO2 <=> H2 + O2,H + HO2 <=> H2 + O2,1
+GRI-Mech 3.0,17,H + HO2 <=> 2 OH,H + HO2 <=> OH + OH,1
+GRI-Mech 3.0,18,H + H2O2 <=> H2 + HO2,H + H2O2 <=> H2 + HO2,1
+GRI-Mech 3.0,19,H + H2O2 <=> H2O + OH,H + H2O2 <=> H2O + OH,1
+GRI-Mech 3.0,20,H2 + OH <=> H + H2O,H2 + OH <=> H + H2O,1
+GRI-Mech 3.0,21,2 OH (+M) <=> H2O2 (+M),H2O2 <=> OH + OH,-1
+GRI-Mech 3.0,22,2 OH <=> H2O + O,OH + OH <=> H2O + O,1
+GRI-Mech 3.0,23,HO2 + OH <=> H2O + O2,HO2 + OH <=> H2O + O2,1
+GRI-Mech 3.0,24,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+GRI-Mech 3.0,25,H2O2 + OH <=> H2O + HO2,H2O2 + OH <=> H2O + HO2,1
+GRI-Mech 3.0,26,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+GRI-Mech 3.0,27,2 HO2 <=> H2O2 + O2,HO2 + HO2 <=> H2O2 + O2,1
+GRI-Mech 3.0,28,HO2 + OH <=> H2O + O2,HO2 + OH <=> H2O + O2,1
