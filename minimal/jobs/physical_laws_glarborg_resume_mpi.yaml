@@ -1,0 +1,8 @@
+# The continuation of the physical run with the laws for Glarborg 2018 after a job stopped at its time limit: the walks to
+# the corners and the verified ranges (steps 8.2 and 9), with the settings of physical_laws_glarborg_mpi.yaml. The walk
+# files that are complete in results_physical_laws/minimal/<mechanism>_walks/ are kept, and the other walks run. The
+# group of step 8.1 must exist. minimal/run_physical_laws_mpi.slurm submits this job by itself when a job comes near
+# its time limit; to submit it by hand: sbatch minimal/run_physical_laws_mpi.slurm "Glarborg 2018" resume
+base: physical_laws_glarborg_mpi.yaml
+run:
+  from_step: 8.2

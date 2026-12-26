@@ -49,6 +49,7 @@ simulations gives the true answer.
 | `run_minimal.slurm` | it submits `run.py` with one job file to Slurm, on one node |
 | `run_minimal_mpi.slurm` | it submits `run.py` with one job file to Slurm, over more than one node (MPI) |
 | `run_continue_walk_mpi.slurm`, `run_widen_mpi.slurm` | the cluster jobs that continue the walks to 100 rounds, and that widen the allowed ranges (step 9.2), for one mechanism |
+| `submit_physical_laws.sh`, `run_physical_laws_prepare.slurm`, `run_physical_laws_mpi.slurm` | the physical run with the laws: step 4 once, then steps 6 to 9 for each mechanism, each job on its own partition. 15 minutes before its time limit, a mechanism job submits a job that continues the run from step 8.2 (`jobs/physical_laws_<mechanism>_resume_mpi.yaml`) when this job ends. The complete walk files are kept; the walk in progress runs again |
 | `figures/` | the figures of the limitations, their captions, and a deck that shows them (see Limitations) |
 
 The step modules have the computation only. The steps are 1, 2, 3, 4, 5, 6, 7, 8.1 (the group), 8.2 (the walk), 9,

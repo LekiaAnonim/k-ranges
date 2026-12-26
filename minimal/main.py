@@ -486,7 +486,7 @@ def find_largest_group(names, active_limit, out, parameter_rows=None, measuremen
                 raise SystemExit(f"{name}: the start point still breaks a law between the grid temperatures after "
                                  f"{law_cuts.MOST_ROUNDS} rounds")
             group = pr.fits(miss, problem)
-            np.savez(out / f"{problem.stem}_group.npz", parameter_rows=problem.rows,
+            save_whole(out / f"{problem.stem}_group.npz", parameter_rows=problem.rows,
                      measurement_rows=problem.measurements.index.to_numpy(), start=start, group=group, miss=miss,
                      history=np.array(history))
             print(f"{name}: the group has {int(group.sum())} of {len(group)} measurements; measurements that fit "
@@ -523,6 +523,16 @@ def report_joint_shift(problem, group_rows, out):
     print(f"{problem.name}: joint shift of the {int(fixed.sum())} fixed parameters over the group: largest "
           f"{shift.max():.2f} uncertainties; {int((shift > 1).sum())} of {len(shift)} measurements have a joint shift "
           f"above 1 ({out.name}/{problem.stem}_joint_shift.csv)", flush=True)
+
+
+def save_whole(path, **arrays):
+    """Write the arrays to the .npz file path. The function writes the file under another name first and then renames
+    it, thus a job that stops during the write (for example at its time limit) does not leave a broken file. A job
+    that continues the run (from_step 8.2) reads the group file, the start file, the seed file and the walk files."""
+    path = Path(path)
+    writing = path.with_name(path.stem + "_writing.npz")
+    np.savez(writing, **arrays)
+    writing.replace(path)
 
 
 def known_points(problem, walks, start, start_miss, seeds=None):
@@ -563,8 +573,8 @@ def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, 
 
     The new file has the simulations of both walks (the call numbers of the new walk come after those of the earlier
     walk). It also keeps each earlier corner, its rounds and its reason (earlier_corners, earlier_rounds,
-    earlier_reasons) and each point where a continuation began (begin_points). The file is written under another name
-    first and then renamed, thus an interruption does not leave a broken file."""
+    earlier_reasons) and each point where a continuation began (begin_points). save_whole writes the file, thus an
+    interruption does not leave a broken file."""
     n, m = len(problem.rows), len(problem.u)
     with pr.recording() as record:
         p, miss, rounds, simulations, reason = walk_to_corners.walk(
@@ -585,9 +595,7 @@ def continued_walk(pool, problem, walk_file, saved, begin, begin_miss, k, sign, 
         "earlier_reasons": np.append(saved.get("earlier_reasons", np.empty(0, dtype=str)), str(saved["reason"])),
         "begin_points": np.vstack([saved.get("begin_points", np.empty((0, n))), begin[None, :]]),
         "allowed_low": problem.low, "allowed_high": problem.high}
-    partial = walk_file.with_name(walk_file.stem + "_partial.npz")
-    np.savez(partial, **record_of)
-    partial.replace(walk_file)
+    save_whole(walk_file, **record_of)
     return p, miss, rounds, record_of["simulations"], reason
 
 
@@ -607,7 +615,7 @@ def seeds_of(pool, problem, start, walks):
         print(f"{problem.name}: the points of the earlier run come from {seed_file}", flush=True)
     else:
         saved = walk_to_corners.seed_points(pool, problem, folder)
-        np.savez(seed_file, start=start, folder=str(folder), **saved)
+        save_whole(seed_file, start=start, folder=str(folder), **saved)
     print(f"{problem.name}: {len(saved['point'])} points of the earlier run in {folder} (its start point and "
           f"corners): {int(saved['in_box'].sum())} are in the allowed box, {int(saved['priors_hold'].sum())} satisfy "
           f"the priors, {int(saved['fit_all'].sum())} of the {int(saved['simulated'].sum())} simulated points fit the "
@@ -708,7 +716,7 @@ def walk_to_all_corners(names, out):
                     start_miss = pr.misses(pool, problem, start)[0]
                     start_slopes = pr.central_slopes(pool, problem, start)
                 points, misses, calls = record.arrays(len(problem.rows), len(problem.u))
-                np.savez(start_file, start=start, start_miss=start_miss, start_slopes=start_slopes, points=points,
+                save_whole(start_file, start=start, start_miss=start_miss, start_slopes=start_slopes, points=points,
                          misses=misses, call=calls)
             if not pr.fits(start_miss, problem).all():
                 raise RuntimeError(f"{name}: the group does not fit at the start point")
@@ -768,14 +776,14 @@ def walk_to_all_corners(names, out):
                                 report=report)
                         simulations += slope_simulations
                         points, misses, calls = record.arrays(len(problem.rows), len(problem.u))
-                        np.savez(walk_file, points=points, misses=misses, call=calls, corner=p, corner_miss=miss,
+                        save_whole(walk_file, points=points, misses=misses, call=calls, corner=p, corner_miss=miss,
                                  rounds=rounds, simulations=simulations, reason=reason, allowed_low=problem.low,
                                  allowed_high=problem.high, begin=begin_points[b], begin_label=begin_labels[b])
                         print(f"{name}:  parameter {k} {side} corner {p[k]:.4f}: {rounds} rounds, {simulations} "
                               f"direct simulations; the walk stops because {reason}", flush=True)
                     corners.append((k, sign, p, miss, rounds, simulations, reason))
             corners = repaired_corners(pool, problem, walks, start, start_miss, corners)
-            np.savez(out / f"{problem.stem}_corners.npz", parameter=np.array([c[0] for c in corners]),
+            save_whole(out / f"{problem.stem}_corners.npz", parameter=np.array([c[0] for c in corners]),
                      side=np.array([c[1] for c in corners]), corner=np.array([c[2] for c in corners]),
                      miss=np.array([c[3] for c in corners]), rounds=np.array([c[4] for c in corners]),
                      simulations=np.array([c[5] for c in corners]), reason=np.array([c[6] for c in corners]),
