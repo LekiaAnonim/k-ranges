@@ -1,0 +1,342 @@
+file,temperature_K,reason
+k00000006,830.0,outside the window
+k00000006,834.0,outside the window
+k00000006,838.0,outside the window
+k00000006,855.0,outside the window
+k00000006,862.0,outside the window
+k00000007,819.0,outside the window
+k00000007,819.0,outside the window
+k00000007,823.0,outside the window
+k00000007,826.0,outside the window
+k00000010,848.4283,outside the window
+k00000010,824.3615,outside the window
+k00000010,799.5139,outside the window
+k00000010,775.1337,outside the window
+k00000010,750.4184,outside the window
+k00000010,725.1684,outside the window
+k00000011,848.8892,outside the window
+k00000011,849.1559,outside the window
+k00000011,824.6811,outside the window
+k00000011,799.5842,outside the window
+k00000011,799.8144,outside the window
+k00000011,775.0736,outside the window
+k00000011,750.0863,outside the window
+k00000016,298.8615,outside the window
+k00000016,474.6571,outside the window
+k00000016,493.4237,outside the window
+k00000016,520.9787,outside the window
+k00000016,568.5387,outside the window
+k00000016,573.5747,outside the window
+k00000016,558.2902,outside the window
+k00000016,580.3233,outside the window
+k00000016,607.2535,outside the window
+k00000016,621.8992,outside the window
+k00000016,650.6389,outside the window
+k00000016,678.4377,outside the window
+k00000016,664.1864,outside the window
+k00000016,707.5873,outside the window
+k00000017,294.5981,outside the window
+k00000017,481.6704,outside the window
+k00000017,485.937,outside the window
+k00000017,508.9909,outside the window
+k00000017,523.8537,outside the window
+k00000017,544.9416,outside the window
+k00000017,556.0195,outside the window
+k00000017,570.7948,outside the window
+k00000017,586.2191,outside the window
+k00000017,603.1565,outside the window
+k00000017,623.4907,outside the window
+k00000017,622.0711,outside the window
+k00000017,645.7137,outside the window
+k00000017,655.8734,outside the window
+k00000017,679.3131,outside the window
+k00000017,706.8219,outside the window
+k00000017,696.1134,outside the window
+k00000017,706.9033,outside the window
+k00000017,696.2256,outside the window
+k00000018,1365.0,"left out in the input file: k = 1.57e-11 at 1365 K is 10 times its neighbours (1.90e-12 at 1307 K, 2.34e-12 at 1435 K); probably 1.57e-12. Check Sutherland 1986. The 43 values at 504, 558, 643, 741 and 932 K are about e^13 too high; the screen leaves them out."
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,504.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,558.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,643.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,741.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000018,932.0,screen: more than ln 10 from every mechanism
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,504.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,558.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,643.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000039,741.0,outside the window
+k00000021,296.6,outside the window
+k00000021,318.0,outside the window
+k00000021,335.0,outside the window
+k00000021,350.2,outside the window
+k00000021,370.2,outside the window
+k00000021,395.7,outside the window
+k00000021,422.3,outside the window
+k00000021,446.8,outside the window
+k00000021,471.1,outside the window
+k00000022,383.1241,outside the window
+k00000022,371.0135,outside the window
+k00000022,364.2151,outside the window
+k00000022,352.9827,outside the window
+k00000022,338.9084,outside the window
+k00000022,327.77,outside the window
+k00000022,322.6931,outside the window
+k00000022,317.9974,outside the window
+k00000022,316.0456,outside the window
+k00000022,375.5981,outside the window
+k00000022,362.6631,outside the window
+k00000022,347.7426,outside the window
+k00000022,392.1461,outside the window
+k00000022,392.1276,outside the window
+k00000022,376.4536,outside the window
+k00000022,363.0489,outside the window
+k00000022,391.6193,outside the window
+k00000022,372.8908,outside the window
+k00000022,392.4185,outside the window
+k00000022,391.2975,outside the window
+k00000022,376.4635,outside the window
+k00000022,362.8645,outside the window
+k00000023,1325.0,screen: more than ln 10 from every mechanism
+k00000023,1340.0,screen: more than ln 10 from every mechanism
+k00000023,1369.0,screen: more than ln 10 from every mechanism
+k00000023,1417.0,screen: more than ln 10 from every mechanism
+k00000023,1429.0,screen: more than ln 10 from every mechanism
+k00000023,1818.0,screen: more than ln 10 from every mechanism
+k00000024,809.0,outside the window
+k00000024,858.0,outside the window
+k00000027,250.0,outside the window
+k00000027,265.0,outside the window
+k00000027,282.0,outside the window
+k00000027,295.0,outside the window
+k00000027,333.0,outside the window
+k00000027,356.0,outside the window
+k00000027,366.0,outside the window
+k00000027,396.0,outside the window
+k00000028,298.0,outside the window
+k00000028,499.0,outside the window
+k00000028,576.0,outside the window
+k00000028,648.0,outside the window
+k00000028,739.0,outside the window
+k00000028,838.0,outside the window
+k00000031,588.7,outside the window
+k00000031,353.1,outside the window
+k00000031,254.4,outside the window
+k00000062,787.1,outside the window
+k00000062,794.5,outside the window
+k00000062,802.1,outside the window
+k00000062,806.4,outside the window
+k00000062,807.0,outside the window
+k00000062,826.7,outside the window
+k00000062,841.0,outside the window
+k00000062,841.1,outside the window
+k00000062,841.1,outside the window
+k00000064,713.0,outside the window
+k00000064,743.0,outside the window
+k00000064,753.0,outside the window
+k00000064,773.0,outside the window
+k00000085,236.0,outside the window
+k00000085,245.0,outside the window
+k00000085,254.0,outside the window
+k00000085,263.0,outside the window
+k00000085,274.0,outside the window
+k00000085,278.0,outside the window
+k00000085,287.0,outside the window
+k00000085,296.0,outside the window
+k00000085,309.0,outside the window
+k00000086,325.0,outside the window
+k00000086,350.0,outside the window
+k00000087,243.0,outside the window
+k00000087,268.0,outside the window
+k00000087,298.0,outside the window
+k00000087,333.0,outside the window
+k00000087,368.0,outside the window
+k00000088,298.0,outside the window
+k00000088,317.0,outside the window
+k00000088,330.0,outside the window
+k00000088,345.0,outside the window
+k00000088,358.0,outside the window
+k00000088,380.0,outside the window
+k00000088,407.0,outside the window
+k00000088,425.0,outside the window
+k00000088,455.0,outside the window
+k00000088,510.0,outside the window
+k00000089,308.0,outside the window
+k00000089,348.0,outside the window
+k00000090,277.6,outside the window
+k00000090,278.1,outside the window
+k00000090,279.3,outside the window
+k00000090,281.4,outside the window
+k00000090,284.2,outside the window
+k00000090,287.3,outside the window
+k00000090,288.3,outside the window
+k00000090,291.0,outside the window
+k00000090,292.7,outside the window
+k00000090,296.2,outside the window
+k00000090,296.2,outside the window
+k00000090,296.2,outside the window
+k00000090,300.4,outside the window
+k00000090,304.2,outside the window
+k00000090,305.1,outside the window
+k00000090,308.1,outside the window
+k00000090,308.1,outside the window
+k00000090,310.3,outside the window
+k00000090,310.5,outside the window
+k00000090,334.1,outside the window
+k00000090,335.4,outside the window
+k00000090,367.0,outside the window
+k00000090,367.2,outside the window
+k00000090,379.3,outside the window
+k00000090,380.0,outside the window
+k00000090,382.0,outside the window
+k00000090,382.2,outside the window
+k00000090,397.1,outside the window
+k00000090,397.3,outside the window
+k20000002,254.0,outside the window
+k20000002,266.0,outside the window
+k20000002,273.0,outside the window
+k20000002,298.0,outside the window
+k20000002,315.0,outside the window
+k20000002,335.0,outside the window
+k20000002,356.0,outside the window
+k20000004,273.0,outside the window
+k20000004,298.0,outside the window
+k20000004,348.0,outside the window
+k20000004,410.0,outside the window
+t00000053,200.0,outside the window
+t00000053,206.19,outside the window
+t00000053,212.77,outside the window
+t00000053,219.78,outside the window
+t00000053,227.27,outside the window
+t00000053,235.29,outside the window
+t00000053,243.9,outside the window
+t00000053,253.16,outside the window
+t00000053,263.16,outside the window
+t00000053,273.97,outside the window
+t00000053,285.71,outside the window
+t00000053,298.51,outside the window
+t00000053,312.5,outside the window
+t00000053,327.87,outside the window
+t00000053,344.83,outside the window
+t00000053,363.64,outside the window
+t00000053,384.62,outside the window
+t00000053,408.16,outside the window
+t00000053,434.78,outside the window
+t00000053,465.12,outside the window
+t00000053,500.0,outside the window
+t00000053,540.54,outside the window
+t00000053,588.24,outside the window
+t00000053,645.16,outside the window
+t00000053,714.29,outside the window
+t00000053,800.0,outside the window
+t13000001,200.0,outside the window
+t13000001,298.0,outside the window
+t13000001,400.0,outside the window
+t13000001,500.0,outside the window
+t13000001,600.0,outside the window
+t13000001,700.0,outside the window
+t13000001,800.0,outside the window
+t13000002,300.0,screen: more than ln 10 from every mechanism
+t13000002,400.0,outside the window
+t13000002,500.0,outside the window
+t13000003,300.0,outside the window
+t13000003,400.0,outside the window
+t13000003,500.0,outside the window
+t14000002,290.0,outside the window
+t14000002,298.0,outside the window
+t14000002,300.0,outside the window
+t14000002,310.0,outside the window
+t14000002,320.0,outside the window
+t14000003,275.0,outside the window
+t14000003,280.0,outside the window
+t14000003,290.0,outside the window
+t14000003,298.15,outside the window
+t14000003,300.0,outside the window
+t14000003,310.0,outside the window
+t14000003,320.0,outside the window
+t14000004,400.0,outside the window
+t14000004,500.0,outside the window
+t14000004,600.0,outside the window
+t14000004,700.0,outside the window
+t14000004,800.0,outside the window
+t20000001,240.0,outside the window
+t20000001,250.0,outside the window
+t20000001,278.0,outside the window
+t20000001,288.0,outside the window
+t20000001,298.0,outside the window
+t20000001,308.0,outside the window
+t20000001,325.0,outside the window
+t20000001,375.0,outside the window
+t20000001,425.0,outside the window
+t20000002,250.0,outside the window
+t20000002,298.0,outside the window
+t20000002,400.0,outside the window
+t20000002,500.0,outside the window

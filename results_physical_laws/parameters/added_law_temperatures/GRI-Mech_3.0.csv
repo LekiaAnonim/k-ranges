@@ -1,0 +1,2 @@
+mechanism,temperature_K,law,excess,found_at
+GRI-Mech 3.0,2600.8484446978537,"collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward",4.749027766592917e-07,base point

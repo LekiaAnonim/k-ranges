@@ -1,0 +1,18 @@
+source,key,kind,class,files,values,lowest_K,highest_K,u_sys_from,first_test,adjustments,uncertainty_factor,final_test
+10.1039/D0CP04120C,HO2 + OH <=> H2O + O2,ln k,theory,t13000002 t13000003,4,1000,1300,ReSpecTh evaluated standard deviation x 2,909.38,173,30.7489,0.966836
+10.1021/jp209684s,HO2 + HO2 <=> H2O2 + O2,ln k,theory,t00000053,5,909.09,2000,ReSpecTh evaluated standard deviation x 2,19.9231,96,6.69293,0.989151
+10.1016/S0082-0784(73)80009-8,OH + OH <=> H2O + O,ln k,experiment,k00000065,2,1515,2026,rule: experiment_u_sys,7.47069,86,5.49054,0.970462
+10.1016/0009-2614(95)00733-K,H2 + O <=> H + OH,ln k,experiment,k00000019,50,1424,2427,rule: experiment_u_sys,3.6483,55,2.97173,0.993022
+10.1063/1.470235,H2O2 + OH <=> H2O + HO2,ln k,experiment,k20000003,35,931,1678,ReSpecTh evaluated standard deviation x 2,2.94142,47,2.53634,0.982979
+10.1063/1.470235,HO2 + OH <=> H2O + O2,ln k,experiment,k00000041,16,1118,1566,ReSpecTh evaluated standard deviation x 2,4.34659,38,2.1223,0.966445
+10.1016/0010-2180(90)90014-I,H2 + O <=> H + OH,ln k,experiment,k00000020,13,2118.08,2752.99,rule: experiment_u_sys,2.77931,31,1.84759,0.999717
+10.1021/jp100739t,HO2 + OH <=> H2O + O2,ln k,experiment,k00000042,11,1592,2118,ReSpecTh evaluated standard deviation x 2,2.54637,28,1.74102,0.976109
+10.1021/j100038a033,H + O2 <=> O + OH,ln k,experiment,k00000005,178,1052,2501,rule: experiment_u_sys,1.49476,16,1.37279,0.985482
+10.1016/S0082-0784(98)80404-9,H + O2 <=> HO2,ln k0(N2),experiment,k00000011,3,874.424,898.561,rule: experiment_u_sys,1.54648,15,1.34587,0.982291
+10.1063/1.459102,HO2 + HO2 <=> H2O2 + O2,ln k,experiment,k00000061 k00000062,34,877.1,1131.6,ReSpecTh evaluated standard deviation x 2,1.72653,13,1.29361,0.98418
+10.1016/j.proci.2012.06.108,HO2 + HO2 <=> H2O2 + O2,ln k,experiment,k00000053,16,1072,1283,ReSpecTh evaluated standard deviation x 2,1.50679,9,1.19509,0.998113
+10.1016/j.cplett.2005.03.140,H + O2 <=> O + OH,ln k,experiment,k00000012,189,948.303,3097.39,rule: experiment_u_sys,1.42728,5,1.10408,0.992779
+10.1002/bbpc.19850890218,H2 + OH <=> H + H2O,ln k,experiment,k00000026,19,1691.74,2584.03,rule: experiment_u_sys,1.13278,4,1.08243,0.98892
+10.1016/j.proci.2010.05.101,H + O2 <=> O + OH,ln k,experiment,k00000050,20,1091,1527,rule: experiment_u_sys,1.23807,2,1.0404,0.970097
+10.1002/kin.20771,H2 + OH <=> H + H2O,ln k,experiment,k00000060,21,902,1518,rule: experiment_u_sys,1.09706,2,1.0404,0.991335
+10.1016/S0082-0784(88)80325-4,H2 + O <=> H + OH,ln k,experiment,k00000018 k00000038 k00000039,235,880,2495,rule: experiment_u_sys,1.14951,1,1.02,0.995844

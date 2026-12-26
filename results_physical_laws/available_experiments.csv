@@ -1,0 +1,7 @@
+experiment_type,apparatus_kind,files,data_points,kept_by_the_job
+ignition delay,rapid compression machine,71,212,False
+ignition delay,shock tube,54,786,True
+laminar burning velocity measurement,outwardly propagating spherical flame,4,35,False
+speciation measurement,burner stabilized flame,3,3,False
+speciation measurement,flow reactor,21,21,False
+speciation measurement,jet stirred reactor,9,9,False

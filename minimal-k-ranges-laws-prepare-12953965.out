@@ -1,0 +1,220 @@
+/projects/westgroup/lekia.p/miniforge3/envs/ratecamp/bin/python
+copied results/measurements.csv to results_physical_laws/
+copied results/left_out_points.csv to results_physical_laws/
+copied results/available_experiments.csv to results_physical_laws/
+copied results/core to results_physical_laws/
+copied results/thermo to results_physical_laws/
+job 12953965 on c3040; job file: /scratch/lekia.p/k-ranges/minimal/jobs/physical_laws_prepare.yaml
+job /scratch/lekia.p/k-ranges/minimal/jobs/physical_laws_prepare.yaml:
+job_file: /scratch/lekia.p/k-ranges/minimal/jobs/physical_laws_prepare.yaml
+started_utc: '2026-12-26 17:05:34'
+executor: process
+simulation_workers: 4
+steps:
+- '4'
+run:
+  from_step: '4'
+  to_step: '4'
+  selected_mechanisms:
+  - Burke H2
+  - Glarborg 2018
+  - GRI-Mech 3.0
+  results: results_physical_laws
+  out: minimal
+  executor: process
+  workers: auto
+measurements:
+  temperature_K:
+  - null
+  - null
+  pressure_atm:
+  - null
+  - null
+  uncertainty_sigmas: 2
+  low_temperature_limit_K: 1000
+  left_out:
+  - file: Zhang_2012_st_p10bar.yaml
+    points:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+  - file: Zhang_2012_st_p5bar.yaml
+    points:
+    - 5
+    - 6
+    reason: delay 10^4 times its neighbours (exponent e+002 where e-002 continues
+      the series); not checked with the paper
+parameters:
+  anchor_count: 3
+  allowed_factor: 2.0
+  fcent_margin: 0.2
+  fcent_limits:
+  - 0.05
+  - 1.0
+  rate_network: true
+  rate_network_file: data/rate_network.yaml
+  respecth_folder: data/respecth
+  network_sigmas: 2.0
+  collision_cap: true
+  base_point: true
+simulation:
+  row: 0
+  steps_per_delay: 500
+  end_factor: 100.0
+  ignition_fraction: 0.2
+  after_ignition: 3.0
+  absolute_tolerance: 1.0e-20
+  signal_drop: 0.01
+sensitivities:
+  step_ln: 0.05
+  step_fcent: 0.02
+  active_limit: 3
+group:
+  parameter_rows: null
+  measurement_rows: null
+  first_radius: 0.3
+  smallest_radius: 0.01
+  milp_seconds: 300
+walk:
+  first_radius: 0.05
+  end_tolerance: 0.001
+  curvature_memory: 0.5
+  edge_margin: 0.01
+  most_rounds: 100
+  continue_walks: false
+  seed_from: results_physical/minimal
+widen:
+  widen_allowed: false
+  first_step_ln: 0.6931471805599453
+  first_step_fcent: 0.1
+  step_growth: 2.0
+  most_ln: 2.302585092994046
+  most_widenings: 10
+proven_range:
+  region_factor: 1.5
+  samples_per_term: 3
+  held_back_every: 5
+  seed: 10
+priors:
+  use_priors: true
+  priors_file: data/priors_laws.yaml
+system:
+  name: hydrogen
+  data: /projects/westgroup/lekia.p/ChemKED-database/hydrogen
+  bath_gases:
+  - Ar
+  - He
+  - N2
+  atct_ids:
+    H: 12385-13-6*0
+    H2: 1333-74-0*0
+    O: 17778-80-2*0
+    O2: 7782-44-7*0
+    OH: 3352-57-6*0
+    H2O: 7732-18-5*0
+    HO2: 3170-83-0*0
+    H2O2: 7722-84-1*0
+    O3: 10028-15-6*0
+mechanisms:
+  Burke H2:
+    prometheus: 9
+  Glarborg 2018:
+    prometheus: 37
+  GRI-Mech 3.0:
+    prometheus: 41
+    file: gri30.yaml
+experiments:
+- - ignition delay
+  - shock tube
+
+=== step 4: the parameter space (17:05:34 UTC)
+Fit temperatures 1000, 1437, 2554 K: each rate constant is adjusted through its value at these 3 temperatures (equal steps in 1/T over the measured temperatures)
+Third bodies: Ar is the reference (the largest part of the bath gas); H2, H2O, N2, O2 enter as the ratio k0(X)/k0(Ar)
+Joint fit of the measured and calculated rate constants (direct measurements and theory, as in the Active Thermochemical Tables):
+  data files: 71 ReSpecTh files and 0 studies of data/rate_network.yaml are on reactions of the mechanisms; 9 ReSpecTh files are left out, because they give k at the pressure of the experiment and need a fall-off form (results_physical_laws/network/skipped_files.csv)
+  studies: 46 (one study is the values of one paper for one reaction and one bath gas); they give 11 rate constants (k, or k0 for one third body)
+  consistency test: a study fails when its chi-square against the joint fit is above the 95 % limit of chi-square for its number of values
+  17 studies failed. The joint fit enlarged their stated uncertainties in steps of 2 % until every study passed (621 steps; results_physical_laws/network/offenders.csv)
+  the 5 largest enlargements of the uncertainty:
+    HO2 + OH <=> H2O + O2, theory, 4 values, 10.1039/D0CP04120C: chi-square 909.38 times its limit at first; uncertainty x 30.75
+    HO2 + HO2 <=> H2O2 + O2, theory, 5 values, 10.1021/jp209684s: chi-square 19.92 times its limit at first; uncertainty x 6.69
+    OH + OH <=> H2O + O, experiment, 2 values, 10.1016/S0082-0784(73)80009-8: chi-square 7.47 times its limit at first; uncertainty x 5.49
+    H2 + O <=> H + OH, experiment, 50 values, 10.1016/0009-2614(95)00733-K: chi-square 3.65 times its limit at first; uncertainty x 2.97
+    H2O2 + OH <=> H2O + HO2, experiment, 35 values, 10.1063/1.470235: chi-square 2.94 times its limit at first; uncertainty x 2.54
+  the joint fit gives k at 18 fit temperatures (where one study has values below and above the temperature). There, the allowed range is the joint fit +/- 2 standard deviations, widened to contain the value of every mechanism.
+  23 mechanism values are outside the joint fit +/- 2 standard deviations (results_physical_laws/network/published_outside.csv)
+Temperature range of the laws: 1000 to 3065 K (the lowest initial temperature and the highest equilibrium temperature at constant internal energy and volume, over 650 measurements and 3 mechanisms); the highest initial temperature is 2554 K, and 68 measurements reach a higher equilibrium temperature
+Collision limit at the anchors: 66 anchor parameters have a cap; it cuts the high end of 2 allowed ranges. Published values above the cap (thus outside the allowed box): GRI-Mech 3.0: H2O2 + OH <=> H2O + HO2, ln k at 2554 K, ln k - cap = 2.91
+Burke H2: the base point obeys 17472 rows of the priors; 0 rows fail at the published point; 0 of 93 parameters moved; 0 temperatures were added to the laws
+Glarborg 2018: the base point obeys 17264 rows of the priors; 0 rows fail at the published point; 0 of 89 parameters moved; 0 temperatures were added to the laws
+GRI-Mech 3.0: 1 laws break between the grid temperatures at 1 points; largest excess 4.75e-07 (collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 2600.85 K); the laws now also hold at 2600.848 K
+GRI-Mech 3.0: the base point obeys 18183 rows of the priors; 144 rows fail at the published point; 3 of 90 parameters moved; 1 temperatures were added to the laws
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1680 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1690 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1700 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1710 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1720 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1730 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1740 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1750 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1760 K
+    fails at the published point: collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 1770 K
+    ... and 134 more rows
+    moved: row 62, H2O2 + OH <=> H2O + HO2, ln k at 1437 K: published 31.7096, base 31.1653 (-0.259 allowed widths)
+    moved: row 63, H2O2 + OH <=> H2O + HO2, ln k at 2554 K: published 36.1828, base 33.2726 (-0.868 allowed widths)
+    moved: row 85, HO2 + OH <=> H2O + O2, ln k at 2554 K: published 32.8265, base 32.8184 (-0.003 allowed widths)
+Rate constants that are zero in a mechanism and thus are not adjusted: Glarborg 2018: O + O <=> O2, ln k0(Ar)
+Nagy et al. 2015 evaluate H2O2 <=> OH + OH in the reverse direction. We convert their range with the equilibrium constant Kc (the mean of the mechanisms); ln Kc differs between the mechanisms by at most 0.1161.
+Parameters (one adjustable number each), and how many of them each mechanism has:
+  ln k, rate constant without a third body: 42 parameters for 14 rate constants; Burke H2 39; Glarborg 2018 42; GRI-Mech 3.0 42
+  ln k0(Ar), low-pressure limit: 18 parameters for 6 rate constants; Burke H2 18; Glarborg 2018 15; GRI-Mech 3.0 18
+  ln k0(X)/k0(Ar), third-body ratios at the middle fit temperature: 24 parameters for 24 rate constants; Burke H2 24; Glarborg 2018 20; GRI-Mech 3.0 24
+  F_cent, centre of the Troe fall-off curve: 6 parameters for 2 rate constants; Burke H2 6; Glarborg 2018 6; GRI-Mech 3.0 3
+  ln k_inf, high-pressure limit: 6 parameters for 2 rate constants; Burke H2 6; Glarborg 2018 6; GRI-Mech 3.0 3
+  all: 96 parameters; Burke H2 93; Glarborg 2018 89; GRI-Mech 3.0 90
+Allowed ranges without the joint fit: our rule is the lowest published value / 2 to the highest x 2. Nagy et al. 2015 give an evaluated range at 25 parameters; it is wider than our rule at 13 of them, and there the allowed range takes the wider end.
+=== step 4: the parameter space: ended in 37 s
+=== done (2026-12-26 17:06:11 UTC)
+1. Joint fit of invented data with known true k (7 studies on 3 rate constants). Study 2 is wrong on purpose (+1.0 in ln k).
+   The fit enlarged the uncertainty of the studies by these factors: 1.00, 1.00, 2.12, 1.00, 1.00, 1.00, 1.00 (38 steps). The largest enlargement is on study 2.
+   Every fitted k is within 1.60 standard deviations of the true k (the limit is 2).
+2. The loose prior at the mean of the mechanisms (standard deviation 50 in ln k) does not set the fitted k: with a prior 10 times looser, each fitted k moves by at most 3.09e-04 standard deviations (the limit is 0.01).
+6. Contribution of each study to the uncertainty of a fitted k or Ea (15 quantities): two ways of computing it differ by at most 3.9e-16, and the contributions add up to 1 within 2.2e-15 (the limit is 1e-09).
+3. Unit and direction conversion of three ReSpecTh files, compared with a conversion by hand (the limit is 1e-09 in ln k): k00000001 (cm3/mol/s) 0.0e+00; k00000003 (cm3/molecule/s) 3.6e-15; k00000023 (reverse reaction, through Kc) 7.1e-15
+4. Values left out as suspected entry errors (far from every mechanism): k00000018 at 504, 558, 643, 741, 932 K; k00000023, 6 values at 1325, 1340, 1369, 1417, 1429, 1818 K. These are the expected values, and no others.
+5. Allowed ranges at the 18 fit temperatures where the joint fit gives k: each range contains the joint fit +/- 2 standard deviations and the value of every mechanism. At 11 of them a mechanism value is outside the joint fit range, and the allowed range is wider to contain it.
+all checks pass
+ok   T_lo 1000 K is the lowest initial temperature
+ok   equilibrium temperatures agree with a new solution: largest difference 0.00e+00 K
+ok   grid of 208 temperatures from 1000 to 3064.53 K, largest step 10 K
+ok   ln k of the rows equals Cantera's ln k at the point: largest difference 4.97e-14
+ok   d ln k / d ln T of the floor rows equals Cantera's: largest difference 4.71e-08
+ok   Burke H2: the rows on 12 active parameters and the fixed rows are the 17472 rows on all parameters
+ok   Glarborg 2018: the rows on 12 active parameters and the fixed rows are the 17264 rows on all parameters
+ok   GRI-Mech 3.0: the rows on 12 active parameters and the fixed rows are the 18183 rows on all parameters
+ok   G p - h with the fixed parameters at their base values equals the rows on all parameters: largest difference 2.84e-14
+ok   312 collision rows on one anchor parameter hold at the high end of its allowed range: largest excess 7.82e-14
+ok   cap of H2O2 + OH at 2554 K: 33.274111; separate code 33.274111
+ok   Burke H2: the base point is inside the box and holds the 17472 rows
+ok   Burke H2: the published point holds every row, and the base point equals it
+ok   Burke H2: objective of the base point 0.00000000; second solver 0.00000000
+ok   Burke H2: point_of without active parameters is the base point
+ok   Glarborg 2018: the base point is inside the box and holds the 17264 rows
+ok   Glarborg 2018: the published point holds every row, and the base point equals it
+ok   Glarborg 2018: objective of the base point 0.00000000; second solver 0.00000000
+ok   Glarborg 2018: point_of without active parameters is the base point
+ok   GRI-Mech 3.0: the base point is inside the box and holds the 18183 rows
+ok   GRI-Mech 3.0: objective of the base point 1.12920931; second solver 1.12920931
+ok   GRI-Mech 3.0: point_of without active parameters is the base point
+ok   joint shift equals the sum of |c| over the fixed parameters
+ok   the parabola finds the peak at 1004.3 K: [np.float64(1004.3)]
+ok   Burke H2: the search finds no break at the base point
+ok   Glarborg 2018: the search finds no break at the base point
+ok   GRI-Mech 3.0: the search finds no break at the base point
+ok   GRI-Mech 3.0: on the grid alone the base point breaks a law between the grid temperatures; largest excess of the search 4.74903e-07, of a 0.05 K grid 4.74901e-07 (collision limit: H2O2 + OH <=> H2O + HO2, ln k, forward, at 2600.85 K)
+ok   GRI-Mech 3.0: with the added temperatures, the largest excess of the base point on a 0.05 K grid is 0 (collision limit: HO2 + OH <=> H2O + O2, ln k, forward, at 3064.53 K)
+all checks passed
