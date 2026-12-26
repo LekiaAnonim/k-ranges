@@ -1,0 +1,27 @@
+# The settings of the physical run with the laws on the whole temperature range (reports/mathematical_framework):
+#   - the rate network of the direct and theory studies sets the allowed range of each anchor that it covers
+#     (parameters.rate_network);
+#   - the collision limit cuts the high end of the allowed range at each anchor (parameters.collision_cap);
+#   - the priors of data/priors_laws.yaml hold detailed balance (A1), the collision limit (A2) and the floor of the
+#     local temperature exponent (A3) on a 10 K grid over the temperature range of the simulations. The network slope
+#     rows stay off;
+#   - the search starts at the base point: the point of the allowed box nearest to the published point at which every
+#     law holds (parameters.base_point). Steps 6 and 7 simulate there;
+#   - a walk can begin at the start point or corners of the earlier physical run (results_physical/minimal) when the
+#     point is in the allowed box, satisfies the priors and fits the new group in direct simulation (walk.seed_from).
+# The results go to results_physical_laws/. Steps 1 to 3 do not depend on these settings; copy their files from
+# results/ (measurements.csv, left_out_points.csv, available_experiments.csv, core/, thermo/) before the run.
+base: hydrogen.yaml
+run:
+  results: results_physical_laws
+  out: minimal
+parameters:
+  rate_network: true
+  collision_cap: true
+  base_point: true
+walk:
+  most_rounds: 100
+  seed_from: results_physical/minimal
+priors:
+  use_priors: true
+  priors_file: data/priors_laws.yaml

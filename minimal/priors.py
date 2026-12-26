@@ -13,12 +13,15 @@ key priors.priors_file) gives the priors. Three sources give the rows of G p <= 
   with sigma_AB = (sigma_A + sigma_B) / 2, epsilon_AB = sqrt(epsilon_A epsilon_B) and mu the reduced mass. The law
   applies in each direction in which the rate term is bimolecular: k and k_inf of A + B, and k0(X) of a dissociation
   AB + X. A termolecular k0, a unimolecular k_inf and F_cent have no collision limit.
-- The activation-energy floor (law A3, with one judged value). The apparent activation energy of a rate between two
-  neighbouring anchors is not lower than that of k = A T^n_min, that is Ea >= n_min R ln(T_b / T_a) / (1/T_a - 1/T_b),
-  in both directions. Detailed balance (A1) gives Ea_forward - Ea_reverse = dU, the reaction energy from the ATcT Kc.
-  Thus the floor of the reverse direction is Ea_forward >= dU + floor for an endothermic reaction. The value of n_min is a
-  judgement, not a law: a reaction with a barrier has n_min >= 0, and a barrierless reaction can have a weak negative
-  temperature dependence. The default n_min = -1 passes every published rate of the three mechanisms.
+- The floor of the temperature exponent (law A3, with one judged value). With form: local (the default), the local
+  temperature exponent d ln k / d ln T of a rate term is not smaller than n_min at each temperature of the grid, in
+  both directions. In terms of the apparent activation energy Ea(T) = R T d ln k / d ln T, this is Ea(T) >= n_min R T.
+  With form: between_anchors (the form of the runs before 2026-12-26), the secant Ea between two neighbouring anchors is
+  not lower than that of k = A T^n_min, Ea >= n_min R ln(T_b / T_a) / (1/T_a - 1/T_b). The local form on a grid implies
+  the secant form between any two of its temperatures. Detailed balance (A1) gives the reverse exponent:
+  d ln k_reverse / d ln T = d ln k / d ln T - d ln Kc / d ln T. The value of n_min is a judgement, not a law: a reaction
+  with a barrier has n_min >= 0, and a barrierless reaction can have a weak negative temperature dependence. The
+  default n_min = -1 passes every published rate of the three mechanisms.
 - Network slopes. The rate network of the direct and theory studies (rate_network.py, the files of the job keys
   parameters.rate_network_file and parameters.respecth_folder) gives ln k at the anchors with its full covariance.
   For each rate that the network covers at two neighbouring anchors a < b, the apparent activation energy
@@ -28,15 +31,28 @@ key priors.priors_file) gives the priors. Three sources give the rows of G p <= 
 - Expert rules: bounds on k at given temperatures, or on the apparent activation energy between two temperatures,
   Ea = R (ln k(T2) - ln k(T1)) / (1/T1 - 1/T2), in either direction of a key.
 
-Every prior is linear in p. At a point p, ln k of a rate term at a temperature T is
-    ln k(T) = ln k_published(T) + w(T) . (p_anchors - published_anchors) [+ (p_ratio - published_ratio)],
-with w(T) = [1, ln T, -1000/T] inv(B) and B the same basis at the three anchors (parameter_space.arrhenius_offset).
-An anchor that is not active stays at its published value, so only the active anchors get a coefficient. The ratio
-term is only for k0(X) of a collider X other than the reference collider; simulate.Mechanism.set_point multiplies
-k0(X) by exp(p_ratio - published_ratio) at every temperature.
+The temperatures of the laws. With temperature_step_K in the priors file, each law holds at the temperatures of a grid
+with this step over [T_lo, T_hi], the temperature range of the simulations (temperature_range.py, from step 4), and at
+the temperatures that law_cuts.py added (added_file): a temperature between two grid temperatures where a point of an
+earlier step broke a law. With temperatures_K (the form of the runs before 2026-12-26), each law holds at the
+temperatures of the list.
 
-A row without an active parameter is fixed by the published values. The code does not put it in G; it reports it
+Every prior is linear in p. The parameters that are not active stay at their base values q_b (the published values,
+or the base point of base_point.py with parameters.base_point: true). At a point p, ln k of a rate term at T is
+    ln k(T) = ln k_published(T) + sum over all parameters j of the term of w_j(T) (q_j - published_j),
+with q_j = p_j for an active parameter and q_j = base_j for another one. For an anchor, w(T) = [1, ln T, -1000/T]
+inv(B), with B the same basis at the three anchors (parameter_space.arrhenius_offset). For the ratio of k0(X) of a
+collider X other than the reference collider, w = 1; simulate.Mechanism.set_point multiplies k0(X) by
+exp(q_ratio - published_ratio) at every temperature. The local temperature exponent is linear in p in the same way,
+with the weights dw/d ln T = [0, 1, 1000/T] inv(B) and 0 for a ratio.
+
+A row without an active parameter is fixed by the base values. The code does not put it in G; it reports it
 (fixed_rows), because a fixed row that fails makes every point of the mechanism fail the priors.
+
+The collision limit at an anchor is a limit on the anchor parameter itself, because the weight of the anchor is 1
+there and the weight of the other anchors is 0. collision_caps gives this limit for each anchor parameter; step 4 cuts
+the high end of the allowed range to it (parameters.collision_cap: true). Thus no point of the allowed box breaks the
+collision limit at an anchor.
 
 run (from k_ranges): python -m minimal.priors [JOB_FILE] prints the rows of each selected mechanism and checks the
 published point and the points of verified_points.npz against them.
@@ -58,6 +74,7 @@ import yaml
 from minimal import core
 from minimal import job
 from minimal import parameter_space as space
+from minimal import temperature_range
 
 PRIORS_FILE = job.path_of(job.setting("priors", "priors_file"))
 USE_PRIORS = bool(job.setting("priors", "use_priors"))
@@ -66,18 +83,28 @@ M3_TO_CM3 = 1.0e6
 DIRECTIONS = ("forward", "reverse")
 # A coefficient of ln k smaller than this is a rounding error of the anchor weights, not a dependence on a parameter.
 ROUNDING = 1e-12
+# The step in ln T of the central difference of the published ln k and of ln Kc for the local temperature exponent. The
+# error of the difference is about STEP_LN_T^2 / 6 times the third derivative, below 1e-7 for these smooth functions.
+STEP_LN_T = 1e-4
+# The folder of the temperatures that law_cuts.py adds to the grid of the laws: one file for each mechanism, thus the
+# jobs of the mechanisms can run at the same time.
+ADDED_FOLDER = space.OUT / "added_law_temperatures"
 
 
 @dataclass
 class Priors:
     """The rows G p <= h of one mechanism on its active parameters (the columns are problem.rows), with a name and a
-    source for each row. fixed_rows are the rows without an active parameter: (name, source, published value - bound),
-    which must be <= 0."""
+    source for each row. For a row of a law at one temperature, laws gives the law without the temperature (the same
+    text for each temperature of the law) and temperatures gives the temperature; another row has its name as its law
+    and nan as its temperature. fixed_rows are the rows without an active parameter: (name, source, published value -
+    bound), which must be <= 0."""
     G: np.ndarray
     h: np.ndarray
     names: list
     sources: list
     fixed_rows: list = field(default_factory=list)
+    laws: list = field(default_factory=list)
+    temperatures: np.ndarray = field(default_factory=lambda: np.zeros(0))
 
     def excess(self, points):
         """Return G p - h for each point (one row of points for each point); a value > 0 fails the prior."""
@@ -112,13 +139,29 @@ def ln_collision_rate(pair, temperatures, lennard_jones, molar_masses):
 
 # --- ln k of one rate term as a linear function of p -------------------------------------------------------------
 
+def anchor_basis(temperatures):
+    """Return the basis [1, ln T, -1000/T] of the Arrhenius-form change at temperatures (one row each)."""
+    t = np.asarray(temperatures, dtype=float)
+    return np.column_stack([np.ones_like(t), np.log(t), -1000 / t])
+
+
+def anchor_basis_slope(temperatures):
+    """Return d/d ln T of the basis [1, ln T, -1000/T]: [0, 1, 1000/T] (one row for each temperature)."""
+    t = np.asarray(temperatures, dtype=float)
+    return np.column_stack([np.zeros_like(t), np.ones_like(t), 1000 / t])
+
+
 def anchor_weights(anchors, temperatures):
     """Return w (one row for each temperature, one column for each anchor): the change of ln k at T for a unit
     change of ln k at one anchor, with the Arrhenius-form offset of parameter_space.arrhenius_offset."""
-    a = np.asarray(anchors, dtype=float)
-    t = np.asarray(temperatures, dtype=float)
-    basis = lambda x: np.column_stack([np.ones_like(x), np.log(x), -1000 / x])
-    return basis(t) @ np.linalg.inv(basis(a))
+    return anchor_basis(temperatures) @ np.linalg.inv(anchor_basis(anchors))
+
+
+def anchor_weight_slopes(anchors, temperatures):
+    """Return dw/d ln T (one row for each temperature, one column for each anchor): the change of the local
+    temperature exponent d ln k / d ln T at T for a unit change of ln k at one anchor. It is d_n + d_eps / T of the
+    Arrhenius-form change d_alpha + d_n ln T - d_eps / T."""
+    return anchor_basis_slope(temperatures) @ np.linalg.inv(anchor_basis(anchors))
 
 
 def term_parts(kind, reference):
@@ -130,37 +173,75 @@ def term_parts(kind, reference):
     return space.ln_k0_name(reference), space.ratio_name(collider, reference)
 
 
-def linear_ln_k(context, key, kind, direction, temperatures):
-    """Return (A, b, varied) with ln k(T) = A p + b for the rate term (key, kind) in a direction, at temperatures.
-    varied is False when no active parameter changes this rate term. Return None when the mechanism has no
-    published value of the term."""
-    table, columns = context["table"], context["columns"]
+def term_weights(context, key, kind, temperatures, slope):
+    """Return [(parameter row, weight at each temperature)] for every parameter of a rate term: the anchors of the
+    term and, for k0(X) of another collider, its ratio. The weight is the change of ln k (slope False) or of
+    d ln k / d ln T (slope True) for a unit change of the parameter. Return None when the term has no anchors."""
+    table = context["table"]
     anchor_kind, ratio_kind = term_parts(kind, context["reference"])
     anchors = table[(table.key == key) & (table.kind == anchor_kind)].sort_values("anchor_K")
     if anchors.empty:
         return None
-    t = np.asarray(temperatures, dtype=float)
-    published = space.published_ln_k(context["gas"], context["key_reactions"][key], key, kind, t)
-    if published is None:
-        return None
-    A = np.zeros((len(t), len(columns)))
-    w = anchor_weights(anchors.anchor_K.to_numpy(), t)
-    for j, row in enumerate(anchors.index):
-        if row in columns:
-            A[:, columns[row]] += w[:, j]
+    of_anchors = anchor_weight_slopes if slope else anchor_weights
+    w = of_anchors(anchors.anchor_K.to_numpy(), temperatures)
+    found = [(row, w[:, j]) for j, row in enumerate(anchors.index)]
     if ratio_kind is not None:
         ratio = table[(table.key == key) & (table.kind == ratio_kind)].index
-        if len(ratio) and ratio[0] in columns:
-            A[:, columns[ratio[0]]] += 1.0
+        if len(ratio):
+            found.append((ratio[0], np.full(len(w), 0.0 if slope else 1.0)))
+    return found
+
+
+def published_term(context, key, kind, direction, temperatures, slope):
+    """Return the published ln k of a rate term in a direction (slope False), or its local temperature exponent
+    d ln k / d ln T (slope True, a central difference in ln T with the step STEP_LN_T). Return None when the mechanism
+    has no published value of the term."""
+    gas, reactions = context["gas"], context["key_reactions"][key]
+
+    def value(t):
+        ln_k = space.published_ln_k(gas, reactions, key, kind, t)
+        if ln_k is None or direction == "forward":
+            return ln_k
+        return ln_k - space.ln_kc_of(gas, reactions, key, t)
+
+    t = np.asarray(temperatures, dtype=float)
+    if not slope:
+        return value(t)
+    up, down = value(t * np.exp(STEP_LN_T)), value(t * np.exp(-STEP_LN_T))
+    return None if up is None else (up - down) / (2 * STEP_LN_T)
+
+
+def linear_form(context, key, kind, direction, temperatures, slope=False):
+    """Return (A, b, varied) with A p + b = ln k(T) (slope False) or d ln k / d ln T at T (slope True), for the rate
+    term (key, kind) in a direction, at temperatures. The parameters that are not active are at their base values
+    (module docstring). varied is False when no active parameter changes this rate term. Return None when the
+    mechanism has no published value of the term."""
+    t = np.asarray(temperatures, dtype=float)
+    weights = term_weights(context, key, kind, t, slope)
+    if weights is None:
+        return None
+    published = published_term(context, key, kind, direction, t, slope)
+    if published is None:
+        return None
+    columns, base, published_values = context["columns"], context["base"], context["published_values"]
+    A = np.zeros((len(t), len(columns)))
+    offset = np.zeros(len(t))
+    for row, w in weights:
+        if row in columns:
+            A[:, columns[row]] += w
+        offset += w * (base[row] - published_values[row])
     # At an anchor T_a, the weight of the other anchors is 0 only to about 1e-14 in floating point. Without this, a
     # row on two anchors that the active parameters do not change gets a coefficient of about 1e-14 on an active
     # anchor of the same rate, and the row counts as a row on that parameter, not as a fixed row.
     A[np.abs(A) < ROUNDING] = 0.0
-    active_published = context["published"]
-    b = published - A @ active_published
-    if direction == "reverse":
-        b = b - space.ln_kc_of(context["gas"], context["key_reactions"][key], key, t)
+    b = published + offset - A @ base[list(columns)].to_numpy()
     return A, b, bool(np.any(A))
+
+
+def linear_ln_k(context, key, kind, direction, temperatures):
+    """Return (A, b, varied) with ln k(T) = A p + b for the rate term (key, kind) in a direction, at temperatures
+    (linear_form)."""
+    return linear_form(context, key, kind, direction, temperatures)
 
 
 def term_species(key, kind, direction, gas):
@@ -200,33 +281,77 @@ def network_solution():
     return space.solved_network(gases, reactions, anchors, [reference, *others])[0], anchors
 
 
-def context_of(problem):
-    """Return what the rows need for one mechanism: its parameters, the columns of its active parameters, its core
-    with the ATcT enthalpies and the reference collider."""
-    table = problem.parameters[problem.parameters[problem.name].notna()]
+def context_of(name, parameters, rows, base):
+    """Return what the rows need for one mechanism: its parameters, the columns of its active parameters (rows), its
+    base values (base, a Series on the rows of its parameters), its published values, its core with the ATcT
+    enthalpies and the reference collider."""
+    table = parameters[parameters[name].notna()]
     reference = table.kind[table.kind.str.startswith("ln k0(") & ~table.kind.str.contains("/")]
     reference = reference.iloc[0][len("ln k0("):-1] if len(reference) else None
     reactions = pd.read_csv(core.OUT / "reactions.csv")
-    return {"table": table, "columns": {row: j for j, row in enumerate(problem.rows)},
-            "published": problem.published, "gas": space.load_core_with_atct(problem.name),
-            "key_reactions": space.core_reactions_by_key(reactions, problem.name), "reference": reference}
+    return {"table": table, "columns": {row: j for j, row in enumerate(rows)}, "base": base,
+            "published_values": table[name], "gas": space.load_core_with_atct(name),
+            "key_reactions": space.core_reactions_by_key(reactions, name), "reference": reference}
 
 
-def priors_of(problem, path=PRIORS_FILE):
-    """Return the Priors of a problem (problem.Problem) from the priors file."""
+def law_temperatures(given, temperature_step=None, name=None):
+    """Return the temperatures of the laws: the grid over [T_lo, T_hi] with the step temperature_step, or else with
+    the step temperature_step_K of the priors file, or else the list temperatures_K of the priors file. With a grid
+    and a mechanism name, the temperatures that law_cuts.py added for the mechanism (added_temperatures) are in the
+    list too."""
+    step = temperature_step if temperature_step is not None else given.get("temperature_step_K")
+    if step is not None:
+        found = temperature_range.grid(*temperature_range.law_range(), float(step))
+        return found if name is None else np.union1d(found, added_temperatures(name))
+    return np.asarray(given["temperatures_K"], dtype=float)
+
+
+def added_file(name):
+    """Return the file of the temperatures that law_cuts.py added for mechanism name: one row for each break."""
+    return ADDED_FOLDER / f"{core.core_file(name).stem}.csv"
+
+
+def added_temperatures(name):
+    """Return the temperatures that law_cuts.py added to the laws of mechanism name (added_file), or none."""
+    if not added_file(name).exists():
+        return np.zeros(0)
+    return np.unique(pd.read_csv(added_file(name)).temperature_K.to_numpy(dtype=float))
+
+
+def uses_grid(path=PRIORS_FILE):
+    """Return True when the priors file gives the laws on a temperature grid (temperature_step_K)."""
+    return yaml.safe_load(Path(path).read_text()).get("temperature_step_K") is not None
+
+
+def priors_of(problem, path=PRIORS_FILE, temperature_step=None):
+    """Return the Priors of a problem (problem.Problem) from the priors file, with the parameters that are not active
+    at their base values. temperature_step replaces the grid step of the priors file (the 1 K check of step 9)."""
+    return rows_of(problem.name, problem.parameters, problem.rows, problem.base_values, path, temperature_step)
+
+
+def rows_of(name, parameters, rows, base, path=PRIORS_FILE, temperature_step=None, temperatures=None):
+    """Return the Priors of mechanism name on the parameters rows, with the other parameters at base (a Series on the
+    rows of the parameters of the mechanism). The laws hold at the temperatures of law_temperatures, or only at
+    temperatures when it is given (law_cuts.py evaluates the laws between the grid temperatures in this way)."""
     given = yaml.safe_load(Path(path).read_text())
-    temperatures = np.asarray(given["temperatures_K"], dtype=float)
+    if temperatures is None:
+        temperatures = law_temperatures(given, temperature_step, name)
+    temperatures = np.asarray(temperatures, dtype=float)
     laws = given.get("laws") or {}
     directions = DIRECTIONS if laws.get("detailed_balance", True) else ("forward",)
-    context = context_of(problem)
+    context = context_of(name, parameters, rows, base)
     gas = context["gas"]
-    G, h, names, sources, fixed = [], [], [], [], []
+    G, h, names, sources, fixed, row_laws, row_temperatures = [], [], [], [], [], [], []
 
-    def add(A, b, bound, name, source):
-        """Add the rows A p + b <= bound, one for each row of A."""
-        for a_row, b_value, bound_value, row_name in zip(A, b, bound, name):
+    def add(A, b, bound, name, source, law=None, at=None):
+        """Add the rows A p + b <= bound, one for each row of A. law is the law without the temperature and at the
+        temperature of each row, for the rows of a law on the temperatures; without them, a row is its own law."""
+        laws_of = [law] * len(name) if law is not None else list(name)
+        at = at if at is not None else np.full(len(name), np.nan)
+        for a_row, b_value, bound_value, row_name, row_law, t in zip(A, b, bound, name, laws_of, at):
             if np.any(a_row):
                 G.append(a_row), h.append(bound_value - b_value), names.append(row_name), sources.append(source)
+                row_laws.append(row_law), row_temperatures.append(t)
             else:
                 fixed.append((row_name, source, float(b_value - bound_value)))
 
@@ -249,12 +374,13 @@ def priors_of(problem, path=PRIORS_FILE):
                 A, b, _ = found
                 bound = ln_collision_rate(pair, temperatures, lennard_jones, molar_masses) + np.log(factor)
                 add(A, b, bound, [f"collision limit: {key}, {kind}, {direction}, at {t:g} K" for t in temperatures],
-                    "law A2")
+                    "law A2", f"collision limit: {key}, {kind}, {direction}", temperatures)
 
     floor = laws.get("activation_energy_floor") or {}
     if floor.get("apply", False):
         n_min = float(floor["temperature_exponent"])
         kinds = set(floor.get("kinds", ["ln k"]))
+        local = floor.get("form", "between_anchors") == "local"
         for key, kind in rate_terms_of(context["table"], context["reference"]):
             if kind not in kinds:
                 continue
@@ -263,6 +389,18 @@ def priors_of(problem, path=PRIORS_FILE):
                                                & (context["table"].kind == anchor_kind)].anchor_K.to_numpy())
             for direction in floor.get("directions", DIRECTIONS):
                 if direction not in directions:
+                    continue
+                if local:
+                    # d ln k / d ln T >= n_min, written as -(A p + b) <= -n_min
+                    found = linear_form(context, key, kind, direction, temperatures, slope=True)
+                    if found is None:
+                        continue
+                    A, b, _ = found
+                    add(-A, -b, np.full(len(temperatures), -n_min),
+                        [f"temperature-exponent floor: {key}, {kind}, {direction}, at {t:g} K, d ln k / d ln T >= "
+                         f"{n_min:g}" for t in temperatures], "law A3",
+                        f"temperature-exponent floor: {key}, {kind}, {direction}, d ln k / d ln T >= {n_min:g}",
+                        temperatures)
                     continue
                 for t_a, t_b in zip(anchors[:-1], anchors[1:]):
                     found = linear_ln_k(context, key, kind, direction, [t_a, t_b])
@@ -330,8 +468,53 @@ def priors_of(problem, path=PRIORS_FILE):
         else:
             raise ValueError(f"rule {rule['id']}: quantity must be k or activation_energy")
 
-    n = len(problem.rows)
-    return Priors(np.array(G).reshape(-1, n), np.array(h), names, sources, fixed)
+    n = len(rows)
+    return Priors(np.array(G).reshape(-1, n), np.array(h), names, sources, fixed, row_laws,
+                  np.array(row_temperatures, dtype=float))
+
+
+# --- the collision limit at the anchors: the cut of the allowed box ------------------------------------------------
+
+def collision_caps(table, gases, path=PRIORS_FILE):
+    """Return the collision cap of each row of the parameters table (nan for a row without one), with the laws of the
+    priors file. For an anchor parameter j of a bimolecular rate term at the anchor T_a,
+        cap_j = min over the mechanisms and the directions of ln Z(T_a) + ln factor (forward) and
+                ln Z_reverse(T_a) + ln factor + ln Kc(T_a) (reverse),
+    because ln k(T_a) = p_j and ln k_reverse = ln k - ln Kc (detailed balance). A direction that is not bimolecular
+    gives no value. The minimum over the mechanisms is taken because their ln Kc differ a little (their entropies and
+    heat capacities differ); thus the cap holds in every mechanism. gases maps each mechanism to (Cantera solution,
+    core reactions by key). Only the kinds ln k, ln k_inf and ln k0 of the reference collider have anchors; a
+    collider ratio and F_cent have no cap."""
+    given = yaml.safe_load(Path(path).read_text())
+    laws = given.get("laws") or {}
+    limit = laws.get("collision_limit") or {}
+    caps = np.full(len(table), np.nan)
+    if not limit.get("apply", False):
+        return caps
+    directions = [d for d in limit.get("directions", DIRECTIONS)
+                  if d in (DIRECTIONS if laws.get("detailed_balance", True) else ("forward",))]
+    factor = float(limit.get("factor", 1.0))
+    for position, (_, row) in enumerate(table.iterrows()):
+        if row.kind == "F_cent" or space.is_collider_ratio(row.kind):
+            continue
+        values = []
+        for gas, by_key in gases.values():
+            if row.key not in by_key:
+                continue
+            lennard_jones = {space.species_name(gas, s): v for s, v in given["lennard_jones"].items()
+                             if any(n.upper() == s.upper() for n in gas.species_names)}
+            molar_masses = dict(zip(gas.species_names, gas.molecular_weights))
+            for direction in directions:
+                pair = term_species(row.key, row.kind, direction, gas)
+                if len(pair) != 2:
+                    continue
+                value = ln_collision_rate(pair, [row.anchor_K], lennard_jones, molar_masses)[0] + np.log(factor)
+                if direction == "reverse":
+                    value += space.ln_kc_of(gas, by_key[row.key], row.key, [row.anchor_K])[0]
+                values.append(value)
+        if values:
+            caps[position] = min(values)
+    return caps
 
 
 # --- the rows that the programs of steps 8, 9 and 10 use ----------------------------------------------------------------
@@ -383,6 +566,7 @@ def main():
             if value > 1e-9:
                 print(f"    the published values fail {row_name} by {value:.3f} ({source})")
         report(problem, priors, problem.published[None, :], "the published point")
+        report(problem, priors, problem.base[None, :], "the base point")
         verified = job.OUT / f"{problem.stem}_verified_points.npz"
         if verified.exists():
             with np.load(verified) as saved:

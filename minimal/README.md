@@ -213,6 +213,8 @@ it leaves out, with its reason, to `left_out_points.csv`.
 | `rate_network_file` | the input file of the rate network: the rules, the changes to the ReSpecTh studies and the studies that we add by hand |
 | `respecth_folder` | the folder of the ReSpecTh files of direct rate constants (k*.xml experiments, t*.xml theory); `data/respecth` has the 80 files on core keys (its README.md) |
 | `network_sigmas` | the allowed range of a covered anchor is the network value -+ this number of standard deviations |
+| `collision_cap` | when true, the high end of the allowed range of each anchor parameter of a bimolecular rate is at most the collision limit at that anchor, in each bimolecular direction (`priors.collision_caps`, with the laws of `priors.priors_file`). Thus no point of the allowed box breaks the collision limit at an anchor. Default false |
+| `base_point` | when true, step 4 also writes the base point of each mechanism (`minimal/base_point.py`, needs `priors.use_priors: true`): the point of the allowed box nearest to the published point at which every row of the priors holds. Steps 6 and 7 simulate there, the parameters that are not active stay at their base values, and the group search starts there. Default false (the published point) |
 
 **simulation** (step 5 and every later simulation)
 
@@ -258,6 +260,7 @@ of OH* noisy.
 | `edge_margin` | the smallest margin of each measurement at the first radius, as a fraction of u; it becomes smaller with the radius |
 | `most_rounds` | the largest number of rounds of one walk |
 | `continue_walks` | when true, a walk that has its file continues when it stopped at its largest number of rounds and `most_rounds` is larger, or when its corner is short of a known point by more than 2 x `end_tolerance` of the allowed width (`walk_to_corners.continuation`) |
+| `seed_from` | the out folder of an earlier run with the same active parameters, or empty. Its start point and corners are tested: a point that is in the allowed box, satisfies the priors and fits the group in direct simulation is a point where a new walk can begin. A new walk begins at the point that is farthest on its side (`walk_to_corners.seed_points`, `begin_of`; the test is kept in `<mechanism>_walks/seeds.npz`) |
 
 **widen** (step 9.2)
 
@@ -286,7 +289,7 @@ With step 9.2, `walk.most_rounds` is the number of new rounds of each walk that 
 | Key | Meaning |
 |---|---|
 | `use_priors` | true: the physical laws and the expert rules of `priors_file` are linear constraints G p <= h in steps 8.1, 8.2, 9 and 10. The group search and the walks keep each step inside them, a verified point counts only when it satisfies them, and step 10 adds them to the relaxation. false: no priors. |
-| `priors_file` | the file of the priors (default `data/priors.yaml`): the test temperatures, the laws (detailed balance A1, the collision limit A2), the Lennard-Jones table and the expert rules. The file explains each key. |
+| `priors_file` | the file of the priors (default `data/priors.yaml`): the test temperatures (a list, `temperatures_K`, or a grid step over the temperature range of the simulations, `temperature_step_K`), the laws (detailed balance A1, the collision limit A2, the floor of the temperature exponent A3 between anchors or local), the Lennard-Jones table and the expert rules. The file explains each key; `data/priors_laws.yaml` has the grid and the local floor. The rows hold at the grid temperatures and at the temperatures that `law_cuts.py` adds: the base point, the start point of the group and the corners of the walks are searched for a break between the grid temperatures (1 K grid and the peak between its temperatures), and each break adds its temperature to `results/parameters/added_law_temperatures/<mechanism>.csv`, after which the step finds its point again. |
 
 `python -m minimal.priors JOB_FILE` prints the rows of each mechanism, the rows that the published values of inactive
 parameters fail, and the points of `<mechanism>_verified_points.npz` that fail the priors.

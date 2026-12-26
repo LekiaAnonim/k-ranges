@@ -1,0 +1,102 @@
+# The priors of the physical run with the laws on the whole temperature range (minimal/jobs/physical_laws.yaml). It
+# differs from priors.yaml in two keys: temperature_step_K (a grid over the range of the simulations, in place of
+# eight fixed temperatures) and activation_energy_floor.form (local, in place of the secant between anchors).
+# The priors of the rate constants (minimal/priors.py): physical laws and expert rules that hold without the
+# measurements. Each prior becomes rows of G p <= h on the active parameters p of a mechanism. A point of the parameters
+# is physical only when it satisfies every row. Switch the priors on with priors.use_priors: true in the job file.
+# All rate constants are in the direction that the rule gives, in cm, mol and s, as in results/parameters/parameters.csv.
+
+# The laws hold on the temperature range of the simulations, [T_lo, T_hi]: the lowest initial temperature and the
+# highest equilibrium temperature at constant internal energy and volume (minimal/temperature_range.py, from step 4).
+# The code writes each law at the temperatures of a grid with this step over the range. Both sides of each law are
+# smooth in T, so a law that holds on the grid can fail only by a small amount between two temperatures of the grid.
+# Step 9 tests the laws again at the verified points on a grid with a step of 1 K.
+temperature_step_K: 10
+
+laws:
+  # A1, detailed balance: k_reverse(T) = k(T) / Kc(T), with Kc from the ATcT enthalpies of step 3. The simulation
+  # already calculates every reverse rate constant in this way. With true, a law or a rule on the reverse direction
+  # acts on the parameters through ln k_reverse = ln k - ln Kc. With false, the code ignores the reverse direction.
+  detailed_balance: true
+  # A2, the collision limit: a bimolecular rate constant is not larger than factor x Z_LJ(T), the Lennard-Jones
+  # collision rate constant of its two reactants (Neufeld et al. 1972 for the collision integral). The code applies it
+  # in each direction in which the rate term is bimolecular: k and k_inf of A + B, and k0(X) of a dissociation AB + X.
+  # A termolecular k0, a unimolecular k_inf and F_cent have no collision limit. For two equal reactants (A + A), the
+  # code uses Z_LJ and not Z_LJ / 2, thus the limit is a factor of 2 wider than necessary.
+  collision_limit:
+    apply: true
+    factor: 1.0
+    directions: [forward, reverse]
+  # A3, the floor of the temperature exponent. form: local: at each temperature of the grid, the local temperature
+  # exponent d ln k / d ln T of a rate term is not lower than temperature_exponent (n_min), in each direction of
+  # directions; this is Ea(T) >= n_min R T. form: between_anchors (the earlier form): the secant Ea between two
+  # neighbouring anchors is not lower than that of k = A T^n_min. With A1, the reverse exponent is
+  # d ln k / d ln T - d ln Kc / d ln T. n_min is a judgement and not a law: a reaction with a barrier has n_min >= 0; a
+  # barrierless reaction can have a weak negative temperature dependence. kinds: the rate terms of the floor; the k0
+  # and k_inf of an association fall with T, thus they are not in the default list.
+  activation_energy_floor:
+    apply: true
+    form: local
+    temperature_exponent: -1.0
+    kinds: [ln k]
+    directions: [forward, reverse]
+  # The slopes of the rate network (minimal/rate_network.py, with the studies of parameters.rate_network_file and
+  # parameters.respecth_folder of the job). For each rate that the network covers at two neighbouring anchors, the
+  # apparent activation energy between them must be within sigmas standard deviations of the network value. The
+  # standard deviation uses the full covariance of the anchors. These are measured values and not a law of physics;
+  # they depend on the uncertainty model of rate_studies.py (a systematic error moves a whole study up or down).
+  network_slopes:
+    apply: false
+    sigmas: 2.0
+
+# Lennard-Jones parameters for the collision limit: sigma in angstrom and epsilon / k_B in K. These values are the
+# transport data of GRI-Mech 3.0. Only the GRI-Mech 3.0 core has transport data, so this table serves every mechanism.
+lennard_jones:
+  H2: {sigma_angstrom: 2.920, epsilon_over_k_K: 38.00}
+  H: {sigma_angstrom: 2.050, epsilon_over_k_K: 145.00}
+  O: {sigma_angstrom: 2.750, epsilon_over_k_K: 80.00}
+  O2: {sigma_angstrom: 3.458, epsilon_over_k_K: 107.40}
+  OH: {sigma_angstrom: 2.750, epsilon_over_k_K: 80.00}
+  H2O: {sigma_angstrom: 2.605, epsilon_over_k_K: 572.40}
+  HO2: {sigma_angstrom: 3.458, epsilon_over_k_K: 107.40}
+  H2O2: {sigma_angstrom: 3.458, epsilon_over_k_K: 107.40}
+  N2: {sigma_angstrom: 3.621, epsilon_over_k_K: 97.53}
+  AR: {sigma_angstrom: 3.330, epsilon_over_k_K: 136.50}
+
+# Expert rules. Each rule is one bound (or a pair of bounds) on one rate term of one reaction key. The keys:
+#   id          a short name; the reports use it
+#   key         the reaction key as in parameters.csv, for example "H + H2O2 <=> H2 + HO2"
+#   kind        ln k, ln k_inf, or ln k0(X) for the low-pressure limit with collider X (for example ln k0(Ar))
+#   direction   forward (the key as written) or reverse (the key read from right to left; law A1 gives it)
+#   quantity    k: min and max of k (cm, mol, s) at each temperature of temperatures_K
+#               activation_energy: min and max of the apparent activation energy (kcal/mol) between the two
+#               temperatures of temperatures_K, Ea = R (ln k(T2) - ln k(T1)) / (1/T1 - 1/T2)
+#   temperatures_K   the temperatures of the rule (two for activation_energy)
+#   min, max    the bounds; give one or both, and null or no key for no bound
+#   source      the reference or the reason for the rule (a DOI, a theory, an evaluation)
+#   by          the person who gives the rule
+#   note        free text
+# The list starts empty. The two examples below are only the form of an entry; they are not rules.
+rules: []
+#  - id: example_slope
+#    key: H + H2O2 <=> H2 + HO2
+#    kind: ln k
+#    direction: forward
+#    quantity: activation_energy
+#    temperatures_K: [1000, 1437.25]
+#    min: 0.0
+#    max: null
+#    source: "the reason for the bound"
+#    by: "the name of the expert"
+#    note: ""
+#  - id: example_value
+#    key: H + O2 <=> O + OH
+#    kind: ln k
+#    direction: forward
+#    quantity: k
+#    temperatures_K: [1000, 1500, 2000]
+#    min: null
+#    max: 1.0e14
+#    source: "the reason for the bound"
+#    by: "the name of the expert"
+#    note: ""

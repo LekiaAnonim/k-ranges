@@ -1,0 +1,7 @@
+# The settings of the physical run with the laws on the whole temperature range (physical_laws.yaml), on the cluster
+# with MPI. physical_laws_prepare.yaml (step 4) and physical_laws_<mechanism>_mpi.yaml (steps 6 to 9) use this file.
+# The results go to results_physical_laws/, thus the files of results/ and results_physical/ do not change.
+# Submit all four jobs with minimal/submit_physical_laws.sh.
+base: physical_laws.yaml
+run:
+  executor: mpi

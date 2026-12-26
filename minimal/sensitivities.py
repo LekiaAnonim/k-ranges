@@ -1,10 +1,11 @@
-"""Step 7 calculates the sensitivity of each simulated delay to each parameter at the published point of a mechanism.
+"""Step 7 calculates the sensitivity of each simulated delay to each parameter at the base point of a mechanism (the
+published point, or the base point of step 4 with parameters.base_point: true).
 
 The sensitivity is S = d ln tau / d p, by central differences: (ln tau(p + h) - ln tau(p - h)) / 2h, with h = STEP_LN for ln k and the collider ratios and h = STEP_FCENT for F_cent. 
 
 For one parameter and one point, linear_change is the change in the simulated delay, in measurement uncertainties (2 sigma) of that point, when only that parameter moves from one end of its allowed range to the other. 
 
-It is a linear estimate from the slope S at the published point:
+It is a linear estimate from the slope S at the base point:
 linear_change = S × (allowed_high − allowed_low) / uncertainty_2sigma
 For one parameter, largest_linear_change is the largest |linear_change| over the points.
 A parameter is active when largest_linear_change > ACTIVE_LIMIT.
@@ -23,6 +24,7 @@ import pandas as pd
 from minimal import core
 from minimal import fit_test
 from minimal import job
+from minimal import parameter_space as space
 
 OUT = core.RESULTS / "sensitivities"
 STEP_LN = float(job.setting("sensitivities", "step_ln"))
@@ -33,12 +35,13 @@ ACTIVE_LIMIT = float(job.setting("sensitivities", "active_limit"))
 def perturbed_delays(name, parameters, measurements, workers=fit_test.WORKERS):
     """Return the delays (parameters x measurements) with each parameter moved by +h and by -h, the status of each simulation, and the time of each simulation."""
     own = parameters[parameters[name].notna()]
+    base = space.base_values(parameters, name)
     steps = np.where(own.kind == "F_cent", STEP_FCENT, STEP_LN)
     chunks = np.array_split(measurements.index.to_numpy(), workers)
     tasks = []
     for j, (index, step) in enumerate(zip(own.index, steps)):
         for sign in (+1, -1):
-            point = own[name].copy()
+            point = base.copy()
             point[index] += sign * step
             tasks += [(j, sign, point, measurements.loc[chunk]) for chunk in chunks]
     delays = {+1: np.full((len(own), len(measurements)), np.nan), -1: np.full((len(own), len(measurements)), np.nan)}
@@ -59,6 +62,14 @@ def active_rows(name, limit=ACTIVE_LIMIT):
     the parameters with largest_linear_change > limit."""
     screening = pd.read_csv(OUT / f"{core.core_file(name).stem}_screening.csv")
     return screening.parameter_row[screening.largest_linear_change > limit].to_numpy()
+
+
+def joint_shift(linear_change, fixed):
+    """Return the joint shift d_i of each measurement: the largest change of prediction i, in units of its
+    uncertainty, in the linear model, when every fixed parameter moves across its allowed range in the direction that
+    adds to the change, d_i = sum over the fixed parameters j of |c_ij|. linear_change is c (parameters x
+    measurements), and fixed marks the parameters that are not active. A failed simulation (nan) adds nothing."""
+    return np.nansum(np.abs(linear_change[np.asarray(fixed)]), axis=0)
 
 
 def forward_sensitivities(pool, name, point, rows, kinds, base, measurements):

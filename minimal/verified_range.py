@@ -34,7 +34,7 @@ def verified_table(problem, points, counts):
         values = np.where(counts, points[:, k], np.nan)
         low, high = int(np.nanargmin(values)), int(np.nanargmax(values))
         rows.append({"parameter_row": row, "key": problem.parameters.key[row], "kind": problem.kinds[k],
-                     "published": problem.published[k], "allowed_low": problem.low[k],
+                     "published": problem.published[k], "base": problem.base[k], "allowed_low": problem.low[k],
                      "allowed_high": problem.high[k], "verified_low": values[low], "verified_high": values[high],
                      "low_point": low, "high_point": high})
     return pd.DataFrame(rows)

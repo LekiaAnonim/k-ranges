@@ -1,7 +1,8 @@
 """The parts that the minimal steps 8, 9 and 10 share: one mechanism with its active parameters and a set of
 measurements, direct simulation at points of the active parameters, the fit test and the slopes.
 
-A point p is a vector of the active parameters. Every other parameter stays at its published value. The miss of
+A point p is a vector of the active parameters. Every other parameter stays at its base value: the published value,
+or the base point of step 4 with parameters.base_point: true (parameter_space.base_values). The miss of
 measurement i at p is miss_i(p) = ln tau_sim,i(p) - ln tau_meas,i. Measurement i fits at p when |miss_i(p)| <= u_i,
 with u_i its measurement uncertainty (2 sigma). A failed simulation gives a miss of nan, and nan does not fit.
 
@@ -35,6 +36,8 @@ class Problem:
     high: np.ndarray = field(init=False)
     width: np.ndarray = field(init=False)
     published: np.ndarray = field(init=False)
+    base_values: pd.Series = field(init=False)
+    base: np.ndarray = field(init=False)
     u: np.ndarray = field(init=False)
     ln_measured: np.ndarray = field(init=False)
 
@@ -44,6 +47,8 @@ class Problem:
         self.high = self.parameters.allowed_high[self.rows].to_numpy()
         self.width = self.high - self.low
         self.published = self.parameters.loc[self.rows, self.name].to_numpy()
+        self.base_values = space.base_values(self.parameters, self.name)       # every parameter of the mechanism
+        self.base = self.base_values[self.rows].to_numpy()                     # the active parameters
         self.u = self.measurements.uncertainty_2sigma.to_numpy()
         self.ln_measured = np.log(self.measurements.delay_s.to_numpy())
 

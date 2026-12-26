@@ -1,0 +1,10 @@
+# The local test of the physical run with the laws on the whole temperature range: step 4 for all mechanisms, then
+# steps 6, 7 and 8.1 (the group) on the laptop. Copy the files of steps 1 to 3 from results/ to
+# results_physical_laws/ first (physical_laws.yaml).
+base: physical_laws.yaml
+run:
+  from_step: 4
+  to_step: "8.1"
+  selected_mechanisms: all
+  executor: process
+  workers: auto

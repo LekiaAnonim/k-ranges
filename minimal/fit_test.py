@@ -112,7 +112,9 @@ def simulate_rows(name, point, rows):
 
 def misses(name, measurements, point=None, workers=WORKERS):
     """Return measurements with the simulated delay, the status, the miss (ln) and the miss in uncertainties of each,
-    at a point of the parameters (None: the published point) in one mechanism."""
+    at a point of the parameters (None: the base values, parameter_space.base_values) in one mechanism."""
+    if point is None:
+        point = space.base_values(pd.read_csv(space.OUT / "parameters.csv"), name)
     chunks = np.array_split(measurements.index.to_numpy(), workers)
     with simulation_pool(workers) as pool:
         parts = pool.map(simulate_rows, [name] * workers, [point] * workers,
@@ -139,8 +141,9 @@ def ln_delays(pool, name, points, measurements):
 
 
 def point_of(parameters, name, rows, values):
-    """Return the full point of a mechanism: its published values, with the parameters `rows` at `values`."""
-    point = parameters.loc[parameters[name].notna(), name].copy()
+    """Return the full point of a mechanism: its base values (parameter_space.base_values), with the parameters
+    `rows` at `values`."""
+    point = space.base_values(parameters, name)
     point[rows] = values
     return point
 

@@ -1,0 +1,10 @@
+# Steps 6 to 9 of the physical run with the laws for Burke H2, on the cluster: the fit test and the sensitivities at
+# the base point, the group, the walks to the corners and the verified ranges, with the settings of
+# physical_laws_mpi.yaml. Step 4 (physical_laws_prepare.yaml) must be done first. Steps 6 and 7 are in this job and not
+# in step 4, because they simulate at the base point of step 4. Submit with
+# minimal/run_physical_laws_mpi.slurm "Burke H2" (minimal/submit_physical_laws.sh does this).
+base: physical_laws_mpi.yaml
+run:
+  from_step: 6
+  to_step: 9
+  selected_mechanisms: [Burke H2]

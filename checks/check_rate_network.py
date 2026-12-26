@@ -58,9 +58,12 @@ def check_test_network():
     shape = lambda key, kind, t: np.full(len(np.atleast_1d(t)), 27.0)           # a flat shape: the form alone
     network = rate_network.solve(blocks, anchors, shape)
     worst = int(np.argmax(network.factor))
-    print(f"1. test network: {network.adjustments} adjustments; factors "
-          f"{', '.join(f'{f:.2f}' for f in network.factor)}; the largest is block {worst} (the wrong block is {wrong})")
-    assert worst == wrong, "the loop did not find the wrong block"
+    print(f"1. Joint fit of invented data with known true k ({len(blocks)} studies on {len(network.rates)} rate "
+          f"constants). Study {wrong} is wrong on purpose (+1.0 in ln k).")
+    print(f"   The fit enlarged the uncertainty of the studies by these factors: "
+          f"{', '.join(f'{f:.2f}' for f in network.factor)} ({network.adjustments} steps). "
+          f"The largest enlargement is on study {worst}.")
+    assert worst == wrong, "the fit did not enlarge the uncertainty of the wrong study the most"
     largest = 0.0
     for r, rate in enumerate(network.rates):
         for a, anchor in enumerate(anchors):
@@ -68,14 +71,16 @@ def check_test_network():
             if network.covered[j]:
                 distance = abs(network.value[j] - true_ln_k(rate, anchor)) / np.sqrt(network.covariance[j, j])
                 largest = max(largest, distance)
-    print(f"   largest distance of a covered value from the true value: {largest:.2f} standard deviations")
-    assert largest <= 2, "a covered value is more than 2 standard deviations from the true value"
+    print(f"   Every fitted k is within {largest:.2f} standard deviations of the true k (the limit is 2).")
+    assert largest <= 2, "a fitted k is more than 2 standard deviations from the true k"
     saved = rate_network.WEAK_SIGMA
     rate_network.WEAK_SIGMA = 10 * saved
     wider = rate_network.solve(blocks, anchors, shape)
     rate_network.WEAK_SIGMA = saved
     move = np.max(np.abs(wider.value - network.value)[network.covered] / np.sqrt(np.diag(network.covariance))[network.covered])
-    print(f"2. weak term 10 times weaker: covered values move by at most {move:.2e} standard deviations")
+    print(f"2. The loose prior at the mean of the mechanisms (standard deviation {rate_network.WEAK_SIGMA:g} in ln k) "
+          f"does not set the fitted k: with a prior 10 times looser, each fitted k moves by at most {move:.2e} "
+          f"standard deviations (the limit is {WEAK_LIMIT:g}).")
     assert move < WEAK_LIMIT
     check_provenance(network, anchors)
 
@@ -100,8 +105,9 @@ def check_provenance(network, anchors):
                 shares, weak = rate_network.shares_along(network, c)
                 largest_sum_error = max(largest_sum_error, abs(shares.sum() + weak - 1))
                 count += 1
-    print(f"6. provenance: {count} quantities; largest difference to Network.share {largest_difference:.1e}, largest "
-          f"error of the sum of the shares {largest_sum_error:.1e}")
+    print(f"6. Contribution of each study to the uncertainty of a fitted k or Ea ({count} quantities): two ways of "
+          f"computing it differ by at most {largest_difference:.1e}, and the contributions add up to 1 within "
+          f"{largest_sum_error:.1e} (the limit is {SAME_LIMIT:g}).")
     assert largest_difference < SAME_LIMIT and largest_sum_error < SAME_LIMIT
 
 
@@ -135,8 +141,9 @@ def check_conversions(gases, keys):
             ln_kc.append(direction * np.log(forward / backward))       # no change of moles: no unit factor
         by_hand.append(np.log(k * avogadro) + np.mean(ln_kc))
     differences.append(np.max(np.abs(code(reverse) - np.array(by_hand))))
-    print(f"3. conversions: largest difference to the hand conversion {max(differences):.1e} "
-          f"(k00000001 {differences[0]:.1e}, k00000003 {differences[1]:.1e}, k00000023 reverse {differences[2]:.1e})")
+    print(f"3. Unit and direction conversion of three ReSpecTh files, compared with a conversion by hand "
+          f"(the limit is {SAME_LIMIT:g} in ln k): k00000001 (cm3/mol/s) {differences[0]:.1e}; k00000003 "
+          f"(cm3/molecule/s) {differences[1]:.1e}; k00000023 (reverse reaction, through Kc) {differences[2]:.1e}")
     assert max(differences) < SAME_LIMIT
     return one, reverse
 
@@ -151,8 +158,9 @@ def check_screen(gases, keys, anchors, colliders):
     screened = {(f, t) for b in blocks for f, t, reason in b.left_out if reason.startswith("screen")}
     eighteen = {t for f, t in screened if f == "k00000018"}
     twenty_three = sorted(t for f, t in screened if f == "k00000023")
-    print(f"4. screen: k00000018 values at {', '.join(f'{t:.0f}' for t in sorted(eighteen))} K; "
-          f"k00000023 {len(twenty_three)} values at {', '.join(f'{t:.0f}' for t in twenty_three)} K")
+    print(f"4. Values left out as suspected entry errors (far from every mechanism): k00000018 at "
+          f"{', '.join(f'{t:.0f}' for t in sorted(eighteen))} K; k00000023, {len(twenty_three)} values at "
+          f"{', '.join(f'{t:.0f}' for t in twenty_three)} K. These are the expected values, and no others.")
     count = sum(f == "k00000018" for b in blocks for f, t, reason in b.left_out if reason.startswith("screen"))
     assert eighteen == {504.0, 558.0, 643.0, 741.0, 932.0} and count == 43, "the screen of k00000018 is not right"
     assert twenty_three == [1325.0, 1340.0, 1369.0, 1417.0, 1429.0, 1818.0]
@@ -162,7 +170,7 @@ def check_allowed_ranges():
     """Item 5."""
     table = pd.read_csv(space.OUT / "parameters.csv")
     if "network_value" not in table:
-        print("5. parameters.csv has no network columns (rate_network: false): nothing to check")
+        print("5. parameters.csv has no joint-fit columns (rate_network: false): nothing to check")
         return
     rows = table[table.network_value.notna()]
     published = rows[list(core.MECHANISMS)]
@@ -170,9 +178,10 @@ def check_allowed_ranges():
     assert np.all(rows.allowed_high >= np.fmax(rows.network_high, published.max(axis=1)) - 1e-12)
     assert np.all((rows.low_from == "network") == (rows.network_low <= published.min(axis=1)))
     assert np.all((rows.high_from == "network") == (rows.network_high >= published.max(axis=1)))
-    print(f"5. allowed ranges: {len(rows)} anchors with a network value; each allowed range contains the network range "
-          f"and the published values; {((rows.low_from == 'published') | (rows.high_from == 'published')).sum()} "
-          f"anchors are wider than the network range because of a published value")
+    print(f"5. Allowed ranges at the {len(rows)} fit temperatures where the joint fit gives k: each range contains "
+          f"the joint fit +/- {space.NETWORK_SIGMAS:g} standard deviations and the value of every mechanism. At "
+          f"{((rows.low_from == 'published') | (rows.high_from == 'published')).sum()} of them a mechanism value "
+          f"is outside the joint fit range, and the allowed range is wider to contain it.")
 
 
 def main():

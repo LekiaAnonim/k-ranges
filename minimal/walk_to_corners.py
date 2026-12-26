@@ -93,6 +93,10 @@ EDGE_MARGIN = float(job.setting("walk", "edge_margin"))
 MOST_ROUNDS = int(job.setting("walk", "most_rounds"))
 # when true, step 8.2 continues the earlier walks that can go further (main.continued_walk)
 CONTINUE_WALKS = bool(job.setting("walk", "continue_walks"))
+# the out folder of an earlier run (relative to k_ranges, or absolute), or None: its start point and corners can be
+# points where the walks begin (seed_points)
+SEED_FROM = job.setting("walk", "seed_from")
+BOX_ROUNDING = 1e-9            # as a fraction of the allowed width (seed_points)
 
 
 def group_problem(name, out):
@@ -206,6 +210,57 @@ def continuation(problem, k, sign, corner, rounds, reason, known):
     if short > 2 * END_TOLERANCE:
         return far, f"its corner is {short:.4f} of the allowed width short of known point {far}"
     return None, "no known point is further"
+
+
+def earlier_points(folder, problem):
+    """Return the start point and the corners of an earlier run in the out folder folder, and a label for each point.
+    The earlier run must have the same active parameters as problem, because a point has one value for each active
+    parameter."""
+    group = np.load(folder / f"{problem.stem}_group.npz")
+    if not np.array_equal(group["parameter_rows"], problem.rows):
+        raise RuntimeError(f"{folder}: the earlier run of {problem.name} has the active parameters "
+                           f"{group['parameter_rows'].tolist()}, but this run has {problem.rows.tolist()}")
+    corners = np.load(folder / f"{problem.stem}_corners.npz")
+    sides = np.where(corners["side"] == 1, "low", "high")
+    labels = ["start point"] + [f"corner of parameter {k} {side}" for k, side in zip(corners["parameter"], sides)]
+    return np.vstack([group["start"][None, :], corners["corner"]]), np.array(labels)
+
+
+def seed_points(pool, problem, folder):
+    """Test the start point and the corners of an earlier run (earlier_points) as points where the walks of this run
+    can begin. A point passes when three conditions hold:
+      - it is in the allowed box of this run;
+      - it satisfies every row of the priors of this run (when the job uses priors);
+      - every measurement of the group of this run fits there in direct simulation. The fixed parameters have the
+        values of this run (problem.base_values), thus the simulation is new also for a measurement that the
+        earlier group had.
+    Only the points that pass the first two conditions are simulated. A point counts as in the box when it is outside
+    by at most BOX_ROUNDING of the allowed width; such a point is moved onto the limit. The earlier corners on an
+    allowed limit are outside by up to 4e-14 of the width, because the limits of the two runs differ by rounding.
+    Return a dict of arrays: point, label, in_box, priors_hold, simulated, fit_all, miss (nan where not simulated)
+    and the number of direct simulations."""
+    points, labels = earlier_points(folder, problem)
+    outside = np.maximum(problem.low - points, points - problem.high) / problem.width
+    in_box = np.all(outside <= BOX_ROUNDING, axis=1)
+    points = np.clip(points, problem.low, problem.high)
+    priors_hold = (problem.prior_rows.holds_at(points) if problem.prior_rows is not None
+                   else np.ones(len(points), dtype=bool))
+    simulated = in_box & priors_hold
+    miss = np.full((len(points), len(problem.u)), np.nan)
+    if simulated.any():
+        miss[simulated] = pr.misses(pool, problem, points[simulated])
+    fit_all = simulated & pr.fits(miss, problem).all(axis=1)
+    return {"point": points, "label": labels, "in_box": in_box, "priors_hold": priors_hold, "simulated": simulated,
+            "fit_all": fit_all, "miss": miss, "simulations": int(simulated.sum()) * len(problem.u)}
+
+
+def begin_of(problem, known, k, sign):
+    """Return the row of known where a new walk of parameter k begins: the known point that is farthest on the side
+    of the walk (row 0 is the start point). sign 1 is the low side, and sign -1 is the high side. When no other point
+    is further than the start point by END_TOLERANCE of the allowed width, the walk begins at the start point."""
+    far = int(np.argmin(sign * known[:, k]))
+    ahead = sign * (known[0, k] - known[far, k]) / problem.width[k]
+    return far if ahead > END_TOLERANCE else 0
 
 
 def walk(pool, problem, start, start_miss, start_slopes, k, sign, report=None, done_rounds=0):

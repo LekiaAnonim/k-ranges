@@ -1,0 +1,12 @@
+# Step 4 of the physical run with the laws, once for all mechanisms: the parameter table with the network ranges and
+# the collision caps, the temperature range of the laws and the base point of each mechanism
+# (results_physical_laws/parameters/, results_physical_laws/network/). Step 4 writes one table for all mechanisms,
+# thus it runs before the three jobs of the mechanisms and not in them. It runs no simulation, thus it needs no MPI.
+# Submit with minimal/run_physical_laws_prepare.slurm (minimal/submit_physical_laws.sh does this).
+base: physical_laws_mpi.yaml
+run:
+  from_step: 4
+  to_step: 4
+  selected_mechanisms: all
+  executor: process
+  workers: auto

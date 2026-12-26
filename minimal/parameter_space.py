@@ -30,6 +30,7 @@ Run thermo.py first. This step writes results/parameters/parameters.csv and resu
 run (from k_ranges): python -m minimal.run JOB_FILE, with from_step: 4 and to_step: 4 in the job file
 """
 import json
+from functools import lru_cache
 
 import cantera as ct
 import numpy as np
@@ -54,6 +55,11 @@ NETWORK_FILE = job.path_of(job.setting("parameters", "rate_network_file"))
 RESPECTH_FOLDER = job.path_of(job.setting("parameters", "respecth_folder"))
 NETWORK_SIGMAS = float(job.setting("parameters", "network_sigmas"))
 NETWORK_OUT = core.RESULTS / "network"
+# the cut of the allowed high end at the collision limit at each anchor (priors.collision_caps); off by default
+COLLISION_CAP = bool(job.setting("parameters", "collision_cap"))
+# the base point of each mechanism (base_point.py) in place of its published point; off by default
+BASE_POINT = bool(job.setting("parameters", "base_point"))
+BASE_FILE = OUT / "base_points.csv"
 
 
 # --- the measurements: anchors and colliders -------------------------------------------------------------------
@@ -358,6 +364,30 @@ def add_network_ranges(table, network, anchors, reference, sigmas):
         outside += [(name, row.key, row.kind, row.anchor_K, v, value, sigma) for name, v in published.items()
                     if not low <= v <= high]
     return outside
+
+
+# --- the base values: the published point or the base point --------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def base_file_table():
+    """Return the table of BASE_FILE, read one time in each process."""
+    if not BASE_FILE.exists():
+        raise SystemExit(f"{BASE_FILE} does not exist: with parameters.base_point: true, step 4 writes it")
+    return pd.read_csv(BASE_FILE)
+
+
+def base_values(parameters, name):
+    """Return the base values of a mechanism, a Series on the rows of its parameters: the base point of step 4 with
+    parameters.base_point: true (base_point.py), else the published values. The base value is the published value
+    plus the change of the file, thus a parameter that did not move has exactly its published value."""
+    published = parameters.loc[parameters[name].notna(), name].astype(float)
+    if not BASE_POINT:
+        return published.copy()
+    own = base_file_table()
+    change = own[own.mechanism == name].set_index("parameter_row")["change"]
+    if not change.index.equals(published.index):
+        raise SystemExit(f"{BASE_FILE}: the parameters of {name} differ from parameters.csv; run step 4 again")
+    return published + change.to_numpy()
 
 
 # --- main --------------------------------------------------------------------------------------------------------------

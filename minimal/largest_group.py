@@ -60,13 +60,13 @@ def largest_group_step(miss, S, u, step_low, step_high, prior_G=None, prior_b=No
 
 
 def search(pool, problem, log=print):
-    """Run the search from the published point. Return the last point, the misses there and the number of
-    measurements that fit after each kept round."""
-    p = problem.published.copy()
+    """Run the search from the base point (problem.base: the published point, or the base point of step 4). Return
+    the last point, the misses there and the number of measurements that fit after each kept round."""
+    p = problem.base.copy()
     miss = pr.misses(pool, problem, p)[0]
     count, radius, S = int(pr.fits(miss, problem).sum()), FIRST_RADIUS, None
     history = [count]
-    log(f"  published point: {count} of {len(miss)} measurements fit")
+    log(f"  base point: {count} of {len(miss)} measurements fit")
     while count < len(miss) and radius >= SMALLEST_RADIUS:
         if S is None:
             S = pr.slopes(pool, problem, p, miss)

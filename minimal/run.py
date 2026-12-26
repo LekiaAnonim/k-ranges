@@ -33,7 +33,7 @@ import yaml
 ORDER = ["1", "2", "3", "4", "5", "6", "7", "8.1", "8.2", "9", "9.2", "10"]
 TITLES = {"1": "step 1: the measurements", "2": "step 2: the cores of the mechanisms",
           "3": "step 3: the ATcT enthalpies", "4": "step 4: the parameter space",
-          "5": "step 5: one simulation", "6": "step 6: the fit test at the published point",
+          "5": "step 5: one simulation", "6": "step 6: the fit test at the base point",
           "7": "step 7: the sensitivities", "8.1": "step 8, part 1: the group",
           "8.2": "step 8, part 2: the walk to the corners", "9": "step 9: the verified range",
           "9.2": "step 9.2: the allowed ranges widened until the data define the ends",
