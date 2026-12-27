@@ -1,0 +1,33 @@
+# Published values for the check of the state count of strong_collision.py: Troe, J. Chem. Phys. 66, 4758 (1977),
+# Table I, M = Ar. The test does not use these values; it only compares its own count with them.
+#
+# For each molecule: Troe's (s, m); his frequencies (cm-1; for H2O2 without the torsion, which he treats as a hindered
+# rotor); his threshold energy E0 (kcal/mol); and at each temperature (K):
+#   F_rot      the rotational factor;
+#   F_rot_int  the internal-rotation factor of the hindered rotor (1 without internal rotation);
+#   Z_over_Ar  the Lennard-Jones collision rate constant Z_LJ/[Ar] (cm3 mol-1 s-1);
+#   Q_vib      the vibrational partition function;
+#   k0_sc      the strong-collision k0^sc/([Ar] exp(-E0/kT)) (cm3 mol-1 s-1).
+H2O2:
+  s_m: [5, 3]
+  frequencies_cm: [3774, 1380, 880, 3788, 1266]
+  e0_kcal_per_mol: 49.723
+  temperatures:
+    1000: {F_rot: 8.7, F_rot_int: 6.0, Z_over_Ar: 2.76e+14, Q_vib: 1.94, k0_sc: 4.4e+18}
+    1200: {F_rot: 7.1, F_rot_int: 4.4, Z_over_Ar: 2.91e+14, Q_vib: 2.48, k0_sc: 2.7e+18}
+    1400: {F_rot: 6.0, F_rot_int: 3.7, Z_over_Ar: 3.05e+14, Q_vib: 3.18, k0_sc: 1.9e+18}
+H2O:
+  s_m: [3, 3]
+  frequencies_cm: [3657.05, 1594.59, 3755.79]
+  e0_kcal_per_mol: 118.023
+  temperatures:
+    1000: {F_rot: 30.0, F_rot_int: 1.0, Z_over_Ar: 2.39e+14, Q_vib: 1.12, k0_sc: 5.1e+17}
+    2000: {F_rot: 14.0, F_rot_int: 1.0, Z_over_Ar: 2.92e+14, Q_vib: 1.69, k0_sc: 4.2e+17}
+    3000: {F_rot: 9.3, F_rot_int: 1.0, Z_over_Ar: 3.31e+14, Q_vib: 2.71, k0_sc: 2.9e+17}
+HO2:
+  s_m: [3, 2]
+  frequencies_cm: [1389.4, 1101, 3414]
+  e0_kcal_per_mol: 45.934
+  temperatures:
+    1000: {F_rot: 11.8, F_rot_int: 1.0, Z_over_Ar: 2.78e+14, Q_vib: 1.47, k0_sc: 8.7e+16}
+    2000: {F_rot: 5.5, F_rot_int: 1.0, Z_over_Ar: 3.44e+14, Q_vib: 3.16, k0_sc: 5.0e+16}

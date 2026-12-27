@@ -1,0 +1,57 @@
+# The inputs of the strong-collision limit of k0 (law A4: minimal/strong_collision.py and minimal/priors.py; the report
+# reports/strong_collision/strong_collision.py): the dissociations, the enthalpies of formation and the molecular
+# constants. To add another dissociation, add it under dissociations and give its molecule and its products under
+# molecules; the code has no data of its own.
+#
+# The molecular constants come from the experimental pages of the NIST Computational Chemistry Comparison and
+# Benchmark Database (CCCBDB, release 22), read on 2026-12-26:
+#   H2O2: https://cccbdb.nist.gov/exp2x.asp?casno=7722841    H2O: https://cccbdb.nist.gov/exp2x.asp?casno=7732185
+#   HO2:  https://cccbdb.nist.gov/exp2x.asp?casno=3170830    OH:  https://cccbdb.nist.gov/exp2x.asp?casno=3352576
+#   H:    https://cccbdb.nist.gov/exp2x.asp?casno=12385136   O2:  https://cccbdb.nist.gov/exp2x.asp?casno=7782447
+# The rotational constants are recorded for completeness: the limit does not use them, because it bounds F_rot by
+# F_rot max (Troe 1979, eqs 14 and 15b), which needs only E0, the frequencies and T.
+
+# The dissociations. rate_term is the reaction as the mechanisms write it, and direction is the direction of the rate
+# term in which it is the dissociation; together they name the collision-limit rows of the run (law A2).
+dissociations:
+  - {molecule: H2O2, products: {OH: 2}, rate_term: "H2O2 <=> OH + OH", direction: forward}
+  - {molecule: H2O, products: {H: 1, OH: 1}, rate_term: "H2O <=> H + OH", direction: forward}
+  - {molecule: HO2, products: {H: 1, O2: 1}, rate_term: "H + O2 <=> HO2", direction: reverse}
+
+# The enthalpies of formation at 0 K (kJ/mol). The threshold energy E0 of a dissociation is the difference of the
+# values of the products and of the molecule. H2O2, H2O, HO2, OH: Active Thermochemical Tables as CCCBDB lists them
+# (Ruscic et al., J. Phys. Chem. A 110, 6592 (2006)); H and O2: CODATA (Cox, Wagman and Medvedev 1989). At 298.15 K
+# the same sources give H2O2 -135.77, H2O -241.81, HO2 12.30, OH 37.36, H 218.00; the run (ATcT 1.228) has -135.386,
+# -241.798, 12.11, 37.525 and 217.998.
+enthalpy_of_formation_0K_kJ_per_mol: {H2O2: -129.74, H2O: -238.90, HO2: 15.23, OH: 37.11, H: 216.04, O2: 0.0}
+
+# For each molecule: linear (true or false; an atom needs no entry), the fundamental frequencies (cm-1), and the
+# hindered internal rotors among them with the barrier of each. The code checks that a molecule of n atoms has
+# 3n - 6 frequencies (3n - 5 if it is linear).
+molecules:
+  H2O2:
+    linear: false
+    # Modes 1-5: Shimanouchi, NSRDS-NBS 39 (1972); mode 6: Huber and Herzberg (1979). Mode 4 (371) is the O-O torsion.
+    frequencies_cm: [3599, 1402, 877, 371, 3608, 1266]
+    # The barrier of the torsion: 7.03 kcal/mol (Troe 1977, Table I, footnote t: barriers in kcal/mol).
+    hindered_rotors: [{frequency_cm: 371, barrier_kJ_per_mol: 29.41}]
+    rotational_constants_cm: {A: 10.35600, B: 0.86560, C: 0.82700}    # Redington, Olson and Cross (1962)
+  H2O:
+    linear: false
+    # Modes 1 and 2: Shimanouchi (1972); mode 3: Huber and Herzberg (1979). CCCBDB also lists the harmonic values
+    # 3832, 1649 and 3943.
+    frequencies_cm: [3657, 1595, 3756]
+    rotational_constants_cm: {A: 27.87700, B: 14.51200, C: 9.28500}   # Herzberg (1966)
+  HO2:
+    linear: false
+    # CCCBDB reference VEEL5 (Jacox); CCCBDB lists no harmonic values.
+    frequencies_cm: [3436, 1392, 1098]
+    rotational_constants_cm: {A: 20.35652, B: 1.11803, C: 1.05632}    # 1982Cha/Del
+  OH:
+    linear: true
+    frequencies_cm: [3570]          # the fundamental, Huber and Herzberg (1979) as CCCBDB lists it
+  O2:
+    linear: true
+    frequencies_cm: [1556]          # the fundamental, Huber and Herzberg (1979) as CCCBDB lists it
+  H:
+    frequencies_cm: []

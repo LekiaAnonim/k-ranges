@@ -12,6 +12,7 @@ Run (from k_ranges, in the ratecamp environment), after capped_check.py, law_sca
     K_RANGES_JOB=minimal/jobs/physical_check_local.yaml python -m reports.gri_oh_h2o2_collision_limit.build
 """
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -188,6 +189,148 @@ def z_numbers():
     return out
 
 
+def strong_collision_numbers():
+    """Return the macros of the strong-collision test (reports/strong_collision: strong_collision.csv, the molecular
+    constants and the check against Troe 1977, Table I) and write table_strong_limit.tex (the limit of each
+    dissociation), table_strong_beta.tex (the smallest beta_c of each mechanism) and table_strong_box.tex (the box and
+    the verified points above the limit)."""
+    import yaml
+    from reports.strong_collision import strong_collision as sc
+    table = pd.read_csv(sc.OUT)
+    constants = yaml.safe_load(sc.CONSTANTS.read_text())
+    mechanisms = ["GRI-Mech 3.0", "Burke H2", "Glarborg 2018"]
+    t_top = table.temperature_K.max()
+    out = macro("SCTop", f"{t_top:.0f}")
+    latex = lambda species: re.sub(r"(\d+)", r"$_{\1}$", species)
+    label_of = lambda reaction: latex(reaction.split(" -> ")[0]) + r" $\rightarrow$ " + latex(reaction.split(" -> ")[1])
+
+    # the check against Troe 1977, Table I
+    checks = sc.troe_checks()
+    for prefix, molecule in (("HtwoOtwo", "H2O2"), ("HtwoO", "H2O"), ("HOtwo", "HO2")):
+        mine = checks[checks.molecule == molecule].ratio
+        out += macro(f"SCTroe{prefix}", f"{mine.min():.2f}--{mine.max():.2f}")
+
+    # the limit of each dissociation, below Z_LJ
+    shown = [1000.0, 2000.0, t_top]
+    lines = []
+    for dissociation in constants["dissociations"]:
+        name, products = dissociation["molecule"], dissociation["products"]
+        formation = constants["enthalpy_of_formation_0K_kJ_per_mol"]
+        e0 = sum(n * formation[p] for p, n in products.items()) - formation[name]
+        s = len(sc.frequencies_of(name, constants["molecules"]))
+        m = sc.disappearing_oscillators(name, products, constants["molecules"])
+        mine = table[table.reaction.str.startswith(f"{name} -> ")].drop_duplicates("temperature_K")
+        below = [-mine.loc[mine.temperature_K == t, "ln_ceiling_over_Z"].iloc[0] for t in shown]
+        lines.append(f"{label_of(mine.reaction.iloc[0])} & {e0:.1f} & {s} & {m} & "
+                     + " & ".join(f"{b:.1f}" for b in below) + " \\\\")
+    (HERE / "table_strong_limit.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+    out += macro("SCShownT", ", ".join(f"{t:.0f}" for t in shown))
+
+    # the smallest beta_c of each mechanism, the largest over the temperatures
+    lines = []
+    for reaction in table.reaction.unique():
+        for colliders, text in ((["H2O"], "H$_2$O"), (["Ar", "H2", "N2", "O2"], "Ar, H$_2$, N$_2$, O$_2$")):
+            mine = table[(table.reaction == reaction) & table.collider.isin(colliders)]
+            values = [mine[mine.mechanism == n].smallest_beta_c.max() for n in mechanisms]
+            lines.append(f"{label_of(reaction)} & {text} & " + " & ".join(
+                (f"\\textbf{{{v:.2f}}}" if v > 1 else f"{v:.2g}" if v < 0.1 else f"{v:.2f}") for v in values) + " \\\\")
+    (HERE / "table_strong_beta.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+
+    # the term of GRI-Mech 3.0 above the limit, with the Z_LJ of the run and with the largest published Z_LJ
+    above = table[table.smallest_beta_c > 1]
+    groups = above.groupby(["reaction", "mechanism", "collider"]).size()
+    if len(groups) != 1 or groups.index[0] != ("H2O2 -> OH + OH", "GRI-Mech 3.0", "H2O"):
+        raise SystemExit(f"the text expects one term above the strong-collision limit; the test finds {list(groups.index)}")
+    out += macro("SCGriLowK", f"{above.temperature_K.min():.0f}")
+    out += macro("SCGriBeta", f"{above.smallest_beta_c.max():.2f}")
+    gri = table[(table.reaction == "H2O2 -> OH + OH") & (table.mechanism == "GRI-Mech 3.0") & (table.collider == "H2O")]
+    out += macro("SCGriBetaLow", f"{gri.loc[gri.temperature_K == 1000.0, 'smallest_beta_c'].iloc[0]:.2f}")
+    above_z = table[table.smallest_beta_c_largest_Z > 1]
+    if set(map(tuple, above_z[["reaction", "mechanism", "collider"]].drop_duplicates().to_numpy())) != set(groups.index):
+        raise SystemExit("the text expects the same term above the limit with the largest Z_LJ")
+    out += macro("SCGriLowKZ", f"{above_z.temperature_K.min():.0f}")
+    out += macro("SCGriBetaZ", f"{above_z.smallest_beta_c_largest_Z.max():.2f}")
+    if gri.smallest_beta_c.idxmax() != gri.temperature_K.idxmax() or \
+            gri.smallest_beta_c_largest_Z.idxmax() != gri.temperature_K.idxmax():
+        raise SystemExit("the text expects the largest beta_c of the term at the highest temperature")
+    out += macro("SCZRatioMin", f"{gri.z_largest_over_run.min():.2f}")
+    out += macro("SCZRatio", f"{gri.z_largest_over_run.max():.2f}")
+    out += macro("SCZSets", str(len(pd.read_csv(sc.TRANSPORT_SETS)[["H2O2_epsilon_K", "H2O2_sigma_A"]]
+                                    .drop_duplicates())))
+    gri_ar = table[(table.reaction == "H2O2 -> OH + OH") & (table.mechanism == "GRI-Mech 3.0") & (table.collider == "Ar")]
+    out += macro("SCGriArBeta", f"{gri_ar.smallest_beta_c.max():.2f}")
+    others = table[~((table.reaction == "H2O2 -> OH + OH") & (table.mechanism == "GRI-Mech 3.0")
+                     & (table.collider == "H2O"))]
+    largest = others.loc[others.smallest_beta_c.idxmax()]
+    out += macro("SCOtherBeta", f"{largest.smallest_beta_c:.2f}")
+    out += macro("SCOtherTerm", f"{label_of(largest.reaction)}, {largest.mechanism}, M = {latex(largest.collider)}, "
+                                f"{largest.temperature_K:.0f}~K")
+
+    # the k0 of H2O2 dissociation in GRI-Mech 3.0 and Burke H2 (the parameters of the run with the laws)
+    parameters = pd.read_csv(rates.K_RANGES / "results_physical_laws" / "parameters" / "parameters.csv")
+    k0 = parameters[(parameters.key == "H2O2 <=> OH + OH") & (parameters.kind == "ln k0(Ar)")].sort_values("anchor_K")
+    ratio = np.exp(k0["GRI-Mech 3.0"] - k0["Burke H2"]).to_numpy()
+    out += macro("SCArRatioLow", f"{ratio[0]:.1f}") + macro("SCArRatioTop", f"{ratio[-1]:.1f}")
+    out += macro("SCArLowK", f"{k0.anchor_K.iloc[0]:.0f}") + macro("SCArTopK", f"{k0.anchor_K.iloc[-1]:.0f}")
+    water = parameters[(parameters.key == "H2O2 <=> OH + OH") & (parameters.kind == "ln k0(H2O)/k0(Ar)")].iloc[0]
+    out += macro("SCWaterGri", f"{np.exp(water['GRI-Mech 3.0']):.1f}") + macro("SCWaterBurke", f"{np.exp(water['Burke H2']):.1f}")
+
+    # the allowed box and the verified points above the limit
+    cut = table[table.box_above_ceiling > 0]
+    lines = []
+    for (reaction, collider), _ in cut.groupby(["reaction", "collider"], sort=False):
+        mine = table[(table.reaction == reaction) & (table.collider == collider)]
+        cells = []
+        for n in mechanisms:
+            box = mine[mine.mechanism == n].box_above_ceiling.max()
+            verified = mine[mine.mechanism == n].verified_above_ceiling.max()
+            cells.append(f"{box:.2f}" if box > 0 else "--")
+            cells.append(f"$\\mathbf{{{verified:+.2f}}}$" if verified > 0 else f"${verified:+.2f}$")
+        lines.append(f"{label_of(reaction)} & {latex(collider)} & " + " & ".join(cells) + " \\\\")
+    (HERE / "table_strong_box.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+    out += macro("SCBoxTerms", str(len(cut.drop_duplicates(["reaction", "mechanism", "collider"]))))
+    out += macro("SCBoxAll", str(len(table.drop_duplicates(["reaction", "mechanism", "collider"]))))
+    out += macro("SCBoxMax", f"{cut.box_above_ceiling.max():.1f}")
+    # the verified points of the cluster run above the limit: the text expects them only for H2O2 dissociation with
+    # H2O, in every mechanism, and in Burke H2 and Glarborg 2018 only near the lowest temperature
+    above_verified = table[table.verified_above_ceiling > 0]
+    terms = set(map(tuple, above_verified[["reaction", "collider"]].drop_duplicates().to_numpy()))
+    if terms != {("H2O2 -> OH + OH", "H2O")} or set(above_verified.mechanism) != set(mechanisms):
+        raise SystemExit(f"the text expects verified points above the limit for H2O2 + H2O in every mechanism; the test "
+                         f"finds {sorted(set(map(tuple, above_verified[['reaction', 'mechanism', 'collider']].to_numpy())))}")
+    water_term = table[(table.reaction == "H2O2 -> OH + OH") & (table.collider == "H2O")]
+    for n, prefix in zip(mechanisms, ("Gri", "Burke", "Glarborg")):
+        mine = water_term[water_term.mechanism == n]
+        out += macro(f"SCVer{prefix}Above", str(int(mine.verified_points_above.iloc[0])))
+        out += macro(f"SCVer{prefix}Points", str(int(mine.verified_points.iloc[0])))
+    for n in mechanisms:
+        verified = pd.read_csv(sc.VERIFIED / f"{n.replace(' ', '_')}_verified.csv")
+        row = verified[(verified.key == "H2O2 <=> OH + OH") & (verified.kind == "ln k0(Ar)")]
+        if len(row) != 1 or parameters.anchor_K[row.parameter_row.iloc[0]] != 1000:
+            raise SystemExit(f"{n}: the text expects one active parameter of H2O2 <=> OH + OH, ln k0(Ar) at 1000 K")
+        if abs(row.verified_high.iloc[0] - row.allowed_high.iloc[0]) > 1e-6:
+            raise SystemExit(f"{n}: the text expects the verified range of ln k0(Ar) of H2O2 <=> OH + OH to reach the "
+                             "high end of its allowed range")
+    gri_water = water_term[water_term.mechanism == "GRI-Mech 3.0"]
+    out += macro("SCVerMax", f"{gri_water.verified_above_ceiling.max():.2f}")
+    others_water = water_term[water_term.mechanism != "GRI-Mech 3.0"]
+    others_above = others_water[others_water.verified_above_ceiling > 0]
+    out += macro("SCVerOthersMax", f"{others_water.verified_above_ceiling.max():.2f}")
+    out += macro("SCVerOthersLowK", f"{others_above.temperature_K.min():.0f}")
+    out += macro("SCVerOthersTopK", f"{others_above.temperature_K.max():.0f}")
+    # the same with the largest published Z_LJ of H2O2 (the limit is proportional to Z_LJ)
+    with_largest_z = water_term.verified_above_ceiling - np.log(water_term.z_largest_over_run)
+    out += macro("SCVerGriMaxZ", f"{with_largest_z[water_term.mechanism == 'GRI-Mech 3.0'].max():.2f}")
+    others_z = with_largest_z[water_term.mechanism != "GRI-Mech 3.0"].max()
+    if others_z > 0:
+        raise SystemExit("the text expects the verified points of Burke H2 and Glarborg 2018 below the limit with the "
+                         "largest Z_LJ")
+    out += macro("SCVerOthersMaxZ", f"{-others_z:.2f}")          # the distance below the limit
+    gri_z = with_largest_z[water_term.mechanism == "GRI-Mech 3.0"]
+    out += macro("SCVerGriLowKZ", f"{water_term.loc[gri_z[gri_z > 0].index, 'temperature_K'].min():.0f}")
+    return out
+
+
 def main():
     from minimal import job
     out = "% Written by build.py. Do not edit the numbers by hand.\n"
@@ -298,9 +441,33 @@ def main():
     out += macro("SmallestMargin", power(margins.min(), 2))
     out += scan_numbers()
     out += z_numbers()
+    out += strong_collision_numbers()
     (HERE / "numbers.tex").write_text(out)
 
     figure.main()
+    # the figure of the verified points counts them again; its counts must be the numbers of the text
+    # It runs in a process of its own, because it needs the job of the physical run with the laws, and this process
+    # has imported the run code with the job of the earlier physical run.
+    from reports.strong_collision import strong_collision as sc
+    import ast
+    import os
+    import sys
+    drawn = subprocess.run([sys.executable, "-m", "reports.gri_oh_h2o2_collision_limit.fig_strong_collision_points"],
+                           cwd=rates.K_RANGES, env=dict(os.environ, K_RANGES_JOB=str(sc.JOB)), check=True,
+                           capture_output=True, text=True)
+    drawn = ast.literal_eval(drawn.stdout.strip().splitlines()[-1])
+    with open(HERE / "numbers.tex", "a") as numbers:
+        numbers.write(macro("SCZoomTopK", f"{drawn['zoom_top_K']:.0f}"))
+        again = drawn["above_again_K"]
+        if again["GRI-Mech 3.0"] is None or again["Burke H2"] is not None or again["Glarborg 2018"] is not None:
+            raise SystemExit(f"the caption expects only GRI-Mech 3.0 above the limit again at high temperatures: {again}")
+        numbers.write(macro("SCGriAgainK", f"{again['GRI-Mech 3.0']:.0f}"))
+    water = pd.read_csv(sc.OUT).query("reaction == 'H2O2 -> OH + OH' and collider == 'H2O'")
+    for name, (above, total) in drawn["counts"].items():
+        mine = water[water.mechanism == name]
+        if (above, total) != (int(mine.verified_points_above.iloc[0]), int(mine.verified_points.iloc[0])):
+            raise SystemExit(f"{name}: the figure counts {above} of {total} verified points above the limit, the text "
+                             f"{int(mine.verified_points_above.iloc[0])} of {int(mine.verified_points.iloc[0])}")
     latexmk = shutil.which("latexmk")
     subprocess.run([latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
                     "gri_oh_h2o2_collision_limit.tex"], cwd=HERE, check=True)

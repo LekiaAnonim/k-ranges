@@ -40,7 +40,12 @@ more break: \rxnb{} in GRI-Mech 3.0 is above its collision rate constant from \H
 \ScanHoPercent\,\%. This excess is smaller than the uncertainty of the collision rate constant. Over the published
 Lennard-Jones parameters and three collision models, $k/\ZLJ$ of this reaction at \LawThi~K is between \ZHoMin{} and
 \ZHoMax. For \rxn{} at \TopK~K, $k/\ZLJ$ is between \ZHtwoMin{} and \ZHtwoMax{} for every choice. Burke H2 and
-Glarborg 2018 break no collision limit and no floor of the temperature exponent in this range.
+Glarborg 2018 break no collision limit and no floor of the temperature exponent in this range. A second test uses
+the strong-collision limit of the theory of unimolecular reactions, which is much lower than the collision limit for
+a low-pressure rate constant. In GRI-Mech 3.0, the low-pressure rate constant of H$_2$O$_2$ dissociation with H$_2$O
+as collider needs a collision efficiency of up to \SCGriBeta{} above \SCGriLowK~K. A collision efficiency cannot be
+larger than 1. Every other low-pressure rate constant of the three mechanisms is below this limit. In the physical
+run with the laws, verified points of all three mechanisms are above this limit for the same term.
 \end{abstract}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -59,6 +64,12 @@ Glarborg 2018 break no collision limit and no floor of the temperature exponent 
   \ln\tau_{\mathrm{meas}}| \le u$, with $u$ the measurement uncertainty in $\ln\tau$.
 \item[Verified point] A set of parameter values at which every measurement of the group fits and every prior holds.
   The lowest and highest value of a parameter over the verified points give its verified range.
+\item[Low-pressure rate constant $k_0$] The rate constant of a dissociation A(+M) $\rightarrow$ products, or of the
+  reverse recombination, in the limit of low pressure, per unit concentration of the collider M.
+\item[Collision efficiency $\beta_c$] The ratio of $k_0$ to the strong-collision $k_0$, in which every collision
+  gives the molecule a thermal distribution of energies. It cannot be larger than 1.
+\item[Strong-collision limit] The strong-collision $k_0$ with an upper limit for each uncertain factor
+  (Section~\ref{sec:strong}). A $k_0$ above it needs $\beta_c > 1$.
 \end{description}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -342,6 +353,182 @@ and $\ln k$ of \rxnb{} by \BaseHoMoves. No other parameter of GRI-Mech 3.0 moves
 of the new run obeys both collision limits, also for a parameter that is not active.
 
 %----------------------------------------------------------------------------------------------------------------------
+\section{The strong-collision limit of the low-pressure rate constants}\label{sec:strong}
+
+The collision limit of Section~\ref{sec:limit} also applies to the low-pressure rate constant $k_0$ of a
+dissociation A(+M) $\rightarrow$ products. The run applies it in the direction of the dissociation, as $k_0 \le
+\ZLJ(\mathrm{A},\mathrm{M})$, with $k_0$ per unit concentration of M. For a dissociation, this limit is very weak. A
+collision can dissociate a molecule only when the molecule has an energy above the threshold energy $E_0$, and only a
+small fraction of the molecules has this energy. The theory of unimolecular reactions at low pressure gives this
+fraction. Troe~\cite{troe1977,troe1979} writes the low-pressure rate constant as
+\begin{equation}\label{eq:troe}
+k_0 = \beta_c\,\ZLJ\,\frac{\rho_{\mathrm{vib,h}}(E_0)\,k_BT}{Q_{\mathrm{vib}}}\,e^{-E_0/k_BT}\,
+F_{\mathrm{anh}}\,F_E\,F_{\mathrm{rot}}\,F_{\mathrm{rot,int}}.
+\end{equation}
+In this equation, $\rho_{\mathrm{vib,h}}(E_0)$ is the density of the vibrational states at $E_0$ for harmonic
+oscillators, and $Q_{\mathrm{vib}}$ is the vibrational partition function. The factors $F$ correct for the
+anharmonicity of the vibrations ($F_{\mathrm{anh}}$), for the energy dependence of the density of states ($F_E$), for
+the rotation of the molecule ($F_{\mathrm{rot}}$) and for internal rotors ($F_{\mathrm{rot,int}}$). The collision
+efficiency $\beta_c$ is the ratio of the real rate constant to the strong-collision rate constant. In a strong
+collision, the molecule gets a thermal distribution of energies, and no real collision can do more. Thus $\beta_c$
+cannot be larger than 1. Eq.~\eqref{eq:troe} with $\beta_c = 1$ and an upper limit for each factor is an upper limit
+of $k_0$. We call it the strong-collision limit.
+
+We calculate each part of Eq.~\eqref{eq:troe} from molecular data, or we use its upper limit:
+\begin{itemize}
+\item The vibrational part $\rho_{\mathrm{vib,h}}(E_0)\,k_BT\,F_E\,e^{-E_0/k_BT}/Q_{\mathrm{vib}}$. We count the
+  harmonic states exactly (the count of Beyer and Swinehart) and integrate above $E_0$, which is the definition of
+  $F_E$ (Troe 1977, Eq.~2.7). The frequencies are the experimental fundamentals of the NIST Computational Chemistry
+  Comparison and Benchmark Database~\cite{cccbdb}. $E_0$ is the difference of the enthalpies of formation at 0~K of
+  the products and of the molecule, from the Active Thermochemical Tables~\cite{ruscic2006}.
+\item $F_{\mathrm{rot}}$. Troe 1979, Eq.~14, gives $F_{\mathrm{rot}} \le F_{\mathrm{rot,max}}$, and Eq.~15b gives
+  $F_{\mathrm{rot,max}}$ from $E_0$, the frequencies and $T$ only. The real value depends on the long-range potential
+  between the two fragments, which is not well known. We use $F_{\mathrm{rot,max}}$.
+\item $F_{\mathrm{anh}} = [(s-1)/(s-3/2)]^m$ for a molecule of $s$ oscillators, of which $m$ disappear in the
+  dissociation (Troe 1979, Eq.~11). Troe states that $m$ is uncertain. $F_{\mathrm{anh}}$ increases with $m$, so we
+  use the largest value, $m = s$.
+\item $F_{\mathrm{rot,int}}$. The torsion of H$_2$O$_2$ has a barrier of 29~kJ/mol. Troe 1979 (p.~117) treats such
+  a rotor as an oscillator with a factor of 1.1 to 1.3 at 1000 to 2000~K. We use 1.3. This rotor also makes $s$
+  uncertain by one. Thus we use the larger value of $F_{\mathrm{anh}}F_{\mathrm{rot,max}}$ with and without the
+  torsion among the oscillators.
+\end{itemize}
+The test takes $k_0/\ZLJ$ of each mechanism from the collision-limit rows of the run, with the same $\ZLJ$. From this
+ratio it calculates the smallest $\beta_c$ that the $k_0$ needs. A value above 1 means that no collision efficiency
+can give the $k_0$ of the mechanism.
+
+We checked the count against the values of Troe 1977 (Table I) for M = Ar. With his frequencies, his $E_0$, his
+$(s, m)$ and his $F_{\mathrm{rot}}$ and $F_{\mathrm{rot,int}}$, our count gives his strong-collision $k_0$ times
+\SCTroeHtwoOtwo{} for H$_2$O$_2$, \SCTroeHtwoO{} for H$_2$O and \SCTroeHOtwo{} for HO$_2$.
+
+\begin{table}[t]
+\centering
+\caption{The strong-collision limit of the three dissociations that the test covers: the threshold energy $E_0$, the
+number of oscillators $s$, the number $m$ of oscillators that disappear (the test uses $m = s$), and
+$\ln(\ZLJ/k_0^{\max})$, the distance of the strong-collision limit $k_0^{\max}$ below the collision limit of the
+run. This distance does not depend on the collider or the mechanism.}
+\label{tab:stronglimit}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & & & \multicolumn{3}{c}{$\ln(\ZLJ/k_0^{\max})$} \\
+\cmidrule(lr){5-7}
+Dissociation & $E_0$ (kJ/mol) & $s$ & $m$ & 1000~K & 2000~K & \SCTop~K \\
+\midrule
+\input{table_strong_limit}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{The smallest collision efficiency $\beta_c$ that the published $k_0$ needs, the largest value between
+\LawTlo{} and \SCTop~K. A value above 1 (bold) is above the strong-collision limit. The row of the other colliders
+gives the largest value over Ar, H$_2$, N$_2$ and O$_2$.}
+\label{tab:strongbeta}
+\begin{tabular}{llrrr}
+\toprule
+Dissociation & Collider & GRI-Mech 3.0 & Burke H2 & Glarborg 2018 \\
+\midrule
+\input{table_strong_beta}
+\end{tabular}
+\end{table}
+
+\subsection{Result}
+
+Table~\ref{tab:strongbeta} gives the results. One term is above the strong-collision limit. The $k_0$ of H$_2$O$_2$
+dissociation with H$_2$O as collider in GRI-Mech 3.0 needs $\beta_c = \SCGriBetaLow$ at 1000~K. The value increases
+with temperature, passes 1 at \SCGriLowK~K and reaches \SCGriBeta{} at \SCTop~K. Every other term needs at most
+$\beta_c = \SCOtherBeta$ (\SCOtherTerm).
+
+In the run, the $k_0$ with H$_2$O is the $k_0$ with Ar times the ratio of the two. For H$_2$O$_2$ dissociation, the
+$k_0$ of GRI-Mech 3.0 with Ar is \SCArRatioLow{} times that of Burke H2 at \SCArLowK~K and \SCArRatioTop{} times at
+\SCArTopK~K. The ratio for H$_2$O is \SCWaterGri{} in GRI-Mech 3.0 and \SCWaterBurke{} in Burke H2. The $k_0$ with Ar
+alone needs at most $\beta_c = \SCGriArBeta$. The large ratio for H$_2$O brings the term above the limit.
+
+The limit is proportional to $\ZLJ$, and $\ZLJ$ is uncertain (Section~\ref{sec:zuncertainty}). The transport files
+of published mechanisms give \SCZSets{} distinct sets of Lennard-Jones parameters for H$_2$O$_2$
+(Table~\ref{tab:zsets}). The largest $\ZLJ$ of H$_2$O$_2$ and H$_2$O over these sets is \SCZRatioMin{} to
+\SCZRatio{} times the $\ZLJ$ of the run. With this largest $\ZLJ$, the term is above the limit from \SCGriLowKZ~K,
+and it needs $\beta_c$ up to \SCGriBetaZ. Thus this break does not depend on the choice among the published sets.
+
+\subsection{Effect on the physical run}
+
+Table~\ref{tab:stronglimit} shows that the strong-collision limit is much lower than the collision limit of the run.
+The distance is largest at low temperatures. A law with this limit thus restricts $k_0$ much more than the present law. We tested its
+effect on the physical run with the laws on the whole temperature range (Table~\ref{tab:strongbox}):
+\begin{itemize}
+\item The allowed box (the allowed ranges of all parameters together) reaches above the strong-collision limit for
+  \SCBoxTerms{} of the \SCBoxAll{} combinations of dissociation, mechanism and collider, by up to \SCBoxMax{} in
+  $\ln k$.
+\item The physical run with the laws on the cluster gives the verified points of all three mechanisms
+  (Figure~\ref{fig:strongpoints}). In each mechanism, verified points are above the limit for one term only:
+  H$_2$O$_2$ dissociation with H$_2$O. The number
+  of these points is \SCVerGriAbove{} of \SCVerGriPoints{} in GRI-Mech 3.0, \SCVerBurkeAbove{} of
+  \SCVerBurkePoints{} in Burke H2 and \SCVerGlarborgAbove{} of \SCVerGlarborgPoints{} in Glarborg 2018.
+\item In GRI-Mech 3.0, the verified points are above the limit by up to \SCVerMax{} in $\ln k$. With the largest
+  published $\ZLJ$, they are still above it by up to \SCVerGriMaxZ{} from \SCVerGriLowKZ~K.
+\item In Burke H2 and Glarborg 2018, the verified points are above the limit by up to \SCVerOthersMax{} in $\ln k$,
+  only at \SCVerOthersLowK--\SCVerOthersTopK~K. This amount is smaller than the uncertainty of $\ZLJ$. With the
+  largest published $\ZLJ$, every verified point of these two mechanisms is below the limit, the closest by
+  \SCVerOthersMaxZ{} in $\ln k$.
+\item The cause is the same in the three mechanisms. The $k_0$ with Ar at 1000~K is an active parameter, and its
+  verified range reaches the high end of its allowed range in all three mechanisms. The ratio for H$_2$O is not
+  active and keeps its published value. Thus a large $k_0$ with Ar gives a $k_0$ with H$_2$O above the limit.
+\end{itemize}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/strong_collision_points.pdf}
+\caption{The low-pressure rate constant $k_0$ of H$_2$O$_2$ $\rightarrow$ OH + OH with H$_2$O as collider at each
+verified point of the physical run with the laws on the cluster, divided by the strong-collision limit
+$k_0^{\max}(T) = \ZLJ(T)\, V(T)\, F^{\max}(T)$. Here $\ZLJ$ is the Lennard-Jones collision rate constant of
+H$_2$O$_2$ and H$_2$O of the run, $V = e^{-E_0/k_BT}\,Q_{\mathrm{vib}}^{-1}\int_{E_0}^{\infty}\rho_{\mathrm{vib,h}}(E)
+\,e^{-(E-E_0)/k_BT}\,dE$ is the vibrational part with the exact count of the harmonic states, and $F^{\max}$ is the
+upper limit of $F_{\mathrm{anh}}F_{\mathrm{rot}}F_{\mathrm{rot,int}}$ (Section~\ref{sec:strong}). Thus
+$\ln(k_0/k_0^{\max}) = \ln(k_0/\ZLJ) - \ln(V F^{\max})$, and a value above 0 needs $\beta_c > 1$. Each thin line is
+one verified point; the thick dashed line is the published $k_0$. The red dashed line is $k_0^{\max}$ with the
+largest published $\ZLJ$ of H$_2$O$_2$. The right column shows \LawTlo--\SCZoomTopK~K on a finer scale: the lowest
+interval in which a verified point is above the limit ends at \SCVerOthersTopK~K in Burke H2 and Glarborg 2018 and
+below \SCZoomTopK~K in GRI-Mech 3.0. GRI-Mech 3.0 is above the limit again from \SCGriAgainK~K.}
+\label{fig:strongpoints}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The terms for which the allowed box reaches above the strong-collision limit. For each mechanism, ``box'' is
+the largest $\ln k_0$ in the allowed box less the limit, and ``verified'' is the same for the verified points of the
+physical run with the laws on the cluster. A positive value (bold for the verified points) is above the limit.}
+\label{tab:strongbox}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{GRI-Mech 3.0} & \multicolumn{2}{c}{Burke H2} & \multicolumn{2}{c}{Glarborg 2018} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Dissociation & Collider & box & verified & box & verified & box & verified \\
+\midrule
+\input{table_strong_box}
+\end{tabular}
+\end{table}
+
+\subsection{Limits of the test}
+
+\begin{itemize}
+\item The test covers only the dissociations of polyatomic molecules. Eq.~11 of Troe 1979 is not defined for one
+  oscillator, so the dissociations of H$_2$, O$_2$ and OH have no test. Their $k_0$ keeps only the collision limit.
+\item Troe neglects a last correction factor, $F_{\mathrm{corr}}$ (1977, below Eq.~2.11). The test also neglects it.
+\item The theory describes activation by energy transfer in collisions. A second path goes through a bound complex
+  of the radical and the collider. This path is not in the theory, and we did not estimate it.
+\item The test changes only the Lennard-Jones parameters of the molecule that dissociates. The collider keeps the
+  parameters of the run.
+\end{itemize}
+
+\subsection{Weak collisions}
+
+The test uses only the upper limit $\beta_c \le 1$. Troe 1979 (Eq.~4) also relates $\beta_c$ to the average energy
+$\langle\Delta E\rangle$ that one collision transfers, as $\beta_c/(1-\beta_c^{1/2}) \approx -\langle\Delta
+E\rangle/(F_E k_BT)$. With a value of $\langle\Delta E\rangle$ for each collider, this relation gives an estimate of
+$k_0$, but not a limit. Troe gives the accuracy of $\beta_c$ from this relation as a factor of 2, and the real
+$F_{\mathrm{rot}}$ adds a second factor of 2. A law from this relation needs a chosen range of $\langle\Delta
+E\rangle$ for each collider. This report does not choose one.
+
+%----------------------------------------------------------------------------------------------------------------------
 \section{Conclusions and decisions for the method}
 
 \begin{enumerate}
@@ -360,6 +547,13 @@ of the new run obeys both collision limits, also for a parameter that is not act
   uncertainty of $Z$: over the published Lennard-Jones parameters and three collision models, $k/Z$ of this reaction
   is between \ZHoMin{} and \ZHoMax. The excess of \rxn{} is \ZHtwoMin{} to \ZHtwoMax{} times $Z$ for every choice.
   Burke H2 and Glarborg 2018 break no law in this range.
+\item The strong-collision limit of the low-pressure rate constants is much lower than the collision limit. The
+  $k_0$ of H$_2$O$_2$ dissociation with H$_2$O in GRI-Mech 3.0 is above it from \SCGriLowK~K and needs $\beta_c$
+  up to \SCGriBeta. With the largest published $\ZLJ$, it is above the limit from \SCGriLowKZ~K. The other
+  low-pressure rate constants of the three mechanisms are below the limit, but the allowed box reaches above it for
+  \SCBoxTerms{} of \SCBoxAll{} terms. In the physical run with the laws, verified points of all three mechanisms are
+  above the limit for H$_2$O$_2$ dissociation with H$_2$O. They are above it by up to \SCVerMax{} in $\ln k$ in
+  GRI-Mech 3.0 and by up to \SCVerOthersMax{} in Burke H2 and Glarborg 2018.
 \end{enumerate}
 
 The method needed three decisions. The physical run with the laws takes them as follows: (a) every parameter that is
@@ -373,6 +567,10 @@ rate constant. The decisions were:
   contains values up to \AllowedHighOverZ{} times the collision limit.
 \item Whether the verified range must be computed again with the capped rate constant (a new walk of GRI-Mech 3.0),
   or whether the small change of the predictions is sufficient to keep the present ranges with a note.
+\item Whether to add the strong-collision limit as a law on the low-pressure rate constants of the polyatomic
+  dissociations. We add it as a fourth law in the next physical run. In that run, both collision limits use the
+  largest $\ZLJ$ over the published Lennard-Jones parameters of the two species, so that the uncertainty of $\ZLJ$
+  does not remove a physical point.
 \end{enumerate}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -392,6 +590,11 @@ All files are in \texttt{reports/gri\_oh\_h2o2\_collision\_limit/} of the k-rang
 \item[\texttt{standalone\_check.py}] A check of $k/\ZLJ$ of both reactions that needs only Cantera.
 \item[\texttt{law\_scan.py}] The search of the published point of each mechanism for every break of a law between
   \LawTlo{} and \LawThi~K. It writes \texttt{law\_scan.csv} and \texttt{law\_scan.json}.
+\item[\texttt{reports/strong\_collision/strong\_collision.py}] The strong-collision test of
+  Section~\ref{sec:strong}. The equations are in \texttt{minimal/strong\_collision.py}, which the run uses as well.
+  Its inputs are \texttt{data/molecular\_constants.yaml} (the dissociations, the enthalpies of formation and the
+  molecular constants), \texttt{troe\_1977\_table\_1.yaml} (the published values of the check) and the verified
+  points of the physical run with the laws on the cluster. It writes \texttt{strong\_collision.csv}.
 \item[\texttt{build.py}] All numbers of this report (\texttt{numbers.tex}, \texttt{table\_rate.tex}), the figure and
   the PDF.
 \end{description}
@@ -402,6 +605,7 @@ K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
 K_RANGES_JOB=minimal/jobs/physical_laws.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.law_scan
 python -m reports.gri_oh_h2o2_collision_limit.z_uncertainty compute
+python -m reports.strong_collision.strong_collision
 K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.build
 \end{verbatim}
@@ -421,6 +625,13 @@ K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
   31--68, doi:10.1016/j.pecs.2018.01.002.
 \bibitem{neufeld1972} P. D. Neufeld, A. R. Janzen, R. A. Aziz, J. Chem. Phys. 57 (1972) 1100--1102,
   doi:10.1063/1.1678363.
+\bibitem{troe1977} J. Troe, Theory of thermal unimolecular reactions at low pressures. II. Strong collision rate
+  constants. Applications, J. Chem. Phys. 66 (1977) 4758--4775, doi:10.1063/1.433838.
+\bibitem{troe1979} J. Troe, Predictive possibilities of unimolecular rate theory, J. Phys. Chem. 83 (1979) 114,
+  doi:10.1021/j100464a019.
+\bibitem{cccbdb} NIST Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database
+  101, release 22, \url{https://cccbdb.nist.gov/}.
+\bibitem{ruscic2006} B. Ruscic et al., J. Phys. Chem. A 110 (2006) 6592.
 \end{thebibliography}
 
 \end{document}
