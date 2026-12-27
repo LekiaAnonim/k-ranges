@@ -1,5 +1,5 @@
-job_file: /scratch/lekia.p/k-ranges/minimal/jobs/physical_laws_gri_mpi.yaml
-started_utc: '2026-12-26 17:12:06'
+job_file: /scratch/lekia.p/k-ranges/minimal/jobs/physical_laws_glarborg_mpi.yaml
+started_utc: '2026-12-26 20:24:19'
 executor: mpi
 simulation_workers: 59
 steps:
@@ -12,7 +12,7 @@ run:
   from_step: '6'
   to_step: '9'
   selected_mechanisms:
-  - GRI-Mech 3.0
+  - Glarborg 2018
   results: results_physical_laws
   out: minimal
   executor: mpi
