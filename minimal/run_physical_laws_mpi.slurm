@@ -8,23 +8,28 @@
 #SBATCH --time=3-00:00:00
 #SBATCH --output=minimal-%x-%j.out
 #SBATCH --signal=B:USR1@900
-# Steps 6 to 9 of the physical run with the laws for one mechanism (minimal/jobs/physical_laws_<mechanism>_mpi.yaml):
-# the fit test and the sensitivities at the base point, the group, the walks to the corners and the verified ranges.
-# Step 4 (minimal/run_physical_laws_prepare.slurm) must be done first. The settings of the job are those of
-# minimal/run_physical_mpi.slurm.
+# Steps 6 to 9 (or 9.2) of a physical run with the laws for one mechanism (minimal/jobs/<run>_<mechanism>_mpi.yaml):
+# the fit test and the sensitivities at the base point, the group, the walks to the corners and the verified ranges,
+# and in the run with law A4 the widening. Step 4 (minimal/run_physical_laws_prepare.slurm) must be done first. The
+# settings of the job are those of minimal/run_physical_mpi.slurm.
+# The variable K_RANGES_RUN names the run: physical_laws (the default; laws A1 to A3, results_physical_laws/) or
+# physical_a4 (laws A1 to A4 and the widening, results_physical_a4/). The job files are minimal/jobs/<run>_*.yaml and
+# the results go to results_<run>/.
 # Slurm sends the signal USR1 to this script 15 minutes before the time limit (--signal). The script then submits a
 # job that continues the run on the same partition with the same time limit. That job starts when this job ends
-# (--dependency=afterany). It runs the job file physical_laws_<mechanism>_resume_mpi.yaml (from_step 8.2) when the group
-# of step 8.1 exists, and the first job file again when it does not. The walk files that are complete in
-# results_physical_laws/minimal/<mechanism>_walks/ are kept, and the walk that was in progress runs again from its start.
-# The temperatures that the loop of the laws added (results_physical_laws/parameters/added_law_temperatures/) are kept
-# too. When the run ends before the time limit, the script cancels the continuation job. K_RANGES_MOST_RESUBMITS (default
+# (--dependency=afterany). It runs the job file <run>_<mechanism>_resume_mpi.yaml (from_step 8.2) when the group of
+# step 8.1 exists, and the first job file again when it does not. The walk files that are complete in
+# results_<run>/minimal/<mechanism>_walks/ are kept, and the walk that was in progress runs again from its start. The
+# temperatures that the loop of the laws added (results_<run>/parameters/added_law_temperatures/) and the widened limits
+# (results_<run>/minimal/<mechanism>_allowed.csv) are kept too. The continuation has the run, the partition, the time
+# limit, the job name and the layout of this job. When the run ends before the time limit, the script cancels the continuation job. K_RANGES_MOST_RESUBMITS (default
 # 5) limits the number of continuation jobs in a chain.
 #
 # Go to the folder k_ranges, then (or minimal/submit_physical_laws.sh for all three):
 #   sbatch minimal/run_physical_laws_mpi.slurm "GRI-Mech 3.0"
 #   sbatch minimal/run_physical_laws_mpi.slurm "Burke H2"
 #   sbatch minimal/run_physical_laws_mpi.slurm "Glarborg 2018"
+# For the run with law A4:  K_RANGES_RUN=physical_a4 sbatch minimal/run_physical_laws_mpi.slurm "Burke H2"
 # To continue a run by hand from step 8.2, add resume:  sbatch minimal/run_physical_laws_mpi.slurm "Burke H2" resume
 # MPI_LAUNCH sets the command that starts the ranks (default: mpirun, using the Slurm allocation).
 
@@ -57,18 +62,24 @@ case "$MECHANISM" in
     "Glarborg 2018") KEY=glarborg; STEM=Glarborg_2018 ;;
     *) echo "Give one mechanism: \"GRI-Mech 3.0\", \"Burke H2\" or \"Glarborg 2018\"." >&2; exit 1 ;;
 esac
+RUN="${K_RANGES_RUN:-physical_laws}"
+RESULTS="results_${RUN}"
 case "$MODE" in
-    "")     JOB_FILE=minimal/jobs/physical_laws_${KEY}_mpi.yaml ;;
-    resume) JOB_FILE=minimal/jobs/physical_laws_${KEY}_resume_mpi.yaml ;;
+    "")     JOB_FILE=minimal/jobs/${RUN}_${KEY}_mpi.yaml ;;
+    resume) JOB_FILE=minimal/jobs/${RUN}_${KEY}_resume_mpi.yaml ;;
     *) echo "The second argument can only be resume (now: $MODE)." >&2; exit 1 ;;
 esac
-GROUP_FILE="results_physical_laws/minimal/${STEM}_group.npz"
+if [[ ! -f "$JOB_FILE" ]]; then
+    echo "$JOB_FILE does not exist: K_RANGES_RUN is $RUN." >&2
+    exit 1
+fi
+GROUP_FILE="${RESULTS}/minimal/${STEM}_group.npz"
 if [[ "$MODE" == resume && ! -f "$GROUP_FILE" ]]; then
     echo "$GROUP_FILE does not exist, thus the run cannot continue from step 8.2: submit without resume." >&2
     exit 1
 fi
-if [[ ! -f results_physical_laws/parameters/parameters.csv || ! -f results_physical_laws/parameters/base_points.csv ]]; then
-    echo "step 4 of the physical run with the laws is not done: submit minimal/run_physical_laws_prepare.slurm first." >&2
+if [[ ! -f ${RESULTS}/parameters/parameters.csv || ! -f ${RESULTS}/parameters/base_points.csv ]]; then
+    echo "step 4 of the run $RUN is not done: submit minimal/run_physical_laws_prepare.slurm first." >&2
     exit 1
 fi
 
@@ -77,7 +88,7 @@ MPI_LAUNCH="${MPI_LAUNCH:-mpirun}"
 K_RANGES_JOB="$(cd "$(dirname "$JOB_FILE")" && pwd)/$(basename "$JOB_FILE")"
 export K_RANGES_JOB
 echo "job ${SLURM_JOB_ID:-local} on ${SLURM_JOB_NODELIST:-$(hostname)}; MPI ranks: ${SLURM_NTASKS:-?} (one runs run.py)"
-echo "python: $(command -v "$PYTHON"); job file: $K_RANGES_JOB; launch: $MPI_LAUNCH"
+echo "run: $RUN; python: $(command -v "$PYTHON"); job file: $K_RANGES_JOB; launch: $MPI_LAUNCH"
 
 # The continuation job: submitted when Slurm sends USR1 near the time limit, and cancelled when the run ends before it.
 RESUBMITS="${K_RANGES_RESUBMITS:-0}"
@@ -108,7 +119,8 @@ submit_continuation() {
         layout+=(--mem="${SLURM_MEM_PER_NODE}M")
     fi
     NEXT_JOB=$(sbatch --parsable --partition="$SLURM_JOB_PARTITION" --time="$limit" "${layout[@]}" \
-        --dependency=afterany:"$SLURM_JOB_ID" --export=ALL,K_RANGES_RESUBMITS=$((RESUBMITS + 1)) \
+        --job-name="$SLURM_JOB_NAME" --dependency=afterany:"$SLURM_JOB_ID" \
+        --export=ALL,K_RANGES_RUN="$RUN",K_RANGES_RESUBMITS=$((RESUBMITS + 1)) \
         minimal/run_physical_laws_mpi.slurm "$MECHANISM" $next_mode)
     echo "near the time limit: job $NEXT_JOB continues the run (${next_mode:-from the first step}) on" \
          "$SLURM_JOB_PARTITION (${layout[*]}), time limit $limit, after this job ends" >&2

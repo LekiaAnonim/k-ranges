@@ -1,0 +1,10 @@
+# Steps 6 to 9.2 of the physical run with law A4 for GRI-Mech 3.0, on the cluster: the fit test and the sensitivities at
+# the base point, the group, the walks to the corners, the verified ranges, and the widening of each allowed limit
+# that holds an end, with the settings of physical_a4_mpi.yaml. Step 4 (physical_a4_prepare.yaml) must be done first.
+# Submit with K_RANGES_RUN=physical_a4 minimal/run_physical_laws_mpi.slurm "GRI-Mech 3.0" (minimal/submit_physical_a4.sh
+# does this).
+base: physical_a4_mpi.yaml
+run:
+  from_step: 6
+  to_step: "9.2"
+  selected_mechanisms: [GRI-Mech 3.0]

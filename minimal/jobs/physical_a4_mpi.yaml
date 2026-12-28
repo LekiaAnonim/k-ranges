@@ -1,0 +1,6 @@
+# The settings of the physical run with the strong-collision limit (law A4) and the widening (physical_a4.yaml), on the
+# cluster with MPI. physical_a4_prepare.yaml (step 4) and physical_a4_<mechanism>_mpi.yaml (steps 6 to 9.2) use this
+# file. The results go to results_physical_a4/. Submit all four jobs with minimal/submit_physical_a4.sh.
+base: physical_a4.yaml
+run:
+  executor: mpi

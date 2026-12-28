@@ -1,0 +1,24 @@
+# The settings of the physical run with the strong-collision limit (law A4) and the widening of the allowed ranges:
+#   - the settings of the physical run with the laws (physical_laws.yaml): the rate network, the collision cap at the
+#     anchors, the base point, and laws A1 to A3 on a 10 K grid;
+#   - the priors of data/priors_laws_a4.yaml, which add A4: k0(X) of the dissociations of H2O2, H2O and HO2 is not
+#     larger than Troe's strong-collision rate constant (minimal/strong_collision.py). A4 also changes the base point
+#     of a mechanism whose published k0 breaks it. The collision limits A2 and A4 and the collision cap at the anchors
+#     use the largest Z_LJ over the published Lennard-Jones sets of the two species (data/lennard_jones_sets.csv);
+#   - a walk can begin at the start point or corners of the physical run with the laws (results_physical_laws/minimal)
+#     when the point is in the allowed box, satisfies the priors and fits the new group in direct simulation;
+#   - step 9.2 widens each allowed limit that holds an end of a verified range (widen.widen_allowed), with the walks
+#     under every law, until the data or a law define the end or the limit reaches its cap.
+# The results go to results_physical_a4/. Steps 1 to 3 do not depend on these settings; copy their files from
+# results_physical_laws/ (measurements.csv, left_out_points.csv, available_experiments.csv, core/, thermo/) first.
+base: physical_laws.yaml
+run:
+  results: results_physical_a4
+  out: minimal
+walk:
+  seed_from: results_physical_laws/minimal
+widen:
+  widen_allowed: true
+priors:
+  use_priors: true
+  priors_file: data/priors_laws_a4.yaml

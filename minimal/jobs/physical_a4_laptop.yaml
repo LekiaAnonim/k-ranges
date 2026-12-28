@@ -1,0 +1,17 @@
+# The local test of the physical run with the strong-collision limit and the widening (physical_a4.yaml) on the
+# laptop: steps 4 to 9.2 for all mechanisms with the process executor. Each walk does one round in each pass, and the
+# widening stops after two widenings, so the test shows that every step runs with law A4 and that the widening moves
+# the ends; the ranges of the test are not the result. The results go to results_physical_a4_laptop/, so that the
+# cluster run (results_physical_a4/) does not meet them. Copy the files of steps 1 to 3 there first.
+base: physical_a4.yaml
+run:
+  results: results_physical_a4_laptop
+  from_step: 4
+  to_step: "9.2"
+  selected_mechanisms: all
+  executor: process
+  workers: auto
+walk:
+  most_rounds: 1
+widen:
+  most_widenings: 2
