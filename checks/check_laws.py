@@ -15,7 +15,9 @@ of the allowed box, the base point and the joint shift.
    the full point (the base values with the active ones at p), within SAME_LIMIT.
 4. Collision cap. With the laws written at the anchors, each collision row on one anchor parameter alone (weight 1) must
    hold at the high end of the allowed range of that parameter. The cap of H2O2 + OH <=> H2O + HO2 at 2554 K must equal
-   ln Z of the separate code of reports/gri_oh_h2o2_collision_limit/capped_rate.py within SAME_LIMIT.
+   ln Z of the separate code of reports/gri_oh_h2o2_collision_limit/capped_rate.py within SAME_LIMIT. When the priors
+   file names published Lennard-Jones sets (lennard_jones_sets), ln Z is the largest over the combinations of a set of
+   OH and a set of H2O2.
 5. Base point. It is inside the allowed box and holds every row of the priors on all parameters. It equals the
    published point for each mechanism whose published point holds every row. A second solver (cvxpy) of the same
    linear program gives the same objective within OBJECTIVE_LIMIT. fit_test.point_of with no active parameter returns
@@ -44,6 +46,7 @@ import yaml
 from minimal import base_point
 from minimal import core
 from minimal import fit_test
+from minimal import job
 from minimal import law_cuts
 from minimal import parameter_space as space
 from minimal import priors as prior_laws
@@ -172,12 +175,21 @@ def check_collision_cap(parameters):
     from reports.gri_oh_h2o2_collision_limit import capped_rate
     row = parameters[(parameters.key == "H2O2 + OH <=> H2O + HO2") & (parameters.kind == "ln k")
                      & np.isclose(parameters.anchor_K, anchors.max())].iloc[0]
-    oh, h2o2 = given["lennard_jones"]["OH"], given["lennard_jones"]["H2O2"]
+    sets = {s: [(given["lennard_jones"][s]["sigma_angstrom"], given["lennard_jones"][s]["epsilon_over_k_K"])]
+            for s in ("OH", "H2O2")}
+    if given.get("lennard_jones_sets"):
+        # The priors file names the published Lennard-Jones sets: the cap is the largest Z_LJ over the combinations
+        # of a set of OH and a set of H2O2 (the rows with used = true, and the table lennard_jones of the file).
+        table = pd.read_csv(job.path_of(given["lennard_jones_sets"]))
+        table = table[table.used.astype(str).str.lower() == "true"]
+        for s in sets:
+            sets[s] += [(float(r.sigma_angstrom), float(r.epsilon_over_k_K))
+                        for r in table[table.species.str.upper() == s].itertuples()]
     gas = space.load_core_with_atct("GRI-Mech 3.0")
     m_oh, m_h2o2 = (gas.molecular_weights[gas.species_index(s)] for s in ("OH", "H2O2"))
-    z = np.log(capped_rate.collision_rate_si(
-        row.anchor_K, 0.5 * (oh["sigma_angstrom"] + h2o2["sigma_angstrom"]),
-        np.sqrt(oh["epsilon_over_k_K"] * h2o2["epsilon_over_k_K"]), m_oh * m_h2o2 / (m_oh + m_h2o2)) * 1e3)
+    z = max(np.log(capped_rate.collision_rate_si(
+        row.anchor_K, 0.5 * (oh[0] + h2o2[0]), np.sqrt(oh[1] * h2o2[1]), m_oh * m_h2o2 / (m_oh + m_h2o2)) * 1e3)
+        for oh in sets["OH"] for h2o2 in sets["H2O2"])
     passed &= check(abs(row.collision_cap - z) < SAME_LIMIT * 1e3,
                     f"cap of H2O2 + OH at {anchors.max():.0f} K: {row.collision_cap:.6f}; separate code "
                     f"{z:.6f}")

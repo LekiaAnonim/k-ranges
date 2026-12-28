@@ -2,7 +2,7 @@
 parameters p of one mechanism.
 
 A prior is a statement about a rate constant that holds without the measurements. The file data/priors.yaml (the job
-key priors.priors_file) gives the priors. Three sources give the rows of G p <= h:
+key priors.priors_file) gives the priors. These sources give the rows of G p <= h:
 - Detailed balance (law A1). The reverse rate constant is k_reverse(T) = k(T) / Kc(T), with Kc from the ATcT
   enthalpies of step 3. The simulation already calculates every reverse rate constant in this way, so A1 gives no row
   by itself. It lets a law or a rule on the reverse direction act on the parameters, because
@@ -10,7 +10,12 @@ key priors.priors_file) gives the priors. Three sources give the rows of G p <= 
 - The collision limit (law A2). A bimolecular rate constant is not larger than factor x Z_LJ(T), the Lennard-Jones
   collision rate constant of its two reactants:
       Z_LJ(T) = N_A pi sigma_AB^2 sqrt(8 k_B T / (pi mu)) Omega(2,2)*(T*),   T* = T / (epsilon_AB / k_B),
-  with sigma_AB = (sigma_A + sigma_B) / 2, epsilon_AB = sqrt(epsilon_A epsilon_B) and mu the reduced mass. The law
+  with sigma_AB = (sigma_A + sigma_B) / 2, epsilon_AB = sqrt(epsilon_A epsilon_B) and mu the reduced mass. When the
+  priors file names a table of published Lennard-Jones sets (lennard_jones_sets, made by lennard_jones_sets.py), Z_LJ
+  is the largest value over the combinations of a published set of A and a published set of B at each temperature:
+  the uncertainty of the Lennard-Jones parameters widens the limit, so that the limit does not remove a point that the
+  transport data of a published mechanism allow. Laws A2 and A4 and the cap of the allowed box use the same Z_LJ. The
+  law
   applies in each direction in which the rate term is bimolecular: k and k_inf of A + B, and k0(X) of a dissociation
   AB + X. A termolecular k0, a unimolecular k_inf and F_cent have no collision limit.
 - The floor of the temperature exponent (law A3, with one judged value). With form: local (the default), the local
@@ -22,6 +27,17 @@ key priors.priors_file) gives the priors. Three sources give the rows of G p <= 
   d ln k_reverse / d ln T = d ln k / d ln T - d ln Kc / d ln T. The value of n_min is a judgement, not a law: a reaction
   with a barrier has n_min >= 0, and a barrierless reaction can have a weak negative temperature dependence. The
   default n_min = -1 passes every published rate of the three mechanisms.
+- The strong-collision limit of k0 (law A4). For each polyatomic dissociation of the constants file of the law
+  (strong_collision_limit.constants_file, data/molecular_constants.yaml), k0(X) of each collider X is not larger than
+  the strong-collision rate constant of Troe (beta_c = 1) with the upper limit of F_anh F_rot F_rot,int:
+      ln k0(X)(T) <= ln Z_LJ(T) + ln_ceiling_over_collision_rate(T)        (strong_collision.py),
+  with the same Z_LJ as law A2. F_rot uses eq 15a or 15b of Troe 1979 for a linear or a nonlinear molecule, and the
+  internal rotors (the O-O torsion of H2O2) use eqs 8.16-8.18 of Troe 1977. The bound depends on the molecule and not
+  on the collider, apart from Z_LJ. The law holds in the direction of the dissociation, which the constants file gives
+  (the reverse direction of H + O2 <=> HO2 is the dissociation of HO2). It is tighter than A2 for these terms: the
+  bound is below Z_LJ by about 1.3 (H2O2 at 3065 K) to 50 (H2O at 1000 K) in ln k over 1000-3065 K. The geometry of
+  each molecule comes from its frequencies; strong_collision.py reports (as a warning) a mechanism whose transport
+  data give another geometry.
 - Network slopes. The rate network of the direct and theory studies (rate_network.py, the files of the job keys
   parameters.rate_network_file and parameters.respecth_folder) gives ln k at the anchors with its full covariance.
   For each rate that the network covers at two neighbouring anchors a < b, the apparent activation energy
@@ -74,6 +90,7 @@ import yaml
 from minimal import core
 from minimal import job
 from minimal import parameter_space as space
+from minimal import strong_collision
 from minimal import temperature_range
 
 PRIORS_FILE = job.path_of(job.setting("priors", "priors_file"))
@@ -135,6 +152,34 @@ def ln_collision_rate(pair, temperatures, lennard_jones, molar_masses):
     speed = np.sqrt(8 * ct.boltzmann * t / (np.pi * reduced_mass))                                         # m/s
     rate = ct.avogadro / 1000 * np.pi * sigma ** 2 * speed * collision_integral(t / epsilon_over_k)        # m3/mol/s
     return np.log(rate * M3_TO_CM3)
+
+
+def lennard_jones_choices(given, gas):
+    """Return {species name of the mechanism: [Lennard-Jones sets]} for the collision limits: the set of the table
+    lennard_jones of the priors file first, then each published set of the file lennard_jones_sets (its rows with
+    used = true, lennard_jones_sets.py) that differs from it. Without lennard_jones_sets, each species has one set."""
+    choices = {space.species_name(gas, s): [value] for s, value in (given.get("lennard_jones") or {}).items()
+               if any(n.upper() == s.upper() for n in gas.species_names)}
+    if given.get("lennard_jones_sets"):
+        table = pd.read_csv(job.path_of(given["lennard_jones_sets"]))
+        table = table[table.used.astype(str).str.lower() == "true"]
+        for name in gas.species_names:
+            for row in table[table.species.str.upper() == name.upper()].itertuples():
+                value = {"sigma_angstrom": float(row.sigma_angstrom), "epsilon_over_k_K": float(row.epsilon_over_k_K)}
+                if value not in choices.setdefault(name, []):
+                    choices[name].append(value)
+    return choices
+
+
+def ln_largest_collision_rate(pair, temperatures, choices, molar_masses):
+    """Return the largest ln Z_LJ(T) (ln_collision_rate) at each temperature over the combinations of a set of the
+    first species and a set of the second species (choices: {species: [sets]}). Two equal species have one set."""
+    a, b = pair
+    if a == b:
+        combinations = [{a: x} for x in choices[a]]
+    else:
+        combinations = [{a: x, b: y} for x in choices[a] for y in choices[b]]
+    return np.max([ln_collision_rate(pair, temperatures, sets, molar_masses) for sets in combinations], axis=0)
 
 
 # --- ln k of one rate term as a linear function of p -------------------------------------------------------------
@@ -355,12 +400,12 @@ def rows_of(name, parameters, rows, base, path=PRIORS_FILE, temperature_step=Non
             else:
                 fixed.append((row_name, source, float(b_value - bound_value)))
 
+    choices = lennard_jones_choices(given, gas)
+    molar_masses = dict(zip(gas.species_names, gas.molecular_weights))
+
     limit = laws.get("collision_limit") or {}
     if limit.get("apply", False):
         factor = float(limit.get("factor", 1.0))
-        lennard_jones = {space.species_name(gas, s): v for s, v in given["lennard_jones"].items()
-                         if any(n.upper() == s.upper() for n in gas.species_names)}
-        molar_masses = dict(zip(gas.species_names, gas.molecular_weights))
         for key, kind in rate_terms_of(context["table"], context["reference"]):
             for direction in limit.get("directions", DIRECTIONS):
                 if direction not in directions:
@@ -372,9 +417,39 @@ def rows_of(name, parameters, rows, base, path=PRIORS_FILE, temperature_step=Non
                 if found is None:
                     continue
                 A, b, _ = found
-                bound = ln_collision_rate(pair, temperatures, lennard_jones, molar_masses) + np.log(factor)
+                bound = ln_largest_collision_rate(pair, temperatures, choices, molar_masses) + np.log(factor)
                 add(A, b, bound, [f"collision limit: {key}, {kind}, {direction}, at {t:g} K" for t in temperatures],
                     "law A2", f"collision limit: {key}, {kind}, {direction}", temperatures)
+
+    strong = laws.get("strong_collision_limit") or {}
+    if strong.get("apply", False):
+        constants = strong_collision.constants_of(job.path_of(strong["constants_file"]))
+        geometry = {s.name.upper(): {s.transport.geometry: 1} for s in gas.species() if s.transport is not None}
+        strong_collision.check_transport_geometry(constants, geometry, "the mechanism")
+        terms = rate_terms_of(context["table"], context["reference"])
+        for dissociation in constants["dissociations"]:
+            key, direction = dissociation["rate_term"], dissociation["direction"]
+            if direction not in directions:
+                raise ValueError(f"strong-collision limit of {key}: the reverse direction needs "
+                                 "laws.detailed_balance: true")
+            colliders = [kind for term_key, kind in terms if term_key == key and kind.startswith("ln k0(")]
+            if not colliders:
+                continue
+            ceiling = strong_collision.ln_ceiling_over_collision_rate(dissociation, constants, temperatures)
+            molecule = space.species_name(gas, dissociation["molecule"])
+            for kind in colliders:
+                pair = term_species(key, kind, direction, gas)
+                if len(pair) != 2 or pair[0] != molecule:
+                    raise ValueError(f"strong-collision limit: {key}, {kind}, {direction} has the reactants {pair}, "
+                                     f"not {dissociation['molecule']} and one collider")
+                found = linear_ln_k(context, key, kind, direction, temperatures)
+                if found is None:
+                    continue
+                A, b, _ = found
+                bound = ln_largest_collision_rate(pair, temperatures, choices, molar_masses) + ceiling
+                add(A, b, bound,
+                    [f"strong-collision limit: {key}, {kind}, {direction}, at {t:g} K" for t in temperatures],
+                    "law A4", f"strong-collision limit: {key}, {kind}, {direction}", temperatures)
 
     floor = laws.get("activation_energy_floor") or {}
     if floor.get("apply", False):
@@ -501,14 +576,13 @@ def collision_caps(table, gases, path=PRIORS_FILE):
         for gas, by_key in gases.values():
             if row.key not in by_key:
                 continue
-            lennard_jones = {space.species_name(gas, s): v for s, v in given["lennard_jones"].items()
-                             if any(n.upper() == s.upper() for n in gas.species_names)}
+            choices = lennard_jones_choices(given, gas)
             molar_masses = dict(zip(gas.species_names, gas.molecular_weights))
             for direction in directions:
                 pair = term_species(row.key, row.kind, direction, gas)
                 if len(pair) != 2:
                     continue
-                value = ln_collision_rate(pair, [row.anchor_K], lennard_jones, molar_masses)[0] + np.log(factor)
+                value = ln_largest_collision_rate(pair, [row.anchor_K], choices, molar_masses)[0] + np.log(factor)
                 if direction == "reverse":
                     value += space.ln_kc_of(gas, by_key[row.key], row.key, [row.anchor_K])[0]
                 values.append(value)

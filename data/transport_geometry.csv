@@ -1,0 +1,12 @@
+species,geometry,files,example
+H,atom,295,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2O,nonlinear,294,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2O,atom,2,RMG-models/CombFlame2014/405-Cai/transport.txt
+H2O2,nonlinear,292,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2O2,atom,2,RMG-models/CombFlame2014/405-Cai/transport.txt
+HO2,nonlinear,294,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+HO2,atom,2,RMG-models/CombFlame2014/405-Cai/transport.txt
+O2,linear,293,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+O2,atom,2,RMG-models/CombFlame2014/405-Cai/transport.txt
+OH,linear,293,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+OH,atom,2,RMG-models/CombFlame2014/405-Cai/transport.txt

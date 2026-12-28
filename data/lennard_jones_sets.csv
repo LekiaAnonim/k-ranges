@@ -1,0 +1,52 @@
+species,epsilon_over_k_K,sigma_angstrom,files,used,note,example
+AR,136.5,3.33,237,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+AR,127.7,3.462,34,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+AR,136.0,3.33,18,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+AR,127.7,3.46,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+H,145.0,2.05,256,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H,541.7,1.842,18,True,,RMG-models/Ammonia/Fang-2026/transport.txt
+H,541.7,1.53,16,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+H,541.7,1.84,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+H,1450.0,2.05,1,False,misprint of 145.0 K: MB-Dooley/mb_cnf_08_transport.dat prints 1450.000 with sigma 2.050; the 256 files with sigma 2.050 give 145.0 K,RMG-models/MB-Dooley/mb_cnf_08_transport.dat
+H2,38.0,2.92,263,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2,304.7,2.19,29,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+H2O,572.4,2.605,233,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2O,637.1,2.943,37,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+H2O,572.0,2.6,18,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+H2O,572.4,2.6,2,True,,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt
+H2O,637.1,2.94,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+H2O,809.1,2.641,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+H2O2,107.4,3.458,231,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+H2O2,1361.1,3.179,37,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+H2O2,107.0,3.46,18,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+H2O2,107.4,3.45,2,True,,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt
+H2O2,1361.2,3.18,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+H2O2,298.3,4.196,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+HE,10.2,2.576,227,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+HE,11.4,2.715,31,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+HE,10.2,2.57,14,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+HE,11.4,2.71,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+HE,10.2,2.556,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+HO2,107.4,3.458,239,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+HO2,963.0,3.129,31,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+HO2,107.0,3.46,18,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+HO2,107.4,3.45,2,True,,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt
+HO2,963.0,3.13,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+HO2,298.3,4.196,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+N2,97.5,3.621,241,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+N2,97.8,3.61,29,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+N2,97.5,3.62,20,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+N2,71.4,3.798,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+O,80.0,2.75,254,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+O,235.7,2.485,37,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+O,235.7,2.48,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+O2,107.4,3.458,240,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+O2,676.4,3.069,30,True,,RMG-models/Ammonia/Chen-2025-NH3-Nitromethane/transport.txt
+O2,107.0,3.46,18,True,,PyTeCK/ipynb/Shrestha2021/trans.txt
+O2,107.4,3.45,2,True,,RMG-models/Ammonia/Zhu-2026-NH3-CH4-Mech25-47-V1/transport.txt
+O2,676.4,3.07,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+O2,106.7,3.467,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
+OH,80.0,2.75,253,True,,Literature Review Papers/Experiment extension/Supplementary materials/G Dayma - Laminar burning velocities of C4 to C7 ethyl esters in a spherical combustion chamber/transport.txt
+OH,514.6,2.582,37,True,,RMG-models/ANL-Brown/ANL_brown5_transport.txt
+OH,514.6,2.58,1,True,,RMG-models/Ammonia/Cao-2026-NH3-N2O/transport.txt
+OH,809.1,2.641,1,True,,RMG-models/CombFlame2015/3755-Konnov/transport.txt
