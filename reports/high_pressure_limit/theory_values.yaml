@@ -1,0 +1,79 @@
+# The published values that the high-pressure test (high_pressure_limit.py) compares with the mechanisms. Each value
+# gives its paper, its equation or page, and the temperature range that the paper states. The papers are in
+# Prometheus/Literature Review Papers/k_ranges.
+#
+#   Sellevag 2008: S. R. Sellevag, Y. Georgievskii, J. A. Miller, J. Phys. Chem. A 112 (2008) 5085-5095.
+#   Sellevag 2009: S. R. Sellevag, Y. Georgievskii, J. A. Miller, J. Phys. Chem. A 113 (2009) 4457-4467.
+#   Troe 2011:     J. Troe, Combust. Flame 158 (2011) 594-601.
+#   Troe and Ushakov 2011: J. Troe, V. G. Ushakov, J. Chem. Phys. 135 (2011) 054304.
+#   Georgievskii and Klippenstein 2005: Y. Georgievskii, S. J. Klippenstein, J. Chem. Phys. 122 (2005) 194103.
+#
+# Georgievskii and Klippenstein 2005 (Sec. IV) state that long-range transition state theory is "most meaningful in
+# the temperature range from about 10 to 100 K", because shorter-range forces act at higher temperatures. Their
+# capture rate is therefore not a limit of k_inf at 1000-3065 K, and the test does not use it.
+
+# The high-pressure rate constant of the association, in cm3 molecule-1 s-1:
+#   k_inf = sum over terms of coefficient x (T / reference_K)^exponent x exp(-activation_K / T).
+k_inf:
+  - rate_term: "H + O2 <=> HO2"
+    association: "H + O2 -> HO2"
+    source: "Sellevag 2008, eq 7 (VRC-TST on the CASPT2 surface)"
+    range_K: [300, 3000]
+    uncertainty_factor: null        # the paper gives no uncertainty
+    terms:
+      - {coefficient: 25.0e-11, reference_K: 1.0, exponent: -0.367, activation_K: 0.0}
+      - {coefficient: 7.5e-13, reference_K: 1.0, exponent: 0.702, activation_K: 0.0}
+  - rate_term: "H2O2 <=> OH + OH"
+    association: "OH + OH -> H2O2"
+    source: "Sellevag 2009, eq 14 (two-transition-state model on the CASPT2/aug-cc-pVTZ surface)"
+    range_K: [200, 3000]
+    uncertainty_factor: null
+    terms:
+      - {coefficient: 9.3e-9, reference_K: 1.0, exponent: -1.040, activation_K: -3.5}
+      - {coefficient: 1.13e-12, reference_K: 1.0, exponent: 0.303, activation_K: -84.0}
+  - rate_term: "H2O2 <=> OH + OH"
+    association: "OH + OH -> H2O2"
+    source: "Troe 2011, eq 3.1 = eq 5.3 (SACM/CT of Troe and Ushakov on an ab initio surface)"
+    range_K: [60, 5000]
+    uncertainty_factor: 1.2         # "of the order of +-20%" (Troe 2011, Sec. 3.1)
+    terms:
+      - {coefficient: 0.376e-10, reference_K: 298.0, exponent: -0.47, activation_K: 0.0}
+      - {coefficient: 0.013e-10, reference_K: 298.0, exponent: 0.74, activation_K: 0.0}
+
+# The center broadening factor. The weak-collision factor F_cent^WC multiplies the strong-collision factor F_cent^SC.
+weak_collision_factor:
+  # Troe and Ushakov 2011, eq 7.1: F_cent^WC = max{beta_c^0.14, 0.64 (+-0.03)}. With beta_c <= 1, F_cent^WC lies
+  # between 0.64 - 0.03 and 1.
+  troe_ushakov_2011_lowest: 0.61
+  # Troe 2011, eq 3.6: F_cent^WC = 0.58 beta_c^0.2 + 0.42 for beta_c < 0.1; it tends to 0.42 as beta_c tends to 0.
+  troe_2011_lowest: 0.42
+
+strong_collision_center:
+  - rate_term: "H2O2 <=> OH + OH"
+    source: "Troe 2011, eq 3.7: F_cent^SC = 1 - 0.5 exp[-(T - 200 K)/3700 K], a fit to the SACM/CT falloff curves"
+    # The SACM/CT quantities of the paper are given for 200-1500 K (Sec. 3.2) and Table 2 gives Fc over 200-1500 K.
+    range_K: [200, 1500]
+    one_minus: 0.5
+    offset_K: 200.0
+    scale_K: 3700.0
+
+# Center broadening factors that a paper fitted to its own falloff curves (with its own k0 and k_inf).
+center_factors:
+  - {rate_term: "H + O2 <=> HO2", collider: Ar, value: 0.67, plus_minus: 0.03, range_K: [300, 3000],
+     source: "Sellevag 2008, master equation, p 5090 (1 sigma)"}
+  - {rate_term: "H + O2 <=> HO2", collider: N2, value: 0.72, plus_minus: 0.03, range_K: [300, 3000],
+     source: "Sellevag 2008, master equation, p 5090 (1 sigma)"}
+  - {rate_term: "H + O2 <=> HO2", collider: Ar, value: 0.51, plus_minus: 0.1, range_K: null,
+     source: "IUPAC panel, as Sellevag 2008 quotes it (p 5090)"}
+  - {rate_term: "H + O2 <=> HO2", collider: N2, value: 0.57, plus_minus: 0.1, range_K: null,
+     source: "IUPAC panel, as Sellevag 2008 quotes it (p 5090)"}
+  - {rate_term: "H2O2 <=> OH + OH", collider: Ar, value: 0.55, plus_minus: 0.01, range_K: null,
+     source: "Sellevag 2009, master equation, dissociation in Ar, p 4464 (1 sigma)"}
+  - {rate_term: "H2O2 <=> OH + OH", collider: He, value: 0.54, plus_minus: 0.01, range_K: null,
+     source: "Sellevag 2009, master equation, recombination in He, p 4463 (1 sigma)"}
+  - {rate_term: "H2O2 <=> OH + OH", collider: Ar, value: 0.42, plus_minus: null, range_K: [200, 1500],
+     source: "Troe 2011, Table 2(c)"}
+  - {rate_term: "H2O2 <=> OH + OH", collider: N2, value: 0.43, plus_minus: null, range_K: [200, 1500],
+     source: "Troe 2011, Table 2(c)"}
+  - {rate_term: "H2O2 <=> OH + OH", collider: H2O, value: 0.51, plus_minus: null, range_K: [200, 1500],
+     source: "Troe 2011, Table 2(c)"}

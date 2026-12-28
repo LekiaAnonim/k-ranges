@@ -1,0 +1,49 @@
+# The molecules with an internal rotor of Troe, J. Chem. Phys. 66, 4758 (1977), Table I (pp 4764-4766), M = Ar, for
+# the check of the internal-rotation equations of minimal/strong_collision.py (check_strong_collision.py). The test
+# of the run does not use these values.
+#
+# For each molecule: Troe's threshold energy E0 (kcal/mol), his frequencies (cm-1; the torsion is in brackets in the
+# table and is the rotor mode here), his rotor data (barrier V0 in kcal/mol, footnote t; reduced moment of inertia
+# I_m in amu A^2 and the number n of equivalent minima, footnote u), the products, and at each temperature (K):
+#   F_rot_int, F_free, F_tors   the internal-rotation factor (eq 9.16), the free-rotor factor (eq 8.17) and the
+#                               torsional-oscillator factor (eq 8.18);
+#   Z_over_Ar                   Z_LJ/[Ar] (cm3 mol-1 s-1);
+#   k0_sc                       the strong-collision k0^sc/([Ar] exp(-E0/kT)) (cm3 mol-1 s-1).
+# For C2H6 at 1500 K the table prints the three factors in the order 2.1, 2.2, 1.61; the other rows show that the
+# free-rotor factor falls and the torsional factor lies above it at high T, so this file reads 2.1, 1.61, 2.2.
+H2O2:
+  products: {OH: 2}
+  e0_kcal_per_mol: 49.723
+  frequencies_cm: [3774, 1380, 880, 225, 3788, 1266]
+  rotor: {frequency_cm: 225, barrier_kcal_per_mol: 7.03, reduced_moment_amu_A2: 0.4505, symmetry_number: 1}
+  temperatures:
+    1000: {F_rot_int: 6.0, F_free: 2.9, F_tors: 6.7, Z_over_Ar: 2.76e+14, k0_sc: 4.4e+18}
+    1200: {F_rot_int: 4.4, F_free: 2.6, F_tors: 5.6, Z_over_Ar: 2.91e+14, k0_sc: 2.7e+18}
+    1400: {F_rot_int: 3.7, F_free: 2.4, F_tors: 4.8, Z_over_Ar: 3.05e+14, k0_sc: 1.9e+18}
+HNO3:
+  products: {OH: 1, NO2: 1}
+  e0_kcal_per_mol: 47.690
+  frequencies_cm: [3550, 1708, 1331, 1325, 879, 762, 579, 456, 647]
+  rotor: {frequency_cm: 456, barrier_kcal_per_mol: 7.8, reduced_moment_amu_A2: 0.8746, symmetry_number: 1}
+  temperatures:
+    200: {F_rot_int: 8.2, F_free: 4.5, F_tors: 5.8, Z_over_Ar: 1.68e+14, k0_sc: 1.4e+21}
+    300: {F_rot_int: 6.5, F_free: 3.7, F_tors: 5.3, Z_over_Ar: 1.83e+14, k0_sc: 1.1e+21}
+    400: {F_rot_int: 5.3, F_free: 3.2, F_tors: 4.9, Z_over_Ar: 1.95e+14, k0_sc: 9.5e+20}
+    800: {F_rot_int: 3.0, F_free: 2.3, F_tors: 3.4, Z_over_Ar: 2.34e+14, k0_sc: 1.5e+20}
+    1000: {F_rot_int: 2.4, F_free: 2.0, F_tors: 2.9, Z_over_Ar: 2.49e+14, k0_sc: 7.0e+19}
+    1200: {F_rot_int: 2.0, F_free: 1.84, F_tors: 2.5, Z_over_Ar: 2.63e+14, k0_sc: 3.4e+19}
+    1400: {F_rot_int: 1.74, F_free: 1.71, F_tors: 2.3, Z_over_Ar: 2.75e+14, k0_sc: 1.7e+19}
+C2H6:
+  products: {CH3: 2}
+  e0_kcal_per_mol: 87.760
+  frequencies_cm: [2954, 1388, 995, 289, 2896, 1379, 2985, 2985, 1472, 1472, 821, 821, 2969, 2969, 1469, 1469,
+                   1206, 1206]
+  rotor: {frequency_cm: 289, barrier_kcal_per_mol: 2.928, reduced_moment_amu_A2: 1.614, symmetry_number: 3}
+  temperatures:
+    200: {F_rot_int: 15.8, F_free: 4.4, F_tors: 8.1, Z_over_Ar: 1.93e+14, k0_sc: 4.9e+25}
+    300: {F_rot_int: 11.5, F_free: 3.6, F_tors: 7.0, Z_over_Ar: 2.12e+14, k0_sc: 3.6e+25}
+    400: {F_rot_int: 8.8, F_free: 3.1, F_tors: 6.0, Z_over_Ar: 2.28e+14, k0_sc: 2.6e+25}
+    1000: {F_rot_int: 3.2, F_free: 2.0, F_tors: 3.2, Z_over_Ar: 2.95e+14, k0_sc: 1.5e+24}
+    1500: {F_rot_int: 2.1, F_free: 1.61, F_tors: 2.2, Z_over_Ar: 3.34e+14, k0_sc: 1.2e+23}
+    2000: {F_rot_int: 1.55, F_free: 1.40, F_tors: 1.74, Z_over_Ar: 3.67e+14, k0_sc: 1.2e+22}
+    2500: {F_rot_int: 1.26, F_free: 1.25, F_tors: 1.42, Z_over_Ar: 3.94e+14, k0_sc: 1.7e+21}

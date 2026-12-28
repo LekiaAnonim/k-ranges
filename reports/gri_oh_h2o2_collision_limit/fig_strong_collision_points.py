@@ -18,7 +18,8 @@ Each thin line is one verified point. The thick dashed line is the published k0.
 the largest published Lennard-Jones parameters of H2O2 (z_largest_over_run of the test). The right column shows the
 lowest temperatures, where the points of all three mechanisms cross the limit, on a finer scale of the y axis; it
 starts at the lowest temperature of the laws and ends at the end of the lowest interval in which a point of some
-mechanism is above the limit, rounded up to ZOOM_STEP_K. It cuts the lines that leave its range.
+mechanism is above the limit, rounded up to ZOOM_STEP_K. A mechanism with a point above the limit at every temperature
+does not set this end. The zoom cuts the lines that leave its range.
 
 Run (from k_ranges, in the ratecamp environment, with no other job imported):
     python -m reports.gri_oh_h2o2_collision_limit.fig_strong_collision_points
@@ -40,8 +41,9 @@ from reports.strong_collision import strong_collision as sc
 HERE = Path(__file__).resolve().parent
 MECHANISMS = [("GRI-Mech 3.0", COLOURS["black"]), ("Burke H2", COLOURS["blue"]), ("Glarborg 2018", COLOURS["sky"])]
 LABEL_COLOUR = {COLOURS["sky"]: "#2F7FB0"}     # sky is too light for text; a darker shade of it for the label
-FULL_Y = (-1.8, 2.3)            # the band above 1.2 holds the labels; no line reaches it
-ZOOM_Y = (-0.5, 0.3)
+FULL_Y = (-1.8, 2.6)
+LABEL_BAND = 1.35               # the band above this value holds the labels; no line reaches it
+ZOOM_Y = (-0.5, 0.7)
 ZOOM_STEP_K = 50.0
 
 
@@ -76,6 +78,11 @@ def lowest_interval_end(t, points):
     return end
 
 
+def above_at_every_temperature(points):
+    """Return True when some point is above the limit at every temperature."""
+    return bool((points > 0).any(axis=0).all())
+
+
 def later_interval_start(t, points):
     """Return the first temperature above the lowest interval (lowest_interval_end) at which some point is above the
     limit again, or None."""
@@ -89,7 +96,8 @@ def main():
     use_prosper_style()
     cluster = excess_over_limit(sc.VERIFIED)
     t_low = min(t[0] for t, _, _, _ in cluster.values())
-    zoom_top = ZOOM_STEP_K * np.ceil(max(lowest_interval_end(t, p) for t, p, _, _ in cluster.values()) / ZOOM_STEP_K)
+    ends = [lowest_interval_end(t, p) for t, p, _, _ in cluster.values() if not above_at_every_temperature(p)]
+    zoom_top = ZOOM_STEP_K * np.ceil(max(ends) / ZOOM_STEP_K)
     fig, axes = plt.subplots(3, 2, figsize=(180 * MM, 215 * MM), sharex="col",
                              gridspec_kw={"width_ratios": [2.8, 1.0], "hspace": 0.10, "wspace": 0.24})
     counts = {}
@@ -108,10 +116,12 @@ def main():
                 ax.set_ylim(*FULL_Y)
                 ax.set_yticks([-1, 0, 1, 2])
                 for series in (*points, published, largest_z):
-                    assert np.all((series > FULL_Y[0]) & (series < FULL_Y[1])), f"{name}: a line leaves the axis"
+                    assert np.all((series > FULL_Y[0]) & (series < LABEL_BAND)), f"{name}: a line leaves the axis " \
+                                                                                   "or reaches the labels"
             else:
                 ax.set_xlim(t_low, zoom_top)
                 ax.set_ylim(*ZOOM_Y)
+                ax.set_yticks([-0.4, 0.0, 0.4])
                 ax.set_xticks([1000, 1100])
         ax = axes[row, 0]
         ax.text(0.045, 0.95, name, transform=ax.transAxes, ha="left", va="top", fontsize=ANNOT_PT + 2,
@@ -136,7 +146,9 @@ def main():
             print(problem)
     save(fig, str(HERE / "figures" / "strong_collision_points"))
     return {"counts": counts, "zoom_top_K": float(zoom_top),
-            "above_again_K": {name: later_interval_start(t, p) for name, (t, p, _, _) in cluster.items()}}
+            "above_again_K": {name: later_interval_start(t, p) for name, (t, p, _, _) in cluster.items()},
+            "above_everywhere": {name: above_at_every_temperature(p) for name, (t, p, _, _) in cluster.items()},
+            "least_excess": {name: float(p.min()) for name, (t, p, _, _) in cluster.items()}}
 
 
 if __name__ == "__main__":

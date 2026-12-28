@@ -45,7 +45,9 @@ the strong-collision limit of the theory of unimolecular reactions, which is muc
 a low-pressure rate constant. In GRI-Mech 3.0, the low-pressure rate constant of H$_2$O$_2$ dissociation with H$_2$O
 as collider needs a collision efficiency of up to \SCGriBeta{} above \SCGriLowK~K. A collision efficiency cannot be
 larger than 1. Every other low-pressure rate constant of the three mechanisms is below this limit. In the physical
-run with the laws, verified points of all three mechanisms are above this limit for the same term.
+run with the laws, verified points of all three mechanisms are above this limit for the same term. A last test
+finds no equivalent limit for the high-pressure rate constant or the center broadening factor at these
+temperatures, so the method adds no law for them.
 \end{abstract}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -387,10 +389,13 @@ We calculate each part of Eq.~\eqref{eq:troe} from molecular data, or we use its
 \item $F_{\mathrm{anh}} = [(s-1)/(s-3/2)]^m$ for a molecule of $s$ oscillators, of which $m$ disappear in the
   dissociation (Troe 1979, Eq.~11). Troe states that $m$ is uncertain. $F_{\mathrm{anh}}$ increases with $m$, so we
   use the largest value, $m = s$.
-\item $F_{\mathrm{rot,int}}$. The torsion of H$_2$O$_2$ has a barrier of 29~kJ/mol. Troe 1979 (p.~117) treats such
-  a rotor as an oscillator with a factor of 1.1 to 1.3 at 1000 to 2000~K. We use 1.3. This rotor also makes $s$
-  uncertain by one. Thus we use the larger value of $F_{\mathrm{anh}}F_{\mathrm{rot,max}}$ with and without the
-  torsion among the oscillators.
+\item $F_{\mathrm{rot,int}}$. The O--O torsion of H$_2$O$_2$ is a hindered internal rotor with a barrier of
+  29~kJ/mol (Troe 1977, Table~I). Troe 1977 (Eqs.~8.16--8.18) gives this factor for a hindered rotor, for a free
+  rotor and for a torsional oscillator. He also states which of the three is largest at low and at high
+  temperatures. We use the largest of the three at each temperature. The rotor also changes the number of
+  oscillators $s$. Thus we calculate the limit with the torsion as a rotor and with the torsion as one more harmonic
+  oscillator, and we use the larger value. For H$_2$O$_2$, the limit with the rotor is the larger value at every
+  temperature of the run.
 \end{itemize}
 The test takes $k_0/\ZLJ$ of each mechanism from the collision-limit rows of the run, with the same $\ZLJ$. From this
 ratio it calculates the smallest $\beta_c$ that the $k_0$ needs. A value above 1 means that no collision efficiency
@@ -399,6 +404,13 @@ can give the $k_0$ of the mechanism.
 We checked the count against the values of Troe 1977 (Table I) for M = Ar. With his frequencies, his $E_0$, his
 $(s, m)$ and his $F_{\mathrm{rot}}$ and $F_{\mathrm{rot,int}}$, our count gives his strong-collision $k_0$ times
 \SCTroeHtwoOtwo{} for H$_2$O$_2$, \SCTroeHtwoO{} for H$_2$O and \SCTroeHOtwo{} for HO$_2$.
+
+We also checked the rotor equations against Troe 1977 (Table~I) for the three molecules of that table with an
+internal rotor: C$_2$H$_6$, HNO$_3$ and H$_2$O$_2$. With his frequencies, threshold energies and rotor data, our
+three rotor factors are \SCRotorOthers{} times his values for C$_2$H$_6$ and HNO$_3$. For H$_2$O$_2$ they are
+\SCRotorHtwoOtwo{} times his values, because we do not reproduce his values of $a(E_0)$, $(s, m)$ and
+$F_{\mathrm{anh}}$ for this molecule. In all \SCRotorRows{} rows of the table, our limit is above his
+strong-collision $k_0$, by \SCRotorMargin{} in $\ln k$.
 
 \begin{table}[t]
 \centering
@@ -466,9 +478,8 @@ effect on the physical run with the laws on the whole temperature range (Table~\
 \item In GRI-Mech 3.0, the verified points are above the limit by up to \SCVerMax{} in $\ln k$. With the largest
   published $\ZLJ$, they are still above it by up to \SCVerGriMaxZ{} from \SCVerGriLowKZ~K.
 \item In Burke H2 and Glarborg 2018, the verified points are above the limit by up to \SCVerOthersMax{} in $\ln k$,
-  only at \SCVerOthersLowK--\SCVerOthersTopK~K. This amount is smaller than the uncertainty of $\ZLJ$. With the
-  largest published $\ZLJ$, every verified point of these two mechanisms is below the limit, the closest by
-  \SCVerOthersMaxZ{} in $\ln k$.
+  only at \SCVerOthersLowK--\SCVerOthersTopK~K. With the largest published $\ZLJ$, they are still above it by up
+  to \SCVerOthersMaxZ{} in $\ln k$, only at \SCVerOthersLowKZ--\SCVerOthersTopKZ~K.
 \item The cause is the same in the three mechanisms. The $k_0$ with Ar at 1000~K is an active parameter, and its
   verified range reaches the high end of its allowed range in all three mechanisms. The ratio for H$_2$O is not
   active and keeps its published value. Thus a large $k_0$ with Ar gives a $k_0$ with H$_2$O above the limit.
@@ -486,8 +497,9 @@ upper limit of $F_{\mathrm{anh}}F_{\mathrm{rot}}F_{\mathrm{rot,int}}$ (Section~\
 $\ln(k_0/k_0^{\max}) = \ln(k_0/\ZLJ) - \ln(V F^{\max})$, and a value above 0 needs $\beta_c > 1$. Each thin line is
 one verified point; the thick dashed line is the published $k_0$. The red dashed line is $k_0^{\max}$ with the
 largest published $\ZLJ$ of H$_2$O$_2$. The right column shows \LawTlo--\SCZoomTopK~K on a finer scale: the lowest
-interval in which a verified point is above the limit ends at \SCVerOthersTopK~K in Burke H2 and Glarborg 2018 and
-below \SCZoomTopK~K in GRI-Mech 3.0. GRI-Mech 3.0 is above the limit again from \SCGriAgainK~K.}
+interval in which a verified point is above the limit ends at \SCVerOthersTopK~K in Burke H2 and Glarborg 2018.
+Every verified point of GRI-Mech 3.0 is above the limit at every temperature, by at least \SCGriLeast{} in
+$\ln k$.}
 \label{fig:strongpoints}
 \end{figure}
 
@@ -529,6 +541,138 @@ $F_{\mathrm{rot}}$ adds a second factor of 2. A law from this relation needs a c
 E\rangle$ for each collider. This report does not choose one.
 
 %----------------------------------------------------------------------------------------------------------------------
+\section{The high-pressure rate constant and the center broadening factor}\label{sec:high}
+
+The strong-collision limit bounds the low-pressure rate constant $k_0$ of a dissociation. A falloff reaction has two
+more parameters: the high-pressure rate constant $k_\infty$ and the center broadening factor $F_{\mathrm{cent}}$ of
+the Troe form. This section asks whether theory gives a limit for these two parameters as well. The run has two
+falloff reactions. The first is H + O$_2$ (+M) $\rightleftharpoons$ HO$_2$ (+M) in Burke H2 and Glarborg 2018.
+GRI-Mech 3.0 writes this reaction as a termolecular reaction. The second is H$_2$O$_2$ (+M) $\rightleftharpoons$
+2 OH (+M) in all three mechanisms.
+
+\subsection{The high-pressure rate constant}
+
+The strong-collision limit needs only the threshold energy, the vibrational frequencies and $\ZLJ$, and one fact:
+$\beta_c \le 1$. There is no equivalent for $k_\infty$. For a bond that breaks without a barrier, $k_\infty$ depends
+on the potential energy between the two fragments in the region where their transitional motions change from free
+rotations to bound vibrations. Tables of molecular constants do not give this
+part of the potential. We examined three possible sources of a limit:
+\begin{itemize}
+\item The collision limit $\ZLJ$ of the association (law A2). The run already applies it in the direction of the
+  association, with $K_c$ from the ATcT enthalpies for the reverse direction of H$_2$O$_2$ dissociation.
+\item The long-range capture rate constant of Georgievskii and Klippenstein~\cite{georgievskii2005}. Transition
+  state theory on any dividing surface gives an upper limit of the classical rate. On a surface far out on the
+  long-range potential, this limit is the capture rate constant. The authors state (Sec.~IV) that the method is
+  ``most meaningful in the temperature range from about 10 to 100~K''. At higher temperatures, the dividing surface
+  moves into the range of shorter-range forces, which the long-range potential does not describe. Thus the capture
+  rate constant is not a limit at \LawTlo--\LawThi~K, and we did not use it.
+\item The values of $k_\infty$ from transition state theory on ab initio surfaces: Sellevåg et
+  al.~\cite{sellevag2008} for H + O$_2$, and Sellevåg et al.~\cite{sellevag2009} and Troe~\cite{troe2011} for
+  OH + OH. These values are estimates with an uncertainty, not limits. Troe estimates the uncertainty of his value
+  as $\pm$20\,\%.
+\end{itemize}
+
+The test takes $\ln k_\infty$ of each mechanism in the direction of the association from the rows of the run, and
+checks it against Cantera. Table~\ref{tab:highkinf} compares it with these values. We checked the definition of the
+OH + OH rate constant: the value of Troe times our $K_c$ gives his rate constant of dissociation (his Eq.~5.4) within
+the spread of $K_c$ that he reports (his Table~1). The results are:
+\begin{itemize}
+\item $\ZLJ$ is \HPHOtwoZMin--\HPHOtwoZMax{} in $\ln k$ above the theory value of H + O$_2$, and
+  \HPOHZMin--\HPOHZMax{} above that of OH + OH. Thus law A2 does not restrict $k_\infty$ near the theory values.
+\item For H + O$_2$, the $k_\infty$ of Burke H2 and Glarborg 2018 is \HPHOtwoAboveMin--\HPHOtwoAboveMax{} times the
+  value of Sellevåg et al.\ 2008. That paper gives no uncertainty.
+\item For OH + OH, the value of Sellevåg et al.\ 2009 is \HPSellevagBelowMin--\HPSellevagBelowMax{} in $\ln k$ below
+  the value of Troe. The $k_\infty$ of Burke H2 is above the band of Troe ($\pm$20\,\%) from \HPBurkeAboveK~K, and
+  that of Glarborg 2018 from \HPGlarborgAboveK~K. At \HPTopK~K, they are \HPBurkeFactorTop{} and
+  \HPGlarborgFactorTop{} times the value of Troe. The $k_\infty$ of GRI-Mech 3.0 is below the band at every
+  temperature, by a factor of \HPGriBelowMin{} to \HPGriBelowMax.
+\item $k_\infty$ is not an active parameter in any of the three mechanisms. Every verified point keeps the published
+  value. The differences above therefore change no verified range of this run.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{$\ln k_\infty$ of the association less the theory value, at \HPShownT~K. A positive value is above the
+theory value. The row ``highest value in the allowed box'' gives the largest value over the mechanisms. The row
+$\ZLJ$ gives the limit of law A2.}
+\label{tab:highkinf}
+\begin{tabular}{llrrr}
+\toprule
+Association & & 1000~K & 2000~K & 3000~K \\
+\midrule
+\input{table_high_k_inf}
+\end{tabular}
+\end{table}
+
+\subsection{The center broadening factor}
+
+Troe~\cite{troe1979} (Eq.~78) writes $F_{\mathrm{cent}}$ as the product of a strong-collision factor
+$F_{\mathrm{cent}}^{\mathrm{SC}}$ and a weak-collision factor $F_{\mathrm{cent}}^{\mathrm{WC}}$. Troe and
+Ushakov~\cite{troeushakov2011} (Eq.~7.1) give $F_{\mathrm{cent}}^{\mathrm{WC}} = \max\{\beta_c^{0.14},
+0.64\,(\pm 0.03)\}$ from solutions of the master equation. With $\beta_c \le 1$, $F_{\mathrm{cent}}^{\mathrm{WC}}$ is
+thus between 0.61 and 1, and $F_{\mathrm{cent}}$ is between $0.61\,F_{\mathrm{cent}}^{\mathrm{SC}}$ and
+$F_{\mathrm{cent}}^{\mathrm{SC}}$. An earlier relation of Troe 2011 (Eq.~3.6) gives a lower edge of
+$0.42\,F_{\mathrm{cent}}^{\mathrm{SC}}$.
+
+This range needs $F_{\mathrm{cent}}^{\mathrm{SC}}$ of the molecule. For H$_2$O$_2$, Troe 2011 (Eq.~3.7) fits it to
+his calculated falloff curves as $F_{\mathrm{cent}}^{\mathrm{SC}} = 1 - 0.5\exp[-(T - 200~\mathrm{K})/3700~\mathrm{K}]$,
+for 200--1500~K. Troe 1979 (Eqs.~59, 65, 66 and 72--75) also gives a general formula for
+$F_{\mathrm{cent}}^{\mathrm{SC}}$ from the Kassel parameters $S_K$ and $B_K$. For H$_2$O$_2$, this formula gives
+\HPTroeSeventyNineMid{} at 1000~K, where Eq.~3.7 gives \HPTroeElevenMid, and \HPTroeSeventyNineLow{} at 300~K, where
+Eq.~3.7 gives \HPTroeElevenLow. Thus it does not even give the direction of the change with temperature. A range
+from the general formula is not reliable, so the test uses only Eq.~3.7. The folder of papers has no
+$F_{\mathrm{cent}}^{\mathrm{SC}}$ of HO$_2$. For H + O$_2$, the test gives only the center factors that the papers
+fitted to their own falloff curves. These are $0.67 \pm 0.03$ (Ar) and $0.72 \pm 0.03$ (N$_2$) from the master
+equation of Sellevåg et al.\ 2008 over 300--3000~K, and $0.51 \pm 0.1$ (Ar) and $0.57 \pm 0.1$ (N$_2$) from the IUPAC
+panel, as Sellevåg et al.\ quote them.
+
+Table~\ref{tab:highfcent} gives the results:
+\begin{itemize}
+\item H$_2$O$_2$. The published $F_{\mathrm{cent}}$ of Burke H2 and Glarborg 2018 is in the range at both anchors.
+  The value of GRI-Mech 3.0 at \HPGriFcentK~K is \HPGriFcent, below the lower edge \HPGriFcentLow. It is above the
+  lower edge \HPGriFcentLowTroe{} of Eq.~3.6. The allowed range of step 4 goes down to \HPAllowedLowMin, while the
+  lower edge is at least \HPLowEdgeMin. This $F_{\mathrm{cent}}$ is not active, so this does not change a verified
+  range. Eq.~3.7 holds up to \HPFcentScTopK~K, so the test gives no range at the anchor \HPFcentBeyondK~K.
+\item H + O$_2$. This $F_{\mathrm{cent}}$ is active in Burke H2 and Glarborg 2018. At 1000~K, the verified values are
+  at most \HPHOtwoFcentHighLow. This is below the lowest published value, \HPHOtwoPublishedLowest{} (the IUPAC value
+  for Ar less its uncertainty). At \HPHOtwoSecondK~K, the verified values are between \HPHOtwoSecondLow{} and \HPHOtwoSecondHigh, which
+  overlaps the published values. The theory gives an $F_{\mathrm{cent}}$ that changes little with temperature, but the verified
+  points need a large change between the two anchors. One end of each verified range is at the allowed limit of the
+  rule (\HPRuleLow{} at 1000~K, \HPRuleHigh{} at \HPHOtwoSecondK~K). We think that $F_{\mathrm{cent}}$ makes up for misfits of other parameters here. Without
+  $F_{\mathrm{cent}}^{\mathrm{SC}}$ of HO$_2$, the test cannot give a physical limit for it.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{$F_{\mathrm{cent}}$ at the anchors. ``Range'' is $0.61\,F_{\mathrm{cent}}^{\mathrm{SC}}$ to
+$F_{\mathrm{cent}}^{\mathrm{SC}}$ with $F_{\mathrm{cent}}^{\mathrm{SC}}$ from Eq.~3.7 of Troe 2011 (none for HO$_2$).
+``Allowed'' is the allowed range of step 4. ``Verified'' is the range over the verified points of the physical run
+with the laws on the cluster; a dash means that the parameter is not active.}
+\label{tab:highfcent}
+\begin{tabular}{llcrrrccc}
+\toprule
+ & & & \multicolumn{3}{c}{Published} & & \multicolumn{2}{c}{Verified} \\
+\cmidrule(lr){4-6}\cmidrule(lr){8-9}
+Reaction & $T$ (K) & Range & GRI & Burke & Glarborg & Allowed & Burke & Glarborg \\
+\midrule
+\input{table_high_f_cent}
+\end{tabular}
+\end{table}
+
+\subsection{Result}
+
+Theory gives no strict limit for $k_\infty$ or $F_{\mathrm{cent}}$ at \LawTlo--\LawThi~K that needs only tabulated
+molecular constants. The tight values come from calculations on the potential energy surface of each reaction, and
+they are estimates with an uncertainty. They exist for the two falloff reactions of this run, but not for most
+falloff reactions of a larger mechanism. Thus we do not add a law for $k_\infty$ or $F_{\mathrm{cent}}$. The only
+strict limits are law A2 for $k_\infty$ and $F_{\mathrm{cent}} \le 1$, which the run already applies. The theory
+values of $k_\infty$ have the same status as direct measurements of a rate constant. In our method, such values set
+allowed ranges through the rate network, which cannot use $k_\infty$ at present. This becomes useful when a
+measurement group is sensitive to $k_\infty$.
+
+%----------------------------------------------------------------------------------------------------------------------
 \section{Conclusions and decisions for the method}
 
 \begin{enumerate}
@@ -554,6 +698,12 @@ E\rangle$ for each collider. This report does not choose one.
   \SCBoxTerms{} of \SCBoxAll{} terms. In the physical run with the laws, verified points of all three mechanisms are
   above the limit for H$_2$O$_2$ dissociation with H$_2$O. They are above it by up to \SCVerMax{} in $\ln k$ in
   GRI-Mech 3.0 and by up to \SCVerOthersMax{} in Burke H2 and Glarborg 2018.
+\item Theory gives no strict limit for the high-pressure rate constant $k_\infty$ or the center broadening factor
+  $F_{\mathrm{cent}}$ at the temperatures of the run. The long-range capture rate constant is a limit only at about
+  10--100~K. The theory values of $k_\infty$ are estimates. The OH + OH $k_\infty$ of Burke H2 and Glarborg 2018 is
+  \HPBurkeFactorTop{} and \HPGlarborgFactorTop{} times the value of Troe 2011 at \HPTopK~K, and that of
+  GRI-Mech 3.0 is \HPGriBelowMin{} to \HPGriBelowMax{} times below it. $k_\infty$ is not active in this run. The
+  active $F_{\mathrm{cent}}$ of H + O$_2$ has verified values at 1000~K below every published value.
 \end{enumerate}
 
 The method needed three decisions. The physical run with the laws takes them as follows: (a) every parameter that is
@@ -571,6 +721,9 @@ rate constant. The decisions were:
   dissociations. We add it as a fourth law in the next physical run. In that run, both collision limits use the
   largest $\ZLJ$ over the published Lennard-Jones parameters of the two species, so that the uncertainty of $\ZLJ$
   does not remove a physical point.
+\item Whether to add a law for $k_\infty$ or $F_{\mathrm{cent}}$. We do not add one, because no limit follows from
+  tabulated molecular constants (Section~\ref{sec:high}). The theory values of $k_\infty$ can later set allowed
+  ranges through the rate network, when a measurement group is sensitive to $k_\infty$.
 \end{enumerate}
 
 %----------------------------------------------------------------------------------------------------------------------
@@ -595,6 +748,15 @@ All files are in \texttt{reports/gri\_oh\_h2o2\_collision\_limit/} of the k-rang
   Its inputs are \texttt{data/molecular\_constants.yaml} (the dissociations, the enthalpies of formation and the
   molecular constants), \texttt{troe\_1977\_table\_1.yaml} (the published values of the check) and the verified
   points of the physical run with the laws on the cluster. It writes \texttt{strong\_collision.csv}.
+\item[\texttt{reports/strong\_collision/\allowbreak check\_strong\_collision.py}] \sloppy The checks of the rotor
+  equations against Troe 1977, Table~I (\texttt{troe\_1977\_\allowbreak rotor\_molecules.yaml}), and of the input
+  checks of \texttt{minimal/\allowbreak strong\_collision.py}. The geometry of each molecule comes from its number of
+  frequencies. The module compares it with the geometry index of published transport files
+  (\texttt{data/\allowbreak transport\_geometry.csv}, made by \texttt{minimal/\allowbreak transport\_geometry.py}).\par\fussy
+\item[\texttt{reports/high\_pressure\_limit/high\_pressure\_limit.py}] The test of $k_\infty$ and
+  $F_{\mathrm{cent}}$ of Section~\ref{sec:high}. Its input is \texttt{theory\_values.yaml} (each theory value with
+  its paper, equation and temperature range). It writes \texttt{k\_inf\_test.csv}, \texttt{f\_cent\_test.csv} and
+  \texttt{troe\_1979\_check.csv}. \texttt{build.py} runs it.
 \item[\texttt{build.py}] All numbers of this report (\texttt{numbers.tex}, \texttt{table\_rate.tex}), the figure and
   the PDF.
 \end{description}
@@ -610,7 +772,7 @@ K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
     python -m reports.gri_oh_h2o2_collision_limit.build
 \end{verbatim}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{gri30} G. P. Smith, D. M. Golden, M. Frenklach, N. W. Moriarty, B. Eiteneer, M. Goldenberg, C. T. Bowman,
   R. K. Hanson, S. Song, W. C. Gardiner Jr., V. V. Lissianski, Z. Qin, GRI-Mech 3.0.
   \url{http://combustion.berkeley.edu/gri-mech/}
@@ -632,6 +794,18 @@ K_RANGES_JOB=minimal/jobs/physical_check_local.yaml \
 \bibitem{cccbdb} NIST Computational Chemistry Comparison and Benchmark Database, NIST Standard Reference Database
   101, release 22, \url{https://cccbdb.nist.gov/}.
 \bibitem{ruscic2006} B. Ruscic et al., J. Phys. Chem. A 110 (2006) 6592.
+\bibitem{georgievskii2005} Y. Georgievskii, S. J. Klippenstein, Long-range transition state theory, J. Chem.
+  Phys. 122 (2005) 194103, doi:10.1063/1.1899603.
+\bibitem{sellevag2008} S. R. Sellevåg, Y. Georgievskii, J. A. Miller, The temperature and pressure dependence of
+  the reactions H + O$_2$ (+M) $\rightarrow$ HO$_2$ (+M) and H + OH (+M) $\rightarrow$ H$_2$O (+M), J. Phys.
+  Chem. A 112 (2008) 5085--5095.
+\bibitem{sellevag2009} S. R. Sellevåg, Y. Georgievskii, J. A. Miller, Kinetics of the gas-phase recombination
+  reaction of hydroxyl radicals to form hydrogen peroxide, J. Phys. Chem. A 113 (2009) 4457--4467.
+\bibitem{troe2011} J. Troe, The thermal dissociation/recombination reaction of hydrogen peroxide H$_2$O$_2$ (+M)
+  $\rightleftharpoons$ 2OH (+M). III. Analysis and representation of the temperature and pressure dependence over
+  wide ranges, Combust. Flame 158 (2011) 594--601.
+\bibitem{troeushakov2011} J. Troe, V. G. Ushakov, Revisiting falloff curves of thermal unimolecular reactions,
+  J. Chem. Phys. 135 (2011) 054304, doi:10.1063/1.3615542.
 \end{thebibliography}
 
 \end{document}

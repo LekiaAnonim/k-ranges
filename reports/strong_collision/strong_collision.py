@@ -18,7 +18,7 @@ which the test calculates exactly for harmonic oscillators (a direct count of th
     k0 / Z_LJ = beta_c x vibrational_part x F,    vibrational_part = exp(-E0/kT) / Q_vib x integral above,
 
 with F = F_anh F_rot F_rot,int. The test makes an upper limit of F from the molecular data alone:
-  F_rot     <= F_rot max (1979 eq 15b). By eq 14, F_rot = F_rot max (I+/I)/(I+/I - 1 + F_rot max), which is not
+  F_rot     <= F_rot max (1979 eq 15a for a linear molecule, eq 15b for a nonlinear one). By eq 14, F_rot = F_rot max (I+/I)/(I+/I - 1 + F_rot max), which is not
                larger than F_rot max when I+/I >= 1. The central value of F_rot needs the long-range potential of the
                two fragments (1979 eqs 16-23); Troe leaves this choice to "the taste and effort of the user" and gives
                a factor of 2 uncertainty. The test does not use the central value.
@@ -26,13 +26,15 @@ with F = F_anh F_rot F_rot,int. The test makes an upper limit of F from the mole
                disappear in the dissociation (1979, text after eq 11) and states that m is uncertain. F_anh increases
                with m, so the test takes the largest value, m = s (every oscillator anharmonic). For m = 2 it uses the
                exact values of 1977 eq 5.3.
-  F_rot,int <= 1.3 for each hindered rotor with a barrier above 4 kJ/mol, counted as an oscillator: Troe 1979, p 117,
-               gives 1.1-1.3 at 1000-2000 K. A rotor with a lower barrier stops the test, because the papers give no
-               bound for it.
-Because a hindered rotor makes s uncertain by one, the test takes the larger of F_anh F_rot max with and without the
-hindered rotors among the oscillators. The test gives, for each mechanism, collider and temperature:
+  F_rot,int  for each internal rotor, the largest of the hindered rotor (1977 eq 8.16), the free rotor (eq 8.17)
+               and the torsional oscillator (eq 8.18).
+A molecule with internal rotors has two treatments: every mode as a harmonic oscillator, and the rotors as rotors with
+the other modes as oscillators; the limit is the larger (minimal/strong_collision.py, ceiling_parts). The test gives,
+for each mechanism, collider and temperature:
+  vibrational_part  = the vibrational part with every mode as a harmonic oscillator;
   needed_factor     = (k0 / Z_LJ) / vibrational_part, the F that the published k0 needs with beta_c = 1;
-  upper_factor      = the upper limit of F above;
+  upper_factor      = exp(ln_ceiling_over_Z) / vibrational_part, the upper limit of F on the same vibrational part;
+  treatment         = the treatment that gives the limit;
   smallest_beta_c   = needed_factor / upper_factor; above 1, the k0 is larger than the strong-collision limit;
   ln_ceiling_over_Z = ln(vibrational_part x upper_factor), the strong-collision upper limit of ln(k0/Z_LJ). It is
                       negative: the limit is below the collision limit of law A2 by this amount;
@@ -48,8 +50,7 @@ hindered rotors among the oscillators. The test gives, for each mechanism, colli
                       the test with the largest Z_LJ.
 k0 / Z_LJ comes from the collision-limit rows of the run (law A2 of minimal/priors.py, the same Z_LJ), in the direction
 of the dissociation. The diatomic dissociations (H2, O2, OH) are not in the test: the factorized theory is for
-polyatomic molecules, and F_anh of eq 11 is not defined for s = 1. Eq 15b is for a nonlinear molecule; the test stops
-for a linear one.
+polyatomic molecules, and F_anh of eq 11 is not defined for s = 1.
 
 The test also checks the state count against Troe's own strong-collision values for M = Ar (troe_1977_table_1.yaml):
 with his frequencies, his E0, his (s, m) and his F_rot and F_rot,int it calculates k0^sc/([Ar] exp(-E0/kT)).
@@ -66,8 +67,8 @@ import pandas as pd
 import yaml
 
 from minimal.strong_collision import (CM_PER_KJ_PER_MOL, SECOND_RADIATION_CONSTANT_CM_K, anharmonicity_factor,
-                                      disappearing_oscillators, frequencies_of, harmonic_counts, threshold_energy,
-                                      upper_factor, vibrational_part)
+                                      ceiling_parts, constants_of, disappearing_oscillators, frequencies_of, harmonic_counts,
+                                      threshold_energy, vibrational_part)
 
 HERE = Path(__file__).resolve().parent
 K_RANGES = HERE.parents[1]
@@ -195,7 +196,6 @@ def test_dissociation(dissociation, constants, troe_table):
     name = dissociation["molecule"]
     products = dissociation["products"]
     molecules = constants["molecules"]
-    molecule = molecules[name]
     frequencies = frequencies_of(name, molecules)
     e0 = threshold_energy(dissociation, constants)
     e0_kj = e0 / CM_PER_KJ_PER_MOL
@@ -212,14 +212,19 @@ def test_dissociation(dissociation, constants, troe_table):
     table = mechanism_rows(dissociation["rate_term"], dissociation["direction"])
     top_kt = table.temperature_K.max() / SECOND_RADIATION_CONSTANT_CM_K
     counts = harmonic_counts(tuple(frequencies), int(e0) + int(60 * top_kt))
-    parts, upper = {}, {}
-    for t in sorted(table.temperature_K.unique()):
+    temperatures = sorted(table.temperature_K.unique())
+    limits = ceiling_parts(dissociation, constants, temperatures)
+    best = limits.loc[limits.groupby("temperature_K").ln_ceiling.idxmax()].set_index("temperature_K")
+    parts, upper, treatment = {}, {}, {}
+    for t in temperatures:
         parts[t] = vibrational_part(counts, e0, t)[0]
-        upper[t] = upper_factor(name, molecule, frequencies, e0, t)
+        upper[t] = np.exp(best.ln_ceiling[t]) / parts[t]
+        treatment[t] = best.treatment[t]
     table.insert(0, "reaction", label)
     table["vibrational_part"] = table.temperature_K.map(parts)
     table["needed_factor"] = np.exp(table.ln_k0_over_Z) / table.vibrational_part
     table["upper_factor"] = table.temperature_K.map(upper)
+    table["treatment"] = table.temperature_K.map(treatment)
     table["smallest_beta_c"] = table.needed_factor / table.upper_factor
     table["ln_ceiling_over_Z"] = np.log(table.vibrational_part * table.upper_factor)
     table["box_above_ceiling"] = table.ln_box_largest_k0_over_Z - table.ln_ceiling_over_Z
@@ -251,7 +256,7 @@ def test_dissociation(dissociation, constants, troe_table):
 
 
 def main():
-    constants = yaml.safe_load(CONSTANTS.read_text())
+    constants = constants_of(CONSTANTS)
     troe_table = yaml.safe_load(TROE_TABLE.read_text())
     every = pd.concat([test_dissociation(d, constants, troe_table) for d in constants["dissociations"]],
                       ignore_index=True)

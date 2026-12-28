@@ -204,6 +204,23 @@ def strong_collision_numbers():
     latex = lambda species: re.sub(r"(\d+)", r"$_{\1}$", species)
     label_of = lambda reaction: latex(reaction.split(" -> ")[0]) + r" $\rightarrow$ " + latex(reaction.split(" -> ")[1])
 
+    # the treatment of the torsion of H2O2 that gives the limit: the text expects the rotor at every temperature
+    torsion = table[table.reaction.str.startswith("H2O2 -> ")].treatment.unique()
+    if list(torsion) != ["rotors"]:
+        raise SystemExit(f"the text expects the treatment with the rotor for H2O2 at every temperature; found {torsion}")
+
+    # the rotor equations against Troe 1977, Table I (C2H6, HNO3 and H2O2)
+    from reports.strong_collision import check_strong_collision as rotor_check
+    rotors = pd.DataFrame(rotor_check.check_troe_table())
+    ratios = ["F_rot_int_ratio", "F_free_ratio", "F_tors_ratio"]
+    for prefix, molecules in (("Others", ["C2H6", "HNO3"]), ("HtwoOtwo", ["H2O2"])):
+        mine = rotors[rotors.molecule.isin(molecules)][ratios].to_numpy()
+        out += macro(f"SCRotor{prefix}", f"{mine.min():.2f}--{mine.max():.2f}")
+    if (rotors.limit_minus_troe_k0_sc <= 0).any():
+        raise SystemExit("the text expects the limit above Troe's strong-collision k0 for every molecule of his table")
+    out += macro("SCRotorMargin", f"{rotors.limit_minus_troe_k0_sc.min():.2f}--{rotors.limit_minus_troe_k0_sc.max():.2f}")
+    out += macro("SCRotorRows", str(len(rotors)))
+
     # the check against Troe 1977, Table I
     checks = sc.troe_checks()
     for prefix, molecule in (("HtwoOtwo", "H2O2"), ("HtwoO", "H2O"), ("HOtwo", "HO2")):
@@ -321,13 +338,168 @@ def strong_collision_numbers():
     # the same with the largest published Z_LJ of H2O2 (the limit is proportional to Z_LJ)
     with_largest_z = water_term.verified_above_ceiling - np.log(water_term.z_largest_over_run)
     out += macro("SCVerGriMaxZ", f"{with_largest_z[water_term.mechanism == 'GRI-Mech 3.0'].max():.2f}")
-    others_z = with_largest_z[water_term.mechanism != "GRI-Mech 3.0"].max()
-    if others_z > 0:
-        raise SystemExit("the text expects the verified points of Burke H2 and Glarborg 2018 below the limit with the "
+    others_with_z = with_largest_z[water_term.mechanism != "GRI-Mech 3.0"]
+    if others_with_z.max() <= 0:
+        raise SystemExit("the text expects verified points of Burke H2 and Glarborg 2018 above the limit with the "
                          "largest Z_LJ")
-    out += macro("SCVerOthersMaxZ", f"{-others_z:.2f}")          # the distance below the limit
+    others_above_z = water_term.loc[others_with_z[others_with_z > 0].index, "temperature_K"]
+    out += macro("SCVerOthersMaxZ", f"{others_with_z.max():.2f}")
+    out += macro("SCVerOthersLowKZ", f"{others_above_z.min():.0f}")
+    out += macro("SCVerOthersTopKZ", f"{others_above_z.max():.0f}")
     gri_z = with_largest_z[water_term.mechanism == "GRI-Mech 3.0"]
     out += macro("SCVerGriLowKZ", f"{water_term.loc[gri_z[gri_z > 0].index, 'temperature_K'].min():.0f}")
+    return out
+
+
+def high_pressure_numbers():
+    """Run the high-pressure test (reports/high_pressure_limit) in a process of its own, because it needs the job of
+    the physical run with the laws. Return its macros and write table_high_k_inf.tex (ln k_inf less the theory value)
+    and table_high_f_cent.tex (F_cent against its range from the theory). The checks stop the build when the results
+    no longer support the text."""
+    import os
+    import sys
+    from reports.high_pressure_limit import high_pressure_limit as hp
+    subprocess.run([sys.executable, "-m", "reports.high_pressure_limit.high_pressure_limit"], cwd=rates.K_RANGES,
+                   env=dict(os.environ, K_RANGES_JOB=str(hp.JOB)), check=True, capture_output=True, text=True)
+    k = pd.read_csv(hp.OUT_K_INF)
+    f = pd.read_csv(hp.OUT_F_CENT)
+    check = pd.read_csv(hp.OUT_TROE_1979)
+    mechanisms = ["GRI-Mech 3.0", "Burke H2", "Glarborg 2018"]
+    shown = [1000.0, 2000.0, 3000.0]
+    out = macro("HPShownT", ", ".join(f"{t:.0f}" for t in shown))
+    signed = lambda v: f"${v:+.2f}$"
+
+    # k_inf is not active: every verified point keeps the published value
+    spread = (k.ln_k_inf_verified_high - k.ln_k_inf_published).abs().max()
+    spread = max(spread, (k.ln_k_inf_verified_low - k.ln_k_inf_published).abs().max())
+    if spread > 1e-9:
+        raise SystemExit(f"the text expects k_inf at its published value at every verified point; the spread is {spread}")
+
+    reactions = [("H + O2 <=> HO2", "ln_k_inf_sellevag_2008", "H + O$_2$ $\\rightarrow$ HO$_2$",
+                  "Sellevåg et al.\\ 2008~\\cite{sellevag2008}", ["Burke H2", "Glarborg 2018"], []),
+                 ("H2O2 <=> OH + OH", "ln_k_inf_troe_2011", "OH + OH $\\rightarrow$ H$_2$O$_2$",
+                  "Troe 2011~\\cite{troe2011}", mechanisms, [("ln_k_inf_sellevag_2009", "Sellevåg et al.\\ 2009")])]
+    lines = []
+    for key, reference, text, reference_text, names, others in reactions:
+        mine = k[k.rate_term == key]
+        at = lambda frame, t: frame.loc[(frame.temperature_K - t).abs() < 1e-6].iloc[0]
+        first_column = [text, f"relative to {reference_text}"]
+        for position, name in enumerate(names):
+            rows = [at(mine[mine.mechanism == name], t) for t in shown]
+            label = first_column[position] if position < len(first_column) else ""
+            lines.append(f"{label} & {name} & " + " & ".join(signed(r.ln_k_inf_published - r[reference]) for r in rows)
+                         + " \\\\")
+        for column, label in others:
+            rows = [at(mine[mine.mechanism == names[0]], t) for t in shown]
+            lines.append(f"& {label} & " + " & ".join(signed(r[column] - r[reference]) for r in rows) + " \\\\")
+        box = [max(at(mine[mine.mechanism == n], t).ln_k_inf_box_high - at(mine[mine.mechanism == n], t)[reference]
+                   for n in names) for t in shown]
+        lines.append("& highest value in the allowed box & " + " & ".join(signed(v) for v in box) + " \\\\")
+        rows = [at(mine[mine.mechanism == names[0]], t) for t in shown]
+        lines.append("& $\\ZLJ$ (law A2) & " + " & ".join(signed(r.ln_z_lj - r[reference]) for r in rows) + " \\\\")
+        if key != reactions[-1][0]:
+            lines.append("\\midrule")
+    (HERE / "table_high_k_inf.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+
+    # the numbers of the text on k_inf
+    ho2 = k[(k.rate_term == "H + O2 <=> HO2") & k.ln_k_inf_sellevag_2008.notna()]
+    above = ho2.ln_k_inf_published - ho2.ln_k_inf_sellevag_2008
+    out += macro("HPHOtwoAboveMin", f"{np.exp(above.min()):.2f}") + macro("HPHOtwoAboveMax", f"{np.exp(above.max()):.2f}")
+    out += macro("HPHOtwoZMin", f"{(ho2.ln_z_lj - ho2.ln_k_inf_sellevag_2008).min():.1f}")
+    out += macro("HPHOtwoZMax", f"{(ho2.ln_z_lj - ho2.ln_k_inf_sellevag_2008).max():.1f}")
+    oh = k[(k.rate_term == "H2O2 <=> OH + OH") & k.ln_k_inf_troe_2011.notna()]
+    out += macro("HPOHZMin", f"{(oh.ln_z_lj - oh.ln_k_inf_troe_2011).min():.1f}")
+    out += macro("HPOHZMax", f"{(oh.ln_z_lj - oh.ln_k_inf_troe_2011).max():.1f}")
+    both = oh[oh.ln_k_inf_sellevag_2009.notna()]
+    gap = both.ln_k_inf_sellevag_2009 - both.ln_k_inf_troe_2011
+    out += macro("HPSellevagBelowMin", f"{-gap.max():.2f}") + macro("HPSellevagBelowMax", f"{-gap.min():.2f}")
+    band = np.log(1.2)
+    for name, prefix in (("Burke H2", "Burke"), ("Glarborg 2018", "Glarborg")):
+        mine = oh[oh.mechanism == name]
+        difference = mine.ln_k_inf_published - mine.ln_k_inf_troe_2011
+        out += macro(f"HP{prefix}AboveK", f"{mine.temperature_K[difference > band].min():.0f}")
+        out += macro(f"HP{prefix}FactorTop", f"{np.exp(difference.iloc[-1]):.1f}")
+        if not (difference[mine.temperature_K > mine.temperature_K[difference > band].min()] > band).all():
+            raise SystemExit(f"{name}: the text expects k_inf above the band of Troe 2011 at all higher temperatures")
+    out += macro("HPTopK", f"{oh.temperature_K.max():.0f}")
+    gri = oh[oh.mechanism == "GRI-Mech 3.0"]
+    gri_troe = gri.ln_k_inf_published - gri.ln_k_inf_troe_2011
+    if not (gri_troe < -band).all():
+        raise SystemExit("the text expects the k_inf of GRI-Mech 3.0 below the band of Troe 2011 at every temperature")
+    out += macro("HPGriBelowMin", f"{np.exp(-gri_troe.max()):.1f}") + macro("HPGriBelowMax", f"{np.exp(-gri_troe.min()):.1f}")
+
+    # F_cent
+    lines = []
+    for key, text in (("H2O2 <=> OH + OH", "H$_2$O$_2$ $\\rightarrow$ OH + OH"), ("H + O2 <=> HO2", "H + O$_2$ $\\rightarrow$ HO$_2$")):
+        mine = f[f.rate_term == key]
+        for t in sorted(mine.temperature_K.unique())[:2]:
+            at_t = mine[mine.temperature_K == t].set_index("mechanism")
+            first = at_t.iloc[0]
+            physical = (f"{first.f_cent_low_troe_ushakov_2011:.2f}--{first.f_cent_high:.2f}"
+                        if np.isfinite(first.f_cent_high) else "--")
+            published = " & ".join(f"{at_t.f_cent_published[n]:.2f}" if n in at_t.index else "--" for n in mechanisms)
+            verified = []
+            for n in ("Burke H2", "Glarborg 2018"):
+                row = at_t.loc[n]
+                active = abs(row.f_cent_verified_high - row.f_cent_verified_low) > 1e-9
+                verified.append(f"{row.f_cent_verified_low:.2f}--{row.f_cent_verified_high:.2f}" if active else "--")
+            allowed = f"{first.f_cent_allowed_low:.2f}--{first.f_cent_allowed_high:.2f}"
+            lines.append(f"{text if t == min(mine.temperature_K) else ''} & {t:.0f} & {physical} & {published} & "
+                         f"{allowed} & " + " & ".join(verified) + " \\\\")
+    (HERE / "table_high_f_cent.tex").write_text("\n".join(lines) + "\n\\bottomrule\n")
+    h2o2 = f[(f.rate_term == "H2O2 <=> OH + OH") & f.f_cent_high.notna()]
+    gri_low = h2o2[(h2o2.mechanism == "GRI-Mech 3.0") & (h2o2.f_cent_published < h2o2.f_cent_low_troe_ushakov_2011)]
+    if len(gri_low) != 1:
+        raise SystemExit(f"the text expects one anchor of GRI-Mech 3.0 below the lower edge of F_cent; found {len(gri_low)}")
+    gri_low = gri_low.iloc[0]
+    out += macro("HPGriFcentK", f"{gri_low.temperature_K:.0f}")
+    out += macro("HPGriFcent", f"{gri_low.f_cent_published:.2f}")
+    out += macro("HPGriFcentLow", f"{gri_low.f_cent_low_troe_ushakov_2011:.2f}")
+    out += macro("HPGriFcentLowTroe", f"{gri_low.f_cent_low_troe_2011:.2f}")
+    sc_entry = next(e for e in __import__("yaml").safe_load(hp.THEORY.read_text())["strong_collision_center"]
+                    if e["rate_term"] == "H2O2 <=> OH + OH")
+    out += macro("HPFcentScTopK", f"{sc_entry['range_K'][1]:.0f}")
+    beyond = f[(f.rate_term == "H2O2 <=> OH + OH") & (f.temperature_K > sc_entry["range_K"][1])]
+    out += macro("HPFcentBeyondK", ", ".join(f"{t:.0f}" for t in sorted(beyond.temperature_K.unique())))
+    out += macro("HPAllowedLowMin", f"{h2o2.f_cent_allowed_low.min():.2f}")
+    out += macro("HPLowEdgeMin", f"{h2o2.f_cent_low_troe_ushakov_2011.min():.2f}")
+    ho2_f = f[(f.rate_term == "H + O2 <=> HO2") & f.mechanism.isin(["Burke H2", "Glarborg 2018"])]
+    first_anchor = ho2_f[ho2_f.temperature_K == ho2_f.temperature_K.min()]
+    out += macro("HPHOtwoFcentHighLow", f"{first_anchor.f_cent_verified_high.max():.2f}")
+    theory = __import__("yaml").safe_load(hp.THEORY.read_text())
+    lowest_published = min(c["value"] - c["plus_minus"] for c in theory["center_factors"]
+                           if c["rate_term"] == "H + O2 <=> HO2")
+    if first_anchor.f_cent_verified_high.max() >= lowest_published:
+        raise SystemExit("the text expects the verified F_cent of H + O2 at the first anchor below every published value")
+    out += macro("HPHOtwoPublishedLowest", f"{lowest_published:.2f}")
+    second_anchor = ho2_f[ho2_f.temperature_K == sorted(ho2_f.temperature_K.unique())[1]]
+    out += macro("HPHOtwoSecondK", f"{second_anchor.temperature_K.iloc[0]:.0f}")
+    out += macro("HPHOtwoSecondLow", f"{second_anchor.f_cent_verified_low.min():.2f}")
+    out += macro("HPHOtwoSecondHigh", f"{second_anchor.f_cent_verified_high.max():.2f}")
+    highest_published = max(c["value"] + c["plus_minus"] for c in theory["center_factors"]
+                            if c["rate_term"] == "H + O2 <=> HO2")
+    if not (second_anchor.f_cent_verified_low.min() <= highest_published
+            and second_anchor.f_cent_verified_high.max() >= lowest_published):
+        raise SystemExit("the text expects the verified F_cent of H + O2 at the second anchor to overlap the published values")
+    at_rule = (np.isclose(first_anchor.f_cent_verified_low, first_anchor.f_cent_allowed_low).all()
+               and np.isclose(second_anchor.f_cent_verified_high, second_anchor.f_cent_allowed_high).all())
+    if not at_rule:
+        raise SystemExit("the text expects the verified F_cent of H + O2 at the allowed low end at the first anchor and "
+                         "at the allowed high end at the second anchor")
+    out += macro("HPRuleLow", f"{first_anchor.f_cent_allowed_low.iloc[0]:.2f}")
+    out += macro("HPRuleHigh", f"{second_anchor.f_cent_allowed_high.iloc[0]:.2f}")
+    others = h2o2[h2o2.mechanism.isin(["Burke H2", "Glarborg 2018"])]
+    if not ((others.f_cent_published >= others.f_cent_low_troe_ushakov_2011)
+            & (others.f_cent_published <= others.f_cent_high)).all():
+        raise SystemExit("the text expects the F_cent of H2O2 in Burke H2 and Glarborg 2018 inside the range")
+    if not (gri_low.f_cent_published > gri_low.f_cent_low_troe_2011):
+        raise SystemExit("the text expects the F_cent of GRI-Mech 3.0 above the lower edge of eq 3.6 of Troe 2011")
+
+    # the general route of Troe 1979 against eq 3.7 of Troe 2011
+    for t, name in ((300.0, "Low"), (1000.0, "Mid")):
+        row = check[check.temperature_K == t].iloc[0]
+        out += macro(f"HPTroeSeventyNine{name}", f"{row.f_cent_sc_troe_1979:.2f}")
+        out += macro(f"HPTroeEleven{name}", f"{row.f_cent_sc_troe_2011_eq_3_7:.2f}")
     return out
 
 
@@ -442,6 +614,7 @@ def main():
     out += scan_numbers()
     out += z_numbers()
     out += strong_collision_numbers()
+    out += high_pressure_numbers()
     (HERE / "numbers.tex").write_text(out)
 
     figure.main()
@@ -458,10 +631,12 @@ def main():
     drawn = ast.literal_eval(drawn.stdout.strip().splitlines()[-1])
     with open(HERE / "numbers.tex", "a") as numbers:
         numbers.write(macro("SCZoomTopK", f"{drawn['zoom_top_K']:.0f}"))
-        again = drawn["above_again_K"]
-        if again["GRI-Mech 3.0"] is None or again["Burke H2"] is not None or again["Glarborg 2018"] is not None:
-            raise SystemExit(f"the caption expects only GRI-Mech 3.0 above the limit again at high temperatures: {again}")
-        numbers.write(macro("SCGriAgainK", f"{again['GRI-Mech 3.0']:.0f}"))
+        everywhere, least = drawn["above_everywhere"], drawn["least_excess"]
+        if not everywhere["GRI-Mech 3.0"] or least["GRI-Mech 3.0"] <= 0 or everywhere["Burke H2"] \
+                or everywhere["Glarborg 2018"] or any(drawn["above_again_K"][n] for n in ("Burke H2", "Glarborg 2018")):
+            raise SystemExit(f"the caption expects every point of GRI-Mech 3.0 above the limit at every temperature and "
+                             f"the points of the other two mechanisms above it only in the lowest interval: {drawn}")
+        numbers.write(macro("SCGriLeast", f"{least['GRI-Mech 3.0']:.2f}"))
     water = pd.read_csv(sc.OUT).query("reaction == 'H2O2 -> OH + OH' and collider == 'H2O'")
     for name, (above, total) in drawn["counts"].items():
         mine = water[water.mechanism == name]
