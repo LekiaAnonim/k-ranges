@@ -228,6 +228,10 @@ numbers $\Delta n_q$ and $\Delta\varepsilon_q$ are linear in $\mathbf{p}$ by Eq.
 $\mathbf{p}$. The value $n_{\min} = -1$ is a judgement, not a law. A reaction with a barrier has $n_{\min} \ge 0$, and a
 reaction without a barrier can have a weak negative temperature dependence. The value $-1$ passes every published
 rate constant of the three hydrogen models. The floor applies to rate terms of the kind $\ln k$, in both directions.
+The program calculates $d\ln k_q^{0}/d\ln T$ exactly from the Arrhenius terms $k_i = A_i T^{b_i}\exp(-E_i/RT)$ of the
+mechanism. For a sum of terms, the exponent is $\sum_i k_i\,(b_i + E_i/RT) / \sum_i k_i$. For a rate in the reverse
+direction, the program subtracts $d\ln K_c/d\ln T = \Delta H^\circ/RT - \Delta\nu$ (van 't Hoff, with $K_c$ in
+concentration units).
 
 **Detailed balance.** The reverse rate constant follows from the forward rate constant and the ATcT equilibrium
 constant $K_c$, which does not depend on $\mathbf{p}$.

@@ -197,6 +197,54 @@ def published_ln_k(gas, key_reactions, key, kind, temperatures):
     return np.log(values)
 
 
+def arrhenius_exponent(rate, temperature):
+    """Return the temperature exponent d ln k / d ln T = b + Ea / RT of a Cantera Arrhenius rate at a temperature."""
+    return rate.temperature_exponent + rate.activation_energy / (ct.gas_constant * temperature)
+
+
+def term_rate(reaction, term):
+    """Return the Arrhenius rate of a rate term ('k', 'k0' or 'k_inf') of one reaction, as in rate_terms."""
+    if term == "k" or reaction.reaction_type == "three-body-Arrhenius":
+        return reaction.rate
+    return reaction.rate.low_rate if term == "k0" else reaction.rate.high_rate
+
+
+def kc_exponents(gas):
+    """Return d ln Kc / d ln T = dH / RT - dn of every reaction at the state of gas. This is the van 't Hoff equation
+    for Kc in concentration units; dn is the change of the number of moles."""
+    nu = gas.product_stoich_coeffs - gas.reactant_stoich_coeffs
+    return gas.delta_standard_enthalpy / (ct.gas_constant * gas.T) - nu.sum(axis=0)
+
+
+def published_exponent(gas, key_reactions, key, kind, temperatures):
+    """Return the exact temperature exponent d ln k / d ln T of the published value of one kind of a key, in the
+    direction of the key. The published k is the sum of the terms k_i of the reactions i of the key (published_ln_k),
+    thus d ln k / d ln T = sum_i k_i s_i / sum_i k_i. Here s_i = b_i + Ea_i / RT; for a reaction written in the
+    reverse direction, k_i is divided by Kc_i and s_i is less d ln Kc_i / d ln T. Return None if k is zero at all
+    temperatures."""
+    if kind.startswith("ln k0("):
+        term, collider = "k0", species_name(gas, kind[len("ln k0("):-1])
+    else:
+        term, collider = kind[len("ln "):], None
+    values = []
+    for t in temperatures:
+        gas.TP = t, ct.one_atm
+        kc, kc_slope = gas.equilibrium_constants, kc_exponents(gas)
+        total, weighted = 0.0, 0.0
+        for i, direction in key_reactions:
+            reaction = gas.reaction(i)
+            terms = rate_terms(reaction, collider)
+            if term not in terms:
+                continue
+            k = terms[term](t) / (kc[i] if direction < 0 else 1.0)
+            s = arrhenius_exponent(term_rate(reaction, term), t) - (kc_slope[i] if direction < 0 else 0.0)
+            total += k
+            weighted += k * s
+        values.append(np.nan if total == 0 else weighted / total)
+    values = np.array(values)
+    return None if np.all(np.isnan(values)) else values
+
+
 def published_fcent(gas, key_reactions, temperatures):
     """Return F_cent(T) = (1-a) exp(-T/T3) + a exp(-T/T1) + exp(-T2/T) of the Troe reaction of a key.
     A term with T3 or T1 = 0 is 0, as in Cantera. Return None if the key has no Troe reaction."""
@@ -217,6 +265,17 @@ def ln_kc_of(gas, key_reactions, key, temperatures):
     for t in temperatures:
         gas.TP = t, ct.one_atm
         values.append(direction * np.log(gas.equilibrium_constants[i]) - change_of_moles * np.log(SI_TO_CM_MOL))
+    return np.array(values)
+
+
+def kc_exponent_of(gas, key_reactions, key, temperatures):
+    """Return d ln Kc / d ln T of the key (forward), from the first reaction of the key, as in ln_kc_of. The change of
+    units in ln_kc_of is a constant, thus it does not change the exponent."""
+    i, direction = key_reactions[0]
+    values = []
+    for t in temperatures:
+        gas.TP = t, ct.one_atm
+        values.append(direction * kc_exponents(gas)[i])
     return np.array(values)
 
 

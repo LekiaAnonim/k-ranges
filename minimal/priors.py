@@ -100,9 +100,13 @@ M3_TO_CM3 = 1.0e6
 DIRECTIONS = ("forward", "reverse")
 # A coefficient of ln k smaller than this is a rounding error of the anchor weights, not a dependence on a parameter.
 ROUNDING = 1e-12
-# The step in ln T of the central difference of the published ln k and of ln Kc for the local temperature exponent. The
-# error of the difference is about STEP_LN_T^2 / 6 times the third derivative, below 1e-7 for these smooth functions.
-STEP_LN_T = 1e-4
+# The temperature exponent of the published rates in the rows of the floor (law A3): "exact" (the Arrhenius terms of the
+# mechanism) or "central_difference" (the rows of runs before the exact exponent).
+EXPONENT = job.setting("priors", "exponent")
+if EXPONENT not in ("exact", "central_difference"):
+    raise ValueError(f"priors.exponent is {EXPONENT!r}; it must be exact or central_difference")
+# The step in ln T of the central difference of the published ln k (EXPONENT central_difference).
+CENTRAL_DIFFERENCE_STEP = 1e-4
 # The folder of the temperatures that law_cuts.py adds to the grid of the laws: one file for each mechanism, thus the
 # jobs of the mechanisms can run at the same time.
 ADDED_FOLDER = space.OUT / "added_law_temperatures"
@@ -237,23 +241,35 @@ def term_weights(context, key, kind, temperatures, slope):
     return found
 
 
-def published_term(context, key, kind, direction, temperatures, slope):
-    """Return the published ln k of a rate term in a direction (slope False), or its local temperature exponent
-    d ln k / d ln T (slope True, a central difference in ln T with the step STEP_LN_T). Return None when the mechanism
-    has no published value of the term."""
-    gas, reactions = context["gas"], context["key_reactions"][key]
-
-    def value(t):
-        ln_k = space.published_ln_k(gas, reactions, key, kind, t)
-        if ln_k is None or direction == "forward":
-            return ln_k
-        return ln_k - space.ln_kc_of(gas, reactions, key, t)
-
+def central_difference_exponent(context, key, kind, direction, temperatures):
+    """Return the central difference in ln T of the published ln k of a rate term in a direction, with the step
+    CENTRAL_DIFFERENCE_STEP. The rows of the floor used this value before they used the exact exponent. Return None
+    when the mechanism has no published value of the term."""
     t = np.asarray(temperatures, dtype=float)
-    if not slope:
-        return value(t)
-    up, down = value(t * np.exp(STEP_LN_T)), value(t * np.exp(-STEP_LN_T))
-    return None if up is None else (up - down) / (2 * STEP_LN_T)
+    up = published_term(context, key, kind, direction, t * np.exp(CENTRAL_DIFFERENCE_STEP), slope=False)
+    down = published_term(context, key, kind, direction, t * np.exp(-CENTRAL_DIFFERENCE_STEP), slope=False)
+    return None if up is None else (up - down) / (2 * CENTRAL_DIFFERENCE_STEP)
+
+
+def published_term(context, key, kind, direction, temperatures, slope, exponent=None):
+    """Return the published ln k of a rate term in a direction (slope False), or its local temperature exponent
+    d ln k / d ln T (slope True). With exponent "exact" (the default of the job, EXPONENT), the exponent comes from the
+    Arrhenius terms of the mechanism (space.published_exponent), and in the reverse direction it is less
+    d ln Kc / d ln T (space.kc_exponent_of). With exponent "central_difference", it is central_difference_exponent.
+    Return None when the mechanism has no published value of the term."""
+    gas, reactions = context["gas"], context["key_reactions"][key]
+    t = np.asarray(temperatures, dtype=float)
+    if slope and (exponent or EXPONENT) == "central_difference":
+        return central_difference_exponent(context, key, kind, direction, t)
+    if slope:
+        exponent = space.published_exponent(gas, reactions, key, kind, t)
+        if exponent is None or direction == "forward":
+            return exponent
+        return exponent - space.kc_exponent_of(gas, reactions, key, t)
+    ln_k = space.published_ln_k(gas, reactions, key, kind, t)
+    if ln_k is None or direction == "forward":
+        return ln_k
+    return ln_k - space.ln_kc_of(gas, reactions, key, t)
 
 
 def linear_form(context, key, kind, direction, temperatures, slope=False):
