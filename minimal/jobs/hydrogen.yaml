@@ -98,6 +98,8 @@ widen:
 priors:
   use_priors: false
   priors_file: data/priors.yaml
+  exponent: exact      # the temperature exponent of the published rates in the rows of the floor (law A3): exact, or
+                       # central_difference (the rows of runs before the exact exponent; priors.published_term)
 
 proven_range:
   region_factor: 1.5

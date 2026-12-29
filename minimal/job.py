@@ -64,7 +64,7 @@ DEFAULTS = {
     "widen": {"widen_allowed": False, "first_step_ln": 0.6931471805599453, "first_step_fcent": 0.1,
               "step_growth": 2.0, "most_ln": 2.302585092994046, "most_widenings": 10},
     "proven_range": {"region_factor": 1.5, "samples_per_term": 3, "held_back_every": 5, "seed": 10},
-    "priors": {"use_priors": False, "priors_file": "data/priors.yaml"},
+    "priors": {"use_priors": False, "priors_file": "data/priors.yaml", "exponent": "exact"},
 }
 SYSTEM_KEYS = {"name", "data", "bath_gases", "atct_ids"}
 MECHANISM_KEYS = {"prometheus", "file"}
