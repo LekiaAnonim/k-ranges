@@ -19,6 +19,11 @@ walk:
   seed_from: results_physical_laws/minimal
 widen:
   widen_allowed: true
+  # A side that its end follows goes to its cap in one widening: the first step and 10 times the last step are larger
+  # than the room to the cap, and the cap clamps them. An end that the data define does not move.
+  first_step_ln: 2.302585092994046
+  first_step_fcent: 1.0
+  step_growth: 10.0
 priors:
   use_priors: true
   priors_file: data/priors_laws_a4.yaml
