@@ -1,0 +1,2 @@
+widening,parameter_row,key,kind,side,end,old_limit,new_limit,step,status
+1,26,H + O2 <=> HO2,ln k0(Ar),low,34.813207721374475,34.813207721374475,34.120060540814528,0.69314718055994717,widened
