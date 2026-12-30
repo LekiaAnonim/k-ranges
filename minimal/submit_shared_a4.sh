@@ -1,0 +1,36 @@
+#!/bin/bash
+# Submit the verified ranges of the shared measurements of the three mechanisms in the physical run with law A4
+# (minimal/run_shared_a4_mpi.slurm): the group search from many starts, the test of the shared measurements, the group
+# file and the walks with the widening. Each job needs results_physical_a4/minimal/ of the run with law A4.
+#
+# Each job has its own partition and time limit. A job that comes near its time limit submits its continuation, which
+# skips the stages that are done. On the partition short a job has 2 nodes x 30 ranks and 100 GB on each node. On the
+# partition west a job has the layout of minimal/run_shared_a4_mpi.slurm (3 nodes x 20 ranks, 80 GB on each node).
+# Glarborg 2018 had the longest walks of the run with law A4 (29 h), thus it runs on west, which allows 3 days.
+# To change a value, set the variable before the command, for example:
+#   BURKE_PARTITION=west BURKE_TIME=3-00:00:00 bash minimal/submit_shared_a4.sh
+# K_RANGES_SAMPLES and K_RANGES_BEST (defaults 64 and 4) set the starts of the group search from many starts.
+#
+# Go to the folder k_ranges, then:  bash minimal/submit_shared_a4.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+GRI_PARTITION="${GRI_PARTITION:-short}"
+GRI_TIME="${GRI_TIME:-1-00:00:00}"
+BURKE_PARTITION="${BURKE_PARTITION:-short}"
+BURKE_TIME="${BURKE_TIME:-1-00:00:00}"
+GLARBORG_PARTITION="${GLARBORG_PARTITION:-west}"
+GLARBORG_TIME="${GLARBORG_TIME:-3-00:00:00}"
+
+submit_mechanism() {
+    local mechanism="$1" partition="$2" limit="$3" job layout=()
+    if [[ "$partition" == short ]]; then
+        layout=(--nodes=2 --ntasks-per-node=30 --mem=100G)
+    fi
+    job=$(sbatch --parsable --job-name=k-ranges-shared --partition="$partition" --time="$limit" \
+        ${layout[@]+"${layout[@]}"} minimal/run_shared_a4_mpi.slurm "$mechanism")
+    echo "$mechanism: job $job on $partition${layout[*]+ ${layout[*]}}, time limit $limit"
+}
+submit_mechanism "GRI-Mech 3.0" "$GRI_PARTITION" "$GRI_TIME"
+submit_mechanism "Burke H2" "$BURKE_PARTITION" "$BURKE_TIME"
+submit_mechanism "Glarborg 2018" "$GLARBORG_PARTITION" "$GLARBORG_TIME"

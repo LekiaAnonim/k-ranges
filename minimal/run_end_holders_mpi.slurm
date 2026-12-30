@@ -1,17 +1,17 @@
 #!/bin/bash
 #SBATCH --job-name=k-ranges-end-holders
 #SBATCH --partition=short
-#SBATCH --nodes=3
-#SBATCH --ntasks-per-node=20
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=30
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=80G
+#SBATCH --mem=100G
 #SBATCH --time=06:00:00
 #SBATCH --output=minimal-%x-%j.out
 # The constraints that hold each end of the verified ranges (minimal/end_holders.py) over several nodes: one MPI rank
 # on each core; rank 0 runs end_holders.py, and every other rank is a simulation process of the pool
 # (mpi4py.futures.MPIPoolExecutor). --mem is for each node. The job file must have run.executor: mpi. Each end needs
 # 2n simulations of the group (n active parameters), about 1.45 million simulations for the three mechanisms of the
-# run with law A4, thus about 10 minutes on 60 ranks. An end whose file exists is not computed again, thus the same
+# run with law A4, thus about 10 minutes on 60 ranks. The partition short allows 2 nodes. An end whose file exists is not computed again, thus the same
 # command continues a job that stopped.
 # Go to the folder k_ranges, then:
 #   sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_mpi.yaml

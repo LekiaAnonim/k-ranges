@@ -1,0 +1,11 @@
+# The shared measurements of GRI-Mech 3.0 in the physical run with law A4, on the cluster with MPI: the group search from
+# many starts (multi_start_group.py) and the test of the shared measurements (shared_measurements.py), on the group,
+# the widened allowed limits and the verified points of the run (results_physical_a4/minimal/). The rows of the floor
+# of the temperature exponent use the central difference (priors.exponent), as the run did: its verified points are
+# on the floor of these rows. minimal/run_shared_a4_mpi.slurm runs this job and then shared_a4_gri_walk_mpi.yaml.
+base: physical_a4_mpi.yaml
+run:
+  selected_mechanisms: [GRI-Mech 3.0]
+  out: minimal
+priors:
+  exponent: central_difference

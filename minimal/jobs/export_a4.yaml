@@ -1,0 +1,8 @@
+# The Cantera mechanism files of the verified points of the run with law A4 (minimal/export_mechanisms.py), on the
+# laptop, for all mechanisms. The files go to results_physical_a4/minimal/verified_mechanisms/.
+#   K_RANGES_JOB=minimal/jobs/export_a4.yaml python -m minimal.export_mechanisms --check 3
+base: physical_a4.yaml
+run:
+  selected_mechanisms: all
+  executor: process
+  workers: 4
