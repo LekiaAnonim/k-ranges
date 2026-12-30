@@ -1,0 +1,10 @@
+# The constraints that hold each end of the verified ranges (end_holders.py) of the physical run with law A4
+# (physical_a4.yaml), for all three mechanisms, on the cluster with MPI. The rows of the floor of the temperature
+# exponent use the central difference (priors.exponent), as the run did: its verified points are on the floor of these
+# rows. The results go to results_physical_a4/minimal/end_holders/.
+#   sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_mpi.yaml
+base: physical_a4_mpi.yaml
+run:
+  selected_mechanisms: all
+priors:
+  exponent: central_difference
