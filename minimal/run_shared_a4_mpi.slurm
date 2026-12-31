@@ -8,18 +8,20 @@
 #SBATCH --time=3-00:00:00
 #SBATCH --output=minimal-%x-%j.out
 #SBATCH --signal=B:USR1@900
-# The verified ranges of the shared measurements of one mechanism in the physical run with law A4. The job has four
-# stages; each stage runs over the MPI ranks of the job, and a stage whose result exists is not run again:
+# The verified ranges of the shared measurements of one mechanism in a physical run with law A4. The variable
+# K_RANGES_RUN names the run: physical_a4 (the default; results_physical_a4/) or physical_a4_nguyen (the run with the
+# H + H2O2 theory studies; results_physical_a4_nguyen/). Below, <results> is results_<run> and <tag> is the run name
+# without "physical_" (a4 or a4_nguyen). The job has four stages; each stage runs over the MPI ranks of the job, and a stage whose result exists is not run again:
 #   1. the group search from many starts (minimal/multi_start_group.py), with K_RANGES_SAMPLES quasi-random starts
 #      (default 64) and K_RANGES_BEST of them searched (default 4), as in the test on the laptop. The result is
-#      results_physical_a4/minimal/<mechanism>_multi_start_group.csv;
+#      <results>/minimal/<mechanism>_multi_start_group.csv;
 #   2. the test of the shared measurements (minimal/shared_measurements.py). The result is
-#      results_physical_a4/minimal/<mechanism>_shared_measurements.csv;
-#   3. the group file of the shared measurements (minimal/shared_group.py), in results_physical_a4/minimal_shared/;
+#      <results>/minimal/<mechanism>_shared_measurements.csv;
+#   3. the group file of the shared measurements (minimal/shared_group.py), in <results>/minimal_shared/;
 #   4. the walk to the corners, the verified ranges and the widening (steps 8.2 to 9.2 of minimal/run.py) for the
-#      shared measurements, in results_physical_a4/minimal_shared/.
-# The job files are minimal/jobs/shared_a4_<mechanism>_mpi.yaml (stages 1 and 2) and
-# minimal/jobs/shared_a4_<mechanism>_walk_mpi.yaml (stages 3 and 4).
+#      shared measurements, in <results>/minimal_shared/.
+# The job files are minimal/jobs/shared_<tag>_<mechanism>_mpi.yaml (stages 1 and 2) and
+# minimal/jobs/shared_<tag>_<mechanism>_walk_mpi.yaml (stages 3 and 4).
 # Slurm sends the signal USR1 to this script 15 minutes before the time limit (--signal). The script then submits a
 # job that runs this script again for the same mechanism on the same partition, with the same time limit and layout,
 # when this job ends (--dependency=afterany). The stages that are done are not run again. Stages 1 and 2 cannot
@@ -29,6 +31,8 @@
 #
 # Go to the folder k_ranges, then (or minimal/submit_shared_a4.sh for all three):
 #   sbatch minimal/run_shared_a4_mpi.slurm "GRI-Mech 3.0"
+# For the run with the H + H2O2 theory studies:
+#   K_RANGES_RUN=physical_a4_nguyen sbatch minimal/run_shared_a4_mpi.slurm "GRI-Mech 3.0"
 # On the partition short, which allows 2 nodes:
 #   sbatch --partition=short --nodes=2 --ntasks-per-node=30 --mem=100G --time=1-00:00:00 \
 #       minimal/run_shared_a4_mpi.slurm "Burke H2"
@@ -62,13 +66,15 @@ case "$MECHANISM" in
     "Glarborg 2018") KEY=glarborg; STEM=Glarborg_2018 ;;
     *) echo "Give one mechanism: \"GRI-Mech 3.0\", \"Burke H2\" or \"Glarborg 2018\"." >&2; exit 1 ;;
 esac
-TEST_JOB="$PWD/minimal/jobs/shared_a4_${KEY}_mpi.yaml"
-WALK_JOB="$PWD/minimal/jobs/shared_a4_${KEY}_walk_mpi.yaml"
-RUN_FOLDER=results_physical_a4/minimal
-SHARED_FOLDER=results_physical_a4/minimal_shared
+RUN="${K_RANGES_RUN:-physical_a4}"
+TAG="${RUN#physical_}"
+TEST_JOB="$PWD/minimal/jobs/shared_${TAG}_${KEY}_mpi.yaml"
+WALK_JOB="$PWD/minimal/jobs/shared_${TAG}_${KEY}_walk_mpi.yaml"
+RUN_FOLDER=results_${RUN}/minimal
+SHARED_FOLDER=results_${RUN}/minimal_shared
 for file in "$TEST_JOB" "$WALK_JOB" "$RUN_FOLDER/${STEM}_group.npz" "$RUN_FOLDER/${STEM}_verified_points.npz"; do
     if [[ ! -f "$file" ]]; then
-        echo "$file does not exist: this job needs the job files and the results of the run with law A4." >&2
+        echo "$file does not exist: this job needs the job files and the results of the run $RUN." >&2
         exit 1
     fi
 done
@@ -76,7 +82,7 @@ SAMPLES="${K_RANGES_SAMPLES:-64}"
 BEST="${K_RANGES_BEST:-4}"
 PYTHON="${PYTHON:-python}"
 MPI_LAUNCH="${MPI_LAUNCH:-mpirun}"
-echo "job ${SLURM_JOB_ID:-local} on ${SLURM_JOB_NODELIST:-$(hostname)}; MPI ranks: ${SLURM_NTASKS:-?}; mechanism: $MECHANISM"
+echo "job ${SLURM_JOB_ID:-local} on ${SLURM_JOB_NODELIST:-$(hostname)}; MPI ranks: ${SLURM_NTASKS:-?}; mechanism: $MECHANISM; run: $RUN"
 
 # The continuation job: submitted when Slurm sends USR1 near the time limit, and cancelled when the job ends before it.
 RESUBMITS="${K_RANGES_RESUBMITS:-0}"
@@ -103,7 +109,7 @@ submit_continuation() {
     fi
     NEXT_JOB=$(sbatch --parsable --partition="$SLURM_JOB_PARTITION" --time="$limit" "${layout[@]}" \
         --job-name="$SLURM_JOB_NAME" --dependency=afterany:"$SLURM_JOB_ID" \
-        --export=ALL,K_RANGES_RESUBMITS=$((RESUBMITS + 1)) \
+        --export=ALL,K_RANGES_RUN="$RUN",K_RANGES_RESUBMITS=$((RESUBMITS + 1)) \
         minimal/run_shared_a4_mpi.slurm "$MECHANISM")
     echo "near the time limit: job $NEXT_JOB continues on $SLURM_JOB_PARTITION (${layout[*]}), time limit $limit," \
          "after this job ends" >&2

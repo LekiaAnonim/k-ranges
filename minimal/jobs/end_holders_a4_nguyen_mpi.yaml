@@ -1,0 +1,13 @@
+# The constraints that hold each end of the verified ranges of the shared measurements (end_holders.py) in the physical
+# run with the H + H2O2 theory studies, for all three mechanisms, on the cluster with MPI. The verified ranges are those
+# of results_physical_a4_nguyen/minimal_shared/ (minimal/run_shared_a4_mpi.slurm with K_RANGES_RUN=physical_a4_nguyen),
+# thus the jobs of the shared measurements must be done first. The rows of the floor of the temperature exponent use
+# the central difference (priors.exponent), as the run does. The results go to
+# results_physical_a4_nguyen/minimal_shared/end_holders/.
+#   sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_nguyen_mpi.yaml
+base: physical_a4_nguyen_mpi.yaml
+run:
+  selected_mechanisms: all
+  out: minimal_shared
+priors:
+  exponent: central_difference

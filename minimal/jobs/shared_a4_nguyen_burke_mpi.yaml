@@ -1,0 +1,12 @@
+# The shared measurements of Burke H2 in the physical run with the H + H2O2 theory studies (physical_a4_nguyen.yaml), on
+# the cluster with MPI: the group search from many starts (multi_start_group.py) and the test of the shared
+# measurements (shared_measurements.py), on the group, the widened allowed limits and the verified points of the run
+# (results_physical_a4_nguyen/minimal/). The rows of the floor of the temperature exponent use the central difference
+# (priors.exponent), as the run does. minimal/run_shared_a4_mpi.slurm, with K_RANGES_RUN=physical_a4_nguyen, runs this
+# job and then shared_a4_nguyen_burke_walk_mpi.yaml.
+base: physical_a4_nguyen_mpi.yaml
+run:
+  selected_mechanisms: [Burke H2]
+  out: minimal
+priors:
+  exponent: central_difference

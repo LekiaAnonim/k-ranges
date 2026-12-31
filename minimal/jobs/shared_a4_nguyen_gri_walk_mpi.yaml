@@ -1,0 +1,13 @@
+# The group file of the shared measurements of GRI-Mech 3.0 (shared_group.py) and the walk to the corners, the verified
+# ranges and the widening for these measurements (steps 8.2 to 9.2), on the cluster with MPI. The group file and the
+# widened allowed limits come from the test of shared_a4_nguyen_gri_mpi.yaml (results_physical_a4_nguyen/minimal/).
+# A walk can begin at the start point or a corner of the run with the H + H2O2 theory studies when the point is in the
+# allowed box, satisfies the priors and fits the shared measurements (walk.seed_from). The results go to
+# results_physical_a4_nguyen/minimal_shared/. The walk files that are complete are kept when the job runs again.
+base: shared_a4_nguyen_gri_mpi.yaml
+run:
+  out: minimal_shared
+  from_step: 8.2
+  to_step: "9.2"
+walk:
+  seed_from: results_physical_a4_nguyen/minimal
