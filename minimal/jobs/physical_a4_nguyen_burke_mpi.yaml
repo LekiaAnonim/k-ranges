@@ -1,0 +1,10 @@
+# Steps 6 to 9.2 of the physical run with the H + H2O2 theory studies for Burke H2, on the cluster: the fit test and
+# the sensitivities at the base point, the group, the walks to the corners, the verified ranges, and the widening of
+# each allowed limit that holds an end, with the settings of physical_a4_nguyen_mpi.yaml. Step 4
+# (physical_a4_nguyen_prepare.yaml) must be done first. Submit with K_RANGES_RUN=physical_a4_nguyen
+# minimal/run_physical_laws_mpi.slurm "Burke H2" (minimal/submit_physical_a4_nguyen.sh does this).
+base: physical_a4_nguyen_mpi.yaml
+run:
+  from_step: 6
+  to_step: "9.2"
+  selected_mechanisms: [Burke H2]

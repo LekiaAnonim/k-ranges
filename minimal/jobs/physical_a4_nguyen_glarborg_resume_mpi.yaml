@@ -1,0 +1,10 @@
+# The continuation of the physical run with the H + H2O2 theory studies for Glarborg 2018 after a job stopped at its time
+# limit: the walks to the corners, the verified ranges and the widening (steps 8.2 to 9.2), with the settings of
+# physical_a4_nguyen_glarborg_mpi.yaml. The walk files that are complete in
+# results_physical_a4_nguyen/minimal/<mechanism>_walks/ are kept, and the other walks run. The group of step 8.1 must
+# exist. minimal/run_physical_laws_mpi.slurm submits this job by itself when a job comes near its time limit; to
+# submit it by hand:
+#   K_RANGES_RUN=physical_a4_nguyen sbatch minimal/run_physical_laws_mpi.slurm "Glarborg 2018" resume
+base: physical_a4_nguyen_glarborg_mpi.yaml
+run:
+  from_step: 8.2

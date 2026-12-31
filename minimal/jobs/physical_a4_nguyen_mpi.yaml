@@ -1,0 +1,6 @@
+# The settings of the physical run with the H + H2O2 theory studies (physical_a4_nguyen.yaml), on the cluster with MPI.
+# physical_a4_nguyen_prepare.yaml (step 4) and physical_a4_nguyen_<mechanism>_mpi.yaml (steps 6 to 9.2) use this file.
+# Submit all four jobs with minimal/submit_physical_a4_nguyen.sh.
+base: physical_a4_nguyen.yaml
+run:
+  executor: mpi
