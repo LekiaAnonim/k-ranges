@@ -10,7 +10,8 @@ minimal/README.md ("The keys of a job file") gives the meaning of each key and i
   measurements   step 1: the ranges of temperature and pressure, the uncertainty and the points to leave out
   parameters     step 4: the anchors and the rules of the allowed ranges
   simulation     step 5 and every later simulation: the time steps and the end of a run
-  sensitivities  step 7: the steps of the central differences and the limit for an active parameter
+  sensitivities  step 7: the steps of the central differences, the limit for an active parameter, and whether all
+                 anchors of a rate become active when one anchor is above the limit
   group          step 8.1: the subsets of parameters and measurements, and the trust square
   walk           step 8.2: the trust square, the stop and the curvature margin
   proven_range   step 10: the region and the samples
@@ -55,7 +56,7 @@ DEFAULTS = {
                    "base_point": False},
     "simulation": {"row": 0, "steps_per_delay": 500, "end_factor": 100.0, "ignition_fraction": 0.2,
                    "after_ignition": 3.0, "absolute_tolerance": 1e-20, "signal_drop": 0.01},
-    "sensitivities": {"step_ln": 0.05, "step_fcent": 0.02, "active_limit": 0.1},
+    "sensitivities": {"step_ln": 0.05, "step_fcent": 0.02, "active_limit": 0.1, "all_anchors": False},
     "group": {"parameter_rows": None, "measurement_rows": None, "first_radius": 0.3,
               "smallest_radius": 0.01, "milp_seconds": 300},
     "walk": {"first_radius": 0.05, "end_tolerance": 1e-3, "curvature_memory": 0.5, "edge_margin": 0.01,

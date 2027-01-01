@@ -1,0 +1,11 @@
+# The export of the verified points of the shared measurements of the run with the H + H2O2 theory studies
+# (minimal/export_mechanisms.py) on the laptop, after the cluster jobs: one Cantera file for each verified point, and
+# one file for each mechanism with the bounds of each changed rate. The results go to
+# results_physical_a4_nguyen/minimal_shared/verified_mechanisms/.
+#   K_RANGES_JOB=minimal/jobs/export_a4_nguyen.yaml python -m minimal.export_mechanisms --check 3
+base: physical_a4_nguyen.yaml
+run:
+  selected_mechanisms: all
+  out: minimal_shared
+  executor: process
+  workers: 4

@@ -240,7 +240,8 @@ of OH* noisy.
 | Key | Meaning |
 |---|---|
 | `step_ln`, `step_fcent` | the steps of the central differences: for ln k and the collider ratios, and for F_cent |
-| `active_limit` | a parameter is active when, over its allowed range, it moves a delay by more than this number of uncertainties (linear estimate). Step 8.1 uses the active parameters. |
+| `active_limit` | a parameter is above the limit when, over its allowed range, it moves a delay by more than this number of uncertainties (linear estimate). Step 8.1 uses the active parameters. |
+| `all_anchors` | false (default): the parameters above the limit are active. true: when one anchor of a rate (one reaction and one kind, for example ln k, ln k0(Ar), F_cent or one collider ratio) is above the limit, all anchors of this rate are active, because a fixed anchor holds the shape of ln k(T). The screening file has the column `above_limit` and the column `active`. |
 
 **group** (step 8.1)
 

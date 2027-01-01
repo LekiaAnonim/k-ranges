@@ -15,6 +15,8 @@
 # command continues a job that stopped.
 # Go to the folder k_ranges, then:
 #   sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_mpi.yaml
+# For one mechanism only, give it as the second argument:
+#   sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_nguyen_mpi.yaml "Burke H2"
 # MPI_LAUNCH sets the command that starts the ranks (default: mpirun, using the Slurm allocation).
 
 set -euo pipefail
@@ -38,9 +40,14 @@ if [[ ! -f minimal/run.py || ! -f minimal/core.py ]]; then
     exit 1
 fi
 
-if [[ $# -ne 1 || ! -f "$1" ]]; then
-    echo "Give one job file, relative to k_ranges, for example: sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_mpi.yaml" >&2
+if [[ $# -lt 1 || $# -gt 2 || ! -f "$1" ]]; then
+    echo "Give one job file, relative to k_ranges, and at most one mechanism, for example: sbatch minimal/run_end_holders_mpi.slurm minimal/jobs/end_holders_a4_mpi.yaml" >&2
     exit 1
+fi
+# the second argument, when it is given, is the one mechanism of the job (end_holders.py --mechanism)
+MECHANISM_OPTION=()
+if [[ $# -eq 2 ]]; then
+    MECHANISM_OPTION=(--mechanism "$2")
 fi
 
 PYTHON="${PYTHON:-python}"
@@ -50,4 +57,4 @@ K_RANGES_JOB="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 export K_RANGES_JOB
 echo "job ${SLURM_JOB_ID:-local} on ${SLURM_JOB_NODELIST:-$(hostname)}; MPI ranks: ${SLURM_NTASKS:-?} (one runs end_holders.py)"
 echo "python: $(command -v "$PYTHON"); job file: $K_RANGES_JOB; launch: $MPI_LAUNCH"
-$MPI_LAUNCH "$PYTHON" -m mpi4py.futures -m minimal.end_holders
+$MPI_LAUNCH "$PYTHON" -m mpi4py.futures -m minimal.end_holders ${MECHANISM_OPTION[@]+"${MECHANISM_OPTION[@]}"}

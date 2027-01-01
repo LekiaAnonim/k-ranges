@@ -24,8 +24,11 @@ This module tests each candidate measurement against this condition. It has four
      N becomes this number, and the candidates are made again by item 2. The search stops without success when the radius
      becomes smaller than SMALLEST_RADIUS, or when the linear model predicts fewer than N measurements: the
      prediction becomes smaller when the radius becomes smaller, thus a smaller radius cannot give N.
-  4. The passes. A pass runs the test at each known point. After a success, the test runs again at the same point with
-     the smaller set of candidates. The passes stop when a whole pass removes no candidate.
+  4. The passes. A pass runs the test at each known point. At the start of each pass, the known points are put in
+     order of the number of measurements that fit there, the largest number first, because a search from such a
+     point needs fewer steps to reach N. After a success, the test runs again at the same point with the smaller set
+     of candidates. The passes stop when a whole pass removes no candidate. The order changes only which test runs
+     first; a complete pass tests every known point.
 The candidates that remain are the shared measurements. This is a search, not a proof: a point that leaves a
 candidate out and that no test reaches stays unseen, thus the set of shared measurements can be too large. It cannot
 be too small, because each removal is a point of direct simulation where N measurements fit and the candidate does
@@ -38,8 +41,15 @@ run (from k_ranges): python -m minimal.shared_measurements JOB_FILE
     with the mechanism in run.selected_mechanisms (the first one). Run multi_start_group.py first.
 The results are <out>/<mechanism>_shared_measurements.csv (one row for each measurement) and
 <out>/<mechanism>_shared_measurements.npz (the known points, their misses and every direct simulation).
+
+The progress. After the known points are made and after each test, the module writes its state to
+<out>/<mechanism>_shared_measurements_progress.npz: the known points and their misses, N, the candidates, the
+removals, the pass and the next point to test, and the direct simulations until then. When the module starts and
+this file exists, it continues from this state, thus a job that a time limit stopped does not begin again. The
+module removes the file after it writes the results.
 """
 import argparse
+import os
 import time
 
 import numpy as np
@@ -107,6 +117,30 @@ def leave_out_search(pool, problem, p, miss, G, h, candidates, size, log):
     return (p, miss) if current >= size else None
 
 
+def write_progress(path, state):
+    """Write the dictionary state of arrays to path. The module writes a temporary file first and then replaces path
+    with it, thus a job that stops during the write keeps the earlier progress file."""
+    temporary = path.with_name(path.name + ".part")
+    with open(temporary, "wb") as handle:
+        np.savez(handle, **state)
+    os.replace(temporary, path)
+
+
+def read_progress(path, problem, group):
+    """Return the state in the progress file path as a dictionary, or None when the file does not exist. The file
+    must belong to the same active parameters, measurements and group as this run."""
+    if not path.exists():
+        return None
+    saved = np.load(path, allow_pickle=False)
+    same = (np.array_equal(saved["parameter_rows"], problem.rows)
+            and np.array_equal(saved["measurement_rows"], problem.measurements.index.to_numpy())
+            and np.array_equal(saved["group"], group))
+    if not same:
+        raise RuntimeError(f"{path} belongs to other active parameters, measurements or another group; remove the "
+                           f"file to begin again")
+    return {key: saved[key] for key in saved.files}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("job_file")
@@ -126,25 +160,10 @@ def main():
     verified = np.load(out / f"{stem}_verified_points.npz")
     began = time.perf_counter()
 
-    with fit_test.simulation_pool() as pool, pr.recording() as record:
-        # 1. the known points
-        points, misses, labels = [group_start], [saved_group["miss"]], ["start point of the group"]
-        many_fit = np.sum(np.abs(many["misses"]) <= problem.u, axis=1)
-        for k in np.flatnonzero(many_fit >= size):
-            points.append(many["points"][k]), misses.append(many["misses"][k])
-            labels.append(f"search from many starts, simulation {k}")
-        corners = verified["point"][verified["counts"].astype(bool)]
-        if len(corners):
-            corner_miss = pr.misses(pool, problem, corners)
-            points.extend(corners), misses.extend(corner_miss)
-            labels.extend(f"verified point {k}" for k in range(len(corners)))
-        fits = [pr.fits(m, problem) for m in misses]
-        counts = np.array([f.sum() for f in fits])
-        log(f"{n} active parameters, {len(problem.u)} measurements, {len(h)} rows of the priors; the group has {size} "
-            f"measurements; {len(points)} known points ({len(corners)} verified points simulated in "
-            f"{time.perf_counter() - began:.0f} s); measurements that fit there: {counts.min()} to {counts.max()}")
-        removed_at = {}
+    progress_file = out / f"{stem}_shared_measurements_progress.npz"
+    progress = read_progress(progress_file, problem, group)
 
+    with fit_test.simulation_pool() as pool, pr.recording() as record:
         def candidates_of(size):
             # item 2: the measurements that fit at every known point with size measurements that fit
             chosen = np.ones(len(problem.u), dtype=bool)
@@ -153,29 +172,85 @@ def main():
                     chosen &= f
             return chosen
 
-        if counts.max() > size:
-            log(f"{counts.max()} measurements fit at {int(np.sum(counts == counts.max()))} known points, more than the "
-                f"{size} of the group: the group is not a largest group, and N becomes {counts.max()}")
-            size = int(counts.max())
+        def all_simulations():
+            # the direct simulations of the earlier jobs and of this job, with call numbers that do not repeat
+            record_points, record_misses, calls = record.arrays(n, len(problem.u))
+            first_call = earlier_calls.max() + 1 if len(earlier_calls) else 0
+            return (np.vstack([earlier_points, record_points]), np.vstack([earlier_misses, record_misses]),
+                    np.concatenate([earlier_calls, calls + first_call]))
 
-        # 2. the candidates
-        candidates = candidates_of(size)
-        for i in np.flatnonzero(group & ~candidates):
-            removed_at[i] = f"not in every known group of {size}"
-        log(f"candidates: {int(candidates.sum())} measurements fit at every known point with {size} measurements "
-            f"that fit")
+        def save(pass_number, k, before):
+            record_points, record_misses, calls = all_simulations()
+            removed = sorted(removed_at)
+            write_progress(progress_file, dict(
+                points=np.array(points), misses=np.array(misses), labels=np.array(labels), size=size,
+                candidates=candidates, removed_rows=np.array(removed, dtype=int),
+                removed_labels=np.array([removed_at[i] for i in removed], dtype=str), pass_number=pass_number,
+                next_point=k, before=before, group=group, parameter_rows=problem.rows,
+                measurement_rows=problem.measurements.index.to_numpy(), record_points=record_points,
+                record_misses=record_misses, call=calls))
+
+        if progress is None:
+            earlier_points, earlier_misses = np.empty((0, n)), np.empty((0, len(problem.u)))
+            earlier_calls = np.empty(0, dtype=int)
+            # 1. the known points
+            points, misses, labels = [group_start], [saved_group["miss"]], ["start point of the group"]
+            many_fit = np.sum(np.abs(many["misses"]) <= problem.u, axis=1)
+            for k in np.flatnonzero(many_fit >= size):
+                points.append(many["points"][k]), misses.append(many["misses"][k])
+                labels.append(f"search from many starts, simulation {k}")
+            corners = verified["point"][verified["counts"].astype(bool)]
+            if len(corners):
+                corner_miss = pr.misses(pool, problem, corners)
+                points.extend(corners), misses.extend(corner_miss)
+                labels.extend(f"verified point {k}" for k in range(len(corners)))
+            fits = [pr.fits(m, problem) for m in misses]
+            counts = np.array([f.sum() for f in fits])
+            log(f"{n} active parameters, {len(problem.u)} measurements, {len(h)} rows of the priors; the group has "
+                f"{size} measurements; {len(points)} known points ({len(corners)} verified points simulated in "
+                f"{time.perf_counter() - began:.0f} s); measurements that fit there: {counts.min()} to {counts.max()}")
+            removed_at = {}
+
+            if counts.max() > size:
+                log(f"{counts.max()} measurements fit at {int(np.sum(counts == counts.max()))} known points, more "
+                    f"than the {size} of the group: the group is not a largest group, and N becomes {counts.max()}")
+                size = int(counts.max())
+
+            # 2. the candidates
+            candidates = candidates_of(size)
+            for i in np.flatnonzero(group & ~candidates):
+                removed_at[i] = f"not in every known group of {size}"
+            log(f"candidates: {int(candidates.sum())} measurements fit at every known point with {size} "
+                f"measurements that fit")
+            pass_number, k, before = 1, 0, int(candidates.sum())
+        else:
+            earlier_points, earlier_misses = progress["record_points"], progress["record_misses"]
+            earlier_calls = progress["call"]
+            points, misses = list(progress["points"]), list(progress["misses"])
+            labels = [str(label) for label in progress["labels"]]
+            fits = [pr.fits(m, problem) for m in misses]
+            size, candidates = int(progress["size"]), progress["candidates"].astype(bool)
+            removed_at = dict(zip(progress["removed_rows"].tolist(), progress["removed_labels"].tolist()))
+            pass_number, k, before = (int(progress[key]) for key in ("pass_number", "next_point", "before"))
+            log(f"continues from {progress_file}: pass {pass_number}, known point {k + 1} of {len(points)}, "
+                f"N = {size}, {int(candidates.sum())} candidates")
 
         # 3 and 4. the tests and the passes
-        pass_number = 0
         while True:
-            pass_number += 1
-            before = int(candidates.sum())
-            k = 0
+            if k == 0:
+                # the start of a pass: the known points with the most measurements that fit come first
+                order = np.argsort([-int(f.sum()) for f in fits], kind="stable")
+                points, misses = [points[j] for j in order], [misses[j] for j in order]
+                labels, fits = [labels[j] for j in order], [fits[j] for j in order]
+                before = int(candidates.sum())
+                save(pass_number, k, before)
             while k < len(points):
-                log(f"pass {pass_number}, {labels[k]}: {int(candidates.sum())} candidates")
+                log(f"pass {pass_number}, {labels[k]} ({int(fits[k].sum())} fit): {int(candidates.sum())} "
+                    f"candidates")
                 found = leave_out_search(pool, problem, points[k], misses[k], G, h, candidates, size, log)
                 if found is None:
                     k += 1
+                    save(pass_number, k, before)
                     continue
                 p, m = found
                 fit = pr.fits(m, problem)
@@ -195,11 +270,13 @@ def main():
                     removed_at[i] = label
                 log(f"  {label}: {int(fit.sum())} fit; {int(out_now.sum())} candidates do not fit there, "
                     f"{int(candidates.sum())} candidates remain; {time.perf_counter() - began:.0f} s")
+                save(pass_number, k, before)
             log(f"pass {pass_number} ends: {before - int(candidates.sum())} candidates removed, "
                 f"{int(candidates.sum())} remain; {time.perf_counter() - began:.0f} s")
             if int(candidates.sum()) == before:
                 break
-        record_points, record_misses, calls = record.arrays(n, len(problem.u))
+            pass_number, k = pass_number + 1, 0
+        record_points, record_misses, calls = all_simulations()
 
     table = problem.measurements.copy()
     table["in_group"] = group
@@ -212,6 +289,7 @@ def main():
              labels=np.array(labels), shared=candidates, group=group, largest_size=size,
              measurement_rows=problem.measurements.index.to_numpy(), parameter_rows=problem.rows,
              record_points=record_points, record_misses=record_misses, call=calls)
+    progress_file.unlink()
     log(f"the shared measurements: {int(candidates.sum())}; N = {size} (the group had {int(group.sum())}); written "
         f"{out / f'{stem}_shared_measurements.csv'} and .npz; {time.perf_counter() - began:.0f} s in all")
 

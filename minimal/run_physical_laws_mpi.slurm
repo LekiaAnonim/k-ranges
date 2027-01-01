@@ -24,6 +24,8 @@
 # (results_<run>/minimal/<mechanism>_allowed.csv) are kept too. The continuation has the run, the partition, the time
 # limit, the job name and the layout of this job. When the run ends before the time limit, the script cancels the continuation job. K_RANGES_MOST_RESUBMITS (default
 # 5) limits the number of continuation jobs in a chain.
+# With K_RANGES_CHAIN=1 (minimal/submit_all_a4_nguyen.sh), the job that ends the run without an error submits the job
+# of the shared measurements of the same mechanism (minimal/run_shared_a4_mpi.slurm).
 #
 # Go to the folder k_ranges, then (or minimal/submit_physical_laws.sh for all three):
 #   sbatch minimal/run_physical_laws_mpi.slurm "GRI-Mech 3.0"
@@ -130,12 +132,13 @@ trap submit_continuation USR1
 # The run goes in the background, because bash runs the trap only while it waits. The trap stops the wait (status
 # above 128) but not the run, thus the loop waits again while the run is alive. The wait that ends with the run gives
 # its exit status.
+# The process number of the run has its own name: the trap reads $RUN (the name of the run) for the continuation.
 $MPI_LAUNCH "$PYTHON" -m mpi4py.futures -m minimal.run "$K_RANGES_JOB" < /dev/null &
-RUN=$!
+RUN_PID=$!
 while :; do
     status=0
-    wait "$RUN" || status=$?
-    if (( status > 128 )) && kill -0 "$RUN" 2>/dev/null; then
+    wait "$RUN_PID" || status=$?
+    if (( status > 128 )) && kill -0 "$RUN_PID" 2>/dev/null; then
         continue
     fi
     break
@@ -145,4 +148,10 @@ if [[ -n "$NEXT_JOB" && $status -eq 0 ]]; then
     echo "the run ended before the time limit, thus job $NEXT_JOB is cancelled" >&2
 fi
 rm -f "$STARTED"
+# The chain (K_RANGES_CHAIN=1, minimal/submit_all_a4_nguyen.sh): when the run of this mechanism ends without an error,
+# this job submits the job of the shared measurements of the same mechanism (minimal/submit_shared_a4.sh). A job that
+# a time limit stops does not come here; its continuation job does, when the run ends.
+if [[ $status -eq 0 && "${K_RANGES_CHAIN:-0}" == 1 ]]; then
+    K_RANGES_RUN="$RUN" bash minimal/submit_shared_a4.sh "$MECHANISM" || status=$?
+fi
 exit $status

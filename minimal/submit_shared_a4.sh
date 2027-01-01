@@ -14,6 +14,9 @@
 #   K_RANGES_RUN=physical_a4_nguyen bash minimal/submit_shared_a4.sh
 # K_RANGES_SAMPLES and K_RANGES_BEST (defaults 64 and 4) set the starts of the group search from many starts.
 #
+# To submit the jobs of some mechanisms only, give them as arguments:
+#   K_RANGES_RUN=physical_a4_nguyen bash minimal/submit_shared_a4.sh "Burke H2"
+#
 # Go to the folder k_ranges, then:  bash minimal/submit_shared_a4.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -37,6 +40,15 @@ submit_mechanism() {
         ${layout[@]+"${layout[@]}"} minimal/run_shared_a4_mpi.slurm "$mechanism")
     echo "$mechanism: job $job on $partition${layout[*]+ ${layout[*]}}, time limit $limit"
 }
-submit_mechanism "GRI-Mech 3.0" "$GRI_PARTITION" "$GRI_TIME"
-submit_mechanism "Burke H2" "$BURKE_PARTITION" "$BURKE_TIME"
-submit_mechanism "Glarborg 2018" "$GLARBORG_PARTITION" "$GLARBORG_TIME"
+MECHANISMS=("$@")
+if (( ${#MECHANISMS[@]} == 0 )); then
+    MECHANISMS=("GRI-Mech 3.0" "Burke H2" "Glarborg 2018")
+fi
+for mechanism in "${MECHANISMS[@]}"; do
+    case "$mechanism" in
+        "GRI-Mech 3.0")  submit_mechanism "$mechanism" "$GRI_PARTITION" "$GRI_TIME" ;;
+        "Burke H2")      submit_mechanism "$mechanism" "$BURKE_PARTITION" "$BURKE_TIME" ;;
+        "Glarborg 2018") submit_mechanism "$mechanism" "$GLARBORG_PARTITION" "$GLARBORG_TIME" ;;
+        *) echo "unknown mechanism: $mechanism" >&2; exit 1 ;;
+    esac
+done

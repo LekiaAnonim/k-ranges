@@ -1,9 +1,12 @@
-# The settings of the physical run with law A4 (physical_a4.yaml) and two changes:
+# The settings of the physical run with law A4 (physical_a4.yaml) and these changes:
 #   - the rate network has the two H + H2O2 theory studies of Nguyen et al. 2025 (data/rate_network.yaml, SI Table S1,
 #     barrier uncertainty 1.0 kcal/mol). They narrow the allowed ranges of both channels at 1000 and 1437 K;
 #   - a parameter is active when, over its allowed range, it moves a delay by more than 2 uncertainties (3 in the A4
 #     run). With the new ranges, this gives 21, 19 and 19 active parameters for Burke H2, Glarborg 2018 and
 #     GRI-Mech 3.0 (linear estimate from the A4 sensitivities).
+#   - when one anchor of a rate is above this limit, all anchors of the rate are active (sensitivities.all_anchors):
+#     a fixed anchor would hold the shape of ln k(T) of a rate that the data change. In the laptop test of Burke H2,
+#     21 parameters are above the limit and 35 are active.
 #   - the law rows use the temperature exponent by central differences, as in the A4 run (priors.exponent). The exact
 #     exponent is correct, but checks/check_laws.py compares it with a central difference across 1000 K, where the
 #     NASA polynomials change and ln Kc has a step of about 2e-4; that check then fails (0.82 for the reverse of
@@ -17,6 +20,7 @@ run:
   out: minimal
 sensitivities:
   active_limit: 2
+  all_anchors: true
 walk:
   seed_from: null
 priors:

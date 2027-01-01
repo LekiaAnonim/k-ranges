@@ -8,7 +8,13 @@ For one parameter and one point, linear_change is the change in the simulated de
 It is a linear estimate from the slope S at the base point:
 linear_change = S × (allowed_high − allowed_low) / uncertainty_2sigma
 For one parameter, largest_linear_change is the largest |linear_change| over the points.
-A parameter is active when largest_linear_change > ACTIVE_LIMIT.
+A parameter is above the limit when largest_linear_change > ACTIVE_LIMIT. Which parameters are active depends on the
+setting all_anchors of the job (active_of):
+  - all_anchors false: a parameter is active when it is above the limit.
+  - all_anchors true: a rate is one reaction and one kind (for example ln k, ln k0(Ar), F_cent or one collider ratio).
+    When one anchor of a rate is above the limit, all anchors of this rate are active. The anchors of a rate give
+    the shape of ln k(T) between them, thus a fixed anchor holds the shape of a rate that the data change. Each kind
+    has its own test, thus an active k0 does not make k_inf or F_cent of the same reaction active.
 
 The simulations run in the pool of fit_test.simulation_pool, and each process loads each mechanism one time.
 The later steps use active_rows (the active parameters of a mechanism) and forward_sensitivities (S by forward
@@ -30,6 +36,7 @@ OUT = core.RESULTS / "sensitivities"
 STEP_LN = float(job.setting("sensitivities", "step_ln"))
 STEP_FCENT = float(job.setting("sensitivities", "step_fcent"))
 ACTIVE_LIMIT = float(job.setting("sensitivities", "active_limit"))
+ALL_ANCHORS = bool(job.setting("sensitivities", "all_anchors"))
 
 
 def perturbed_delays(name, parameters, measurements, workers=fit_test.WORKERS):
@@ -57,11 +64,23 @@ def perturbed_delays(name, parameters, measurements, workers=fit_test.WORKERS):
     return own, steps, delays, pd.Series(status).value_counts().to_dict(), np.array(seconds)
 
 
+def active_of(screening, limit=ACTIVE_LIMIT, all_anchors=ALL_ANCHORS):
+    """Return True for each active parameter of the table screening (one row for each parameter of one mechanism,
+    with the columns key, kind and largest_linear_change). With all_anchors false, a parameter is active when its
+    largest_linear_change is larger than limit. With all_anchors true, every parameter of a rate (the same key and
+    the same kind) is active when one of them is larger than limit."""
+    above = screening.largest_linear_change > limit
+    if not all_anchors:
+        return above
+    return above.groupby([screening.key, screening.kind], sort=False).transform("any")
+
+
 def active_rows(name, limit=ACTIVE_LIMIT):
-    """Return the rows (of the parameters table) of the active parameters of a mechanism, in the order of this step:
-    the parameters with largest_linear_change > limit."""
+    """Return the rows (of the parameters table) of the active parameters of a mechanism, in the order of this step.
+    The rule of active_of gives the active parameters from the scores of the screening file, thus the setting
+    all_anchors of the job decides the rows."""
     screening = pd.read_csv(OUT / f"{core.core_file(name).stem}_screening.csv")
-    return screening.parameter_row[screening.largest_linear_change > limit].to_numpy()
+    return screening.parameter_row[active_of(screening, limit)].to_numpy()
 
 
 def joint_shift(linear_change, fixed):

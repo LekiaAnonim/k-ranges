@@ -450,17 +450,21 @@ def screen_sensitivities(names):
         np.savez_compressed(sens.OUT / f"{stem}.npz", parameter_rows=own.index.to_numpy(),
                             measurement_rows=measured.index.to_numpy(), steps=steps, forward=forward,
                             backward=backward, central=central, linear_change=linear_change, seconds=seconds)
-        own.assign(largest_linear_change=largest_linear_change, active=largest_linear_change > sens.ACTIVE_LIMIT,
-                   point_of_largest_change=np.nanargmax(np.abs(linear_change), axis=1))[
-            ["key", "kind", "anchor_K", "allowed_low", "allowed_high", "largest_linear_change", "active",
-             "point_of_largest_change"]
-        ].to_csv(sens.OUT / f"{stem}_screening.csv", index_label="parameter_row")
+        screening = own.assign(largest_linear_change=largest_linear_change,
+                               above_limit=largest_linear_change > sens.ACTIVE_LIMIT,
+                               point_of_largest_change=np.nanargmax(np.abs(linear_change), axis=1))
+        screening = screening.assign(active=sens.active_of(screening))
+        screening[["key", "kind", "anchor_K", "allowed_low", "allowed_high", "largest_linear_change", "above_limit",
+                   "active", "point_of_largest_change"]
+                  ].to_csv(sens.OUT / f"{stem}_screening.csv", index_label="parameter_row")
         singular = np.linalg.svd(np.nan_to_num(linear_change), compute_uv=False)
+        rule = ("all anchors of a rate with one anchor above the limit" if sens.ALL_ANCHORS
+                else "the parameters above the limit")
         print(f"{name}: {len(own)} parameters x {len(measured)} measurements in {time.perf_counter() - start:.0f} s "
               f"(one simulation: median {np.median(seconds) * 1e3:.0f} ms, mean {seconds.mean() * 1e3:.0f} ms); "
-              f"status {status}; active (largest_linear_change > {sens.ACTIVE_LIMIT}): "
-              f"{int((largest_linear_change > sens.ACTIVE_LIMIT).sum())}; largest singular values "
-              f"{np.round(singular[:8], 1).tolist()}", flush=True)
+              f"status {status}; above the limit (largest_linear_change > {sens.ACTIVE_LIMIT}): "
+              f"{int(screening.above_limit.sum())}; active ({rule}): {int(screening.active.sum())}; largest singular "
+              f"values {np.round(singular[:8], 1).tolist()}", flush=True)
 
 
 def find_largest_group(names, active_limit, out, parameter_rows=None, measurement_rows=None):

@@ -24,9 +24,10 @@
 # minimal/jobs/shared_<tag>_<mechanism>_walk_mpi.yaml (stages 3 and 4).
 # Slurm sends the signal USR1 to this script 15 minutes before the time limit (--signal). The script then submits a
 # job that runs this script again for the same mechanism on the same partition, with the same time limit and layout,
-# when this job ends (--dependency=afterany). The stages that are done are not run again. Stages 1 and 2 cannot
-# continue from the middle: a stage that the time limit stopped runs again from its start. In stage 4, the walk files
-# that are complete are kept. When the job ends before the time limit, the script cancels the continuation job.
+# when this job ends (--dependency=afterany). The stages that are done are not run again. Stage 1 cannot continue from
+# the middle: when the time limit stops it, it runs again from its start. Stage 2 writes its progress after each test
+# (<mechanism>_shared_measurements_progress.npz) and continues from there. In stage 4, the walk files that are
+# complete are kept. When the job ends before the time limit, the script cancels the continuation job.
 # K_RANGES_MOST_RESUBMITS (default 5) limits the number of continuation jobs in a chain.
 #
 # Go to the folder k_ranges, then (or minimal/submit_shared_a4.sh for all three):
@@ -166,4 +167,11 @@ else
     echo "stage 3 is done: $SHARED_FOLDER/${STEM}_group.npz exists"
 fi
 run_stage "$WALK_JOB" minimal.run "$WALK_JOB" || status=$?
+# The chain (K_RANGES_CHAIN=1, minimal/submit_all_a4_nguyen.sh): when the four stages end without an error, this job
+# submits the job of the end holders of the same mechanism, with the job file minimal/jobs/end_holders_<tag>_mpi.yaml.
+if [[ $status -eq 0 && "${K_RANGES_CHAIN:-0}" == 1 ]]; then
+    END_JOB=$(sbatch --parsable --export=ALL,K_RANGES_RUN="$RUN" minimal/run_end_holders_mpi.slurm \
+        "minimal/jobs/end_holders_${TAG}_mpi.yaml" "$MECHANISM") || status=$?
+    echo "the chain: job ${END_JOB:-(not submitted)} finds the end holders of $MECHANISM" >&2
+fi
 finish $status
